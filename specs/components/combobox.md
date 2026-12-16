@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/combobox.png">
-  <img alt="combobox" src="assets/light/combobox.png">
-</picture>
+![combobox](assets/combobox.png)
 
 # Component — Combobox
 

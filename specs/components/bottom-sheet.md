@@ -7,10 +7,7 @@ platforms: [android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/bottom-sheet.png">
-  <img alt="bottom-sheet" src="assets/light/bottom-sheet.png">
-</picture>
+![bottom-sheet](assets/bottom-sheet.png)
 
 # Component — Bottom Sheet
 

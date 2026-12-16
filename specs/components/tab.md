@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/tab.png">
-  <img alt="tab" src="assets/light/tab.png">
-</picture>
+![tab](assets/tab.png)
 
 # Component — Tab
 

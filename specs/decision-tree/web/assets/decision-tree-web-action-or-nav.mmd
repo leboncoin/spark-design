@@ -1,0 +1,75 @@
+flowchart LR
+  n0{{"Does it trigger an action (a button)?"}}
+  n1{{"Does it show only an icon (no text label)?"}}
+  n2(["IconButton"])
+  class n2 comp
+  n1 --> n2
+  n3(["Button"])
+  class n3 comp
+  n1 --> n3
+  n0 -->|"A button"| n1
+  n4{{"Does it navigate to a different page or in-page section?"}}
+  n5{{"Is it for in-page navigation?"}}
+  n6{{"Does it switch between content panels (tabs)?"}}
+  n7{{"Is it primary navigation between distinct sections/pages?"}}
+  n8(["Tabs"])
+  class n8 comp
+  n7 --> n8
+  n9(["SegmentedControl"])
+  class n9 comp
+  n7 --> n9
+  n6 -->|"Tabs or segmented control"| n7
+  n10{{"Does it track steps in a multi-step flow?"}}
+  n11(["ProgressTracker"])
+  class n11 comp
+  n10 --> n11
+  n12(["Pagination"])
+  class n12 comp
+  n10 --> n12
+  n6 -->|"Not tabs"| n10
+  n5 -->|"In-page"| n6
+  n13{{"Is it an inline text hyperlink?"}}
+  n14(["TextLink"])
+  class n14 comp
+  n13 --> n14
+  n15{{"Is it a breadcrumb trail?"}}
+  n16(["Breadcrumb"])
+  class n16 comp
+  n15 --> n16
+  n17(["LinkBox"])
+  class n17 comp
+  n15 --> n17
+  n13 -->|"Not a text link"| n15
+  n5 -->|"Cross-page"| n13
+  n4 -->|"Navigation"| n5
+  n18{{"Does it cover the full screen (modal)?"}}
+  n19{{"Is it specifically for destructive / confirmation actions?"}}
+  n20(["AlertDialog"])
+  class n20 comp
+  n19 --> n20
+  n21{{"Does it slide in from the side?"}}
+  n22(["Drawer"])
+  class n22 comp
+  n21 --> n22
+  n23(["Dialog"])
+  class n23 comp
+  n21 --> n23
+  n19 -->|"General-purpose modal"| n21
+  n18 -->|"Full-screen modal"| n19
+  n24{{"Does it open a contextual action menu?"}}
+  n25{{"Does it list actions to trigger (not a value to select)?"}}
+  n26(["Menu"])
+  class n26 comp
+  n25 --> n26
+  n27(["Dropdown"])
+  class n27 comp
+  n25 --> n27
+  n24 -->|"Contextual menu"| n25
+  n28(["Popover"])
+  class n28 comp
+  n24 --> n28
+  n18 -->|"Floating / anchored"| n24
+  n4 -->|"Overlay / popup"| n18
+  n0 -->|"Navigation or overlay"| n4
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

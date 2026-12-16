@@ -1,0 +1,245 @@
+flowchart LR
+  n0{{"Does it primarily serve as a control for user input, actions, or navigation?"}}
+  n1{{"Does it collect or modify data?"}}
+  n2{{"Is it a text input field?"}}
+  n3{{"Can it hold multiple lines?"}}
+  n4(["MultilineTextField"])
+  class n4 comp
+  n3 --> n4
+  n5(["TextField"])
+  class n5 comp
+  n3 --> n5
+  n2 -->|"A text input field"| n3
+  n6{{"Is it a binary on/off toggle?"}}
+  n7(["Switch"])
+  class n7 comp
+  n6 --> n7
+  n8{{"Is it a selection control (choose from options)?"}}
+  n9{{"Are options shown as large selectable cards?"}}
+  n10(["SelectionCard"])
+  class n10 comp
+  n9 --> n10
+  n11{{"Can the user select multiple items?"}}
+  n12{{"Are choices shown as dismissible chips / pills?"}}
+  n13(["Chip"])
+  class n13 comp
+  n12 --> n13
+  n14(["Checkbox"])
+  class n14 comp
+  n12 --> n14
+  n11 -->|"Multiple items selectable"| n12
+  n15{{"Are options always visible (not in a dropdown)?"}}
+  n16(["RadioButton"])
+  class n16 comp
+  n15 --> n16
+  n17{{"Is it searchable / filterable?"}}
+  n18(["ComboBox"])
+  class n18 comp
+  n17 --> n18
+  n19(["Dropdown"])
+  class n19 comp
+  n17 --> n19
+  n15 -->|"In a dropdown"| n17
+  n11 -->|"Single item only"| n15
+  n9 -->|"Not cards"| n11
+  n8 -->|"A selection control"| n9
+  n20{{"Is it a continuous range (slider)?"}}
+  n21(["Slider"])
+  class n21 comp
+  n20 --> n21
+  n22{{"Does it increment / decrement a value step by step?"}}
+  n23(["Stepper"])
+  class n23 comp
+  n22 --> n23
+  n24{{"Is it for uploading files?"}}
+  n25(["FileUpload"])
+  class n25 comp
+  n24 --> n25
+  n26(["Rating"])
+  class n26 comp
+  n24 --> n26
+  n22 -->|"Not a stepper"| n24
+  n20 -->|"Not a slider"| n22
+  n8 -->|"Numeric or file control"| n20
+  n6 -->|"Not a toggle"| n8
+  n2 -->|"Not a text field"| n6
+  n1 -->|"Collects / modifies data"| n2
+  n27{{"Does it trigger an action (a button)?"}}
+  n28{{"Does it show only an icon (no text label)?"}}
+  n29{{"Does it toggle between on and off states?"}}
+  n30(["IconToggleButton"])
+  class n30 comp
+  n29 --> n30
+  n31(["IconButton"])
+  class n31 comp
+  n29 --> n31
+  n28 -->|"Icon only"| n29
+  n32{{"Is it a floating main action of the screen?"}}
+  n33(["FloatingActionButton"])
+  class n33 comp
+  n32 --> n33
+  n34(["Button"])
+  class n34 comp
+  n32 --> n34
+  n28 -->|"Has a text label"| n32
+  n27 -->|"A button"| n28
+  n35{{"Does it navigate to a different page or in-page section?"}}
+  n36{{"Is it for in-page navigation?"}}
+  n37{{"Does it switch between content panels (tabs)?"}}
+  n38{{"Is it primary navigation between distinct sections/pages?"}}
+  n39{{"Is it the main app navigation shown as a bottom bar?"}}
+  n40{{"Is it shown as a vertical side bar (large screens)?"}}
+  n41{{"Is it a side menu that slides in from the screen edge?"}}
+  n42(["NavigationDrawer"])
+  class n42 comp
+  n41 --> n42
+  n43(["NavigationRail"])
+  class n43 comp
+  n41 --> n43
+  n40 -->|"Vertical side bar"| n41
+  n44(["NavigationBar"])
+  class n44 comp
+  n40 --> n44
+  n39 -->|"Main app navigation"| n40
+  n45(["Tab"])
+  class n45 comp
+  n39 --> n45
+  n38 -->|"Primary navigation"| n39
+  n46(["SegmentedControl"])
+  class n46 comp
+  n38 --> n46
+  n37 -->|"Tabs or segmented control"| n38
+  n47{{"Does it track steps in a multi-step flow?"}}
+  n48(["ProgressTracker"])
+  class n48 comp
+  n47 --> n48
+  n49(["DotsIndicator"])
+  class n49 comp
+  n47 --> n49
+  n37 -->|"Not tabs"| n47
+  n36 -->|"In-page"| n37
+  n50{{"Is it an inline text hyperlink?"}}
+  n51(["TextLink"])
+  class n51 comp
+  n50 --> n51
+  n52(["Button"])
+  class n52 comp
+  n50 --> n52
+  n36 -->|"Cross-page"| n50
+  n35 -->|"Navigation"| n36
+  n53{{"Does it cover the full screen (modal)?"}}
+  n54{{"Is it specifically for destructive / confirmation actions?"}}
+  n55(["AlertDialog"])
+  class n55 comp
+  n54 --> n55
+  n56{{"Does it slide in from the side?"}}
+  n57(["BottomSheet"])
+  class n57 comp
+  n56 --> n57
+  n58(["ModalScaffold"])
+  class n58 comp
+  n56 --> n58
+  n54 -->|"General-purpose modal"| n56
+  n53 -->|"Full-screen modal"| n54
+  n59{{"Does it open a contextual action menu?"}}
+  n60(["DropdownMenu"])
+  class n60 comp
+  n59 --> n60
+  n61(["Popover"])
+  class n61 comp
+  n59 --> n61
+  n53 -->|"Floating / anchored"| n59
+  n35 -->|"Overlay / popup"| n53
+  n27 -->|"Navigation or overlay"| n35
+  n1 -->|"Action or navigation"| n27
+  n0 -->|"A control (input, action, or navigation)"| n1
+  n62{{"Does it communicate status or progress?"}}
+  n63{{"Is it a temporary notification?"}}
+  n64(["Snackbar"])
+  class n64 comp
+  n63 --> n64
+  n65{{"Is it a small label attached to another element?"}}
+  n66(["Badge"])
+  class n66 comp
+  n65 --> n66
+  n67{{"Is it showing a loading / indeterminate state?"}}
+  n68{{"Is it a content placeholder skeleton?"}}
+  n69(["Placeholder"])
+  class n69 comp
+  n68 --> n69
+  n70{{"Is it a spinning / animated indicator?"}}
+  n71(["Spinner"])
+  class n71 comp
+  n70 --> n71
+  n72(["Progressbar"])
+  class n72 comp
+  n70 --> n72
+  n68 -->|"Not a skeleton"| n70
+  n67 -->|"Loading state"| n68
+  n73{{"Is it circular?"}}
+  n74(["CircularMeter"])
+  class n74 comp
+  n73 --> n74
+  n75{{"Is it divided into discrete segments?"}}
+  n76(["SegmentedGauge"])
+  class n76 comp
+  n75 --> n76
+  n77(["Meter"])
+  class n77 comp
+  n75 --> n77
+  n73 -->|"Linear or segmented"| n75
+  n67 -->|"Fixed-value gauge"| n73
+  n65 -->|"Progress or gauge"| n67
+  n63 -->|"Not a notification"| n65
+  n62 -->|"Status or feedback"| n63
+  n78{{"Is it structural content (layout or display)?"}}
+  n79{{"Is it the whole screen layout (bars, content, FAB, snackbar slots)?"}}
+  n80(["Scaffold"])
+  class n80 comp
+  n79 --> n80
+  n81{{"Is it the top bar of a screen (title, navigation, actions)?"}}
+  n82{{"Is it at the bottom of the screen (actions, FAB)?"}}
+  n83(["BottomAppBar"])
+  class n83 comp
+  n82 --> n83
+  n84(["TopAppBar"])
+  class n84 comp
+  n82 --> n84
+  n81 -->|"Screen bar"| n82
+  n85{{"Is it a row of a list (text, icon, trailing action)?"}}
+  n86(["ListItem"])
+  class n86 comp
+  n85 --> n86
+  n87(["Card"])
+  class n87 comp
+  n85 --> n87
+  n81 -->|"Content container"| n85
+  n79 -->|"A part of the screen"| n81
+  n78 -->|"Layout structure"| n79
+  n88{{"Is it an icon or a user image?"}}
+  n89{{"Is it a user profile picture?"}}
+  n90(["Avatar"])
+  class n90 comp
+  n89 --> n90
+  n91{{"Is it a picture or an illustration?"}}
+  n92(["Image"])
+  class n92 comp
+  n91 --> n92
+  n93(["Icon"])
+  class n93 comp
+  n91 --> n93
+  n89 -->|"Not a profile picture"| n91
+  n88 -->|"Icon or image"| n89
+  n94{{"Is it a separator line between sections?"}}
+  n95(["Divider"])
+  class n95 comp
+  n94 --> n95
+  n96(["Tag"])
+  class n96 comp
+  n94 --> n96
+  n88 -->|"Text or separator"| n94
+  n78 -->|"Visual element or utility"| n88
+  n62 -->|"Structure, layout, or utility"| n78
+  n0 -->|"Display, structure, or utility component"| n62
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

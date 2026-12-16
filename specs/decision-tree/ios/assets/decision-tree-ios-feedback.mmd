@@ -1,0 +1,30 @@
+flowchart LR
+  n0{{"Is it a temporary notification?"}}
+  n1(["Snackbar"])
+  class n1 comp
+  n0 --> n1
+  n2{{"Is it a small label attached to another element?"}}
+  n3(["Badge"])
+  class n3 comp
+  n2 --> n3
+  n4{{"Is it showing a loading / indeterminate state?"}}
+  n5{{"Is it a spinning / animated indicator?"}}
+  n6(["Spinner"])
+  class n6 comp
+  n5 --> n6
+  n7(["ProgressBar"])
+  class n7 comp
+  n5 --> n7
+  n4 -->|"Loading state"| n5
+  n8{{"Is it circular?"}}
+  n9(["CircularMeter"])
+  class n9 comp
+  n8 --> n9
+  n10(["SegmentedGauge"])
+  class n10 comp
+  n8 --> n10
+  n4 -->|"Fixed-value gauge"| n8
+  n2 -->|"Progress or gauge"| n4
+  n0 -->|"Not a notification"| n2
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

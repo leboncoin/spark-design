@@ -8,10 +8,7 @@ spec_drafted: 2026-10-30
 spec_updated: 2026-11-10
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/segmented-control.png">
-  <img alt="segmented-control" src="assets/light/segmented-control.png">
-</picture>
+![segmented-control](assets/segmented-control.png)
 
 # Component — Segmented Control
 

@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/drawer.png">
-  <img alt="drawer" src="assets/light/drawer.png">
-</picture>
+![drawer](assets/drawer.png)
 
 # Component — Drawer
 

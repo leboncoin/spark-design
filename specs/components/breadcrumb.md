@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/breadcrumb.png">
-  <img alt="breadcrumb" src="assets/light/breadcrumb.png">
-</picture>
+![breadcrumb](assets/breadcrumb.png)
 
 # Component — Breadcrumb
 

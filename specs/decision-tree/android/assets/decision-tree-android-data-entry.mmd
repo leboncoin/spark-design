@@ -1,0 +1,65 @@
+flowchart LR
+  n0{{"Is it a text input field?"}}
+  n1{{"Can it hold multiple lines?"}}
+  n2(["MultilineTextField"])
+  class n2 comp
+  n1 --> n2
+  n3(["TextField"])
+  class n3 comp
+  n1 --> n3
+  n0 -->|"A text input field"| n1
+  n4{{"Is it a binary on/off toggle?"}}
+  n5(["Switch"])
+  class n5 comp
+  n4 --> n5
+  n6{{"Is it a selection control (choose from options)?"}}
+  n7{{"Are options shown as large selectable cards?"}}
+  n8(["SelectionCard"])
+  class n8 comp
+  n7 --> n8
+  n9{{"Can the user select multiple items?"}}
+  n10{{"Are choices shown as dismissible chips / pills?"}}
+  n11(["Chip"])
+  class n11 comp
+  n10 --> n11
+  n12(["Checkbox"])
+  class n12 comp
+  n10 --> n12
+  n9 -->|"Multiple items selectable"| n10
+  n13{{"Are options always visible (not in a dropdown)?"}}
+  n14(["RadioButton"])
+  class n14 comp
+  n13 --> n14
+  n15{{"Is it searchable / filterable?"}}
+  n16(["ComboBox"])
+  class n16 comp
+  n15 --> n16
+  n17(["Dropdown"])
+  class n17 comp
+  n15 --> n17
+  n13 -->|"In a dropdown"| n15
+  n9 -->|"Single item only"| n13
+  n7 -->|"Not cards"| n9
+  n6 -->|"A selection control"| n7
+  n18{{"Is it a continuous range (slider)?"}}
+  n19(["Slider"])
+  class n19 comp
+  n18 --> n19
+  n20{{"Does it increment / decrement a value step by step?"}}
+  n21(["Stepper"])
+  class n21 comp
+  n20 --> n21
+  n22{{"Is it for uploading files?"}}
+  n23(["FileUpload"])
+  class n23 comp
+  n22 --> n23
+  n24(["Rating"])
+  class n24 comp
+  n22 --> n24
+  n20 -->|"Not a stepper"| n22
+  n18 -->|"Not a slider"| n20
+  n6 -->|"Numeric or file control"| n18
+  n4 -->|"Not a toggle"| n6
+  n0 -->|"Not a text field"| n4
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

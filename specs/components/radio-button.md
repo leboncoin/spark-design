@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/radio-button.png">
-  <img alt="radio-button" src="assets/light/radio-button.png">
-</picture>
+![radio-button](assets/radio-button.png)
 
 # Component — Radio Button
 

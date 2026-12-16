@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/badge.png">
-  <img alt="badge" src="assets/light/badge.png">
-</picture>
+![badge](assets/badge.png)
 
 # Component — Badge
 

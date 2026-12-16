@@ -7,10 +7,8 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/toast-snackbar.png">
-  <img alt="toast-snackbar" src="assets/light/toast-snackbar.png">
-</picture>
+![toast-snackbar](assets/toast-snackbar.png)
+![snackbar](assets/snackbar.png)
 
 # Component — Toast / Snackbar
 

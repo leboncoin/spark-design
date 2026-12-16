@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/stepper.png">
-  <img alt="stepper" src="assets/light/stepper.png">
-</picture>
+![stepper](assets/stepper.png)
 
 # Component — Stepper
 

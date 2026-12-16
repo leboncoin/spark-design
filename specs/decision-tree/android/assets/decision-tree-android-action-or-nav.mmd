@@ -1,0 +1,90 @@
+flowchart LR
+  n0{{"Does it trigger an action (a button)?"}}
+  n1{{"Does it show only an icon (no text label)?"}}
+  n2{{"Does it toggle between on and off states?"}}
+  n3(["IconToggleButton"])
+  class n3 comp
+  n2 --> n3
+  n4(["IconButton"])
+  class n4 comp
+  n2 --> n4
+  n1 -->|"Icon only"| n2
+  n5{{"Is it a floating main action of the screen?"}}
+  n6(["FloatingActionButton"])
+  class n6 comp
+  n5 --> n6
+  n7(["Button"])
+  class n7 comp
+  n5 --> n7
+  n1 -->|"Has a text label"| n5
+  n0 -->|"A button"| n1
+  n8{{"Does it navigate to a different page or in-page section?"}}
+  n9{{"Is it for in-page navigation?"}}
+  n10{{"Does it switch between content panels (tabs)?"}}
+  n11{{"Is it primary navigation between distinct sections/pages?"}}
+  n12{{"Is it the main app navigation shown as a bottom bar?"}}
+  n13{{"Is it shown as a vertical side bar (large screens)?"}}
+  n14{{"Is it a side menu that slides in from the screen edge?"}}
+  n15(["NavigationDrawer"])
+  class n15 comp
+  n14 --> n15
+  n16(["NavigationRail"])
+  class n16 comp
+  n14 --> n16
+  n13 -->|"Vertical side bar"| n14
+  n17(["NavigationBar"])
+  class n17 comp
+  n13 --> n17
+  n12 -->|"Main app navigation"| n13
+  n18(["Tab"])
+  class n18 comp
+  n12 --> n18
+  n11 -->|"Primary navigation"| n12
+  n19(["SegmentedControl"])
+  class n19 comp
+  n11 --> n19
+  n10 -->|"Tabs or segmented control"| n11
+  n20{{"Does it track steps in a multi-step flow?"}}
+  n21(["ProgressTracker"])
+  class n21 comp
+  n20 --> n21
+  n22(["DotsIndicator"])
+  class n22 comp
+  n20 --> n22
+  n10 -->|"Not tabs"| n20
+  n9 -->|"In-page"| n10
+  n23{{"Is it an inline text hyperlink?"}}
+  n24(["TextLink"])
+  class n24 comp
+  n23 --> n24
+  n25(["Button"])
+  class n25 comp
+  n23 --> n25
+  n9 -->|"Cross-page"| n23
+  n8 -->|"Navigation"| n9
+  n26{{"Does it cover the full screen (modal)?"}}
+  n27{{"Is it specifically for destructive / confirmation actions?"}}
+  n28(["AlertDialog"])
+  class n28 comp
+  n27 --> n28
+  n29{{"Does it slide in from the side?"}}
+  n30(["BottomSheet"])
+  class n30 comp
+  n29 --> n30
+  n31(["ModalScaffold"])
+  class n31 comp
+  n29 --> n31
+  n27 -->|"General-purpose modal"| n29
+  n26 -->|"Full-screen modal"| n27
+  n32{{"Does it open a contextual action menu?"}}
+  n33(["DropdownMenu"])
+  class n33 comp
+  n32 --> n33
+  n34(["Popover"])
+  class n34 comp
+  n32 --> n34
+  n26 -->|"Floating / anchored"| n32
+  n8 -->|"Overlay / popup"| n26
+  n0 -->|"Navigation or overlay"| n8
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

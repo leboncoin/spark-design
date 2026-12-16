@@ -8,10 +8,7 @@ spec_drafted: 2026-10-30
 pilot_archived: archive/migration/icon-button-intelligence-pilot-2026-10-08.md
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/icon-button.png">
-  <img alt="icon-button" src="assets/light/icon-button.png">
-</picture>
+![icon-button](assets/icon-button.png)
 
 # Component — Icon Button
 

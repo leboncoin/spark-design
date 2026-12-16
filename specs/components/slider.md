@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/slider.png">
-  <img alt="slider" src="assets/light/slider.png">
-</picture>
+![slider](assets/slider.png)
 
 # Component — Slider
 

@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/progress-tracker.png">
-  <img alt="progress-tracker" src="assets/light/progress-tracker.png">
-</picture>
+![progress-tracker](assets/progress-tracker.png)
 
 # Component — Progress Tracker
 

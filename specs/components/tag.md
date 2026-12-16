@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/tag.png">
-  <img alt="tag" src="assets/light/tag.png">
-</picture>
+![tag](assets/tag.png)
 
 # Component — Tag
 

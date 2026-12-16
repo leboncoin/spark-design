@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/text-area.png">
-  <img alt="text-area" src="assets/light/text-area.png">
-</picture>
+![text-area](assets/text-area.png)
 
 # Component — Text-Area / Text-View
 

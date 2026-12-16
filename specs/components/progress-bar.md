@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/progress-bar.png">
-  <img alt="progress-bar" src="assets/light/progress-bar.png">
-</picture>
+![progress-bar](assets/progress-bar.png)
 
 # Component — Progress Bar
 

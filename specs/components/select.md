@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/select.png">
-  <img alt="select" src="assets/light/select.png">
-</picture>
+![select](assets/select.png)
 
 # Component — Select
 

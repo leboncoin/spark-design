@@ -1,0 +1,80 @@
+flowchart LR
+  n0{{"Is it structural content (layout or display)?"}}
+  n1{{"Does it show or hide content on demand?"}}
+  n2{{"Does it have multiple independent collapsible sections?"}}
+  n3(["Accordion"])
+  class n3 comp
+  n2 --> n3
+  n4(["Collapsible"])
+  class n4 comp
+  n2 --> n4
+  n1 -->|"Shows / hides content"| n2
+  n5{{"Is it a scrollable list or gallery?"}}
+  n6{{"Is it a horizontal media gallery (slides)?"}}
+  n7(["Carousel"])
+  class n7 comp
+  n6 --> n7
+  n8(["ScrollingList"])
+  class n8 comp
+  n6 --> n8
+  n5 -->|"Scrollable"| n6
+  n9{{"Is it a data grid (rows and columns)?"}}
+  n10(["Table"])
+  class n10 comp
+  n9 --> n10
+  n11{{"Is it a content card?"}}
+  n12(["Card"])
+  class n12 comp
+  n11 --> n12
+  n13{{"Does it wrap an input with validation and helper text?"}}
+  n14(["FormField"])
+  class n14 comp
+  n13 --> n14
+  n15(["Label"])
+  class n15 comp
+  n13 --> n15
+  n11 -->|"Form or label structure"| n13
+  n9 -->|"Not a data grid"| n11
+  n5 -->|"Static container"| n9
+  n1 -->|"Always visible content"| n5
+  n0 -->|"Content structure"| n1
+  n16{{"Is it a visual / decorative element?"}}
+  n17{{"Is it an icon or a user image?"}}
+  n18{{"Is it a user profile picture?"}}
+  n19(["Avatar"])
+  class n19 comp
+  n18 --> n19
+  n20(["Icon"])
+  class n20 comp
+  n18 --> n20
+  n17 -->|"Icon or image"| n18
+  n21{{"Is it a keyboard shortcut display?"}}
+  n22(["Kbd"])
+  class n22 comp
+  n21 --> n22
+  n23{{"Is it a separator line between sections?"}}
+  n24(["Divider"])
+  class n24 comp
+  n23 --> n24
+  n25(["Tag"])
+  class n25 comp
+  n23 --> n25
+  n21 -->|"Divider or tag"| n23
+  n17 -->|"Text or separator"| n21
+  n16 -->|"Visual / decorative"| n17
+  n26{{"Does it render content outside the current DOM hierarchy?"}}
+  n27(["Portal"])
+  class n27 comp
+  n26 --> n27
+  n28{{"Is it for hiding text visually while keeping it accessible?"}}
+  n29(["VisuallyHidden"])
+  class n29 comp
+  n28 --> n29
+  n30(["Slot"])
+  class n30 comp
+  n28 --> n30
+  n26 -->|"Not a portal"| n28
+  n16 -->|"Low-level utility"| n26
+  n0 -->|"Visual element or utility"| n16
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

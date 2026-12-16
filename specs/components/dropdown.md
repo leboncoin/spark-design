@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/dropdown.png">
-  <img alt="dropdown" src="assets/light/dropdown.png">
-</picture>
+![dropdown](assets/dropdown.png)
 
 # Component — Dropdown
 

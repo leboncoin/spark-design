@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/alert-dialog.png">
-  <img alt="alert-dialog" src="assets/light/alert-dialog.png">
-</picture>
+![alert-dialog](assets/alert-dialog.png)
 
 # Component — Alert Dialog
 

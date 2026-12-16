@@ -1,0 +1,30 @@
+flowchart LR
+  n0{{"Is it structural content (layout or display)?"}}
+  n1{{"Is it a content card?"}}
+  n2(["Card"])
+  class n2 comp
+  n1 --> n2
+  n3(["FormField"])
+  class n3 comp
+  n1 --> n3
+  n0 -->|"Content structure"| n1
+  n4{{"Is it an icon or a user image?"}}
+  n5{{"Is it a user profile picture?"}}
+  n6(["Avatar"])
+  class n6 comp
+  n5 --> n6
+  n7(["Icon"])
+  class n7 comp
+  n5 --> n7
+  n4 -->|"Icon or image"| n5
+  n8{{"Is it a separator line between sections?"}}
+  n9(["Divider"])
+  class n9 comp
+  n8 --> n9
+  n10(["Tag"])
+  class n10 comp
+  n8 --> n10
+  n4 -->|"Text or separator"| n8
+  n0 -->|"Visual element or utility"| n4
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

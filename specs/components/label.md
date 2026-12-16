@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/label.png">
-  <img alt="label" src="assets/light/label.png">
-</picture>
+![label](assets/label.png)
 
 # Component — Label (web only)
 

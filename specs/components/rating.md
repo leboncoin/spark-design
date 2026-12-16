@@ -7,10 +7,8 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/rating.png">
-  <img alt="rating" src="assets/light/rating.png">
-</picture>
+![rating](assets/ratings.png)
+![rating-display](assets/rating-display.png)
 
 # Component — Rating
 

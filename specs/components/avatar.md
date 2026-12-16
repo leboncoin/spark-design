@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/avatar.png">
-  <img alt="avatar" src="assets/light/avatar.png">
-</picture>
+![avatar](assets/avatar.png)
 
 # Component — Avatar
 

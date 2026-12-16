@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/checkbox.png">
-  <img alt="checkbox" src="assets/light/checkbox.png">
-</picture>
+![checkbox](assets/checkbox.png)
 
 # Component — Checkbox
 

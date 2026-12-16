@@ -19,7 +19,7 @@ It gives designers and developers on every platform (**iOS**, **Android**, **Web
 |---|---|
 | [`specs/foundations`](specs/foundations/README.md) | Design foundations (color, typography, spacing, radius, …) |
 | [`specs/components`](specs/components/README.md) | Component specifications (anatomy, variants, states, behavior, accessibility) |
-| [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/decision-tree-web.md), [iOS](specs/decision-tree/decision-tree-ios.md), [Android](specs/decision-tree/decision-tree-android.md)) |
+| [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)) |
 
 ## 🎨 Foundations
 
@@ -49,10 +49,10 @@ It gives designers and developers on every platform (**iOS**, **Android**, **Web
 
 ## 🧭 Decision tree
 
-Not sure which component to use? Follow the decision tree: [Web](specs/decision-tree/decision-tree-web.md) · [iOS](specs/decision-tree/decision-tree-ios.md) · [Android](specs/decision-tree/decision-tree-android.md).
+Not sure which component to use? Follow the decision tree: [Web](specs/decision-tree/web/decision-tree-web.md) · [iOS](specs/decision-tree/ios/decision-tree-ios.md) · [Android](specs/decision-tree/android/decision-tree-android.md).
 
 <p align="center">
-  <img alt="Spark components decision tree" src="specs/decision-tree/assets/decision-tree-web.png" width="600">
+  <img alt="Spark components decision tree" src="specs/decision-tree/web/assets/decision-tree-web.png" width="600">
 </p>
 
 ## 📱 Implementations

@@ -7,10 +7,7 @@ platforms: [web, android]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/file-upload.png">
-  <img alt="file-upload" src="assets/light/file-upload.png">
-</picture>
+![file-upload](assets/file-upload.png)
 
 # Component — FileUpload
 

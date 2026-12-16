@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/menu.png">
-  <img alt="menu" src="assets/light/menu.png">
-</picture>
+![menu](assets/menu.png)
 
 # Component — Menu
 

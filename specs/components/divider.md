@@ -7,10 +7,7 @@ platforms: [web, android]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/divider.png">
-  <img alt="divider" src="assets/light/divider.png">
-</picture>
+![divider](assets/divider.png)
 
 # Component — Divider
 

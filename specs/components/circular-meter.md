@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/circular-meter.png">
-  <img alt="circular-meter" src="assets/light/circular-meter.png">
-</picture>
+![circular-meter](assets/circular-meter.png)
 
 # Component — Circular Meter
 

@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/table.png">
-  <img alt="table" src="assets/light/table.png">
-</picture>
+![table](assets/table.png)
 
 # Component — Table
 

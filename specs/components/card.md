@@ -7,10 +7,8 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/card.png">
-  <img alt="card" src="assets/light/card.png">
-</picture>
+![card](assets/card.png)
+![card-h](assets/card-h.png)
 
 # Component — Card
 

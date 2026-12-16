@@ -7,10 +7,7 @@ platforms: [web, android, ios]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/switch.png">
-  <img alt="switch" src="assets/light/switch.png">
-</picture>
+![switch](assets/switch.png)
 
 # Component — Switch / Toggle
 

@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/dots-indicator.png">
-  <img alt="dots-indicator" src="assets/light/dots-indicator.png">
-</picture>
+![dots-indicator](assets/dots-indicator.png)
 
 # Component — Dots Indicator
 

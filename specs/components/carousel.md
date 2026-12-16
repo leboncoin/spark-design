@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/carousel.png">
-  <img alt="carousel" src="assets/light/carousel.png">
-</picture>
+![carousel](assets/carousel.png)
 
 # Component — Carousel
 

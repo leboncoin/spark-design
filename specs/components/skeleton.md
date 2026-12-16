@@ -7,10 +7,7 @@ platforms: [web, android]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/skeleton.png">
-  <img alt="skeleton" src="assets/light/skeleton.png">
-</picture>
+![skeleton](assets/skeleton.png)
 
 # Component — Skeleton
 

@@ -7,10 +7,7 @@ platforms: [web]
 spec_drafted: 2026-10-30
 ---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/dark/scrolling-list.png">
-  <img alt="scrolling-list" src="assets/light/scrolling-list.png">
-</picture>
+![scrolling-list](assets/scrolling-list.png)
 
 # Component — Scrolling List
 
