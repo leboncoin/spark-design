@@ -4,7 +4,7 @@ name: Accessibilité des couleurs
 description: Les rapports de contraste de Spark pour le texte et les éléments graphiques, et l’interdiction de porter une information par la couleur seule.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - accessibility
   group: accessibility

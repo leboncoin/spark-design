@@ -4,7 +4,7 @@ name: SegmentedControl
 description: Un jeu de boutons à bascule pour passer d’une vue à une autre, ou choisir parmi 2 à 4 options courtes.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

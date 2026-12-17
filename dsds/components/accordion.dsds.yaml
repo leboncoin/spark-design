@@ -4,7 +4,7 @@ name: Accordion
 description: Des sections empilées qu’on déplie et replie pour montrer ou cacher du contenu.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

@@ -4,7 +4,7 @@ name: Progress
 description: La progression d’un événement qui a un début et une fin.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - indicators
   group: component.indicators

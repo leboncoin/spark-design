@@ -4,7 +4,7 @@ name: Dropdown
 description: Une liste d’options qui s’affiche quand on touche son déclencheur.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

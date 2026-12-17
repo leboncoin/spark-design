@@ -4,7 +4,7 @@ name: Pagination
 description: Naviguer entre des pages de résultats.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - navigation
   group: component.navigation

@@ -4,7 +4,7 @@ name: Chip.ClearButton
 description: Le bouton d’effacement d’une Chip, dans un span ; label obligatoire.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - actions
   group: component.actions

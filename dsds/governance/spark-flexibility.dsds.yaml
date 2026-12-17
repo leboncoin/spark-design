@@ -4,7 +4,7 @@ name: "Flexibilité : ce qu’on ne trouve pas dans Spark"
 description: Ce que Spark recommande quand un besoin n’est pas couvert, et l’interdiction de styler un composant à la volée.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - governance
   group: governance

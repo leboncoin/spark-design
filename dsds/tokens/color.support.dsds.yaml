@@ -3,6 +3,8 @@ id: color.support
 name: support
 description: La famille d’intent des actions secondaires, qui remplace basic.
 metadata:
+  updated:
+    date: 2026-12-17
   status:
     status: stable
   group: color

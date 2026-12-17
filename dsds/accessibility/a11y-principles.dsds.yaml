@@ -4,7 +4,7 @@ name: Principes d’accessibilité
 description: "Les règles principales d’accessibilité de Spark : l’accessibilité fait partie à 100 % du design system."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - accessibility
   group: accessibility

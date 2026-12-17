@@ -4,7 +4,7 @@ name: Icon
 description: Enveloppe un glyphe SVG avec une taille et une couleur cohérentes.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - visual-assets
   group: component.visual-assets

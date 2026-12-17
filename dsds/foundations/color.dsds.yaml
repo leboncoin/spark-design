@@ -4,7 +4,7 @@ name: Couleurs
 description: "Les tokens de couleur sémantiques de Spark : une famille d’intent, puis un rôle. Aucune palette primitive n’est exposée en CSS."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

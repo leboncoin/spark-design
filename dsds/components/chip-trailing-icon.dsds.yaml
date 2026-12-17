@@ -4,7 +4,7 @@ name: Chip.TrailingIcon
 description: Une icône à la fin d’une Chip.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - actions
   group: component.actions

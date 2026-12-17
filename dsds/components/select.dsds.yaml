@@ -4,7 +4,7 @@ name: Select
 description: Choisir une valeur dans une liste connue.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

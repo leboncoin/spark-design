@@ -4,7 +4,7 @@ name: ToastProvider
 description: Un message bref et non bloquant, qui confirme une action ou signale une erreur légère (le Snackbar des apps).
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

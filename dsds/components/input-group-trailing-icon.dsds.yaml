@@ -4,7 +4,7 @@ name: InputGroup.TrailingIcon
 description: Une icône après le champ ; l’indicateur d’état la remplace quand le champ est en erreur, en alerte ou en succès.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

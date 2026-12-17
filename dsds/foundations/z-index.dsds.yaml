@@ -4,7 +4,7 @@ name: Superpositions
 description: Les niveaux de z-index de Spark, pour le web seulement.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

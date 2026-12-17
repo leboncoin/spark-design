@@ -3,6 +3,8 @@ id: color.error
 name: error
 description: La famille d’intent des erreurs.
 metadata:
+  updated:
+    date: 2026-12-17
   status:
     status: stable
   group: color

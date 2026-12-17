@@ -4,7 +4,7 @@ name: Tabs.Trigger
 description: "Un onglet : l’activer montre son contenu. Sa prop value est obligatoire."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - navigation
   group: component.navigation

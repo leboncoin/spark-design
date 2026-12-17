@@ -4,7 +4,7 @@ name: Card.Content
 description: Le contenu d’une Card ; inset retire son remplissage par défaut.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

@@ -4,7 +4,7 @@ name: FormField
 description: Réunit le label, l’aide, le message d’erreur ou d’alerte et l’état d’un champ de formulaire.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

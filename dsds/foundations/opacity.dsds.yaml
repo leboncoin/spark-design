@@ -4,7 +4,7 @@ name: Opacités (dim)
 description: Les niveaux d’opacité de Spark, agnostiques de la couleur, en classes opacity-dim-* et en modificateurs /dim-*.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

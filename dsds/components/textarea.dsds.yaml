@@ -4,7 +4,7 @@ name: Textarea
 description: Un champ de saisie de texte long ; TextareaGroup lui ajoute des icônes.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

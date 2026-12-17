@@ -4,7 +4,7 @@ name: BottomSheet
 description: "Une feuille qui glisse depuis le bas de l’écran, sur les apps : sur iOS et Android, Spark enveloppe la sheet native de la plateforme."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

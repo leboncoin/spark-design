@@ -4,7 +4,7 @@ name: Source de vérité
 description: "Comment Spark traite un écart entre Figma et le code : il n’y a pas de source unique, la documentation décide."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - governance
   group: governance

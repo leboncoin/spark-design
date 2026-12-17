@@ -4,7 +4,7 @@ name: CircularMeter
 description: Un indicateur circulaire qui montre une valeur dans une plage connue.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - indicators
   group: component.indicators

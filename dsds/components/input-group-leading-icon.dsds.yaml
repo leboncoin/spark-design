@@ -4,7 +4,7 @@ name: InputGroup.LeadingIcon
 description: Une icône avant le champ.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

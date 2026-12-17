@@ -4,7 +4,7 @@ name: Dialog
 description: Une fenêtre modale qui s’affiche sur la page et demande une interaction avant de continuer.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

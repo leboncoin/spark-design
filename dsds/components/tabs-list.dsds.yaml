@@ -4,7 +4,7 @@ name: Tabs.List
 description: La rangée d’onglets de Tabs ; loop fait revenir du dernier au premier, activateOnFocus active l’onglet qui prend le focus.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - navigation
   group: component.navigation

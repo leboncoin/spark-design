@@ -4,7 +4,7 @@ name: Mouvement
 description: Les durées et les courbes d’animation nommées de Spark, pour le web seulement.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

@@ -4,7 +4,7 @@ name: Chip.LeadingIcon
 description: Une icône au début d’une Chip.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - actions
   group: component.actions

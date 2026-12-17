@@ -4,7 +4,7 @@ name: Ombres
 description: Les ombres de Spark, en classes shadow-*.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

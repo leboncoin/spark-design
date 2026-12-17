@@ -4,7 +4,7 @@ name: AlertDialog
 description: Une fenêtre modale qui interrompt pour un contenu important et demande une réponse.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

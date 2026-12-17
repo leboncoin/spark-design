@@ -4,7 +4,7 @@ name: Combobox
 description: Un champ de saisie avec une liste d’options filtrable, en choix simple ou multiple.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - other
   group: component.other

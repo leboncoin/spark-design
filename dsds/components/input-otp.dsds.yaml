@@ -4,7 +4,7 @@ name: InputOTP
 description: Un champ de saisie d’un code à usage unique, un chiffre par case.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

@@ -4,7 +4,7 @@ name: Choisir une superposition
 description: "L’arbre de décision de Spark pour les superpositions : <dsds:alert-dialog>, <dsds:dialog>, <dsds:bottom-sheet>, <dsds:drawer>, <dsds:popover> ou un Snackbar (<dsds:toast>)."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - decision-tree
   group: decision-tree

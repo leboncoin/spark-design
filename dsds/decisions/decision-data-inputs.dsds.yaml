@@ -4,7 +4,7 @@ name: Choisir une saisie
 description: "L’arbre de décision de Spark pour les saisies, par plateforme : des options prédéfinies (<dsds:select>, <dsds:dropdown>, <dsds:combobox>) ou une saisie libre (<dsds:input>, <dsds:textarea>)."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - decision-tree
   group: decision-tree

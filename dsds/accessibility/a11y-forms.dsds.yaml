@@ -4,7 +4,7 @@ name: Accessibilité des formulaires
 description: Les règles de Spark pour les champs obligatoires, les labels, l’aide à la saisie et les erreurs d’un formulaire.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - accessibility
   group: accessibility

@@ -3,6 +3,8 @@ id: color.on-accent-container
 name: on-accent-container
 description: Le texte sur un fond accent-container ; sa valeur est gelée par le propriétaire du DS depuis le 7 octobre 2026.
 metadata:
+  updated:
+    date: 2026-12-17
   status:
     status: stable
   group: color

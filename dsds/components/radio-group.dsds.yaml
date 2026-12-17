@@ -4,7 +4,7 @@ name: RadioGroup
 description: Choisir une seule option dans une série.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - data-inputs
   group: component.data-inputs

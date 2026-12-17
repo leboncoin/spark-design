@@ -4,7 +4,7 @@ name: Card.Type
 description: La bannière de catégorie d’une Card ; design outlined ou tinted, intent, hasMediumBorder.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

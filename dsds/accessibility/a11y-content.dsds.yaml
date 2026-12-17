@@ -4,7 +4,7 @@ name: Accessibilité du contenu
 description: Les règles de Spark pour le texte des boutons, les images et les liens, vus par un lecteur d’écran.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - accessibility
   group: accessibility

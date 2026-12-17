@@ -8,7 +8,7 @@ entries:
     description: "Le design system de leboncoin (Adevinta) : des composants et des tokens pour le web (React, Tailwind), Android (Jetpack Compose) et iOS (SwiftUI). Ce DSDS dit ce que Spark impose, avec la source de chaque règle."
     metadata:
       updated:
-        date: 2026-12-16
+        date: 2026-12-17
       tags:
         - spark
         - leboncoin

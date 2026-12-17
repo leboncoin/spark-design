@@ -4,7 +4,7 @@ name: Popover
 description: Un conteneur flottant qui affiche un contenu en plus, lié à un déclencheur.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

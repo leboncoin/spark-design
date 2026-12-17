@@ -4,7 +4,7 @@ name: Meter
 description: Une barre horizontale qui montre une mesure dans une plage connue (un score, une complétude).
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - indicators
   group: component.indicators

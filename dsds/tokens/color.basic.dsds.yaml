@@ -3,6 +3,8 @@ id: color.basic
 name: basic (déprécié)
 description: La famille de couleurs basic, remplacée par support ; elle n’existe plus dans le thème installé.
 metadata:
+  updated:
+    date: 2026-12-17
   status:
     status: deprecated
     deprecationNotice: basic est remplacé par support.

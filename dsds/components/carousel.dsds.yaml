@@ -4,7 +4,7 @@ name: Carousel
 description: Un diaporama de contenus visuels ou textuels, à défilement horizontal.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

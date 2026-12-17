@@ -4,7 +4,7 @@ name: Choisir un composant de chargement
 description: "L’arbre de décision de Spark pour le chargement : <dsds:progress>, <dsds:skeleton> ou <dsds:spinner>."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - decision-tree
   group: decision-tree

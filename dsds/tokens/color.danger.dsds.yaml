@@ -3,6 +3,8 @@ id: color.danger
 name: danger (pas un token CSS)
 description: 'Un nom de prop de composant (intent="danger"), pas une couleur CSS : l’alias danger n’existe pas.'
 metadata:
+  updated:
+    date: 2026-12-17
   status:
     status: deprecated
     deprecationNotice: "danger n’est pas un token CSS : la couleur s’appelle error."

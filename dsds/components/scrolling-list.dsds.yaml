@@ -4,7 +4,7 @@ name: ScrollingList
 description: Une liste horizontale qui défile, avec des points d’arrêt et des contrôles facultatifs.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

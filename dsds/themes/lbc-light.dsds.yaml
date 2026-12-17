@@ -4,7 +4,7 @@ name: leboncoin clair
 description: "Le thème Part clair de la marque leboncoin : les variables --color-* de [data-theme='light'], qui donnent leurs valeurs aux tokens de couleur de Spark."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   status:
     status: stable
 sections:

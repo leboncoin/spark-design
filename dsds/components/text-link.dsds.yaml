@@ -4,7 +4,7 @@ name: TextLink
 description: Un lien (balise a) dans une page ou dans un texte.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - actions
   group: component.actions

@@ -4,7 +4,7 @@ name: Tabs
 description: Des sections de contenu superposées, entre lesquelles on navigue par des onglets.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - navigation
   group: component.navigation

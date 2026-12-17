@@ -4,7 +4,7 @@ name: Bordures
 description: Les épaisseurs de bordure de Spark.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

@@ -4,7 +4,7 @@ name: Table
 description: "Un tableau de données : en-têtes, lignes, cellules, tri."
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

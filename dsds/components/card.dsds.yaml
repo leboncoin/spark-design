@@ -4,7 +4,7 @@ name: Card
 description: Un conteneur qui réunit un contenu et des actions sur une même surface ; non interactif par défaut.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - layout
   group: component.layout

@@ -4,7 +4,7 @@ name: Espacements et tailles
 description: L’échelle d’espacement de Spark (sm à 3xl) et l’échelle sz du web pour les tailles fixes.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - foundation
   group: foundation

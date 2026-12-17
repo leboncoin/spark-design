@@ -4,7 +4,7 @@ name: Drawer
 description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - overlays
   group: component.overlays

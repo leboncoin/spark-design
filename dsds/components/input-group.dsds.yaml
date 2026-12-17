@@ -4,7 +4,7 @@ name: InputGroup
 description: Réunit un Input avec des addons, des icônes et un bouton d’effacement.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - other
   group: component.other

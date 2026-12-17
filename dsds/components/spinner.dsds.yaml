@@ -4,7 +4,7 @@ name: Spinner
 description: Une icône qui tourne et indique un chargement ou un traitement en cours.
 metadata:
   updated:
-    date: 2026-12-16
+    date: 2026-12-17
   tags:
     - indicators
   group: component.indicators
