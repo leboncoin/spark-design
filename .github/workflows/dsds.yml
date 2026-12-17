@@ -38,6 +38,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # A reviewer can download the site, unzip it and open `index.html` from disk.
+      - name: Upload the built site
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dsds-site
+          path: dist/dsds
+          retention-days: 7
+          if-no-files-found: error
       - run: sh script/decision-tree-build.sh --no-render
       # `git diff` ignores new files, so check the status of the folder instead.
       - name: Decision trees are up to date
