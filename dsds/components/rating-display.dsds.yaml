@@ -1,0 +1,73 @@
+kind: component
+id: rating-display
+name: RatingDisplay
+description: Une note de 0 à 5 en étoiles, en lecture seule.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser RatingDisplay pour montrer une note existante, en lecture seule.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63e136
+            role: Spark, page zeroheight, onglet Overview
+      - level: must-not
+        statement: "Ne pas l’utiliser quand la personne doit cliquer ou choisir : c’est un Rating."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63e136
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Le label et l’aide d’un Rating à saisir ne sont pas dans le composant : les écrire avec FormField. Un Rating à saisir part sans valeur présélectionnée, sauf besoin explicite."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63e136
+            role: Spark, page zeroheight, onglet Content
+        checks:
+          - kind: manual
+      - level: should
+        statement: Pour une note que la personne saisit, utiliser Rating, pas RatingDisplay.
+      - level: should
+        statement: "Ajouter un aria-label qui dit la note et le nombre d’avis (« sur 128 avis ») : le composant n’en a pas."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/63e136
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=63557-8073
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/rating-display
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L34
+    role: Spark web, RatingDisplay
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Rating/Sources/Core/Display/View/SwiftUI/SparkRatingDisplay.swift#L177
+    role: SparkRatingDisplay (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/rating/RatingDisplay.kt#L46
+    role: RatingDisplay (exact)
+imports:
+  - platform: web
+    code: import { RatingDisplay } from '@spark-ui/components/rating-display'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L7
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: 0QchRdipAVuvVoDfTjLrgQ
+    nodeId: 63557:8073

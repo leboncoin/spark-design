@@ -1,0 +1,75 @@
+kind: entry
+id: decision-tree
+name: Arbre de décision des composants
+description: "Les arbres de décision de Spark pour le web, iOS et Android : une suite de questions qui mène au composant à utiliser. Ils complètent les quatre pages par famille : <dsds:decision-actions>, <dsds:decision-overlays>, <dsds:decision-loading> et <dsds:decision-data-inputs>."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - decision-tree
+  preview:
+    kind: image
+    url: ../../specs/decision-tree/web/assets/decision-tree-web-overview.png
+    alt: "Arbre de décision du web, vue d’ensemble : les quatre familles de composants."
+    note: Web, vue d’ensemble. Les arbres par famille sont plus bas.
+  group: decision-tree
+sections:
+  - kind: section
+    for: all
+    title: Les arbres
+    freeform:
+      - title: Web
+        body: |
+          Source : Storybook de Spark, *Components list > Decision tree*. L’arbre complet, avec ses liens, est dans [`specs/decision-tree/web/decision-tree-web.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/web/decision-tree-web.md).
+
+          ![Web : les saisies](../../specs/decision-tree/web/assets/decision-tree-web-data-entry.png)
+
+          ![Web : les actions et la navigation](../../specs/decision-tree/web/assets/decision-tree-web-action-or-nav.png)
+
+          ![Web : l’état et le retour d’information](../../specs/decision-tree/web/assets/decision-tree-web-feedback.png)
+
+          ![Web : la structure et les utilitaires](../../specs/decision-tree/web/assets/decision-tree-web-structure-utility.png)
+      - title: iOS
+        body: |
+          Adapté de l’arbre du web : les composants absents d’iOS sont retirés et chaque composant porte son nom iOS, sans le préfixe `Spark`. L’arbre complet est dans [`specs/decision-tree/ios/decision-tree-ios.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/ios/decision-tree-ios.md).
+
+          ![iOS : vue d’ensemble](../../specs/decision-tree/ios/assets/decision-tree-ios-overview.png)
+
+          ![iOS : les saisies](../../specs/decision-tree/ios/assets/decision-tree-ios-data-entry.png)
+
+          ![iOS : les actions et la navigation](../../specs/decision-tree/ios/assets/decision-tree-ios-action-or-nav.png)
+
+          ![iOS : l’état et le retour d’information](../../specs/decision-tree/ios/assets/decision-tree-ios-feedback.png)
+
+          ![iOS : la structure et les utilitaires](../../specs/decision-tree/ios/assets/decision-tree-ios-structure-utility.png)
+      - title: Android
+        body: |
+          Les noms des composants de Spark Android (Jetpack Compose). L’arbre complet est dans [`specs/decision-tree/android/decision-tree-android.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/android/decision-tree-android.md).
+
+          ![Android : vue d’ensemble](../../specs/decision-tree/android/assets/decision-tree-android-overview.png)
+
+          ![Android : les saisies](../../specs/decision-tree/android/assets/decision-tree-android-data-entry.png)
+
+          ![Android : les actions et la navigation](../../specs/decision-tree/android/assets/decision-tree-android-action-or-nav.png)
+
+          ![Android : l’état et le retour d’information](../../specs/decision-tree/android/assets/decision-tree-android-feedback.png)
+
+          ![Android : la structure et les utilitaires](../../specs/decision-tree/android/assets/decision-tree-android-structure-utility.png)
+refs:
+  - href: ../../specs/decision-tree/web/decision-tree-web.md
+    rel: source
+    role: Arbre du web, en Markdown
+  - href: ../../specs/decision-tree/ios/decision-tree-ios.md
+    rel: source
+    role: Arbre d’iOS, en Markdown
+  - href: ../../specs/decision-tree/android/decision-tree-android.md
+    rel: source
+    role: Arbre d’Android, en Markdown
+  - to: decision-actions
+    rel: relates-to
+  - to: decision-overlays
+    rel: relates-to
+  - to: decision-loading
+    rel: relates-to
+  - to: decision-data-inputs
+    rel: relates-to

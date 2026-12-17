@@ -1,0 +1,101 @@
+kind: component
+id: breadcrumb
+name: Breadcrumb
+description: Le chemin de la page courante dans la hiérarchie du site.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Breadcrumb pour montrer où se trouve la page courante dans la hiérarchie du site.
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Le fil d’Ariane est toujours en haut de la page, avant la balise main ; la page courante est focusable et cliquable.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7412aa
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+      - level: should
+        statement: Le lien de la page courante porte aria-current="page" ; Breadcrumb.CurrentPage le fait.
+      - level: should
+        statement: Les liens sont courts et explicites, en intent neutral par défaut pour ne pas trop monter dans la hiérarchie de l’information ; si le fil dépasse son conteneur, il passe à la ligne.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7412aa
+            role: Spark, page zeroheight, onglet Overview
+      - level: may
+        statement: Sur mobile, le fil d’Ariane peut être masqué quand la place manque.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7412aa
+            role: Spec du designer Spark, breadcrumb.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Breadcrumb.Item, Breadcrumb.Link
+        definition: Un niveau du chemin, qui est un lien.
+      - id: part-2
+        term: Breadcrumb.CurrentPage
+        definition: La page courante.
+      - id: part-3
+        term: Breadcrumb.Separator
+        definition: Le séparateur entre deux niveaux.
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/7412aa
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=26910-74538
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/breadcrumb
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.tsx#L10
+    role: Spark web, Breadcrumb
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+    role: aucun composant Spark Android
+imports:
+  - platform: web
+    code: import { Breadcrumb } from '@spark-ui/components/breadcrumb'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.tsx#L4
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 26910:74538
+    componentSetKey: fdd12c1ecb84351a9f1d2ece9154a4e0b2478efa
+    name: Breadcrumb

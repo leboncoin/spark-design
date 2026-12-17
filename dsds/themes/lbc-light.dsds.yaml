@@ -1,0 +1,40 @@
+kind: theme
+id: lbc-light
+name: leboncoin clair
+description: "Le thème Part clair de la marque leboncoin : les variables --color-* de [data-theme='light'], qui donnent leurs valeurs aux tokens de couleur de Spark."
+metadata:
+  updated:
+    date: 2026-12-17
+  status:
+    status: stable
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Écrire les couleurs par les classes du thème (bg-main), jamais par la variable ni par la valeur.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+  - kind: definitions
+    for: all
+    title: Les écarts connus entre le thème et Figma
+    items:
+      - term: on-accent-container
+        definition: Le thème et Figma diffèrent ; le thème fait foi (valeur gelée par le propriétaire du DS).
+      - term: ai-container-hovered
+        definition: Le thème et Figma diffèrent ; non tranché, la famille ai migre. À demander à l’équipe Spark.
+      - term: overlay
+        definition: Figma porte l’opacité dans la couleur ; le thème la laisse au modificateur /dim-N.
+refs:
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=17771-2089
+    rel: design
+    role: Figma, Colors & Elevations, Color - Private Light Theme
+colorScheme: light
+$extensions:
+  com.figma:
+    context: Relie ce thème à ses variables de couleur du fichier Spark Design System.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 17771:2089

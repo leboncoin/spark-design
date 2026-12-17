@@ -1,0 +1,34 @@
+kind: entry
+id: spark-doc-structure
+name: Specs Spark et guideline Visual, et contrôle des maquettes
+description: Ce que dit la documentation Spark d’un composant, ce que dit la guideline Visual, et comment contrôler qu’une maquette suit Spark.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - governance
+  group: governance
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Utiliser les deux plugins Figma de contrôle : Design System Compliance Checker pour le score global et pour éviter les tokens anciens, Checker design de Figma pour accélérer les corrections par le changement automatique (en vérifiant ses correspondances approximatives)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/24030d
+            role: Spark, page zeroheight « Comment vérifier la conformité de mes maquettes »
+  - kind: definitions
+    for: all
+    title: Qui dit quoi
+    items:
+      - term: Les specs Spark
+        definition: "Le fonctionnement du composant : rôle, anatomie, comportement et interaction, types et variantes, états, contenu, tailles par plateforme, espacements internes, interdits fonctionnels, accessibilité du système (clavier, ARIA, focus, zoom à 200 %)."
+      - term: La guideline Visual
+        definition: "L’expression visuelle du composant : contexte produit, cas d’usage par variante, intent (couleur), tailles visuelles, longueur du contenu et troncature, animation, espaces entre éléments, bonnes pratiques, accessibilité des cas d’usage (contrastes, lisibilité, icônes et couleur seule)."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/1905c6
+    rel: relates-to
+    role: Page zeroheight « Guidelines Visual vs Specs Spark »
+  - href: https://spark.adevinta.com/1186e1705/p/24030d
+    rel: relates-to
+    role: Page zeroheight « Comment vérifier la conformité de mes maquettes »

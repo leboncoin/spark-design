@@ -1,9 +1,12 @@
 # Spark Foundations — Inventory
 
+> **Status:** these specs are input to the DSDS documents in [`dsds/foundations/`](../../dsds/foundations), which hold the rules. The code and `leboncoin/spark-tokens` hold the values.
+> See [`specs/README.md`](../README.md) for the state of each spec.
+
 Overview of the foundations documented in `specs/foundations/`.
 
-> **Canonical source of values:** [`tokens/`](../../tokens/) (W3C DTCG)
-> **Reference narrative source (archive):** [`archive/legacy/foundation-spark.md`](../../archive/legacy/foundation-spark.md) — historical document, never canonical. For values, consult `tokens/`.
+> **Source of values:** the code and the [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) repository (W3C DTCG)
+> **Reference narrative source (archive):** `archive/legacy/foundation-spark.md` (not in this repository) — historical document, never canonical. For values, consult the code and `leboncoin/spark-tokens`.
 > **Figma (observed state):** Design System Spark — file `NsGfE3UnbhEyAPpVf3B60P`
 
 ---
@@ -12,7 +15,7 @@ Overview of the foundations documented in `specs/foundations/`.
 
 | Symbol | Meaning |
 |---|---|
-| ✅ verified | Content verified in the sources — can be used as prompt context |
+| ✅ verified | Content verified in the sources |
 | ⚠️ partial | Content partially verified — gaps documented explicitly |
 | 🔴 blocked | Not documentable at present — missing source or rebranding in progress |
 
@@ -82,9 +85,9 @@ The `🎨 Colors` collection contains 201 variables with 6 modes — these are n
 
 ## Usage rule for Claude Code
 
-When you consult a spec in this directory:
-1. Check the status in the frontmatter before using the spec.
-2. The **Tokens** section references the DTCG files — never copy the values.
-3. The mentions `partial`, `blocked`, or "Information not confirmed" are intentional.
-4. Figma is always "observed state", never the source of truth for values.
-5. Never infer a value absent from a verified section.
+1. Read the DSDS entry in [`dsds/foundations/`](../../dsds/foundations) first. It holds the rules. [`specs/README.md`](../README.md) maps each spec to its entry.
+2. Use a spec in this directory only when the entry is missing or does not answer the question. Check the status in the frontmatter before you use it.
+3. The **Tokens** section references the DTCG files. Never copy the values. Take values from the code and from `leboncoin/spark-tokens`.
+4. The mentions `partial`, `blocked`, or "Information not confirmed" are intentional.
+5. Figma is always "observed state", never the source of truth for values.
+6. Never infer a value absent from a verified section.

@@ -1,0 +1,107 @@
+kind: component
+id: alert-dialog
+name: AlertDialog
+description: Une fenêtre modale qui interrompt pour un contenu important et demande une réponse.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Confirmer une action destructive ou irréversible (« Supprimer cette annonce ? »).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When to use (zh-draft)
+      - level: should
+        statement: Exposer une erreur critique bloquant la progression.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When to use (zh-draft)
+      - level: should
+        statement: Exiger une décision explicite avant de continuer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When to use (zh-draft)
+      - level: should-not
+        statement: "Notification ou message passif → <dsds:toast>, ou un message affiché dans la page (Spark n’a pas de composant Alert)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Saisie complexe → <dsds:dialog> ou formulaire dédié.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Confirmation peu risquée ou réversible → <dsds:dialog>.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Contenu long (pas conçu pour la lecture).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Sur Android, le composant de Spark enveloppe l’alerte native de Material 3 (<dsds:spark#natif>) et reste expérimental : il demande l’opt-in à ExperimentalSparkApi. Sur iOS, Spark n’a pas d’alerte : une BottomSheet, ou l’alerte native de SwiftUI, qui est hors de Spark."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L105-L107
+            role: Spark Android, AlertDialog.kt, annotation @ExperimentalSparkApi
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        refs:
+          - to: decision-overlays#alert-dialog-web-android
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#alert-dialog-platforms
+            rel: same-as
+alternatives:
+  - to: dialog
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/991cc1
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/alert-dialog
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.tsx#L33
+    role: Spark web, AlertDialog
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L107
+    role: AlertDialog (exact)
+imports:
+  - platform: web
+    code: import { AlertDialog } from '@spark-ui/components/alert-dialog'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.tsx#L6
+    role: "Les types TypeScript du composant : props et valeurs permises"

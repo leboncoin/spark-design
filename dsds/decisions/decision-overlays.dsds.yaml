@@ -1,0 +1,70 @@
+kind: entry
+id: decision-overlays
+name: Choisir une superposition
+description: "L’arbre de décision de Spark pour les superpositions : <dsds:alert-dialog>, <dsds:dialog>, <dsds:bottom-sheet>, <dsds:drawer>, <dsds:popover> ou un Snackbar (<dsds:toast>)."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - decision-tree
+  group: decision-tree
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - id: alert-dialog-web-android
+        level: should
+        statement: "Un AlertDialog sur le web et Android, pour interrompre avec une action obligatoire. Sur iOS, le composant n’existe pas : une BottomSheet."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L107
+            role: Spark Android, AlertDialog (exact)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+            role: inventory
+      - id: dialog-not-ios
+        level: should
+        statement: "Un Dialog sur le web et Android, pour une information critique ou une décision sans action obligatoire. Sur iOS, il n’existe pas : une BottomSheet."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+      - level: should
+        statement: Une BottomSheet sur les apps seulement, pour un contenu ou des options en plus, depuis le bas de l’écran. Sur le web, un Drawer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+            role: inventory
+      - level: should
+        statement: Un Popover pour une information, des options ou des actions de contexte, non essentielles, liées à l’élément déclencheur. Sur Android, une simple information sans action est un Tooltip.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+      - id: snackbar-after-action
+        level: should
+        statement: "Un Snackbar pour un retour bref sur une action de la personne : il n’est pas déclenchable à la demande, seulement en lien avec certaines actions."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+uses:
+  - to: alert-dialog
+  - to: dialog
+  - to: bottom-sheet
+  - to: drawer
+  - to: popover
+  - to: toast

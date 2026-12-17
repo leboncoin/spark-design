@@ -1,0 +1,54 @@
+kind: entry
+id: a11y-colors
+name: Accessibilité des couleurs
+description: Les rapports de contraste de Spark pour le texte et les éléments graphiques, et l’interdiction de porter une information par la couleur seule.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - accessibility
+  group: accessibility
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Un texte de moins de 24 px (sans highlight), ou de moins de 18,5 px (avec highlight), a un contraste d’au moins 4,5:1 (AA).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/963981
+            role: Spark, page zeroheight « Texts »
+        checks:
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
+      - level: must
+        statement: Un texte de plus de 24 px (sans highlight), ou de plus de 18,5 px (avec highlight), a un contraste d’au moins 3:1.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/963981
+            role: Spark, page zeroheight « Texts »
+        checks:
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
+      - level: must
+        statement: "Les éléments graphiques ont un contraste d’au moins 3:1 : boutons et IconButton, liens, composants de formulaire (switch, champs, radios, cases), composants complexes (menus, fenêtres, onglets), images non décoratives."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/94b2b8
+            role: Spark, page zeroheight « Graphic elements »
+        checks:
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
+      - level: must
+        statement: Une couleur n’est pas la seule façon de donner une information (onglets soulignés, switch, chip sélectionnée) ; l’attribut title peut aider.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/52abbf
+            role: Spark, page zeroheight « Are not the only way to display informations »
+        checks:
+          - kind: manual
+      - level: may
+        statement: "Exceptions au contraste de 3:1 : les éléments désactivés, les images décoratives qui ont une alternative textuelle visible, les logos et drapeaux, les photos et captures d’écran."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/94b2b8
+            role: Spark, page zeroheight « Graphic elements »
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/963981
+    rel: relates-to
+    role: Page zeroheight « Texts »

@@ -1,0 +1,79 @@
+kind: component
+id: combobox
+name: Combobox
+description: Un champ de saisie avec une liste d’options filtrable, en choix simple ou multiple.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - other
+  group: component.other
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Sélection dans une longue liste avec possibilité de filtrer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+      - level: should
+        statement: Saisie libre avec suggestions contextuelles.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+      - level: should
+        statement: Sélection multiple avec représentation visuelle (chips).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Liste courte sans besoin de filtre → utiliser <dsds:select> ou Dropdown.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spec du designer Spark, combobox.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Saisie de texte sans liste → utiliser Input.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spec du designer Spark, combobox.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+uses:
+  - to: form-field
+alternatives:
+  - to: select
+  - to: dropdown
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/3564d6
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/combobox
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.tsx#L5
+    role: Spark web, Combobox
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L113
+    role: SingleChoiceComboBox (approx)
+imports:
+  - platform: web
+    code: import { Combobox } from '@spark-ui/components/combobox'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.tsx#L3
+    role: "Les types TypeScript du composant : props et valeurs permises"

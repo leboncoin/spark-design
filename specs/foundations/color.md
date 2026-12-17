@@ -15,7 +15,7 @@ verification_method: >-
 # Foundation — Color
 
 > **Status:** partial
-> **Canonical source:** [`tokens/themes/`](../../tokens/themes/)
+> **Canonical source:** [`tokens/themes/`](https://github.com/leboncoin/spark-tokens)
 > **Verifications:** DTCG Part Light (2026-10-08) · DTCG Contrast Light (2026-10-29) · Figma Plugin API pilot (2026-10-29)
 > ⚠️ `context/foundation-spark.md` reflects Part Light only — Part Dark: consult `tokens/themes/part-dark.json` directly.
 
@@ -33,10 +33,10 @@ The primitives exist in `tokens/primitives/part.json` as an internal reference a
 
 | Theme | CSS selector | DTCG source | Verification |
 |---|---|---|---|
-| `light` | `[data-theme='light']` | [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json) | ✅ read 2026-10-08 |
-| `dark` | `[data-theme='dark']` | [`tokens/themes/part-dark.json`](../../tokens/themes/part-dark.json) | ⚠️ structure verified, values not read |
-| `light-more-contrast` | `[data-theme='light-more-contrast']` | [`tokens/themes/part-light-more-contrast.json`](../../tokens/themes/part-light-more-contrast.json) | ⚠️ structure read 2026-10-29, partial mapping |
-| `dark-more-contrast` | `[data-theme='dark-more-contrast']` | [`tokens/themes/part-dark-more-contrast.json`](../../tokens/themes/part-dark-more-contrast.json) | ⚠️ not read — structure presumed similar to Contrast Light |
+| `light` | `[data-theme='light']` | [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens) | ✅ read 2026-10-08 |
+| `dark` | `[data-theme='dark']` | [`tokens/themes/part-dark.json`](https://github.com/leboncoin/spark-tokens) | ⚠️ structure verified, values not read |
+| `light-more-contrast` | `[data-theme='light-more-contrast']` | [`tokens/themes/part-light-more-contrast.json`](https://github.com/leboncoin/spark-tokens) | ⚠️ structure read 2026-10-29, partial mapping |
+| `dark-more-contrast` | `[data-theme='dark-more-contrast']` | [`tokens/themes/part-dark-more-contrast.json`](https://github.com/leboncoin/spark-tokens) | ⚠️ not read — structure presumed similar to Contrast Light |
 
 > **Pro note:** The Pro themes exist as modes in the Figma Variables (see §Figma — Modes). No Pro DTCG source exists in this repository — `tokens/themes/` contains no Pro files. See §Tokens §Pro Theme.
 
@@ -85,7 +85,7 @@ According to `context/foundation-spark.md` §Available themes and the `$descript
 | `--color-{family}-container-hovered` | Container hover |
 
 The `main`, `support`, `accent` families also have `--color-{family}-variant` and `--color-on-{family}-variant`.
-Source: `context/foundation-spark.md` §"Color token anatomy" · [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json)
+Source: `context/foundation-spark.md` §"Color token anatomy" · [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens)
 
 ---
 
@@ -109,14 +109,14 @@ Source: `context/foundation-spark.md` §"Color token anatomy" · [`tokens/themes
 | Cross-cutting | 6 | 6 | `outline`, `outline-high`, `overlay`, `on-overlay`, `shadow`, `focus` | ✅/NEW |
 | **Part Light total** | **82** | **82** | — | — |
 
-Count source: [`archive/migration/token-inventory-2026-10-07.md`](../../archive/migration/token-inventory-2026-10-07.md) · verification [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json) 2026-10-08.
+Count source: `archive/migration/token-inventory-2026-10-07.md` · verification [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens) 2026-10-08.
 
-> The full hex values are in [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json). This spec does not copy them.
+> The full hex values are in [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens). This spec does not copy them.
 > Resolved narrative source (Part Light only): `context/foundation-spark.md` §"Color tokens — light theme values".
 
 ### Part Dark
 
-DTCG source: [`tokens/themes/part-dark.json`](../../tokens/themes/part-dark.json)
+DTCG source: [`tokens/themes/part-dark.json`](https://github.com/leboncoin/spark-tokens)
 
 Same 12 families, 82 tokens, different values.
 **Not reflected in `context/foundation-spark.md`** — documented gap. Consult `part-dark.json` directly.
@@ -127,14 +127,14 @@ Structure verified (file present in the repo). Values not read in this Personal 
 See §Overview §Contrast themes for the special `_intentional_rule` structure and the Contrast Light example values.
 
 DTCG sources:
-- [`tokens/themes/part-light-more-contrast.json`](../../tokens/themes/part-light-more-contrast.json) — structure and examples read (2026-10-29)
-- [`tokens/themes/part-dark-more-contrast.json`](../../tokens/themes/part-dark-more-contrast.json) — **not read** — canonical source to consult directly
+- [`tokens/themes/part-light-more-contrast.json`](https://github.com/leboncoin/spark-tokens) — structure and examples read (2026-10-29)
+- [`tokens/themes/part-dark-more-contrast.json`](https://github.com/leboncoin/spark-tokens) — **not read** — canonical source to consult directly
 
 ### Pro Theme
 
 The Pro modes (`🔵 [PRO] LightMode ☀️` and `🔵 [PRO] DarkMode 🌚`) are observed in the Figma Variables (collection `🎨 Colors`, 201 variables, 6 modes). **No Pro DTCG source exists in this repository** — `tokens/themes/` contains no Pro files, and no Pro token can be referenced via this directory.
 
-For the available information on the Pro theme: [`team/Foundation-spark-leboncoin.md`](../../team/Foundation-spark-leboncoin.md) only.
+For the available information on the Pro theme: `team/Foundation-spark-leboncoin.md` only.
 Documented Pro primitive palette: Iris · Violet · Scilla · Euphorbia · Poppy · Sunflower · Halcyon · Obsidia. Pro font: Plus Jakarta Sans.
 
 ---
@@ -158,12 +158,12 @@ The 6 modes are modes of a single collection, not distinct collections:
 
 | Figma mode | DTCG correspondence | Verification level |
 |---|---|---|
-| `🟠 [PART] LightMode ☀️` | [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json) | Mapping confirmed — file read + pilot TOKEN_MATCH (5 families) |
-| `🟠 [PART] DarkMode 🌚` | [`tokens/themes/part-dark.json`](../../tokens/themes/part-dark.json) | Structural correspondence — values not read |
+| `🟠 [PART] LightMode ☀️` | [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens) | Mapping confirmed — file read + pilot TOKEN_MATCH (5 families) |
+| `🟠 [PART] DarkMode 🌚` | [`tokens/themes/part-dark.json`](https://github.com/leboncoin/spark-tokens) | Structural correspondence — values not read |
 | `🔵 [PRO] LightMode ☀️` | Absent from `tokens/` in this repository | Observed in Figma — no DTCG source in this repo |
 | `🔵 [PRO] DarkMode 🌚` | Absent from `tokens/` in this repository | Observed in Figma — no DTCG source in this repo |
-| `🔲 [A11Y] Contrast ☀️` | [`tokens/themes/part-light-more-contrast.json`](../../tokens/themes/part-light-more-contrast.json) | Structural correspondence — DTCG file read (2026-10-29), partial value mapping |
-| `🔲 [A11Y] Contrast 🌚` | [`tokens/themes/part-dark-more-contrast.json`](../../tokens/themes/part-dark-more-contrast.json) | Presumed correspondence — DTCG file **not read** |
+| `🔲 [A11Y] Contrast ☀️` | [`tokens/themes/part-light-more-contrast.json`](https://github.com/leboncoin/spark-tokens) | Structural correspondence — DTCG file read (2026-10-29), partial value mapping |
+| `🔲 [A11Y] Contrast 🌚` | [`tokens/themes/part-dark-more-contrast.json`](https://github.com/leboncoin/spark-tokens) | Presumed correspondence — DTCG file **not read** |
 
 ### Figma vs DTCG naming convention
 
@@ -213,7 +213,7 @@ Families not inspected in this pilot: `alert`, `info`, `neutral`, `background`, 
 
 ## Platforms
 
-> ⚠️ The deployment of stable tokens on Android and iOS has not been verified token by token in this Personal OS. Only the `ai` family has been confirmed platform by platform via [`tokens/migrations/rebrand-2026.json`](../../tokens/migrations/rebrand-2026.json) and [`team/Foundation-spark-leboncoin.md`](../../team/Foundation-spark-leboncoin.md).
+> ⚠️ The deployment of stable tokens on Android and iOS has not been verified token by token in this Personal OS. Only the `ai` family has been confirmed platform by platform via [`tokens/migrations/rebrand-2026.json`](https://github.com/leboncoin/spark-tokens) and `team/Foundation-spark-leboncoin.md`.
 
 | Token | Web | Android | iOS |
 |---|---|---|---|
@@ -246,25 +246,25 @@ Families not inspected in this pilot: `alert`, `info`, `neutral`, `background`, 
 > Observed Figma value (2026-10-29): `#360F57`
 > No arbitration in progress. **Exclude from automatic drift reports.**
 > Never correct this value automatically.
-> Sources: [`tokens/themes/part-light.json`](../../tokens/themes/part-light.json) · `context/foundation-spark.md` · Figma pilot 2026-10-29
+> Sources: [`tokens/themes/part-light.json`](https://github.com/leboncoin/spark-tokens) · `context/foundation-spark.md` · Figma pilot 2026-10-29
 
 ### Deprecated tokens
 
 | Token | Status | Replacement | Verified scope | Source |
 |---|---|---|---|---|
-| `color.basic` | DEPRECATED 2026-10-07 | `color.support` — identical values in Part Light | Part Light only — not verified in Part Dark, Pro, Contrast | [`tokens/deprecated/aliases.json`](../../tokens/deprecated/aliases.json) |
-| `color.danger` | NAMING — not a CSS token | React/Tailwind intent prop = `danger`, CSS = `--color-error` | — | [`tokens/deprecated/aliases.json`](../../tokens/deprecated/aliases.json) |
+| `color.basic` | DEPRECATED 2026-10-07 | `color.support` — identical values in Part Light | Part Light only — not verified in Part Dark, Pro, Contrast | [`tokens/deprecated/aliases.json`](https://github.com/leboncoin/spark-tokens) |
+| `color.danger` | NAMING — not a CSS token | React/Tailwind intent prop = `danger`, CSS = `--color-error` | — | [`tokens/deprecated/aliases.json`](https://github.com/leboncoin/spark-tokens) |
 
 ### Rebranding in progress
 
 `ai` family — Blueberry → Mauve/Rose migration.
 Web deployed. Android LEGACY (pending migration). iOS/Figma: deployment state not verified.
-Full manifest: [`tokens/migrations/rebrand-2026.json`](../../tokens/migrations/rebrand-2026.json).
+Full manifest: [`tokens/migrations/rebrand-2026.json`](https://github.com/leboncoin/spark-tokens).
 
 ### Known build warning
 
 `color.focus` namespace collision (SD v4 deep-merge) — no functional impact.
-Source: [`archive/migration/phase-2-token-validation-2026-10-08.md`](../../archive/migration/phase-2-token-validation-2026-10-08.md)
+Source: `archive/migration/phase-2-token-validation-2026-10-08.md`
 
 ---
 

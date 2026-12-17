@@ -1,0 +1,95 @@
+kind: component
+id: dialog
+name: Dialog
+description: Une fenêtre modale qui s’affiche sur la page et demande une interaction avant de continuer.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Interruption intentionnelle pour confirmation, formulaire court, alerte critique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+      - level: should
+        statement: Flux nécessitant une décision ou action de la personne.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Contenu long ou navigation complexe → Drawer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Notifications non bloquantes → <dsds:toast> (le Snackbar des apps).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Sur Android, le bouton de fermeture est à gauche, au début de la barre du haut.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section Platforms (zh-draft)
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L308-L310
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture en navigationIcon
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        refs:
+          - to: decision-overlays#dialog-not-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#dialog-ios
+            rel: same-as
+alternatives:
+  - to: alert-dialog
+  - to: drawer
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/2427e1
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/dialog
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.tsx#L36
+    role: Spark web, Dialog
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L125
+    role: ModalScaffold (approx)
+imports:
+  - platform: web
+    code: import { Dialog } from '@spark-ui/components/dialog'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.tsx#L6
+    role: "Les types TypeScript du composant : props et valeurs permises"

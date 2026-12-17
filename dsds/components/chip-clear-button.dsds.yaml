@@ -1,0 +1,30 @@
+kind: component
+id: chip-clear-button
+name: Chip.ClearButton
+description: Le bouton d’effacement d’une Chip, dans un span ; label obligatoire.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Chip.ClearButton dans <dsds:chip> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: chip#single-close-indicator
+            rel: same-as
+uses:
+  - to: chip
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/ChipClearButton.tsx#L28
+    role: Chip.ClearButton

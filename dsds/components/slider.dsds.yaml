@@ -1,0 +1,107 @@
+kind: component
+id: slider
+name: Slider
+description: Un contrôle qui choisit une valeur dans une plage continue, en glissant une poignée.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Valeur numérique et ordonnée (ex. 0–100)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+      - level: should
+        statement: Ajustement progressif (volume, luminosité, prix).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+      - level: should
+        statement: Feedback visuel immédiat utile.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+      - level: should
+        statement: Plage limitée et facile à comprendre.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Valeur exacte requise → utiliser Input.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Plage trop large ou abstraite.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Valeurs non continues ou très limitées → utiliser Radio ou Select.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Interaction binaire → utiliser Switch.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Un Slider prend une seule valeur (value est un nombre) : pour une fourchette, deux champs."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
+            role: Storybook, components-slider, props
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
+            role: type-check
+            note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
+uses:
+  - to: form-field
+alternatives:
+  - to: input
+  - to: switch
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/25cceb
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=28812-7910
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/slider
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L64
+    role: Spark web, Slider
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Slider/Sources/Core/View/SwiftUI/SparkSlider.swift#L109
+    role: SparkSlider (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/slider/Slider.kt#L410
+    role: Slider (exact)
+imports:
+  - platform: web
+    code: import { Slider } from '@spark-ui/components/slider'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L9
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 28812:7910
+    componentSetKey: 5384125034d31dc1e0bac01167ca903fe7bc20e9
+    name: Range slider

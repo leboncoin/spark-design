@@ -1,0 +1,62 @@
+kind: component
+id: circular-meter
+name: CircularMeter
+description: Un indicateur circulaire qui montre une valeur dans une plage connue.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Afficher un score ou taux de complétion de façon visuelle et compacte.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/35093b
+            role: Spec du designer Spark, circular-meter.md, section When to use (zh-draft)
+      - level: should
+        statement: Quand l’espace vertical est limité et la donnée est unique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/35093b
+            role: Spec du designer Spark, circular-meter.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Comparer plusieurs valeurs → utiliser un autre composant.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/35093b
+            role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Processus en cours (chargement progressif) → utiliser <dsds:progress>.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/35093b
+            role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)
+alternatives:
+  - to: meter
+  - to: progress
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/35093b
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/circular-meter
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.tsx#L51
+    role: Spark web, CircularMeter
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/CircularMeter/Sources/Core/View/SparkCircularMeter.swift#L130
+    role: SparkCircularMeter (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/meter/Meter.kt#L68
+    role: Meter.Circular (exact)
+imports:
+  - platform: web
+    code: import { CircularMeter } from '@spark-ui/components/circular-meter'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.tsx#L21
+    role: "Les types TypeScript du composant : props et valeurs permises"

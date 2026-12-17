@@ -14,7 +14,7 @@ verification_method: >-
 # Foundation — Typography
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/typography.json](../../tokens/definitions/typography.json)
+> **Canonical source:** [tokens/definitions/typography.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ Figma text styles are an entity distinct from Variables — they were not verified in this Personal OS.
 
@@ -40,7 +40,7 @@ NOT_DOCUMENTED — no additional specific usage rule identified in the sources c
 
 **DTCG total: 16 tokens** (6 title + 8 content + 2 action)
 
-Canonical source: [`tokens/definitions/typography.json`](../../tokens/definitions/typography.json) · verification 2026-10-29
+Canonical source: [`tokens/definitions/typography.json`](https://github.com/leboncoin/spark-tokens) · verification 2026-10-29
 
 ### Title — 6 tokens
 
@@ -48,7 +48,7 @@ All Bold 700, Nunito Sans. Decreasing size from `display-1` to `subhead`.
 
 DTCG names: `typography.title.display-1`, `.display-2`, `.display-3`, `.headline-1`, `.headline-2`, `.subhead`
 
-Values (size, line height): in [`tokens/definitions/typography.json`](../../tokens/definitions/typography.json).
+Values (size, line height): in [`tokens/definitions/typography.json`](https://github.com/leboncoin/spark-tokens).
 
 ### Content — 8 tokens
 

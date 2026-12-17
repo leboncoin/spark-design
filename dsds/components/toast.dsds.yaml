@@ -1,0 +1,97 @@
+kind: component
+id: toast
+name: ToastProvider
+description: Un message bref et non bloquant, qui confirme une action ou signale une erreur légère (le Snackbar des apps).
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Confirmer une action de la personne (ex. « Annonce publiée »).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+      - level: should
+        statement: Signaler une erreur non bloquante.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+      - level: should
+        statement: Informer brièvement sans interrompre le flux.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Actions nécessitant une confirmation → utiliser <dsds:dialog>.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: "Contenu persistant → un message qui reste affiché dans la page (Spark n’a pas de composant Alert ni Banner)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "ToastProvider n’est utilisé qu’une fois par application : il gère la liste des toasts."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L27
+            role: Storybook, components-toast
+        checks:
+          - kind: manual
+      - level: should
+        refs:
+          - to: decision-overlays#snackbar-after-action
+            rel: same-as
+      - level: should
+        statement: Sur iOS, un Snackbar disparaît tout seul (recommandation Apple) et n’a pas de bouton de fermeture ; sur le web et Android, un bouton de fermeture existe.
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
+            role: Figma, composant Snackbar - Toast
+        checks:
+          - kind: manual
+alternatives:
+  - to: dialog
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/36d4af
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29694-2226
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/toast
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L25
+    role: Spark web, ToastProvider
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58
+    role: .sparkSnackbar (approx)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L264
+    role: Snackbar (approx)
+imports:
+  - platform: web
+    code: import { ToastProvider } from '@spark-ui/components/toast'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/types.ts#L19
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29694:2226
+    componentSetKey: 42e26aa1b894b13a96a83e997da5ac825cbfbcf4
+    name: Snackbar - Toast

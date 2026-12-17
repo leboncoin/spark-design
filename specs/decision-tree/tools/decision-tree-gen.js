@@ -4,11 +4,28 @@ const fs=require('fs'),path=require('path');
 const [treeFile,outDir,name='decision-tree',title='Decision tree',source='Source: Spark Storybook, *Components list > Decision tree*.']=process.argv.slice(2);
 const t=JSON.parse(fs.readFileSync(treeFile));
 const specs=new Set(fs.readdirSync(path.join(outDir,'..','..','components')));
-const alias={TextEditor:'text-area',TextField:'input',Toggle:'switch',ButtonImage:'icon-button',UserAvatar:'avatar',RatingInput:'rating',BottomSheet:'bottom-sheet',ProgressBar:'progress-bar',TextInput:'input',RadioButton:'radio-button',Snackbar:'toast-snackbar',Textarea:'text-area',TextLink:'textlink',Toast:'toast-snackbar',Dialog:'modal-dialog',AlertDialog:'alert-dialog',RadioGroup:'radio-button',Radio:'radio-button',Tabs:'tab',Tab:'tab',SegmentedControl:'segmented-control',MultilineTextField:'text-area',ComboBox:'combobox',DropdownMenu:'menu',ModalScaffold:'modal-dialog',Progressbar:'progress-bar',Placeholder:'skeleton',RatingDisplay:'rating',IconToggleButton:'icon-button',FloatingActionButton:'button',CheckboxCard:'checkbox',RadioCard:'radio-button',NavigationDrawer:'drawer'};
+const alias={TextEditor:'text-area',TextField:'input',Toggle:'switch',ButtonImage:'icon-button',UserAvatar:'avatar',RatingInput:'rating',BottomSheet:'bottom-sheet',ProgressBar:'progress-bar',TextInput:'input',RadioButton:'radio-button',Snackbar:'toast-snackbar',Textarea:'text-area',TextLink:'textlink',Toast:'toast-snackbar',Dialog:'modal-dialog',AlertDialog:'alert-dialog',RadioGroup:'radio-button',Radio:'radio-button',Tabs:'tab',Tab:'tab',SegmentedControl:'segmented-control',MultilineTextField:'text-area',ComboBox:'combobox',DropdownMenu:'menu',ModalScaffold:'modal-dialog',Progress:'progress-bar',Progressbar:'progress-bar',Placeholder:'skeleton',RatingDisplay:'rating',IconToggleButton:'icon-button',FloatingActionButton:'button',CheckboxCard:'checkbox',RadioCard:'radio-button',NavigationDrawer:'drawer'};
 const familyTitles={'data-entry':'Data entry','action-or-nav':'Actions & navigation','feedback':'Status & feedback','structure-utility':'Structure & utility'};
 const kebab=s=>s.replace(/([a-z0-9])([A-Z])/g,'$1-$2').replace(/([A-Z])([A-Z][a-z])/g,'$1-$2').toLowerCase();
-const link=c=>{let f=(alias[c]||kebab(c))+'.md';return specs.has(f)?`[${c}](../../components/${f})`:`**${c}**`;};
-const missing=new Set();
+// A name links to its spec, otherwise to its DSDS entry (by id), otherwise stays bold.
+const dsdsDir=path.join(outDir,'..','..','..','dsds','components');
+const dsdsIds=new Set(fs.readdirSync(dsdsDir).filter(f=>f.endsWith('.dsds.yaml')).map(f=>f.slice(0,-'.dsds.yaml'.length)));
+// Entries indexed by normalised id and name, to catch a bold name whose entry has another id.
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const dsdsByName=new Map();
+for(const id of dsdsIds){
+  const m=fs.readFileSync(path.join(dsdsDir,id+'.dsds.yaml'),'utf8').match(/^name:\s*['"]?(.+?)['"]?\s*$/m);
+  dsdsByName.set(norm(id),id);if(m)dsdsByName.set(norm(m[1]),id);
+}
+const link=c=>{
+  const f=(alias[c]||kebab(c))+'.md';
+  if(specs.has(f))return `[${c}](../../components/${f})`;
+  const id=[kebab(c),alias[c]].find(i=>i&&dsdsIds.has(i));
+  if(id)return `[${c}](${path.relative(outDir,path.join(dsdsDir,id+'.dsds.yaml')).split(path.sep).join('/')})`;
+  if(dsdsByName.has(norm(c)))unlinked.set(c,dsdsByName.get(norm(c)));
+  return `**${c}**`;
+};
+const missing=new Set(),unlinked=new Map();
 const q=s=>'"'+s.replace(/"/g,'#quot;')+'"';
 const CLASSES=['  classDef comp fill:#094171,color:#fff,stroke:#094171','  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px'];
 
@@ -57,4 +74,8 @@ md.push('## Full tree','','All families in one diagram.','',`![${title} – full
 md.push('## Diagram sources','');
 for(const [n,mm] of sources)md.push('<details>',`<summary>${n}</summary>`,'','```mermaid',...mm,'```','','</details>','');
 fs.writeFileSync(path.join(outDir,name+'.md'),md.join('\n'));
-console.log(name,'families:',families.map(f=>f.slug).join(', '),'| no spec file:',[...missing].join(', '));
+console.log(name,'families:',families.map(f=>f.slug).join(', '),'| no spec or DSDS link:',[...missing].join(', '));
+if(unlinked.size){
+  console.error(`FAIL ${name}: bold although a DSDS entry exists (add an alias): `+[...unlinked].map(([c,id])=>`${c} -> ${id}`).join(', '));
+  process.exit(1);
+}

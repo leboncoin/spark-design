@@ -1,0 +1,30 @@
+kind: component
+id: input-group-trailing-addon
+name: InputGroup.TrailingAddon
+description: "Un addon après le champ : une unité (€, km, m²), un texte ou une action."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser InputGroup.TrailingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Une unité ou un symbole s’écrit en texte direct dans l’addon, jamais dans une icône.
+        checks:
+          - kind: manual
+uses:
+  - to: input-group
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputTrailingAddon.tsx#L27
+    role: InputGroup.TrailingAddon

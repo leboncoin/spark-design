@@ -1,0 +1,109 @@
+kind: component
+id: spinner
+name: Spinner
+description: Une icône qui tourne et indique un chargement ou un traitement en cours.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Action ou processus qui prend du temps et nécessite que la personne attende.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When to use (zh-draft)
+      - level: should
+        statement: Chargement d’un contenu dans une page, section ou overlay.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When to use (zh-draft)
+      - level: should
+        statement: Bouton en état loading (web uniquement).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Attente très courte (< 300ms).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Progression connue → utiliser <dsds:progress>.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Décalage gênant de la mise en page → utiliser <dsds:skeleton> à la place.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Ne pas afficher plusieurs spinners simultanément sur le même écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Donner un label (texte de repli pour les lecteurs d’écran) ; pour la taille full, un conteneur qui a sa propre taille.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.doc.mdx#L61
+            role: Storybook, components-spinner, Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur iOS le Spinner est indéterminé seulement ; Android a aussi le type déterminé.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7651da
+            role: Spec du designer Spark, spinner.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+            role: inventory
+alternatives:
+  - to: skeleton
+  - to: progress
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/7651da
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29605-22341
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/spinner
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.tsx#L16
+    role: Spark web, Spinner
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Spinner/Sources/Core/View/SparkSpinner.swift#L51
+    role: SparkSpinner (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/Spinner.kt#L64
+    role: Spinner (exact)
+imports:
+  - platform: web
+    code: import { Spinner } from '@spark-ui/components/spinner'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.tsx#L6
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29605:22341
+    componentSetKey: 6a02e3cb0094463059b518f57548a9f482a009e7
+    name: Spinner

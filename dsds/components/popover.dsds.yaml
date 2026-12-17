@@ -1,0 +1,74 @@
+kind: component
+id: popover
+name: Popover
+description: Un conteneur flottant qui affiche un contenu en plus, lié à un déclencheur.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Afficher du contenu contextuel supplémentaire lié à un élément précis.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spec du designer Spark, popover.md, section When to use (zh-draft)
+      - level: should
+        statement: Infobulles riches, actions secondaires contextuelles.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spec du designer Spark, popover.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Contenu primaire ou navigation → utiliser <dsds:drawer> ou Modal.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spec du designer Spark, popover.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Notifications → utiliser Toast/Snackbar.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spec du designer Spark, popover.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "L’intent d’un Popover est surface (par défaut) ou info : tous les autres intents sont dépréciés."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spec du designer Spark, popover.md, section Types & Variants (zh-draft)
+        checks:
+          - kind: manual
+      - level: may
+        statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/88a08c
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/popover
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
+    role: Spark web, Popover
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/View/SwiftUI/View+SparkPopoverExtension.swift#L49
+    role: .sparkPopover (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/popover/Popover.kt#L93
+    role: Popover (exact)
+imports:
+  - platform: web
+    code: import { Popover } from '@spark-ui/components/popover'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L5
+    role: "Les types TypeScript du composant : props et valeurs permises"

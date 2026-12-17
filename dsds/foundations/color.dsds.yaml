@@ -1,0 +1,86 @@
+kind: entry
+id: color
+name: Couleurs
+description: "Les tokens de couleur sémantiques de Spark : une famille d’intent, puis un rôle. Aucune palette primitive n’est exposée en CSS."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Choisir un token sémantique par rôle : la famille d’intent d’abord, puis le rôle (on-, -container, -variant). Jamais un hex, jamais une primitive (Clementine.500 n’existe pas)."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must
+        statement: "Un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
+        checks:
+          - kind: manual
+      - level: must
+        statement: "L’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-3, text-main/dim-2. Pas bg-main/50."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Un état ne se dit jamais par la couleur seule (une chip sélectionnée, une erreur). Contraste : texte 4,5:1 au moins, grand texte et icônes porteuses de sens 3:1."
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
+      - level: must-not
+        statement: 'Ne pas utiliser les tokens dépréciés : basic devient support ; danger n’est pas un token CSS (la couleur est error ; intent="danger" reste la prop des composants).'
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+  - kind: definitions
+    for: all
+    title: Les familles et les rôles
+    items:
+      - term: main
+        definition: "L’identité de la marque : les appels à l’action principaux. Rôles : main, on-main, main-hovered, main-container, on-main-container, main-container-hovered, main-variant, on-main-variant, main-variant-hovered."
+      - term: support
+        definition: Les actions secondaires, qui complètent la marque. Mêmes rôles que main, variant compris.
+      - term: accent
+        definition: Attire l’attention sur un élément ou une information, sans concurrencer main. Mêmes rôles que main, variant compris. on-accent-container est gelé par le propriétaire du DS.
+      - term: ai
+        definition: "Les fonctions d’IA. Six rôles (sans variant). En cours de rebranding : mauve sur le web, bleu sur Android, prune sur iOS."
+      - term: success, error, alert, info, neutral
+        definition: Les couleurs de retour d’état. Six rôles chacune (couleur, on-, hovered, container, on-container, container-hovered).
+      - term: background, surface
+        definition: Les fonds de base. surface a aussi surface-hovered, surface-inverse (et on-surface-inverse), surface-dark ; background a background-variant.
+      - term: outline, outline-high
+        definition: "Les contours : border-outline, border-outline-high."
+      - term: overlay
+        definition: "Le voile derrière une fenêtre : bg-overlay/dim-3."
+      - term: focus, shadow
+        definition: La couleur de l’anneau de focus (bg-focus) et celle des ombres (--color-shadow).
+  - kind: definitions
+    for: all
+    title: Les thèmes
+    items:
+      - term: light, dark
+        definition: Les thèmes Part, choisis par [data-theme].
+      - term: light-more-contrast, dark-more-contrast
+        definition: "Les thèmes à contraste élevé : toutes les familles d’intent prennent une palette de gris, donc la couleur ne porte jamais le sens seule."
+      - term: Pro
+        definition: Des modes Pro existent dans Figma (police Plus Jakarta Sans) ; aucune source de tokens Pro publiée.
+uses:
+  - lbc-light
+refs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L54
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/0879a9
+    rel: relates-to
+    role: Page zeroheight Colors

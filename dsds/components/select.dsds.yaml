@@ -1,0 +1,129 @@
+kind: component
+id: select
+name: Select
+description: Choisir une valeur dans une liste connue.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Select à partir de 5 options, quand la place est limitée et qu’un seul choix est attendu dans une liste connue.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/85c535
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Pour 2 à 4 options, préférer <dsds:radio-group> ou <dsds:segmented-control> ; pour plusieurs choix, <dsds:checkbox> ; pour chercher ou filtrer, une saisie avec suggestions (Combobox).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/85c535
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Chaque Select.Group a un Select.Label, qui lui donne son nom accessible.
+        checks:
+          - kind: manual
+      - level: must
+        refs:
+          - to: shared-a11y#visible-label
+            rel: same-as
+      - level: should
+        statement: L’icône du déclencheur est décorative et ne remplace pas le label.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/85c535
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: "Sur le web, le Select enveloppe le select natif du navigateur (<dsds:spark#natif>) : un seul choix, obligatoire. Pour plusieurs choix, un <dsds:dropdown> multiselect ; pour filtrer, un Combobox."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+      - level: may
+        statement: state (alert, success, error) change le contour ; ou le poser sur le FormField.
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur iOS, un choix dans une liste passe par un champ de texte et une bottom sheet native, sans composant Select ; sur Android, par le Dropdown.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/85c535
+            role: Spec du designer Spark, select.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+            role: inventory
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Select.Trigger
+        definition: Le déclencheur, avec la valeur choisie (Select.Value) ou un Select.Placeholder.
+      - id: part-2
+        term: Select.Items, Select.Item
+        definition: La liste des options ; value obligatoire sur chaque option.
+      - id: part-3
+        term: Select.Group, Select.Label
+        definition: Un groupe d’options et son nom accessible.
+uses:
+  - to: form-field
+alternatives:
+  - to: radio-group
+  - to: segmented-control
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/85c535
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36133
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=70513-19703
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/select
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.tsx#L6
+    role: Spark web, Select
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L473
+    role: SingleChoiceDropdown (approx)
+imports:
+  - platform: web
+    code: import { Select } from '@spark-ui/components/select'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.tsx#L4
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36133
+    componentSetKey: 4d0e7625fc5ff11d5efae85e8de5a67c19b58716
+    name: Select Dropdown
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 70513:19703

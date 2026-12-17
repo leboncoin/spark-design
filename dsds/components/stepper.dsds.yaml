@@ -1,0 +1,86 @@
+kind: component
+id: stepper
+name: Stepper
+description: Un champ numérique avec des boutons pour augmenter ou diminuer la valeur.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Valeur numérique avec plage définie (ex. quantité de voyageurs, âge)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+      - level: should
+        statement: Petits ajustements incrémentaux nécessitant peu de clics.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+      - level: should
+        statement: Contourner les limitations clavier sur mobile.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Plage infinie.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Valeur fractionnaire.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Valeur hors plage ou arbitraire → utiliser Input.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Sur iOS, le Stepper n’a pas de saisie éditable et sa valeur n’est jamais vide (0 par défaut) ; un appui long fait avancer plus vite.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spec du designer Spark, stepper.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+uses:
+  - to: form-field
+alternatives:
+  - to: input
+  - to: slider
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/95f37c
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/stepper
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.tsx#L21
+    role: Spark web, Stepper
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L44
+    role: SparkStepper (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.kt#L320
+    role: Stepper.Input (exact)
+imports:
+  - platform: web
+    code: import { Stepper } from '@spark-ui/components/stepper'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/types.ts#L64
+    role: "Les types TypeScript du composant : props et valeurs permises"

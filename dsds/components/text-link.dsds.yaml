@@ -1,0 +1,92 @@
+kind: component
+id: text-link
+name: TextLink
+description: Un lien (balise a) dans une page ou dans un texte.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: must
+        statement: "Un TextLink est toujours dans un paragraphe, de la couleur et de la taille de son parent : un lien isolé n’existe pas, il se traite comme un Button."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Un TextLink de type Isolated est sémantiquement un bouton, pas un lien ; quatre mots au plus.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spec du designer Spark, textlink.md, section Usage (zh-draft)
+        checks:
+          - kind: manual
+      - level: must
+        statement: Chaque lien dit où il va, de façon explicite ; un lien qui ouvre une nouvelle page porte une icône qui l’indique et « nouvelle page » dans l’attribut title.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/56359a
+            role: Spark, page zeroheight « Screen readers › Links »
+        checks:
+          - kind: manual
+      - level: should
+        statement: bold met un lien en valeur dans un paragraphe ; intent règle sa couleur (current par défaut).
+      - level: should
+        statement: Sur mobile et sur les apps, éviter plusieurs liens dans un même paragraphe, pour l’accessibilité.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Garder le soulignement et le gras par défaut ; ne les retirer que dans des cas précis.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: may
+        statement: Un <dsds:icon> de Spark peut se placer dans un TextLink ; le soulignement (underline) est vrai par défaut.
+      - level: may
+        statement: zeroheight dit que la taille Small n’existe que sur le web et que, sur iOS et Android, la zone tactile fait 44 px de haut (même réserve que pour <dsds:button>).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight, onglet Overview
+alternatives:
+  - to: button
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/75ed11
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=65191-24508
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/text-link
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L52
+    role: Spark web, TextLink
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextLink/Sources/Core/View/SparkTextLink.swift#L95
+    role: SparkTextLink (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L185
+    role: TextLinkButton (exact)
+imports:
+  - platform: web
+    code: import { TextLink } from '@spark-ui/components/text-link'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L41
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: 0QchRdipAVuvVoDfTjLrgQ
+    nodeId: 65191:24508

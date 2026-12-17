@@ -1,0 +1,28 @@
+kind: component
+id: chip-trailing-icon
+name: Chip.TrailingIcon
+description: Une icône à la fin d’une Chip.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Chip.TrailingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: should-not
+        statement: "Éviter Chip.TrailingIcon quand Chip.ClearButton est présent : le bouton d’effacement prend cette place."
+uses:
+  - to: chip
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/ChipTrailingIcon.tsx#L13
+    role: Chip.TrailingIcon

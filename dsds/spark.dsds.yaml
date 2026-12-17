@@ -1,0 +1,476 @@
+schemaVersion: 0.25.1
+$schema: https://designsystemdocspec.org/v0.25.1/dsds.bundled.yaml
+name: Spark
+entries:
+  - kind: system
+    id: spark
+    name: Spark
+    description: "Le design system de leboncoin (Adevinta) : des composants et des tokens pour le web (React, Tailwind), Android (Jetpack Compose) et iOS (SwiftUI). Ce DSDS dit ce que Spark impose, avec la source de chaque règle."
+    metadata:
+      updated:
+        date: 2026-12-17
+      tags:
+        - spark
+        - leboncoin
+      organization: leboncoin (Adevinta)
+      url: https://spark.adevinta.com/1186e1705/p/25ae4e-spark
+      version: 18.3.1
+      platforms:
+        - web
+        - ios
+        - android
+    sections:
+      - kind: guidelines
+        for: all
+        items:
+          - level: must
+            statement: En cas de désaccord entre deux sources, suivre le code (Storybook, puis Spark iOS et Android), puis zeroheight (les guidelines), puis les specs du designer Spark (tirées de zeroheight), puis Figma (l’état observé).
+            checks:
+              - kind: manual
+                note: "Ordre des sources : le code décrit ce qui existe, zeroheight ce qui est recommandé, les specs du designer le résument, Figma montre ce qui est dessiné."
+          - level: must
+            statement: Un composant Spark d’abord, ses tokens ensuite, des classes Tailwind standard seulement quand aucun composant ni token Spark ne convient.
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L5
+                role: tailwind-theme
+                note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+          - level: must-not
+            statement: "Ne jamais inventer un composant, une prop, une variante ni un token : chaque règle nomme sa source."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
+                role: type-check
+                note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
+          - level: must-not
+            refs:
+              - to: spark-flexibility#classname-styling
+                rel: same-as
+      - kind: guidelines
+        for: all
+        title: Disponibilité par plateforme
+        tags:
+          - platform
+        items:
+          - level: should
+            statement: "Les composants ne sont pas sur toutes les plateformes : le champ source de chaque composant donne son équivalent sur le web, iOS et Android, et un composant absent d’une plateforme renvoie à <dsds:shared-platform>."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+                role: inventory
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+                role: inventory
+      - kind: definitions
+        for: all
+        title: Vocabulaire
+        items:
+          - id: natif
+            term: Natif
+            definition: "Qualifie le composant de la plateforme elle-même : un élément HTML sur le web, un composant SwiftUI ou UIKit sur iOS, un composant Material 3 de Jetpack Compose sur Android. Un composant Spark peut envelopper un composant natif : il en garde le comportement, y ajoute le style de Spark, et c’est lui qui s’utilise. Un composant natif qu’aucun composant Spark n’enveloppe est hors de Spark (<dsds:spark-outside>) : l’équipe qui l’intègre en a la charge."
+          - id: lire-un-composant
+            term: Comment lire un composant
+            definition: "Le champ source donne l’équivalent du composant sur le web, iOS et Android, et dit si la correspondance est exacte (exact) ou approchée (approx) ; specs pointe vers ses types. Les règles when-to-use disent quand l’utiliser et quand ne pas l’utiliser. La section Disponibilité par plateforme renvoie aux règles de <dsds:shared-platform>. Une règle avec un lien same-as reprend une règle écrite une fois ailleurs, dans shared ou dans une autre entrée, sans la répéter."
+      - kind: definitions
+        for: all
+        title: Les sources et leur état
+        items:
+          - term: Storybook de Spark web
+            definition: "La source de vérité du code, lue avec docs-list et docs-show : les tokens (Styling/Design Tokens), Button, Card, Chip et Tag en direct, les autres composants par leur doc."
+          - term: zeroheight, styleguide Spark (100904)
+            definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
+          - term: Specs du designer Spark
+            definition: "Cinquante-neuf fichiers Markdown (49 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+          - term: Spark iOS et Spark Android (GitHub)
+            definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
+          - term: Figma
+            definition: "La bibliothèque Spark Design System (recherche de composants) et la couverture du fichier Spark Component Specs ; les pages de zeroheight donnent le lien de chaque page de specs. Figma est un état observé, jamais la valeur de référence."
+      - kind: definitions
+        for: all
+        title: Les conflits entre les sources
+        items:
+          - term: size="sm" de Button et d’IconButton
+            definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark iOS déprécie la taille small de ButtonSize, qui sert aussi aux IconButton (ButtonSize.swift). Spark Android a retiré la petite taille de Button (UPGRADING.md) et garde IconButtonSize.Small (32 dp, zone tactile de 44 dp). Règle retenue : éviter sm sur iOS et Android."
+          - id: specs-absent-code-present
+            term: Les specs du designer Spark et le code des apps
+            definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP »), que le Divider d’iOS est en cours et que FileUpload n’existe pas sur iOS. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl, Divider et FileUpload, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
+          - id: alert-dialog-platforms
+            term: AlertDialog sur iOS et Android
+            definition: "Le spec du designer dit que l’AlertDialog est un composant du web seulement et que les apps utilisent le composant natif ; zeroheight (Overlays) dit que le composant n’existe pas sur les apps et demande une BottomSheet. Spark Android a un AlertDialog, expérimental, qui enveloppe celui de Material 3 ; Spark iOS n’en a pas. Le code l’emporte : un AlertDialog sur le web et Android, une BottomSheet sur iOS."
+          - id: dialog-ios
+            term: Dialog sur iOS
+            definition: "Le spec du designer marque le Dialog comme disponible sur iOS, avec le bouton de fermeture à droite. Le Package.swift de Spark iOS n’a pas de Dialog : le code l’emporte, une BottomSheet sur iOS."
+          - id: menu-native
+            term: Menu sur iOS et Android
+            definition: "Figma dit « iOS / Android = Natif », c’est-à-dire hors de Spark. Spark Android a un DropdownMenu qui enveloppe celui de Material 3, et Spark iOS un SparkButton qui ouvre le Menu de SwiftUI : le code l’emporte, le menu des apps est un composant Spark qui garde le comportement natif."
+          - term: Intent basic de Button
+            definition: Le spec du designer liste basic parmi les intents de Button ; Storybook ne le liste pas et basic est déprécié au profit de support. Storybook l’emporte.
+          - term: Graisses de police
+            definition: "zeroheight (Typography) : seulement Regular et Bold. Storybook a font-regular, font-medium, font-semi-bold, font-bold, et les apps utilisent Medium et SemiBold. Non tranché : Storybook décrit ce qui existe, zeroheight ce qui est recommandé."
+          - term: Nombre de segments d’un SegmentedControl
+            definition: "zeroheight, Overview : au-delà de 8 options, un Select ; zeroheight, Design Guidelines : au-delà de 4 segments, un autre composant (la hiérarchie dit 4 en haut, 3 en bas). Non tranché ; la règle de 4 est la plus stricte."
+          - term: ai-container-hovered et on-accent-container
+            definition: Le thème leboncoin et Figma diffèrent. on-accent-container est gelé par le propriétaire du DS (le thème l’emporte) ; ai-container-hovered n’est pas tranché, la famille ai migre.
+          - term: Taille minimale d’une zone cliquable
+            definition: "zeroheight, Principles : au moins 40 × 40 px ; IconButton et Chip (zeroheight) : 44 px sur mobile ; une zone de fermeture de chip : 24 px ; WCAG 2.5.8 : 24 px. Non tranché : retenir 44 px pour un élément principal, jamais moins de 24 px."
+          - term: Chip sélectionnée
+            definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
+          - term: Textarea sur iOS
+            definition: "Figma (Text-view area) : non disponible sur iOS. Le Package.swift de Spark iOS a TextInput, qui contient TextField et TextEditor : le code l’emporte."
+      - kind: definitions
+        for: all
+        title: Ce que ce relevé ne couvre pas
+        items:
+          - term: Pages de zeroheight non lues
+            definition: "Le contenu (UX writing, ton de voix, Content Pattern), les fondations Iconography et Breakpoints, qui n’ont pas d’entrée, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : les entrées de ces composants viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
+          - term: Fichier Figma Spark Component Specs
+            definition: "Lié page par page (les nodeId sont dans $extensions), mais pas lu : seule sa page de couverture a été lue, les autres pages demandent des ids de nœuds."
+          - term: Onglet Code des pages lues
+            definition: "Non repris : les props viennent de Storybook."
+      - kind: section
+        for: all
+        title: À propos
+        freeform:
+          - title: Les plateformes
+            body: Spark existe pour le web (React et Tailwind, @spark-ui/components), Android (Jetpack Compose, spark-android) et iOS (SwiftUI, spark-ios). Les apps iOS et Android partagent les tokens ; le web ajoute l’échelle sz, les z-index et les durées nommées.
+          - title: Les documents
+            body: "Huit dossiers à côté de ce fichier : components/, une entrée par composant et par partie de composant ; decisions/, les arbres de décision (actions, superpositions, chargement, saisies, et l’arbre complet de chaque plateforme) ; accessibility/, les principes, les formulaires, les couleurs et les contenus ; governance/, les règles du design system lui-même (flexibilité, source de vérité, ce qui est hors de Spark, structure de la documentation) ; foundations/, une entrée par famille de tokens ; tokens/, quelques tokens à règle propre ; themes/, le thème leboncoin ; ecosystem/, les bibliothèques Figma. Ce fichier tient aussi shared, à la fin : deux ensembles de règles écrites une fois, <dsds:shared-a11y> et <dsds:shared-platform>, qu’une entrée reprend avec un lien same-as."
+    $extensions:
+      com.figma:
+        context: "Les fichiers Figma de Spark : la bibliothèque de composants et les specs."
+        fileKey: NsGfE3UnbhEyAPpVf3B60P
+        specs:
+          fileKey: 0QchRdipAVuvVoDfTjLrgQ
+shared:
+  - id: shared-a11y
+    name: Accessibilité partagée
+    description: Les règles d’accessibilité que plusieurs composants Spark partagent, écrites une fois.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Règles partagées
+        tags:
+          - accessibility
+        items:
+          - id: icon-only-name
+            level: must
+            statement: Un contrôle qui n’a qu’une icône (IconButton, onglet, item de SegmentedControl) a un aria-label qui dit son action.
+            evidence:
+              - href: https://spark.adevinta.com/1186e1705/p/2352e9
+                role: Spark, page zeroheight, onglet Design Guidelines
+            checks:
+              - kind: manual
+          - id: visible-label
+            level: must
+            statement: "Un champ de saisie a un label visible : le placeholder n’en tient pas lieu."
+            evidence:
+              - href: https://spark.adevinta.com/1186e1705/p/85c535
+                role: Spark, page zeroheight, onglet Design Guidelines
+              - href: https://spark.adevinta.com/1186e1705/p/760e2b
+                role: Spark, page zeroheight « Label »
+            checks:
+              - kind: manual
+  - id: shared-platform
+    name: Disponibilité partagée
+    description: La règle des composants absents d’une plateforme, écrite une fois. Chaque composant concerné y renvoie.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Règles partagées
+        tags:
+          - platform
+        items:
+          - id: absent-ios
+            level: should-not
+            statement: "Ne pas utiliser ce composant sur iOS : Spark iOS n’a pas de composant équivalent."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+                role: inventory
+          - id: absent-android
+            level: should-not
+            statement: "Ne pas utiliser ce composant sur Android : Spark Android n’a pas de composant équivalent."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+                role: inventory
+refs:
+  - href: ./components/button.dsds.yaml
+    rel: file
+    role: Composant button
+  - href: ./components/icon-button.dsds.yaml
+    rel: file
+    role: Composant icon-button
+  - href: ./components/icon.dsds.yaml
+    rel: file
+    role: Composant icon
+  - href: ./components/input.dsds.yaml
+    rel: file
+    role: Composant input
+  - href: ./components/textarea.dsds.yaml
+    rel: file
+    role: Composant textarea
+  - href: ./components/form-field.dsds.yaml
+    rel: file
+    role: Composant form-field
+  - href: ./components/select.dsds.yaml
+    rel: file
+    role: Composant select
+  - href: ./components/checkbox.dsds.yaml
+    rel: file
+    role: Composant checkbox
+  - href: ./components/radio-group.dsds.yaml
+    rel: file
+    role: Composant radio-group
+  - href: ./components/switch.dsds.yaml
+    rel: file
+    role: Composant switch
+  - href: ./components/segmented-control.dsds.yaml
+    rel: file
+    role: Composant segmented-control
+  - href: ./components/chip.dsds.yaml
+    rel: file
+    role: Composant chip
+  - href: ./components/tag.dsds.yaml
+    rel: file
+    role: Composant tag
+  - href: ./components/badge.dsds.yaml
+    rel: file
+    role: Composant badge
+  - href: ./components/avatar.dsds.yaml
+    rel: file
+    role: Composant avatar
+  - href: ./components/text-link.dsds.yaml
+    rel: file
+    role: Composant text-link
+  - href: ./components/breadcrumb.dsds.yaml
+    rel: file
+    role: Composant breadcrumb
+  - href: ./components/tabs.dsds.yaml
+    rel: file
+    role: Composant tabs
+  - href: ./components/divider.dsds.yaml
+    rel: file
+    role: Composant divider
+  - href: ./components/progress.dsds.yaml
+    rel: file
+    role: Composant progress
+  - href: ./components/progress-tracker.dsds.yaml
+    rel: file
+    role: Composant progress-tracker
+  - href: ./components/rating-display.dsds.yaml
+    rel: file
+    role: Composant rating-display
+  - href: ./components/pagination.dsds.yaml
+    rel: file
+    role: Composant pagination
+  - href: ./components/scrolling-list.dsds.yaml
+    rel: file
+    role: Composant scrolling-list
+  - href: ./components/card.dsds.yaml
+    rel: file
+    role: Composant card
+  - href: ./components/accordion.dsds.yaml
+    rel: file
+    role: Composant accordion
+  - href: ./components/alert-dialog.dsds.yaml
+    rel: file
+    role: Composant alert-dialog
+  - href: ./components/carousel.dsds.yaml
+    rel: file
+    role: Composant carousel
+  - href: ./components/circular-meter.dsds.yaml
+    rel: file
+    role: Composant circular-meter
+  - href: ./components/dropdown.dsds.yaml
+    rel: file
+    role: Composant dropdown
+  - href: ./components/drawer.dsds.yaml
+    rel: file
+    role: Composant drawer
+  - href: ./components/input-otp.dsds.yaml
+    rel: file
+    role: Composant input-otp
+  - href: ./components/label.dsds.yaml
+    rel: file
+    role: Composant label
+  - href: ./components/menu.dsds.yaml
+    rel: file
+    role: Composant menu
+  - href: ./components/meter.dsds.yaml
+    rel: file
+    role: Composant meter
+  - href: ./components/dialog.dsds.yaml
+    rel: file
+    role: Composant dialog
+  - href: ./components/popover.dsds.yaml
+    rel: file
+    role: Composant popover
+  - href: ./components/segmented-gauge.dsds.yaml
+    rel: file
+    role: Composant segmented-gauge
+  - href: ./components/skeleton.dsds.yaml
+    rel: file
+    role: Composant skeleton
+  - href: ./components/slider.dsds.yaml
+    rel: file
+    role: Composant slider
+  - href: ./components/spinner.dsds.yaml
+    rel: file
+    role: Composant spinner
+  - href: ./components/stepper.dsds.yaml
+    rel: file
+    role: Composant stepper
+  - href: ./components/table.dsds.yaml
+    rel: file
+    role: Composant table
+  - href: ./components/toast.dsds.yaml
+    rel: file
+    role: Composant toast
+  - href: ./components/combobox.dsds.yaml
+    rel: file
+    role: Composant combobox
+  - href: ./components/file-upload.dsds.yaml
+    rel: file
+    role: Composant file-upload
+  - href: ./components/bottom-sheet.dsds.yaml
+    rel: file
+    role: Composant bottom-sheet
+  - href: ./components/dots-indicator.dsds.yaml
+    rel: file
+    role: Composant dots-indicator
+  - href: ./components/image.dsds.yaml
+    rel: file
+    role: Composant image
+  - href: ./components/chip-content.dsds.yaml
+    rel: file
+    role: Composant chip-content
+  - href: ./components/chip-leading-icon.dsds.yaml
+    rel: file
+    role: Composant chip-leading-icon
+  - href: ./components/chip-trailing-icon.dsds.yaml
+    rel: file
+    role: Composant chip-trailing-icon
+  - href: ./components/chip-clear-button.dsds.yaml
+    rel: file
+    role: Composant chip-clear-button
+  - href: ./components/tabs-list.dsds.yaml
+    rel: file
+    role: Composant tabs-list
+  - href: ./components/tabs-trigger.dsds.yaml
+    rel: file
+    role: Composant tabs-trigger
+  - href: ./components/card-type.dsds.yaml
+    rel: file
+    role: Composant card-type
+  - href: ./components/card-content.dsds.yaml
+    rel: file
+    role: Composant card-content
+  - href: ./components/input-group.dsds.yaml
+    rel: file
+    role: Composant input-group
+  - href: ./components/input-group-leading-addon.dsds.yaml
+    rel: file
+    role: Composant input-group-leading-addon
+  - href: ./components/input-group-trailing-addon.dsds.yaml
+    rel: file
+    role: Composant input-group-trailing-addon
+  - href: ./components/input-group-leading-icon.dsds.yaml
+    rel: file
+    role: Composant input-group-leading-icon
+  - href: ./components/input-group-trailing-icon.dsds.yaml
+    rel: file
+    role: Composant input-group-trailing-icon
+  - href: ./components/input-group-clear-button.dsds.yaml
+    rel: file
+    role: Composant input-group-clear-button
+  - href: ./foundations/color.dsds.yaml
+    rel: file
+    role: Fondation color
+  - href: ./foundations/typography.dsds.yaml
+    rel: file
+    role: Fondation typography
+  - href: ./foundations/spacing.dsds.yaml
+    rel: file
+    role: Fondation spacing
+  - href: ./foundations/radius.dsds.yaml
+    rel: file
+    role: Fondation radius
+  - href: ./foundations/border.dsds.yaml
+    rel: file
+    role: Fondation border
+  - href: ./foundations/shadow.dsds.yaml
+    rel: file
+    role: Fondation shadow
+  - href: ./foundations/opacity.dsds.yaml
+    rel: file
+    role: Fondation opacity
+  - href: ./foundations/z-index.dsds.yaml
+    rel: file
+    role: Fondation z-index
+  - href: ./foundations/motion.dsds.yaml
+    rel: file
+    role: Fondation motion
+  - href: ./tokens/color.basic.dsds.yaml
+    rel: file
+    role: Token color.basic
+  - href: ./tokens/color.support.dsds.yaml
+    rel: file
+    role: Token color.support
+  - href: ./tokens/color.danger.dsds.yaml
+    rel: file
+    role: Token color.danger
+  - href: ./tokens/color.error.dsds.yaml
+    rel: file
+    role: Token color.error
+  - href: ./tokens/color.on-accent-container.dsds.yaml
+    rel: file
+    role: Token color.on-accent-container
+  - href: ./tokens/opacity.dim-3.dsds.yaml
+    rel: file
+    role: Token opacity.dim-3
+  - href: ./themes/lbc-light.dsds.yaml
+    rel: file
+    role: Thème leboncoin clair
+  - href: ./ecosystem/figma-libraries.dsds.yaml
+    rel: file
+    role: Bibliothèques Figma
+  - href: ./decisions/decision-tree.dsds.yaml
+    rel: file
+    role: decision-tree
+  - href: ./decisions/decision-actions.dsds.yaml
+    rel: file
+    role: decision-actions
+  - href: ./decisions/decision-overlays.dsds.yaml
+    rel: file
+    role: decision-overlays
+  - href: ./decisions/decision-loading.dsds.yaml
+    rel: file
+    role: decision-loading
+  - href: ./decisions/decision-data-inputs.dsds.yaml
+    rel: file
+    role: decision-data-inputs
+  - href: ./accessibility/a11y-principles.dsds.yaml
+    rel: file
+    role: a11y-principles
+  - href: ./accessibility/a11y-forms.dsds.yaml
+    rel: file
+    role: a11y-forms
+  - href: ./accessibility/a11y-colors.dsds.yaml
+    rel: file
+    role: a11y-colors
+  - href: ./accessibility/a11y-content.dsds.yaml
+    rel: file
+    role: a11y-content
+  - href: ./governance/spark-flexibility.dsds.yaml
+    rel: file
+    role: spark-flexibility
+  - href: ./governance/spark-source-of-truth.dsds.yaml
+    rel: file
+    role: spark-source-of-truth
+  - href: ./governance/spark-outside.dsds.yaml
+    rel: file
+    role: spark-outside
+  - href: ./governance/spark-doc-structure.dsds.yaml
+    rel: file
+    role: spark-doc-structure

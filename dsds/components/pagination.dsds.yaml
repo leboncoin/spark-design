@@ -1,0 +1,84 @@
+kind: component
+id: pagination
+name: Pagination
+description: Naviguer entre des pages de résultats.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Pagination pour indiquer une série de contenus répartis sur plusieurs pages : la découpe évite de submerger la personne et donne une idée de la taille des données."
+      - level: should-not
+        statement: Éviter Pagination pour des listes courtes ou à défilement infini.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spec du designer Spark, pagination.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: visiblePageItems est un nombre impair, pour garder la page active au centre ; noEllipsis retire les points de suspension.
+      - level: should
+        statement: Avec une seule page, Précédent et Suivant sont désactivés ; au-delà de la limite d’affichage, des points de suspension tronquent ; jusqu’à 7 éléments, la version sans troncature peut ajouter « première » et « dernière » page.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Previous trigger, Next trigger
+        definition: Précédent et suivant, des IconButton ghost de taille moyenne.
+      - id: part-2
+        term: Page item
+        definition: Un numéro de page, un bouton ghost ou filled de taille moyenne.
+      - id: part-3
+        term: First trigger, Last trigger
+        definition: "Facultatifs, sans troncature : première et dernière page."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/311949
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/pagination
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.tsx#L11
+    role: Spark web, Pagination
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+    role: aucun composant Spark Android
+imports:
+  - platform: web
+    code: import { Pagination } from '@spark-ui/components/pagination'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.tsx#L9
+    role: "Les types TypeScript du composant : props et valeurs permises"

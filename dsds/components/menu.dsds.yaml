@@ -1,0 +1,105 @@
+kind: component
+id: menu
+name: Menu
+description: Une liste d’actions qui s’ouvre depuis un bouton.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Proposer une liste d’actions liées à un élément ou contexte spécifique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When to use (zh-draft)
+      - level: should
+        statement: Fournir des actions secondaires qui ne tiennent pas dans l’UI principale.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When to use (zh-draft)
+      - level: should
+        statement: Actions destructives dans un cadre contrôlé.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When to use (zh-draft)
+      - level: should-not
+        statement: 2 options seulement → préférer un toggle ou un segmented control.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Options nécessitant formulaire ou confirmation → dialog ou bottom sheet.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Navigation entre vues → tabs ou navigation drawer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Sélections multiples → dropdown.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spec du designer Spark, menu.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Sur iOS et Android, le menu de Spark enveloppe le menu natif de la plateforme (<dsds:spark#natif>) : il en garde le comportement."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L368
+            role: Spark iOS, SparkButton.swift, le Menu de SwiftUI
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L140
+            role: Spark Android, DropdownMenu.kt, le DropdownMenu de Material 3
+        checks:
+          - kind: manual
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#menu-native
+            rel: same-as
+alternatives:
+  - to: dropdown
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/799d00
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36813
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/menu
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.tsx#L14
+    role: Spark web, Menu
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton+InitMenuExtension.swift#L11
+    role: SparkButton (approx)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L131
+    role: DropdownMenu (exact)
+imports:
+  - platform: web
+    code: import { Menu } from '@spark-ui/components/menu'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.tsx#L4
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36813
+    componentSetKey: e2dc499051ab086dbecb22051a7734533e3f120a
+    name: Menu

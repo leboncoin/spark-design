@@ -15,7 +15,7 @@ verification_method: >-
 # Foundation — Border Radius
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/radius.json](../../tokens/definitions/radius.json)
+> **Canonical source:** [tokens/definitions/radius.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ Intentional `radius.xl` delta: 24px (web/iOS) vs 28dp Android — DTCG `$extensions.spark.platform_values`.
 
@@ -28,7 +28,7 @@ Spark defines 6 scale tokens and 4 component aliases (CSS custom properties conf
 Intentional delta documented in the DTCG: `radius.xl` = 24px (web/iOS) vs 28dp (`extraLarge`) on Android.
 Source: DTCG `$extensions.spark.platform_values` in `tokens/definitions/radius.json`.
 
-Canonical values: [`tokens/definitions/radius.json`](../../tokens/definitions/radius.json)
+Canonical values: [`tokens/definitions/radius.json`](https://github.com/leboncoin/spark-tokens)
 
 ---
 
@@ -42,7 +42,7 @@ NOT_DOCUMENTED — no additional specific usage rule identified in the sources c
 
 **DTCG total: 10 tokens** (6 scale + 4 component aliases)
 
-Canonical source: [`tokens/definitions/radius.json`](../../tokens/definitions/radius.json) · verification 2026-10-29
+Canonical source: [`tokens/definitions/radius.json`](https://github.com/leboncoin/spark-tokens) · verification 2026-10-29
 
 ### Scale — 6 tokens
 
@@ -123,7 +123,7 @@ Border radius bound on `Button Primary/Main/Filled/Large/Default` (node `1:54`):
 | Highlight variants | Not confirmed on web | UNVERIFIED | UNVERIFIED |
 | `medium` level (12dp) | Absent | NOT_IN_DTCG — historical mention | Absent |
 
-> Android Shape.kt correspondences (source: [`tokens/definitions/radius.json`](../../tokens/definitions/radius.json) `$description` · verification 2026-10-29):
+> Android Shape.kt correspondences (source: [`tokens/definitions/radius.json`](https://github.com/leboncoin/spark-tokens) `$description` · verification 2026-10-29):
 > `radius.sm → extraSmall` · `radius.md → small` · `radius.lg → large` · `radius.full → CircleShape` ·
 > `radius.none` → Shape.kt name not specified in the DTCG; consult `$description` for the Android value.
 > ANDROID_IMPLEMENTATION_NOT_VERIFIED — not verified directly in `github-spark-android` in this Personal OS.

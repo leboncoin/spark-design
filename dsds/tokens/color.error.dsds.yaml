@@ -1,0 +1,18 @@
+kind: token
+id: color.error
+name: error
+description: La famille d’intent des erreurs.
+metadata:
+  updated:
+    date: 2026-12-17
+  status:
+    status: stable
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: text-error, border-error, bg-error-container avec text-on-error-container.
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L52
+tokenType: color

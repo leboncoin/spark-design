@@ -1,0 +1,30 @@
+kind: component
+id: tabs-list
+name: Tabs.List
+description: La rangée d’onglets de Tabs ; loop fait revenir du dernier au premier, activateOnFocus active l’onglet qui prend le focus.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Tabs.List dans <dsds:tabs> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must-not
+        statement: "Ne pas utiliser Tabs.List hors de Tabs : il n’a rien à faire basculer."
+        checks:
+          - kind: manual
+uses:
+  - to: tabs
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L35
+    role: Tabs.List

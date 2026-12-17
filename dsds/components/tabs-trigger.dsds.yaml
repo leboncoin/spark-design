@@ -1,0 +1,30 @@
+kind: component
+id: tabs-trigger
+name: Tabs.Trigger
+description: "Un onglet : l’activer montre son contenu. Sa prop value est obligatoire."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Tabs.Trigger dans <dsds:tabs> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
+uses:
+  - to: tabs
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsTrigger.tsx#L47
+    role: Tabs.Trigger

@@ -47,7 +47,7 @@ For each missing component, read its doc (Storybook `docs-show`, Context7) and a
 - Choose the closest node (sibling with the same intent). The question must discriminate the new component from the existing node.
 - `nodeLabel` is required when `at` is a component (otherwise the edge shows the component name). `id` must be unique (kebab-case).
 - An Android/iOS name of an already-mapped web component → update `map` in the platform adapter instead; a web component now available on a platform → remove it from that adapter's `drop` list.
-- If a spec exists in `specs/components/` under another name, add the name to `alias` in `decision-tree-gen.js`.
+- The generator links each name to `specs/components/<alias or kebab-name>.md`, otherwise to `dsds/components/<kebab-name or alias>.dsds.yaml`, otherwise writes it in bold. If the spec or the DSDS entry has another file name, add the name to `alias` in `decision-tree-gen.js` (the value is the file name without extension). The build fails when a bold name matches the id or `name` of a DSDS entry.
 - Ask the user when the placement is ambiguous.
 
 ## 3. Regenerate
@@ -57,3 +57,7 @@ script/decision-tree-build.sh   # --no-render to skip the png
 ```
 
 Check: no `FAIL` / error in the output, `node scripts/tree-components.js` now contains the new components, and view the overview + the impacted family png (Read tool) to check the labels. Report the added components, their question, and the generated files (3 `.md`, 18 `.mmd` + 18 `.png`).
+
+## 4. Update the DSDS entry
+
+If the families change (added, removed or renamed), update the family images in `dsds/decisions/decision-tree.dsds.yaml`, then run `npm run check`.

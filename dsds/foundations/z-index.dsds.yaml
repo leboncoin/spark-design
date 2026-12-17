@@ -1,0 +1,45 @@
+kind: entry
+id: z-index
+name: Superpositions
+description: Les niveaux de z-index de Spark, pour le web seulement.
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Un niveau nommé : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais z-[9999]."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L224
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas chercher de z-index sur iOS ni sur Android : c’est un concept CSS, les apps ont leur propre architecture de vues et d’élévation."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Theme/Theme.swift#L13
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Elevation.kt#L42
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+refs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/071068
+    rel: relates-to
+    role: Page zeroheight z-index

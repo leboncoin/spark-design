@@ -1,0 +1,78 @@
+kind: component
+id: progress-tracker
+name: ProgressTracker
+description: "Les étapes d’un parcours, avec leur état : faite, en cours, à venir."
+metadata:
+  updated:
+    date: 2026-12-17
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser ProgressTracker pour un parcours linéaire et séquentiel, dont on peut parfois revenir en arrière.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/549af2
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter ProgressTracker sans progression logique (navigation de contenu, résultats de recherche) et sur mobile quand il prend la place du contenu : préférer un titre de page ou un compteur d’étapes."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/549af2
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter ProgressTracker pour un processus d’une ou deux étapes ; au-delà de six étapes, une autre représentation.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/549af2
+            role: Spec du designer Spark, progress-tracker.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Au moins 3 étapes ; en vertical sur mobile, 3 à 4 étapes au plus ; la version outlined évite un manque de contraste sur un fond coloré.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/549af2
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+      - level: should
+        statement: Un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
+alternatives:
+  - to: progress
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/549af2
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=26910-73304
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/progress-tracker
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.tsx#L34
+    role: Spark web, ProgressTracker
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressTracker/Sources/Core/View/SwiftUI/ProgressTrackerView.swift#L14
+    role: ProgressTrackerView (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L122
+    role: ProgressTrackerRow (exact)
+imports:
+  - platform: web
+    code: import { ProgressTracker } from '@spark-ui/components/progress-tracker'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.tsx#L11
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 26910:73304
+    componentSetKey: b01f67265e6cf7febc4e0408c5355869349a0db0
+    name: Progress tracker horizontal
