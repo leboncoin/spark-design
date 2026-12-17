@@ -18,30 +18,24 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/963981
             role: Spark, page zeroheight « Texts »
         checks:
-          - kind: programmatic
-            href: npm:@spark-ui/theme-utils
-            role: contrast-check
-            note: Spark fournit un utilitaire de contrôle de contraste (contrastcheck) et une page de contrastes des thèmes.
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
       - level: must
         statement: Un texte de plus de 24 px (sans highlight), ou de plus de 18,5 px (avec highlight), a un contraste d’au moins 3:1.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/963981
             role: Spark, page zeroheight « Texts »
         checks:
-          - kind: programmatic
-            href: npm:@spark-ui/theme-utils
-            role: contrast-check
-            note: Spark fournit un utilitaire de contrôle de contraste (contrastcheck) et une page de contrastes des thèmes.
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
       - level: must
         statement: "Les éléments graphiques ont un contraste d’au moins 3:1 : boutons et IconButton, liens, composants de formulaire (switch, champs, radios, cases), composants complexes (menus, fenêtres, onglets), images non décoratives."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/94b2b8
             role: Spark, page zeroheight « Graphic elements »
         checks:
-          - kind: programmatic
-            href: npm:@spark-ui/theme-utils
-            role: contrast-check
-            note: Spark fournit un utilitaire de contrôle de contraste (contrastcheck) et une page de contrastes des thèmes.
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
       - level: must
         statement: Une couleur n’est pas la seule façon de donner une information (onglets soulignés, switch, chip sélectionnée) ; l’attribut title peut aider.
         evidence:

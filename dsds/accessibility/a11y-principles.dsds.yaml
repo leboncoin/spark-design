@@ -116,10 +116,8 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
         checks:
-          - kind: programmatic
-            href: npm:@spark-ui/theme-utils
-            role: contrast-check
-            note: Spark fournit un utilitaire de contrôle de contraste (contrastcheck) et une page de contrastes des thèmes.
+          - kind: manual
+            note: "Revue de design : mesurer le contraste sur la maquette."
   - kind: guidelines
     for: all
     title: Gestes des lecteurs d’écran
