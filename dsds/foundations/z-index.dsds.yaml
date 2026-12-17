@@ -16,7 +16,7 @@ sections:
         statement: "Un niveau nommé : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais z-[9999]."
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/theme-utils
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L224
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
   - kind: guidelines
@@ -37,7 +37,7 @@ sections:
             role: inventory
             note: Les tokens du thème de Spark Android.
 refs:
-  - href: npm:@spark-ui/theme-utils
+  - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
   - href: https://spark.adevinta.com/1186e1705/p/071068

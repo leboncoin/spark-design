@@ -17,7 +17,7 @@ sections:
         statement: "Ne pas écrire text-danger ni bg-danger-container : écrire error."
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/theme-utils
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
 alternatives:

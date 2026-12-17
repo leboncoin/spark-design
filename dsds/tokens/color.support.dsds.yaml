@@ -14,5 +14,5 @@ sections:
     items:
       - level: should
         statement: bg-support avec text-on-support ; bg-support-container avec text-on-support-container.
-source: npm:@spark-ui/theme-utils
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L21
 tokenType: color

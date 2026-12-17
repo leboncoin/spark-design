@@ -17,5 +17,5 @@ sections:
         checks:
           - kind: manual
             note: Écart connu et décidé par le propriétaire du DS.
-source: npm:@spark-ui/theme-utils
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L7
 tokenType: color

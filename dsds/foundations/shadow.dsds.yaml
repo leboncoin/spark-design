@@ -16,7 +16,7 @@ sections:
         statement: "Une ombre nommée : shadow-none, shadow-xs, shadow-sm, shadow-md, shadow-lg, shadow-xl ; shadow-{famille} la colore. Jamais drop-shadow-*."
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/theme-utils
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L146
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: should
@@ -38,7 +38,7 @@ sections:
             role: inventory
             note: Les tokens du thème de Spark Android.
 refs:
-  - href: npm:@spark-ui/theme-utils
+  - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1475
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
   - href: https://spark.adevinta.com/1186e1705/p/39675a

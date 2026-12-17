@@ -15,7 +15,7 @@ sections:
         statement: Écrire les couleurs par les classes du thème (bg-main), jamais par la variable ni par la valeur.
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/theme-utils
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
   - kind: definitions

@@ -14,5 +14,5 @@ sections:
     items:
       - level: should
         statement: opacity-dim-3 sur un élément désactivé ; bg-overlay/dim-3 pour le voile d’une fenêtre.
-source: npm:@spark-ui/theme-utils
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L128
 tokenType: number
