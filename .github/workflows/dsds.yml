@@ -11,23 +11,34 @@ on:
       - '.claude/skills/spark-decision-tree-update/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.nvmrc'
       - '.github/workflows/dsds.yml'
+      - '.github/workflows/dsds-pages.yml'
   push:
     branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: '${{ github.workflow }}-${{ github.head_ref || github.ref }}'
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7.0.1
         with:
-          node-version: 24
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run check
       - run: sh script/decision-tree-build.sh --no-render
-      - run: git diff --exit-code specs/decision-tree
+      # `git diff` ignores new files, so check the status of the folder instead.
+      - name: Decision trees are up to date
+        run: test -z "$(git status --porcelain specs/decision-tree)"
