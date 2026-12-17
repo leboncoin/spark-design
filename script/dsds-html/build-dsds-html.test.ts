@@ -860,15 +860,17 @@ describe('buildSite', () => {
     expect(result.pages).toBe(5)
   })
 
-  test('builds the real dsds project: 93 files, an entry each, no unresolved link and no loop', () => {
+  test('builds the real dsds project: 94 files, an entry each, no unresolved link and no loop', () => {
     const base = join(ROOT, 'dsds', 'spark.dsds.yaml')
     const out = join(mkdtempSync(join(tmpdir(), 'dsds-real-')), 'dsds')
     const result = buildSite(base, out)
-    expect(result.files).toBe(93)
-    expect(result.pages).toBeGreaterThanOrEqual(93)
+    expect(result.files).toBe(94)
+    expect(result.pages).toBeGreaterThanOrEqual(94)
     expect(result.problems.filter((p) => p.type.startsWith('unresolved') || p.type === 'duplicate-entry' || p.type === 'cycle')).toEqual([])
     const all = readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
     expect(all).not.toContain('href="dsds:')
+    expect(result.problems.filter((p) => p.type === 'image-not-embedded')).toEqual([])
+    expect(readFileSync(join(out, 'decision-tree.html'), 'utf8')).toContain('<img src="assets/decision-tree-web-data-entry.png"')
   })
 })
 
@@ -903,7 +905,8 @@ describe('images', () => {
   test('a Markdown image under the repository is shown and its file is copied', () => {
     const { root, project } = imageProject('![The tree](../pictures/tree.png)')
     const html = pageOf(project)
-    expect(html).toContain('<img src="assets/tree.png" alt="The tree" loading="lazy">')
+    expect(html).toContain('<a class="image" href="assets/tree.png" target="_blank" rel="noopener">')
+    expect(html).toContain('<img src="assets/tree.png" alt="The tree" loading="lazy"></a>')
     const out = join(root, 'out')
     const result = buildSite(join(root, 'dsds', 'doc.dsds.yaml'), out)
     expect(existsSync(join(out, 'assets', 'tree.png'))).toBe(true)
@@ -924,6 +927,7 @@ describe('images', () => {
     const preview = 'metadata:\n      preview:\n        kind: image\n        url: ../pictures/tree.png\n        alt: The whole tree\n        note: Web'
     const { project } = imageProject('text', preview)
     const html = pageOf(project)
-    expect(html).toContain('<figure class="preview"><img src="assets/tree.png" alt="The whole tree" loading="lazy"><figcaption>Web</figcaption></figure>')
+    expect(html).toContain('<figure class="preview"><a class="image" href="assets/tree.png"')
+    expect(html).toContain('alt="The whole tree" loading="lazy"></a><figcaption>Web</figcaption></figure>')
   })
 })

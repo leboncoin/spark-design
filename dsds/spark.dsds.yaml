@@ -423,6 +423,9 @@ refs:
   - href: ./ecosystem/figma-libraries.dsds.yaml
     rel: file
     role: Bibliothèques Figma
+  - href: ./decisions/decision-tree.dsds.yaml
+    rel: file
+    role: decision-tree
   - href: ./decisions/decision-actions.dsds.yaml
     rel: file
     role: decision-actions

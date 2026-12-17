@@ -147,6 +147,10 @@ export function assetFor(project: Project, entry: Entry | undefined, url: string
   return `assets/${name}`
 }
 
+/** An image that opens at full size in its own tab, because a wide diagram is small in the column. */
+const imageHtml = (src: string, alt: unknown) =>
+  `<a class="image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt ?? '')}" loading="lazy"></a>`
+
 // ---------- addresses (§2.2, §2.3)
 
 const RANK: Record<Strength, number> = { id: 3, text: 2, reused: 1 }
@@ -429,7 +433,7 @@ function mdNode(node: MdNode, ctx: MdCtx, tight: boolean): string {
       return '<hr>'
     case 'image': {
       const src = assetFor(ctx.project, ctx.from, String(node.url), ctx.at)
-      return src ? `<img src="${esc(src)}" alt="${esc(node.alt)}" loading="lazy">` : `<span class="img-alt">${esc(node.alt)}</span>`
+      return src ? imageHtml(src, node.alt) : `<span class="img-alt">${esc(node.alt)}</span>`
     }
     default:
       return node.children ? kids() : esc(node.value)
@@ -902,7 +906,7 @@ function previewHtml(project: Project, entry: Entry): string {
   const src = isSafeUrl(url) ? url : assetFor(project, entry, url, entry.id)
   if (!src) return ''
   const note = str(preview.note) ? `<figcaption>${esc(preview.note)}</figcaption>` : ''
-  return `<figure class="preview"><img src="${esc(src)}" alt="${esc(preview.alt ?? '')}" loading="lazy">${note}</figure>`
+  return `<figure class="preview">${imageHtml(src, preview.alt)}${note}</figure>`
 }
 
 function metaHtml(entry: Entry): string {
