@@ -135,7 +135,7 @@ Start here, then go to the family section.
             - Not a skeleton
               - *Is it a spinning / animated indicator?*
                 - → [Spinner](../../components/spinner.md)
-                - → **Progress**
+                - → [Progress](../../components/progress-bar.md)
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../components/circular-meter.md)
