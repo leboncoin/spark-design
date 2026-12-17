@@ -156,11 +156,13 @@ A green run ends with a line such as `DSDS : 94 fichiers, 96 pages, 6603 Ko, 168
 
 Open `dist/dsds/index.html` in a browser. It works from disk, search included. To serve the folder, run `npx serve dist/dsds`. The first run needs the network, to download `serve`.
 
-No hosted copy of the site exists. The GitHub Actions workflow `DSDS` builds the site and checks it. On a pull request, it also uploads the site as the artefact `dsds-site`, which expires after 7 days. It runs on every push to `main`, and on a pull request that changes one of these paths:
+The site of `main` is at [leboncoin.github.io/spark-design](https://leboncoin.github.io/spark-design/). A pull request has no hosted copy. Download its `dsds-site` artefact (kept 7 days), unzip it and open `index.html`.
+
+The workflow `DSDS` builds and checks the site. It runs on every push to `main`, and on a pull request that changes one of these paths:
 
 - `dsds/**` and `script/dsds-html/**`
 - `specs/decision-tree/**`, `script/decision-tree-build.sh` and `.claude/skills/spark-decision-tree-update/**`
-- `package.json`, `package-lock.json` and the workflow file
+- `package.json`, `package-lock.json`, `.nvmrc` and the two workflow files (`dsds.yml` and `dsds-pages.yml`)
 
 The decision-tree paths are there because the entry `decision-tree` shows images from `specs/decision-tree`. The workflow also rebuilds the trees without rendering and fails when the committed files differ from their sources.
 
