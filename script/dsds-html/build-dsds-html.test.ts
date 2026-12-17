@@ -749,6 +749,11 @@ entries:
     expect(files.get('index.html')).toContain('<a class="note" href="a.html">a</a>')
   })
 
+  test('keeps a date that does not start with an ISO date as it is', () => {
+    const project = singleProject('entries:\n  - {kind: component, id: a, name: A, metadata: {updated: {date: "December 16, 2026"}}}\n')
+    expect(renderSite(project).files.get('a.html')).toContain('Mis à jour le December 16, 2026</li>')
+  })
+
   test('names the audience of a section in full', () => {
     const project = singleProject('entries:\n  - {kind: entry, id: a, name: A, sections: [{kind: guidelines, for: agent, items: []}]}\n')
     expect(renderSite(project).files.get('a.html')).toContain('>Agents</span>')
@@ -918,7 +923,7 @@ describe('images', () => {
     expect(result.problems).toEqual([])
   })
 
-  test('an image that is missing, not an image, outside the repository or on another site shows its alternative text', () => {
+  test('a local image that is missing, not an image or outside the repository is reported, a web image is not, and both show their alternative text', () => {
     const body = '![a](../pictures/none.png) ![b](../pictures/notes.txt) ![c](../../dsds-outside.png) ![d](https://example.com/x.png)'
     const { root, project } = imageProject(body)
     writeFileSync(join(root, 'pictures', 'notes.txt'), 'text')
@@ -942,5 +947,11 @@ describe('images', () => {
     const html = pageOf(project)
     expect(html).toContain('<figure class="preview"><a class="image" href="assets/tree.png"')
     expect(html).toContain('alt="The whole tree" loading="lazy"></a><figcaption>Web</figcaption></figure>')
+  })
+
+  test('metadata.preview shows a web image, and nothing for another scheme or a local file that cannot be used', () => {
+    const preview = (url: string) => `metadata:\n      preview:\n        kind: image\n        url: ${url}\n        alt: Tree`
+    expect(pageOf(imageProject('text', preview('https://example.com/x.png')).project)).toContain('<img src="https://example.com/x.png"')
+    for (const url of ['mailto:x@y.z', '../pictures/none.png']) expect(pageOf(imageProject('text', preview(url)).project)).not.toContain('class="preview"')
   })
 })

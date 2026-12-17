@@ -132,8 +132,9 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 /**
  * The site address of a local image that a page shows, or nothing. The path is relative to the entry's file.
- * The file must exist, be an image of a known type under the asset root and weigh at most 5 Mo.
- * A path that does not qualify is reported and the page shows the alternative text instead.
+ * The file must exist, be an image of a known type under the asset root and weigh at most 5 MB.
+ * A local path that does not qualify is reported, and the page shows the alternative text instead.
+ * A web address, a path that starts with `/` and a fragment that starts with `#` are not local: the page shows the alternative text, without a report.
  */
 function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
   if (!entry || /^[a-z][a-z0-9+.-]*:|^[/#]/i.test(url)) return undefined
@@ -276,6 +277,12 @@ const CONTENT: Record<string, string[]> = {
   examples: ['title', 'description'],
 }
 type Effective = { content: Obj; direct?: Resolved; statedBy?: Resolved }
+
+/**
+ * The content that an item shows, following its `same-as` chain (§4, §9). Each field comes from the first item of the chain that has it.
+ * A `same-as` to an item of a different kind is reported as `same-as-kind` and stops the chain.
+ * `level-mismatch` is checked on the first hop only. A cycle stops the chain silently, and `reportLoops` reports it later.
+ */
 
 function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: string): Effective {
   const fields = CONTENT[sectionKind] ?? []
@@ -714,7 +721,7 @@ function itemRelations(ctx: Ctx, node: Obj): string {
   ].join('')
 }
 
-/** The note and the effective content of a reusing item: what it states, then what it takes from the reused item. */
+/** The line that names the reused item and, when the chain goes further, the item that states the content. */
 function reuseNote(ctx: Ctx, eff: Effective, node: Obj): string {
   const to = sameAsOf(node)
   if (!to) return ''
@@ -896,19 +903,26 @@ function relationsHtml(ctx: Ctx): string {
 
 const statusPill = (status: string) => `<span class="status status-${esc(status)}">${status === 'deprecated' ? 'Déprécié' : esc(status)}</span>`
 
-/** `2026-12-16` as « 16 décembre 2026 »; any other text stays as it is. */
+/**
+ * A text that starts with an ISO date, such as `2026-12-16`, as « 16 décembre 2026 ». Any other text stays as it is.
+ * The YAML parser keeps a date as a string, because its default schema has no timestamp type.
+ */
 function frenchDate(value: unknown): string {
-  const text = value instanceof Date ? value.toISOString().slice(0, 10) : String(value).slice(0, 10)
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(text) ? new Date(`${text}T00:00:00Z`) : undefined
-  return date ? date.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }) : text
+  const text = String(value)
+  const iso = /^\d{4}-\d{2}-\d{2}/.exec(text)?.[0]
+  const date = iso ? new Date(`${iso}T00:00:00Z`) : undefined
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }) : text
 }
 
-/** The visual sample of an entry (`metadata.preview`), when it is a local or a web image. */
+/**
+ * The visual sample of an entry (`metadata.preview`): an `http(s)` image, or a local one under the rules of `assetFor`.
+ * Any other address, such as `mailto:`, and a local file that cannot be used show nothing.
+ */
 function previewHtml(project: Project, entry: Entry): string {
   const preview = entry.data.metadata?.preview
   if (!preview || preview.kind !== 'image' || !str(preview.url)) return ''
   const url = String(preview.url)
-  const src = isSafeUrl(url) ? url : assetFor(project, entry, url, entry.id)
+  const src = /^https?:/i.test(url) ? url : assetFor(project, entry, url, entry.id)
   if (!src) return ''
   const note = str(preview.note) ? `<figcaption>${esc(preview.note)}</figcaption>` : ''
   return `<figure class="preview">${imageHtml(src, preview.alt)}${note}</figure>`
