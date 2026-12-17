@@ -22,11 +22,9 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
       - level: should
         statement: Sur le web, un Dropdown multiselect pour plusieurs choix, ou des options qui ne sont pas que du texte (images, plusieurs textes ; pas de bouton ni de lien focusable).
         evidence:
@@ -46,7 +44,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
       - level: should
         statement: Sur iOS, un champ de texte avec une BottomSheet pour une liste fermée, avec ou sans filtre.
         evidence:
@@ -56,7 +53,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: should
         statement: Un Input (web) ou un TextField (apps) pour une saisie libre sur une ligne ; un Textarea (web) ou un TextView (apps) pour plusieurs lignes ; un Combobox pour une saisie libre avec suggestions (Android).
         evidence:

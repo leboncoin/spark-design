@@ -38,7 +38,6 @@ sections:
             role: Spark, page zeroheight, onglet Web
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: value={null} représente une durée inconnue ; getValueLabel donne un libellé lisible de la valeur.
       - level: should
@@ -50,7 +49,6 @@ sections:
         statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, ProgressTracker."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: definitions
     for: all
     title: Anatomie

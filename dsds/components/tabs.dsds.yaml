@@ -37,7 +37,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Régler la couleur de l’onglet actif par intent (main, support) ; size xs, sm, md.
       - level: should

@@ -58,7 +58,6 @@ sections:
             role: Storybook, components-spinner, Accessibility
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Sur iOS le Spinner est indéterminé seulement ; Android a aussi le type déterminé.
         evidence:
@@ -68,11 +67,9 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
 alternatives:
   - to: skeleton
   - to: progress

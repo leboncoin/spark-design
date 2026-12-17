@@ -43,7 +43,6 @@ sections:
             role: Spec du designer Spark, popover.md, section Types & Variants (zh-draft)
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: may
         statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
         evidence:

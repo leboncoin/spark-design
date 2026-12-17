@@ -49,7 +49,6 @@ sections:
             role: Spark, page zeroheight « Are not the only way to display informations »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: may
         statement: "Exceptions au contraste de 3:1 : les éléments désactivés, les images décoratives qui ont une alternative textuelle visible, les logos et drapeaux, les photos et captures d’écran."
         evidence:

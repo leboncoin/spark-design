@@ -48,7 +48,6 @@ sections:
             role: Storybook, components-toast
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Un Snackbar ne se déclenche pas à la demande de la personne : seulement en lien avec certaines actions qu’elle a faites."
         evidence:
@@ -56,7 +55,6 @@ sections:
             role: Spark, page zeroheight « Overlays »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Sur iOS, un Snackbar disparaît tout seul (recommandation Apple) et n’a pas de bouton de fermeture ; sur le web et Android, un bouton de fermeture existe.
         evidence:
@@ -66,11 +64,9 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -83,14 +79,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: may
         statement: Sur Android, l’équivalent de <dsds:toast> est Snackbar, une correspondance approchée.
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
 alternatives:
   - to: dialog
 refs:

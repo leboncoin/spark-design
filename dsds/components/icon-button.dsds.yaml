@@ -32,7 +32,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
           - kind: manual
             to: icon-button#step-pressed
       - level: must
@@ -42,7 +41,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
           - kind: manual
             to: icon-button#step-contrast
       - level: must
@@ -58,7 +56,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

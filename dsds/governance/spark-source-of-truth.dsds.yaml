@@ -19,7 +19,6 @@ sections:
             role: Spark, page zeroheight « Source of truth »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "En cas de différence, la bonne version est la documentation : les décisions définies et documentées. S’il n’y en a pas, ou si elle est dépréciée, la créer et la joindre à la demande."
         evidence:
@@ -27,7 +26,6 @@ sections:
             role: Spark, page zeroheight « Source of truth »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: definitions
     for: all
     title: Ce qu’il faut savoir

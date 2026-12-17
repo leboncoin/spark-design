@@ -44,7 +44,6 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/867b47
     rel: relates-to

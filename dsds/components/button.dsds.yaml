@@ -39,7 +39,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Le texte d’un bouton est un verbe d’action, au singulier : « Envoyer », « ok » ou « valider » seuls ne suffisent pas, surtout avec plusieurs boutons sur la page."
         evidence:
@@ -47,7 +46,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Buttons »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: "Choisir le style par design et intent (11 intents : main, surface, support, alert, accent, ai, success, danger, info, neutral, surfaceInverse)."
       - level: should
@@ -77,7 +75,6 @@ sections:
         statement: "Ne pas écrire la prop appearance : elle est en bêta, Spark la déconseille en production, et elle ignore design et intent."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must-not
         statement: 'Ne pas écrire intent="basic" : basic est déprécié (support) et absent de Storybook, alors que le spec du designer le liste pour Button.'
         evidence:

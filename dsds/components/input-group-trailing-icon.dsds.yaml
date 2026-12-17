@@ -22,7 +22,6 @@ sections:
         statement: "Ne pas y mettre un texte : il tombe sous la valeur ; utiliser un addon."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 uses:
   - to: input-group
 source:

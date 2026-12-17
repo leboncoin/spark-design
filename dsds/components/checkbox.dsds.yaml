@@ -33,7 +33,6 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Un texte personnalisé d’une carte de sélection reste à 14 px au moins.
         evidence:
@@ -41,7 +40,6 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Un libellé sur plusieurs lignes n’a pas de ligne plus haute que la case, pour garder l’alignement vertical.
       - level: should
@@ -65,7 +63,6 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

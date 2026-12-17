@@ -34,14 +34,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: may
         statement: Sur Android, l’équivalent de <dsds:input-group> est TextField, une correspondance approchée.
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
   - kind: definitions
     for: all
     title: Anatomie

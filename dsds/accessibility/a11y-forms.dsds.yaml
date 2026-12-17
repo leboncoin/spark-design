@@ -19,7 +19,6 @@ sections:
             role: Spark, page zeroheight « Required fields »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Sur chaque champ obligatoire, le texte alternatif de l’astérisque est « obligatoire ».
         evidence:
@@ -27,7 +26,6 @@ sections:
             role: Spark, page zeroheight « Required fields »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Un formulaire qui n’a qu’un champ obligatoire l’indique dans le label : « Message (obligatoire) »."
         evidence:
@@ -35,7 +33,6 @@ sections:
             role: Spark, page zeroheight « Required fields »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Chaque champ a un label explicite, près du champ. Un placeholder n’est pas un label.
         evidence:
@@ -43,7 +40,6 @@ sections:
             role: Spark, page zeroheight « Label »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Détecter les erreurs à la validation du champ, pas pendant la frappe.
         evidence:
@@ -51,7 +47,6 @@ sections:
             role: Spark, page zeroheight « Error management »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Une erreur est explicite : dans le label du champ, ou dans un texte relié techniquement au champ ; elle propose une solution et un exemple de format attendu (sans risque de spammer une vraie personne)."
         evidence:
@@ -59,7 +54,6 @@ sections:
             role: Spark, page zeroheight « Error management »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: "Indiquer le format attendu en amont : pour un champ obligatoire, quand il y a un contrôle de saisie, et pour un mot de passe. Dans le placeholder, il se perd à la saisie."
         evidence:

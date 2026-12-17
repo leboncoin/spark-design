@@ -19,7 +19,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Buttons »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Une image informative (un pack sérénité, des logos de moyens de paiement) est lue par le lecteur d’écran.
         evidence:
@@ -27,7 +26,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Une image décorative (une illustration, une icône avec un label) est ignorée par le lecteur d’écran, parce qu’un texte visible la double.
         evidence:
@@ -35,7 +33,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Une image complexe (une carte avec des points d’intérêt) a une description détaillée et structurée (tableau, paragraphe, liste), accessible à tous : à côté de l’image, dans un accordéon, ou par un lien (« Consulter la liste des points d’intérêt »)."
         evidence:
@@ -43,7 +40,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Chaque lien dit où il va, de façon explicite ; une image qui est le lien a un nom accessible ; pour une image avec un texte, vérifier si elle est décorative ou informative.
         evidence:
@@ -51,7 +47,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Links »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Un lien qui ouvre une nouvelle page porte une icône qui l’indique et « nouvelle page » dans l’attribut title.
         evidence:

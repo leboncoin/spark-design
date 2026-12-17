@@ -38,7 +38,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
 alternatives:

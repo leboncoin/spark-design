@@ -30,12 +30,10 @@ sections:
         statement: Un formulaire qui a des champs obligatoires le dit en toutes lettres en tête de page, et marque chaque champ par isRequired.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: FormField.CharactersCount demande description et liveAnnouncement, pour les lecteurs d’écran.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Un formulaire à plusieurs champs obligatoires dit « Champs obligatoires » en haut de sa première page ; avec un seul champ obligatoire, le label dit « (obligatoire) » ; le texte alternatif de l’astérisque est « obligatoire ».
         evidence:
@@ -43,7 +41,6 @@ sections:
             role: Spark, page zeroheight « Required fields »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Détecter les erreurs à la validation du champ, pas pendant la frappe ; une erreur est explicite, relie au champ, propose une solution et un exemple de format attendu.
         evidence:
@@ -51,7 +48,6 @@ sections:
             role: Spark, page zeroheight « Error management »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         refs:
           - to: shared-a11y#visible-label
@@ -87,7 +83,6 @@ sections:
             role: Spark, page zeroheight, onglet Design guideline
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -100,7 +95,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
   - kind: definitions
     for: all
     title: Anatomie

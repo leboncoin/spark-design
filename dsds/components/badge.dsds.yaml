@@ -22,7 +22,6 @@ sections:
         statement: "Donner un aria-label lisible : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: may
         statement: count affiche un nombre ; overflowCount (99 par défaut) fixe le seuil du « 99+ ».
 refs:

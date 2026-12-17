@@ -22,7 +22,6 @@ sections:
         statement: Une bannière a toujours un titre court et catégoriel ; elle ne remplace pas le titre de la carte et n’est pas un titre de section.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 uses:
   - to: card
 source:

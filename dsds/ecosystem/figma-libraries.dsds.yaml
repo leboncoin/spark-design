@@ -16,17 +16,14 @@ sections:
         statement: "Un composant de LBC Global (Category button, Feedback buttons, Tag highlight, Sales status tags, Purchase status tags, Pro boost options, Button Paypal) est hors Spark : à signaler comme tel."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must-not
         statement: "Ne pas prendre un composant de la bibliothèque « [DRAFT] Spark rebranding » : c’est un brouillon."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must-not
         statement: "Ne pas prendre un composant de Largus, de MUI for Figma ou de Panda library : des bibliothèques anciennes ou tierces, hors Spark."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: definitions
     for: all
     title: Les bibliothèques

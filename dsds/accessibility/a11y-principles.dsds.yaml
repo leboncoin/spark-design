@@ -19,7 +19,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: L’ordre du focus suit l’ordre visuel.
         evidence:
@@ -27,7 +26,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Le focus est visible : un affichage standard, comme une bordure bleue, le distingue."
         evidence:
@@ -35,7 +33,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Une page a un H1 ; la structure des titres est logique et ne saute pas de niveau (pas de H1 puis H3).
         evidence:
@@ -43,7 +40,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Le contenu, les styles et les scripts sont séparés, pour que le contenu reste accessible si l’un échoue.
         evidence:
@@ -51,7 +47,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Une information ne passe jamais par un seul sens : une couleur ou une icône seule ne suffit pas, il faut aussi un texte."
         evidence:
@@ -59,7 +54,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Un bouton dit la fonction qu’il exécute ; une image qui n’est pas décorative détaille son contenu.
         evidence:
@@ -67,7 +61,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Le contenu est écrit en langage courant, en phrases actives à sujet et prédicat.
         evidence:
@@ -75,7 +68,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Un élément interactif se distingue du contenu sans reposer sur la couleur ni sur l’état au survol.
         evidence:
@@ -83,7 +75,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Une zone cliquable fait au moins 40 × 40 px (recommandation de la page Principles ; voir le conflit avec les 44 px d’IconButton).
         evidence:
@@ -91,7 +82,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Chaque contenu différent a sa propre page et sa propre URL, pour que le bouton retour revienne à la page précédente.
         evidence:
@@ -99,7 +89,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Les champs, les cases, les radios et les autres contrôles ont un label qui explique leur sens.
         evidence:
@@ -107,7 +96,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Une erreur dit sa source et comment la résoudre ; l’aide se place avant le champ, pour que le lecteur d’écran la lise avant le champ.
         evidence:
@@ -115,7 +103,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Le contenu peut grossir (zoom du navigateur ou par geste) sans casser la structure ni les proportions.
         evidence:
@@ -123,7 +110,6 @@ sections:
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Le contraste suffit : au moins les règles WCAG AA."
         evidence:
@@ -147,7 +133,6 @@ sections:
             role: Spark, page zeroheight « Gestures »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Sur iOS, balayer à gauche pour le composant précédent, à droite pour le suivant ; un double appui sur le bouton plus ou moins change la valeur d’un pas.
         evidence:

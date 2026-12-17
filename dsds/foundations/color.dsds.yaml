@@ -23,7 +23,6 @@ sections:
         statement: "Un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "L’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-3, text-main/dim-2. Pas bg-main/50."
         evidence:
@@ -31,12 +30,10 @@ sections:
             role: Spark, page zeroheight, onglet Overview
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Un état ne se dit jamais par la couleur seule (une chip sélectionnée, une erreur). Contraste : texte 4,5:1 au moins, grand texte et icônes porteuses de sens 3:1."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: "Les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
       - level: must-not

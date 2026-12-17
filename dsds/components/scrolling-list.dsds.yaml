@@ -30,12 +30,10 @@ sections:
         statement: ScrollingList.SkipButton permet au clavier de passer la liste entière.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Si les contrôles de défilement sont cachés, une autre commande proche de la liste les remplace.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Les flèches sont masquées par défaut (au survol ou au toucher pour l’accessibilité), toujours en surface avec une icône cohérente ; zone tactile d’au moins 44 × 44 px, même en Small.
         evidence:
@@ -43,7 +41,6 @@ sections:
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -56,14 +53,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: should-not
         statement: "Ne pas utiliser <dsds:scrolling-list> sur Android : Spark Android n’a pas de composant équivalent."
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
   - kind: definitions
     for: all
     title: Anatomie

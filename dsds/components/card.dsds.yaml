@@ -30,7 +30,6 @@ sections:
         statement: Le titre de la carte est un titre (h2 ou h3) dans Card.Content, jamais dans Card.Type, qui n’est qu’une étiquette.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: La bannière (Card.Type) ne sert qu’à catégoriser (« Nouveau », « Meilleure vente »), jamais à un statut ou une action (un <dsds:badge>) ; elle a toujours un titre court, qui ne remplace pas le titre de la carte.
         evidence:
@@ -38,7 +37,6 @@ sections:
             role: Spark, page zeroheight, onglet Guidelines Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Une carte statique est un conteneur ; une carte interactive l’est en entier. Si elle contient des boutons ou des liens, ne pas tout envelopper dans un a : LinkBox et LinkBox.Raised."
         evidence:
@@ -46,7 +44,6 @@ sections:
             role: Spark, page zeroheight, onglet Guidelines Design
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Pour une carte cliquable, asChild sur un a ou un button ; un lien dans une carte-lien passe par LinkBox.
       - level: should
@@ -68,7 +65,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
   - kind: definitions
     for: all
     title: Anatomie

@@ -22,7 +22,6 @@ sections:
         statement: Chaque chip n’a qu’un seul indicateur de fermeture, avec une zone d’au moins 24 px.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 uses:
   - to: chip
 source:

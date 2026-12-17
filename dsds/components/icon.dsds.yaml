@@ -25,7 +25,6 @@ sections:
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce.
       - level: should

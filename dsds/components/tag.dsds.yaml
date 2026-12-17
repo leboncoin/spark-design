@@ -28,7 +28,6 @@ sections:
             role: Spec du designer Spark, tag.md, section Types & Variants (zh-draft)
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Un texte court et clair ; pas de texte long dans un Tag, et du gras seulement dans un Tag.
         evidence:
@@ -57,7 +56,6 @@ sections:
             role: type-check
             note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

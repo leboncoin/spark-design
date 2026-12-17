@@ -49,7 +49,6 @@ entries:
                 role: zeroheight, Flexibility
             checks:
               - kind: manual
-                note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - kind: guidelines
         for: all
         title: Disponibilité par plateforme
@@ -65,25 +64,21 @@ entries:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
                 role: inventory
-                note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
                 role: inventory
-                note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
           - level: should-not
             statement: "Ne pas utiliser sur Android Breadcrumb, Pagination, ScrollingList, Accordion, Carousel ni Table : le registre de Spark Android ne les a pas."
             checks:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
                 role: inventory
-                note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
           - level: must-not
             statement: "Ne pas utiliser sur iOS Accordion, AlertDialog, Breadcrumb, Carousel, Combobox, Dialog, Dropdown, Menu, Pagination, Select, Skeleton, Table, Toast, Tooltip ni ToggleGroup : Spark iOS n’a pas ces composants."
             checks:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
                 role: inventory
-                note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - kind: definitions
         for: all
         title: Les sources et leur état
@@ -163,7 +158,6 @@ shared:
                 role: Spark, page zeroheight, onglet Design Guidelines
             checks:
               - kind: manual
-                note: "Revue de design : comparer la maquette à la page de documentation du composant."
           - id: touch-target
             level: must
             statement: Sur mobile, une zone tactile d’au moins 44 px, même quand le composant est dessiné plus petit (32 px).
@@ -172,7 +166,6 @@ shared:
                 role: Spark, page zeroheight, onglet Design Guidelines
             checks:
               - kind: manual
-                note: "Revue de design : comparer la maquette à la page de documentation du composant."
           - id: visible-label
             level: must
             statement: "Un champ de saisie a un label visible : le placeholder n’en tient pas lieu."
@@ -181,7 +174,6 @@ shared:
                 role: Spark, page zeroheight, onglet Design Guidelines
             checks:
               - kind: manual
-                note: "Revue de design : comparer la maquette à la page de documentation du composant."
 refs:
   - href: ./components/button.dsds.yaml
     rel: file

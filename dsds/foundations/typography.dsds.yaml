@@ -23,7 +23,6 @@ sections:
         statement: Un niveau de titre par niveau de section, sans sauter de niveau.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: "Headline 1 ne sert qu’une fois par page : le H1 est unique, pour la hiérarchie sémantique, l’accessibilité et le référencement. Le style peut varier, mais le titre garde sa balise (H1, H2, H3) selon l’organisation du contenu."
         evidence:
@@ -31,7 +30,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Le texte courant fait 14 px au moins (Body). Le texte secondaire donne une information en plus, dont l’absence ne nuit pas à la compréhension.
         evidence:
@@ -39,7 +37,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Le gras d’un contenu est la variante -highlight (text-body-2-highlight), pas font-bold.
       - level: should
@@ -63,7 +60,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: definitions
     for: all
     title: Les graisses et les familles

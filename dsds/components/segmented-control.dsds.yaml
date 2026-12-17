@@ -25,7 +25,6 @@ sections:
             role: Spark, page zeroheight, onglet Overview
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     items:
@@ -33,7 +32,6 @@ sections:
         statement: Comme champ de formulaire, 2 à 4 options courtes seulement, dans un <dsds:form-field> qui lui donne son label.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         refs:
           - to: shared-a11y#icon-only-name
@@ -45,7 +43,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -61,7 +58,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
   - kind: definitions
     for: all
     title: Anatomie

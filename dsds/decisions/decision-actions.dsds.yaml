@@ -38,7 +38,6 @@ sections:
             role: Spark, page zeroheight « Actions components »
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: may
         statement: Un Button peut porter une icône, pour clarifier et attirer l’attention.
         evidence:

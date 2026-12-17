@@ -29,7 +29,6 @@ sections:
         statement: "Ne jamais utiliser une chip comme case à cocher ou comme radio dans un formulaire : elle lance une action, elle ne stocke pas de valeur."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     items:
@@ -40,7 +39,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Un filtre sélectionné prend pressed et une icône Check en tête ; sans sélection, tous les résultats s’affichent.
       - level: should

@@ -68,7 +68,6 @@ sections:
             role: Storybook, components-accordion, Accessibility
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -81,14 +80,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: should-not
         statement: "Ne pas utiliser <dsds:accordion> sur Android : Spark Android n’a pas de composant équivalent."
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/98b03d
     rel: relates-to

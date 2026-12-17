@@ -22,7 +22,6 @@ sections:
         statement: "Ne pas utiliser Tabs.List hors de Tabs : il n’a rien à faire basculer."
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 uses:
   - to: tabs
 source:

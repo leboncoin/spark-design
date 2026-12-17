@@ -35,7 +35,6 @@ sections:
         statement: Écrire une unité ou un symbole (€, km, m²) dans InputGroup.LeadingAddon ou TrailingAddon, en texte direct.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Un libellé court et clair décrit ce qu’il faut saisir ; le placeholder ne le remplace pas.
         evidence:
@@ -43,7 +42,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: must
         statement: Aligner à gauche le label, le champ et les textes d’aide ou d’erreur ; ne jamais centrer un champ ni mêler champs centrés et alignés à gauche sur un écran.
         evidence:
@@ -51,7 +49,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Utiliser <dsds:input-group> dès que le champ a une icône ou un addon.
       - level: should
@@ -74,7 +71,6 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -87,14 +83,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: may
         statement: Sur Android, l’équivalent de <dsds:input> est TextField, une correspondance approchée.
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
 uses:
   - to: form-field
 alternatives:

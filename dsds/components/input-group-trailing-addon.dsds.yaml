@@ -22,7 +22,6 @@ sections:
         statement: Une unité ou un symbole s’écrit en texte direct dans l’addon, jamais dans une icône.
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
 uses:
   - to: input-group
 source:

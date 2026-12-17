@@ -22,11 +22,9 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
       - level: should
         statement: "Un Dialog sur le web et Android, pour une information critique ou une décision sans action obligatoire. Sur iOS, il n’existe pas : une BottomSheet."
         evidence:
@@ -36,7 +34,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
       - level: should
         statement: Une BottomSheet sur les apps seulement, pour un contenu ou des options en plus, depuis le bas de l’écran. Sur le web, un Drawer.
         evidence:
@@ -46,11 +43,9 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
-            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
       - level: should
         statement: Un Popover pour une information, des options ou des actions de contexte, non essentielles, liées à l’élément déclencheur. Sur Android, une simple information sans action est un Tooltip.
         evidence:

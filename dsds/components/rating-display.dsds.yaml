@@ -25,7 +25,6 @@ sections:
             role: Spark, page zeroheight, onglet Overview
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
   - kind: guidelines
     for: all
     items:
@@ -36,7 +35,6 @@ sections:
             role: Spark, page zeroheight, onglet Content
         checks:
           - kind: manual
-            note: "Revue de design : comparer la maquette à la page de documentation du composant."
       - level: should
         statement: Pour une note que la personne saisit, utiliser Rating, pas RatingDisplay.
       - level: should
