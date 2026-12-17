@@ -1,8 +1,16 @@
 // Own generator: the DSDS documents of dsds/ (Design System Doc Spec 0.25.1) to a static HTML site.
-// Usage: node script/dsds-html/build-dsds-html.ts [--out dist/dsds] [--base dsds/spark.dsds.yaml] [--strict]
+// Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
+//   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds. Both resolve from the current folder.
+//   --strict  exit with code 1 when there is any problem, including those that the site leaves out (see shownProblems).
+// Exit codes: 0 when the site is written (with or without problems, without --strict), 1 under --strict when there is a problem,
+// 2 on a usage error (an unknown flag, an extra argument, or a base document that does not exist).
+// Any other failure ends with Node’s error and a non-zero code.
+// Output: stdout has one summary line, stderr has one line per problem, `type: message (at)`. The problem types are listed above PROBLEM_LABEL.
+// The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, and assets/ for the images.
+// The page of an entry is `<id>.html`: a character that a file name cannot hold is written `~` and its hex code, and the id `index` is `~index`.
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5).
-import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
 import { fromMarkdown } from 'mdast-util-from-markdown'
@@ -109,9 +117,15 @@ export function loadProject(baseFile: string): Project {
       if (ref.rel !== 'file' || !str(ref.href)) continue
       const target = resolveFile(dirname(file), ref.href)
       if (!target || !isInside(baseDir, target)) {
-        report(project, 'file-outside', `La référence rel: file « ${ref.href} » sort du dossier du document : elle n’est pas suivie`)
+        report(project, 'file-outside', `La référence rel: file « ${ref.href} » n’est pas un fichier du dossier du document : elle n’est pas suivie`)
       } else if (!existsSync(target)) report(project, 'file-missing', `Le fichier « ${ref.href} » n’existe pas`)
       else queue.push(realpathSync(target))
+    }
+  }
+  for (const name of readdirSync(baseDir, { recursive: true }) as string[]) {
+    const file = join(baseDir, name)
+    if (name.endsWith('.dsds.yaml') && !seen.has(realpathSync(file))) {
+      report(project, 'unlisted-file', `Le fichier « ${name} » n’est atteint par aucune référence rel: file : ses entrées ne sont pas lues`)
     }
   }
   return project
@@ -1067,10 +1081,35 @@ function entriesByKind(project: Project): { kind: string; list: Entry[]; groups:
   })
 }
 
-/** The problems that the site lists: a file that cannot be read or followed is only reported on the command line. */
+/**
+ * The problems that the site lists. The command line prints every problem and `--strict` counts every problem, but the site leaves out
+ * the `file-*` ones (a file that cannot be read or followed), so the home page can say « Aucun problème » while `--strict` fails.
+ */
 const shownProblems = (project: Project) => project.problems.filter((p) => !p.type.startsWith('file-'))
 
+/*
+ * The problem types. `at` is where the problem is: an entry id, or `entry#address` for an item.
+ *
+ * | type                 | cause                                                                             | shown        |
+ * | -------------------- | --------------------------------------------------------------------------------- | ------------ |
+ * | `entry-without-id`   | an entry has no `id`                                                              | site         |
+ * | `duplicate-entry`    | two entries have the same `id`, and the second is dropped                         | site         |
+ * | `file-unreadable`    | a file that `rel: file` reaches is not valid YAML                                 | command line |
+ * | `file-outside`       | a `rel: file` href is a URL or leaves the folder of the base document             | command line |
+ * | `file-missing`       | a `rel: file` href names a file that does not exist                               | command line |
+ * | `unlisted-file`      | a `*.dsds.yaml` file in the base document’s folder that no `rel: file` reaches    | site         |
+ * | `image-not-embedded` | a local image is missing, of an unknown type, outside the repository or over 5 MB | site         |
+ * | `unresolved-entry`   | a `to` or a `dsds:` link names an entry that does not exist                       | site         |
+ * | `unresolved-item`    | a `to` or a `dsds:` link names an address that the entry does not have            | site         |
+ * | `ambiguous-address`  | two items of an entry have the same address, or a link names such an address      | site         |
+ * | `same-as-kind`       | a `same-as` reuses an item of a different kind                                    | site         |
+ * | `level-mismatch`     | a reusing rule states a level that differs from the rule it reuses                | site         |
+ * | `malformed-link`     | a `dsds:` link is not shaped like a `to`                                          | site         |
+ * | `cycle`              | a `uses`, `extends`, `same-as` or `replaced-by` chain leads back to its start     | site         |
+ */
 const PROBLEM_LABEL: Record<string, string> = {
+  'unlisted-file': 'Fichier non listé',
+  'image-not-embedded': 'Image non reprise',
   cycle: 'Boucle',
   'unresolved-entry': 'Entrée introuvable',
   'unresolved-item': 'Adresse introuvable',
@@ -1177,14 +1216,27 @@ export function buildSite(baseFile: string, outDir: string) {
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]'
+
+function usageError(message: string): never {
+  console.error(`${message}\n${USAGE}`)
+  process.exit(2)
+}
+
 if (import.meta.main) {
-  const { values: flags } = parseArgs({
-    options: {
-      base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
-      out: { type: 'string', default: 'dist/dsds' },
-      strict: { type: 'boolean', default: false },
-    },
-  })
+  let flags: { base: string; out: string; strict: boolean }
+  try {
+    flags = parseArgs({
+      options: {
+        base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
+        out: { type: 'string', default: 'dist/dsds' },
+        strict: { type: 'boolean', default: false },
+      },
+    }).values
+  } catch (error) {
+    usageError((error as Error).message)
+  }
+  if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()
   const result = buildSite(resolve(flags.base), resolve(flags.out))
   const ms = Math.round(performance.now() - started)

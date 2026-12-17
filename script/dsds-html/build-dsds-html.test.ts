@@ -1,6 +1,7 @@
 // The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations, pages.
 import assert from 'node:assert/strict'
 import { before as beforeAll, describe, test } from 'node:test'
+import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -299,6 +300,15 @@ describe('reading a project', () => {
     expect(project.problems.some((p) => p.type === 'file-missing')).toBe(true)
     const dup = loadProject(makeProjectWith('other', LINK))
     expect(dup.problems.some((p) => p.type === 'duplicate-entry' && p.message.includes('link'))).toBe(true)
+  })
+
+  test('reports a document under the folder of the base document that no rel: file reaches, and shows it on the site', () => {
+    expect(project.problems.some((p) => p.type === 'unlisted-file')).toBe(false)
+    const unlisted = loadProject(makeProject({ 'docs/components/forgotten.dsds.yaml': 'kind: component\nid: forgotten\nname: Oublié\n' }))
+    expect(unlisted.byId.has('forgotten')).toBe(false)
+    const problem = unlisted.problems.find((p) => p.type === 'unlisted-file')
+    expect(problem?.message.includes(join('components', 'forgotten.dsds.yaml'))).toBe(true)
+    expect(renderSite(unlisted).files.get('index.html')).toContain('<strong>Fichier non listé</strong>')
   })
 
   test('gives each entry its kind, its group and the file that holds it', () => {
@@ -882,11 +892,48 @@ describe('buildSite', () => {
     const result = buildSite(base, out)
     expect(result.files).toBe(94)
     expect(result.pages).toBeGreaterThanOrEqual(94)
-    expect(result.problems.filter((p) => p.type.startsWith('unresolved') || p.type === 'duplicate-entry' || p.type === 'cycle')).toEqual([])
+    const broken = ['duplicate-entry', 'cycle', 'unlisted-file']
+    expect(result.problems.filter((p) => p.type.startsWith('unresolved') || broken.includes(p.type))).toEqual([])
     const all = readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
     expect(all).not.toContain('href="dsds:')
     expect(result.problems.filter((p) => p.type === 'image-not-embedded')).toEqual([])
     expect(readFileSync(join(out, 'decision-tree.html'), 'utf8')).toContain('<img src="assets/decision-tree-web-data-entry.png"')
+  })
+})
+
+describe('the command line', () => {
+  const SCRIPT = join(import.meta.dirname, 'build-dsds-html.ts')
+  const run = (cwd: string, ...args: string[]) => spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' })
+  const clean = 'entries:\n  - {kind: component, id: a, name: A}\n'
+  const broken = 'entries:\n  - {kind: component, id: a, name: A, uses: [{to: nowhere}]}\n'
+
+  test('reads dsds/spark.dsds.yaml and writes dist/dsds by default, with the summary on stdout', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    const result = run(cwd)
+    expect(result.status).toBe(0)
+    expect(existsSync(join(cwd, 'dist', 'dsds', 'index.html'))).toBe(true)
+    expect(existsSync(join(cwd, 'dist', 'dsds', 'a.html'))).toBe(true)
+    expect(result.stdout).toContain('0 problème(s)')
+    expect(result.stderr).toBe('')
+  })
+
+  test('prints each problem on stderr, and exits with 1 only under --strict', () => {
+    const cwd = writeTree('dsds-cli-', { 'docs/base.dsds.yaml': broken })
+    const loose = run(cwd, '--base', 'docs/base.dsds.yaml', '--out', 'site')
+    expect(loose.status).toBe(0)
+    expect(loose.stderr).toContain('unresolved-entry: Cible introuvable : nowhere (a)')
+    expect(existsSync(join(cwd, 'site', 'a.html'))).toBe(true)
+    expect(run(cwd, '--base', 'docs/base.dsds.yaml', '--out', 'site', '--strict').status).toBe(1)
+  })
+
+  test('exits with 2 and a short message on an unknown flag or a missing base document', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    for (const args of [['--nope'], ['--base', 'missing.dsds.yaml']]) {
+      const result = run(cwd, ...args)
+      expect(result.status).toBe(2)
+      expect(result.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
+      expect(result.stderr).not.toContain('    at ')
+    }
   })
 })
 
