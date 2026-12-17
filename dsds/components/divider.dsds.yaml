@@ -56,7 +56,7 @@ refs:
     role: Code de Spark web, packages/components/src/divider
 source:
   - platform: web
-    href: npm:@spark-ui/components/divider
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/divider/Divider.tsx#L34
     role: Spark web, Divider
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Divider/Sources/Core/View/SwiftUI/SparkDivider.swift#L78
@@ -69,7 +69,7 @@ imports:
     code: import { Divider } from '@spark-ui/components/divider'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/divider
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/divider/Divider.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

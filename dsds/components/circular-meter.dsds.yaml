@@ -45,7 +45,7 @@ refs:
     role: Code de Spark web, packages/components/src/circular-meter
 source:
   - platform: web
-    href: npm:@spark-ui/components/circular-meter
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.tsx#L51
     role: Spark web, CircularMeter
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/CircularMeter/Sources/Core/View/SparkCircularMeter.swift#L130
@@ -58,5 +58,5 @@ imports:
     code: import { CircularMeter } from '@spark-ui/components/circular-meter'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/circular-meter
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.tsx#L21
     role: "Les types TypeScript du composant : props et valeurs permises"

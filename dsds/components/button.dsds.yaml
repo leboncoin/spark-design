@@ -79,7 +79,7 @@ sections:
             role: Spec du designer Spark, button.md, section Types & Variants (zh-draft)
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/components
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L49
             role: type-check
             note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
   - kind: guidelines
@@ -149,7 +149,7 @@ refs:
     role: Code de Spark web, packages/components/src/button
 source:
   - platform: web
-    href: npm:@spark-ui/components/button
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.tsx#L78
     role: Spark web, Button
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L196
@@ -162,7 +162,7 @@ imports:
     code: import { Button } from '@spark-ui/components/button'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/button
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.tsx#L12
     role: "Les types TypeScript du composant : props et valeurs permises"
 traits:
   - traitType: variant

@@ -120,7 +120,7 @@ refs:
     role: Code de Spark web, packages/components/src/chip
 source:
   - platform: web
-    href: npm:@spark-ui/components/chip
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.tsx#L36
     role: Spark web, Chip
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/View/SwiftUI/SparkChip.swift#L130
@@ -133,7 +133,7 @@ imports:
     code: import { Chip } from '@spark-ui/components/chip'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/chip
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"
 traits:
   - traitType: variant

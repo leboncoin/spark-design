@@ -79,7 +79,7 @@ refs:
     role: Code de Spark web, packages/components/src/radio-group
 source:
   - platform: web
-    href: npm:@spark-ui/components/radio-group
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L61
     role: Spark web, RadioGroup
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/RadioButton/View/SwiftUI/SparkRadioGroup.swift#L39
@@ -92,7 +92,7 @@ imports:
     code: import { RadioGroup } from '@spark-ui/components/radio-group'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/radio-group
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

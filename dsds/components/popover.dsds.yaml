@@ -57,7 +57,7 @@ refs:
     role: Code de Spark web, packages/components/src/popover
 source:
   - platform: web
-    href: npm:@spark-ui/components/popover
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
     role: Spark web, Popover
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/View/SwiftUI/View+SparkPopoverExtension.swift#L49
@@ -70,5 +70,5 @@ imports:
     code: import { Popover } from '@spark-ui/components/popover'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/popover
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L5
     role: "Les types TypeScript du composant : props et valeurs permises"

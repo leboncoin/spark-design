@@ -26,5 +26,5 @@ uses:
   - to: card
 source:
   - platform: web
-    href: npm:@spark-ui/components/card
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Type.tsx#L68
     role: Card.Type

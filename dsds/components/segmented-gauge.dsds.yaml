@@ -45,7 +45,7 @@ refs:
     role: Code de Spark web, packages/components/src/segmented-gauge
 source:
   - platform: web
-    href: npm:@spark-ui/components/segmented-gauge
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.tsx#L90
     role: Spark web, SegmentedGauge
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L88
@@ -58,5 +58,5 @@ imports:
     code: import { SegmentedGauge } from '@spark-ui/components/segmented-gauge'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/segmented-gauge
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.tsx#L28
     role: "Les types TypeScript du composant : props et valeurs permises"

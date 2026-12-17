@@ -81,7 +81,7 @@ refs:
     role: Code de Spark web, packages/components/src/menu
 source:
   - platform: web
-    href: npm:@spark-ui/components/menu
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.tsx#L14
     role: Spark web, Menu
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton+InitMenuExtension.swift#L11
@@ -94,7 +94,7 @@ imports:
     code: import { Menu } from '@spark-ui/components/menu'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/menu
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.tsx#L4
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

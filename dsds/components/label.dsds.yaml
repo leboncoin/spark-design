@@ -54,7 +54,7 @@ refs:
     role: Code de Spark web, packages/components/src/label
 source:
   - platform: web
-    href: npm:@spark-ui/components/label
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.tsx#L9
     role: Spark web, Label
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -67,5 +67,5 @@ imports:
     code: import { Label } from '@spark-ui/components/label'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/label
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.tsx#L5
     role: "Les types TypeScript du composant : props et valeurs permises"

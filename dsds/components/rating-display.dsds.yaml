@@ -51,7 +51,7 @@ refs:
     role: Code de Spark web, packages/components/src/rating-display
 source:
   - platform: web
-    href: npm:@spark-ui/components/rating-display
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L34
     role: Spark web, RatingDisplay
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Rating/Sources/Core/Display/View/SwiftUI/SparkRatingDisplay.swift#L177
@@ -64,7 +64,7 @@ imports:
     code: import { RatingDisplay } from '@spark-ui/components/rating-display'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/rating-display
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L7
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

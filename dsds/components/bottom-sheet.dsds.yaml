@@ -63,7 +63,7 @@ sections:
         statement: "Ne pas utiliser de bottom sheet sur le web : le composant n’y existe pas, le web a le <dsds:drawer>."
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/components
+            href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
             role: inventory
             note: Le paquet @spark-ui/components n’exporte pas de bottom sheet.
 alternatives:

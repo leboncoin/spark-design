@@ -44,7 +44,7 @@ sections:
       - level: must
         statement: "ToastProvider n’est utilisé qu’une fois par application : il gère la liste des toasts."
         evidence:
-          - href: npm:@spark-ui/components/toast
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L27
             role: Storybook, components-toast
         checks:
           - kind: manual
@@ -73,7 +73,7 @@ refs:
     role: Code de Spark web, packages/components/src/toast
 source:
   - platform: web
-    href: npm:@spark-ui/components/toast
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L25
     role: Spark web, ToastProvider
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58
@@ -86,7 +86,7 @@ imports:
     code: import { ToastProvider } from '@spark-ui/components/toast'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/toast
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/types.ts#L19
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

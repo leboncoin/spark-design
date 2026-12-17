@@ -24,5 +24,5 @@ uses:
   - to: chip
 source:
   - platform: web
-    href: npm:@spark-ui/components/chip
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/ChipContent.tsx#L11
     role: Chip.Content

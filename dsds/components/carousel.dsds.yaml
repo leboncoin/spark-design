@@ -79,7 +79,7 @@ refs:
     role: Code de Spark web, packages/components/src/carousel
 source:
   - platform: web
-    href: npm:@spark-ui/components/carousel
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.tsx#L14
     role: Spark web, Carousel
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -92,7 +92,7 @@ imports:
     code: import { Carousel } from '@spark-ui/components/carousel'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/carousel
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.tsx#L7
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

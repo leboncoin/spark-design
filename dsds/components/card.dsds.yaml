@@ -105,7 +105,7 @@ refs:
     role: Code de Spark web, packages/components/src/card
 source:
   - platform: web
-    href: npm:@spark-ui/components/card
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.tsx#L19
     role: Spark web, Card
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Card/Sources/Core/View/SwiftUI/SparkCard.swift#L82
@@ -118,7 +118,7 @@ imports:
     code: import { Card } from '@spark-ui/components/card'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/card
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 traits:
   - traitType: variant

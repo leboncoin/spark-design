@@ -64,7 +64,7 @@ sections:
       - level: must
         statement: Chaque Accordion.ItemTrigger est dans un Accordion.ItemHeader, du niveau de titre qui convient à la page (h3 par défaut).
         evidence:
-          - href: npm:@spark-ui/components/accordion
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L129
             role: Storybook, components-accordion, Accessibility
         checks:
           - kind: manual
@@ -94,7 +94,7 @@ refs:
     role: Code de Spark web, packages/components/src/accordion
 source:
   - platform: web
-    href: npm:@spark-ui/components/accordion
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.tsx#L52
     role: Spark web, Accordion
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -107,7 +107,7 @@ imports:
     code: import { Accordion } from '@spark-ui/components/accordion'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/accordion
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.tsx#L13
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

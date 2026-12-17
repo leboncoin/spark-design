@@ -70,7 +70,7 @@ refs:
     role: Code de Spark web, packages/components/src/text-link
 source:
   - platform: web
-    href: npm:@spark-ui/components/text-link
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L52
     role: Spark web, TextLink
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextLink/Sources/Core/View/SparkTextLink.swift#L95
@@ -83,7 +83,7 @@ imports:
     code: import { TextLink } from '@spark-ui/components/text-link'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/text-link
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L41
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

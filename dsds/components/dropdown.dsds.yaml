@@ -78,7 +78,7 @@ refs:
     role: Code de Spark web, packages/components/src/dropdown
 source:
   - platform: web
-    href: npm:@spark-ui/components/dropdown
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.tsx#L5
     role: Spark web, Dropdown
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -91,7 +91,7 @@ imports:
     code: import { Dropdown } from '@spark-ui/components/dropdown'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/dropdown
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.tsx#L3
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

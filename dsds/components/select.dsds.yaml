@@ -102,7 +102,7 @@ refs:
     role: Code de Spark web, packages/components/src/select
 source:
   - platform: web
-    href: npm:@spark-ui/components/select
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.tsx#L6
     role: Spark web, Select
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -115,7 +115,7 @@ imports:
     code: import { Select } from '@spark-ui/components/select'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/select
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.tsx#L4
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

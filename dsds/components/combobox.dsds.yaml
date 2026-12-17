@@ -62,7 +62,7 @@ refs:
     role: Code de Spark web, packages/components/src/combobox
 source:
   - platform: web
-    href: npm:@spark-ui/components/combobox
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.tsx#L5
     role: Spark web, Combobox
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -75,5 +75,5 @@ imports:
     code: import { Combobox } from '@spark-ui/components/combobox'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/combobox
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.tsx#L3
     role: "Les types TypeScript du composant : props et valeurs permises"

@@ -59,8 +59,8 @@ refs:
     role: Code de Spark web, packages/components/src/textarea
 source:
   - platform: web
-    href: npm:@spark-ui/components/textarea
-    role: Spark web, Textarea, TextareaGroup
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L38
+    role: Spark web, Textarea
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L62
     role: SparkTextEditor (exact)
@@ -72,7 +72,7 @@ imports:
     code: import { Textarea, TextareaGroup } from '@spark-ui/components/textarea'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/textarea
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

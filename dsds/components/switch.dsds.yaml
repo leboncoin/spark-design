@@ -83,7 +83,7 @@ refs:
     role: Code de Spark web, packages/components/src/switch
 source:
   - platform: web
-    href: npm:@spark-ui/components/switch
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.tsx#L15
     role: Spark web, Switch
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Toggle/View/SwiftUI/SparkToggle.swift#L77
@@ -96,7 +96,7 @@ imports:
     code: import { Switch } from '@spark-ui/components/switch'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/switch
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

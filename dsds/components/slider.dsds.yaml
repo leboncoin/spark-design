@@ -59,11 +59,11 @@ sections:
       - level: must
         statement: "Un Slider prend une seule valeur (value est un nombre) : pour une fourchette, deux champs."
         evidence:
-          - href: npm:@spark-ui/components/slider
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
             role: Storybook, components-slider, props
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/components
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
             role: type-check
             note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
 uses:
@@ -83,7 +83,7 @@ refs:
     role: Code de Spark web, packages/components/src/slider
 source:
   - platform: web
-    href: npm:@spark-ui/components/slider
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L64
     role: Spark web, Slider
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Slider/Sources/Core/View/SwiftUI/SparkSlider.swift#L109
@@ -96,7 +96,7 @@ imports:
     code: import { Slider } from '@spark-ui/components/slider'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/slider
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

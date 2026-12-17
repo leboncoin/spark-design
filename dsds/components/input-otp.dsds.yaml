@@ -59,7 +59,7 @@ refs:
     role: Code de Spark web, packages/components/src/input-otp
 source:
   - platform: web
-    href: npm:@spark-ui/components/input-otp
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L172
     role: Spark web, InputOTP
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/View/Public/SparkInputOTP.swift#L121
@@ -72,7 +72,7 @@ imports:
     code: import { InputOTP } from '@spark-ui/components/input-otp'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/input-otp
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L83
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

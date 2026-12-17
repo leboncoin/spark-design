@@ -67,7 +67,7 @@ refs:
     role: Code de Spark web, packages/components/src/pagination
 source:
   - platform: web
-    href: npm:@spark-ui/components/pagination
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.tsx#L11
     role: Spark web, Pagination
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -80,5 +80,5 @@ imports:
     code: import { Pagination } from '@spark-ui/components/pagination'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/pagination
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"

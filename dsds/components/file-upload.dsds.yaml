@@ -43,7 +43,7 @@ refs:
     role: Code de Spark web, packages/components/src/file-upload
 source:
   - platform: web
-    href: npm:@spark-ui/components/file-upload
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.tsx#L131
     role: Spark web, FileUpload
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FileUpload/Sources/Core/Components/Dropzone/View/SparkFileUploadDropzone.swift#L77
@@ -56,5 +56,5 @@ imports:
     code: import { FileUpload } from '@spark-ui/components/file-upload'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/file-upload
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.tsx#L23
     role: "Les types TypeScript du composant : props et valeurs permises"

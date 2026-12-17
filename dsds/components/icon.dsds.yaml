@@ -43,7 +43,7 @@ refs:
     role: Code de Spark web, packages/components/src/icon
 source:
   - platform: web
-    href: npm:@spark-ui/components/icon
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L21
     role: Spark web, Icon
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L54
@@ -56,5 +56,5 @@ imports:
     code: import { Icon } from '@spark-ui/components/icon'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/icon
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L6
     role: "Les types TypeScript du composant : props et valeurs permises"

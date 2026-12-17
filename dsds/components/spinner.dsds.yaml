@@ -54,7 +54,7 @@ sections:
       - level: must
         statement: Donner un label (texte de repli pour les lecteurs d’écran) ; pour la taille full, un conteneur qui a sa propre taille.
         evidence:
-          - href: npm:@spark-ui/components/spinner
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.doc.mdx#L61
             role: Storybook, components-spinner, Accessibility
         checks:
           - kind: manual
@@ -85,7 +85,7 @@ refs:
     role: Code de Spark web, packages/components/src/spinner
 source:
   - platform: web
-    href: npm:@spark-ui/components/spinner
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.tsx#L16
     role: Spark web, Spinner
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Spinner/Sources/Core/View/SparkSpinner.swift#L51
@@ -98,7 +98,7 @@ imports:
     code: import { Spinner } from '@spark-ui/components/spinner'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/spinner
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.tsx#L6
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

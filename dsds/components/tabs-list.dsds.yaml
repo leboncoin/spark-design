@@ -26,5 +26,5 @@ uses:
   - to: tabs
 source:
   - platform: web
-    href: npm:@spark-ui/components/tabs
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L35
     role: Tabs.List

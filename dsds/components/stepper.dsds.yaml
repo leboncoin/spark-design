@@ -69,7 +69,7 @@ refs:
     role: Code de Spark web, packages/components/src/stepper
 source:
   - platform: web
-    href: npm:@spark-ui/components/stepper
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.tsx#L21
     role: Spark web, Stepper
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L44
@@ -82,5 +82,5 @@ imports:
     code: import { Stepper } from '@spark-ui/components/stepper'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/stepper
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/types.ts#L64
     role: "Les types TypeScript du composant : props et valeurs permises"

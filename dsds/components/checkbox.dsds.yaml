@@ -108,8 +108,8 @@ refs:
     role: Code de Spark web, packages/components/src/checkbox
 source:
   - platform: web
-    href: npm:@spark-ui/components/checkbox
-    role: Spark web, Checkbox, CheckboxGroup
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.tsx#L21
+    role: Spark web, Checkbox
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Checkbox/View/SwiftUI/SparkCheckbox.swift#L106
     role: SparkCheckbox (exact)
@@ -121,7 +121,7 @@ imports:
     code: import { Checkbox, CheckboxGroup } from '@spark-ui/components/checkbox'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/checkbox
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.tsx#L10
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

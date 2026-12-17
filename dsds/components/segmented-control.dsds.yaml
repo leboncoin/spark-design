@@ -79,7 +79,7 @@ refs:
     role: Code de Spark web, packages/components/src/segmented-control
 source:
   - platform: web
-    href: npm:@spark-ui/components/segmented-control
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.tsx#L61
     role: Spark web, SegmentedControl
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedControl/Sources/Core/View/Public/SparkSegmentedControl.swift#L189
@@ -92,7 +92,7 @@ imports:
     code: import { SegmentedControl } from '@spark-ui/components/segmented-control'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/segmented-control
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.tsx#L18
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

@@ -43,7 +43,7 @@ refs:
     role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
 source:
   - platform: web
-    href: npm:@spark-ui/components/carousel
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L18
     role: Carousel.PageIndicator (approx)
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L162

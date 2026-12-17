@@ -39,7 +39,7 @@ refs:
     role: Code de Spark web, packages/components/src/badge
 source:
   - platform: web
-    href: npm:@spark-ui/components/badge
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.tsx#L12
     role: Spark web, Badge
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Badge/Sources/Core/View/SparkBadge.swift#L122
@@ -52,7 +52,7 @@ imports:
     code: import { Badge } from '@spark-ui/components/badge'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/badge
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.tsx#L5
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

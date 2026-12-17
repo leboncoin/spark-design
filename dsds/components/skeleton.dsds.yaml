@@ -54,7 +54,7 @@ sections:
       - level: should
         statement: Donner un label au Skeleton pour les lecteurs d’écran ; il n’est pas dans l’arbre d’accessibilité et il n’est pas focusable.
         evidence:
-          - href: npm:@spark-ui/components/skeleton
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.doc.mdx#L95
             role: Storybook, components-skeleton, Accessibility
       - level: should
         statement: Un Skeleton pour un grand espace ou plusieurs sections ; un <dsds:spinner> quand la mise en page du contenu est imprévisible.
@@ -83,7 +83,7 @@ refs:
     role: Code de Spark web, packages/components/src/skeleton
 source:
   - platform: web
-    href: npm:@spark-ui/components/skeleton
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.tsx#L18
     role: Spark web, Skeleton
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -96,5 +96,5 @@ imports:
     code: import { Skeleton } from '@spark-ui/components/skeleton'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/skeleton
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.tsx#L6
     role: "Les types TypeScript du composant : props et valeurs permises"

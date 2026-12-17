@@ -91,7 +91,7 @@ refs:
     role: Code de Spark web, packages/components/src/avatar
 source:
   - platform: web
-    href: npm:@spark-ui/components/avatar
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/Avatar.tsx#L17
     role: Spark web, Avatar
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Avatar/Sources/Core/View/Public/User/SparkUserAvatar.swift#L57
@@ -104,7 +104,7 @@ imports:
     code: import { Avatar } from '@spark-ui/components/avatar'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/avatar
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/types.ts#L16
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

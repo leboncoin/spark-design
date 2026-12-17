@@ -39,7 +39,7 @@ entries:
             statement: "Ne jamais inventer un composant, une prop, une variante ni un token : chaque règle nomme sa source."
             checks:
               - kind: programmatic
-                href: npm:@spark-ui/components
+                href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
                 role: type-check
                 note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
           - level: must-not

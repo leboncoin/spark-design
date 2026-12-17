@@ -52,7 +52,7 @@ sections:
         statement: 'Ne pas combiner intent="surface" avec un design autre que filled, ni intent="ai" avec un design autre que tinted : la story Intent les marque « N/A ».'
         checks:
           - kind: programmatic
-            href: npm:@spark-ui/components
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L23
             role: type-check
             note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
           - kind: manual
@@ -91,7 +91,7 @@ refs:
     role: Code de Spark web, packages/components/src/tag
 source:
   - platform: web
-    href: npm:@spark-ui/components/tag
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L33
     role: Spark web, Tag
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tag/Sources/Core/View/SwiftUI/SparkTag.swift#L149
@@ -104,7 +104,7 @@ imports:
     code: import { Tag } from '@spark-ui/components/tag'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/tag
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L28
     role: "Les types TypeScript du composant : props et valeurs permises"
 traits:
   - traitType: variant

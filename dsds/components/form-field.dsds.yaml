@@ -152,7 +152,7 @@ refs:
     role: Code de Spark web, packages/components/src/form-field
 source:
   - platform: web
-    href: npm:@spark-ui/components/form-field
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.tsx#L27
     role: Spark web, FormField
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FormField/Sources/Core/View/SwiftUI/FormFieldView.swift#L45
@@ -165,7 +165,7 @@ imports:
     code: import { FormField } from '@spark-ui/components/form-field'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/form-field
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

@@ -74,7 +74,7 @@ refs:
     role: Code de Spark web, packages/components/src/progress
 source:
   - platform: web
-    href: npm:@spark-ui/components/progress
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L30
     role: Spark web, Progress
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L57
@@ -87,7 +87,7 @@ imports:
     code: import { Progress } from '@spark-ui/components/progress'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/progress
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

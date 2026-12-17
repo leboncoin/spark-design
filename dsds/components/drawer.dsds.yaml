@@ -57,7 +57,7 @@ refs:
     role: Code de Spark web, packages/components/src/drawer
 source:
   - platform: web
-    href: npm:@spark-ui/components/drawer
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.tsx#L36
     role: Spark web, Drawer
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L11
@@ -70,5 +70,5 @@ imports:
     code: import { Drawer } from '@spark-ui/components/drawer'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/drawer
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.tsx#L6
     role: "Les types TypeScript du composant : props et valeurs permises"

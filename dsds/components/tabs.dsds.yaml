@@ -78,7 +78,7 @@ refs:
     role: Code de Spark web, packages/components/src/tabs
 source:
   - platform: web
-    href: npm:@spark-ui/components/tabs
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.tsx#L31
     role: Spark web, Tabs
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tab/Sources/Core/View/SwiftUI/Public/SparkTab.swift#L123
@@ -91,7 +91,7 @@ imports:
     code: import { Tabs } from '@spark-ui/components/tabs'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/tabs
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.tsx#L9
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

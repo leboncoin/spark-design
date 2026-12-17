@@ -71,7 +71,7 @@ refs:
     role: Code de Spark web, packages/components/src/table
 source:
   - platform: web
-    href: npm:@spark-ui/components/table
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/internal/TableRootWrapper.tsx#L46
     role: Spark web, Table
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -84,7 +84,7 @@ imports:
     code: import { Table } from '@spark-ui/components/table'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/table
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/internal/TableRootWrapper.tsx#L10
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

@@ -59,7 +59,7 @@ refs:
     role: Code de Spark web, packages/components/src/meter
 source:
   - platform: web
-    href: npm:@spark-ui/components/meter
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.tsx#L23
     role: Spark web, Meter
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L57
@@ -72,7 +72,7 @@ imports:
     code: import { Meter } from '@spark-ui/components/meter'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/meter
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.tsx#L8
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:

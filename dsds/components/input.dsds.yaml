@@ -92,8 +92,8 @@ refs:
     role: Code de Spark web, packages/components/src/input
 source:
   - platform: web
-    href: npm:@spark-ui/components/input
-    role: Spark web, Input, InputGroup
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L95
+    role: Spark web, Input
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/View/SwiftUI/SparkTextField.swift#L195
     role: SparkTextField (approx)
@@ -105,7 +105,7 @@ imports:
     code: import { Input, InputGroup } from '@spark-ui/components/input'
     package: "@spark-ui/components"
 specs:
-  - href: npm:@spark-ui/components/input
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L10
     role: "Les types TypeScript du composant : props et valeurs permises"
 $extensions:
   com.figma:
