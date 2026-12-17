@@ -45,12 +45,12 @@ The documents rely on these sources, in this order: Storybook and the Spark iOS 
 The documents pass the official validator in strict mode:
 
 ```sh
-bun install
-bun run validate
+npm install
+npm run validate
 ```
 
 ## Read as HTML
 
-`bun run dsds:html` writes a static site to `dist/dsds` (ignored by Git): one page per entry, an index per type and group, `dsds:` links as real links, the reverse relations ("used by") and an optional search. Open `dist/dsds/index.html` in a browser.
+`npm run dsds:html` writes a static site to `dist/dsds` (ignored by Git): one page per entry, an index per type and group, `dsds:` links as real links, the reverse relations ("used by") and an optional search. Open `dist/dsds/index.html` in a browser.
 
-The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing). Add `-- --strict` to exit with an error when a document has a problem. `bun test` runs its tests, including a build of these documents.
+The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing). Add `-- --strict` to exit with an error when a document has a problem. `npm test` runs its tests, including a build of these documents.

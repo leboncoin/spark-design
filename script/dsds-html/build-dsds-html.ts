@@ -1,5 +1,5 @@
 // Own generator: the DSDS documents of dsds/ (Design System Doc Spec 0.25.1) to a static HTML site.
-// Usage: bun script/dsds-html/build-dsds-html.ts [--out dist/dsds] [--base dsds/spark.dsds.yaml] [--strict]
+// Usage: node script/dsds-html/build-dsds-html.ts [--out dist/dsds] [--base dsds/spark.dsds.yaml] [--strict]
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5).
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
@@ -1043,7 +1043,7 @@ function indexPage(project: Project): string {
   return page(project, 'Accueil', main)
 }
 
-const ASSETS = import.meta.dir
+const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')

@@ -1,12 +1,25 @@
 // The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations, pages.
-import { beforeAll, describe, expect, test } from 'bun:test'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { before as beforeAll, describe, test } from 'node:test'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { Window } from 'happy-dom'
 import { addressesOf, buildSite, loadProject, renderMarkdown, renderSite, slugify, successionOf, type Project } from './build-dsds-html.ts'
 
-const ROOT = resolve(import.meta.dir, '..', '..')
+const ROOT = resolve(import.meta.dirname, '..', '..')
+
+// The few matchers this suite uses, on top of node:assert.
+const expect = (actual: any) => ({
+  toBe: (expected: unknown) => assert.strictEqual(actual, expected),
+  toEqual: (expected: unknown) => assert.deepStrictEqual(actual, expected),
+  toContain: (expected: unknown) => assert.ok(actual.includes(expected), `expected ${JSON.stringify(actual).slice(0, 200)} to contain ${JSON.stringify(expected)}`),
+  toBeLessThan: (expected: number) => assert.ok(actual < expected, `expected ${actual} to be less than ${expected}`),
+  toBeGreaterThanOrEqual: (expected: number) => assert.ok(actual >= expected, `expected ${actual} to be at least ${expected}`),
+  not: {
+    toContain: (expected: unknown) => assert.ok(!actual.includes(expected), `expected ${JSON.stringify(actual).slice(0, 200)} not to contain ${JSON.stringify(expected)}`),
+  },
+})
 
 const BASE = `
 schemaVersion: 0.25.1
@@ -853,7 +866,7 @@ describe('buildSite', () => {
     expect(result.files).toBe(93)
     expect(result.pages).toBeGreaterThanOrEqual(93)
     expect(result.problems.filter((p) => p.type.startsWith('unresolved') || p.type === 'duplicate-entry' || p.type === 'cycle')).toEqual([])
-    const all = [...new Bun.Glob('*.html').scanSync({ cwd: out })].map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
+    const all = readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
     expect(all).not.toContain('href="dsds:')
   })
 })

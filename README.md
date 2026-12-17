@@ -60,16 +60,16 @@ Not sure which component to use? Follow the decision tree: [Web](specs/decision-
 
 The [`dsds`](dsds) folder holds the Spark documentation in the [Design System Doc Spec](https://designsystemdocspec.org) (DSDS) format, version 0.25.1. These are YAML files that people and agents can read. The text is in French. [`dsds/README.md`](dsds/README.md) explains how the files are organised and written.
 
-To read them as a website, you need [Bun](https://bun.sh):
+To read them as a website, you need [Node.js](https://nodejs.org) 24.2 or later:
 
 ```sh
-bun install
-bun run dsds:html
+npm install
+npm run dsds:html
 ```
 
-The generator writes a static site to `dist/dsds` (ignored by Git). Open `dist/dsds/index.html` in a browser, or serve the folder, for example with `bunx serve dist/dsds`. Add `-- --strict` to the build command to fail when a document has a problem.
+The generator writes a static site to `dist/dsds` (ignored by Git). Open `dist/dsds/index.html` in a browser, or serve the folder, for example with `npx serve dist/dsds`. Add `-- --strict` to the build command to fail when a document has a problem.
 
-To check the documents against the official validator, run `bun run validate`. To run the generator tests, run `bun test`.
+To check the documents against the official validator, run `npm run validate`. To run the generator tests, run `npm test`.
 
 ## 📱 Implementations
 
