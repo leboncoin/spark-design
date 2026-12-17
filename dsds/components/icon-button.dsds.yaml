@@ -44,9 +44,12 @@ sections:
           - kind: manual
             to: icon-button#step-contrast
       - level: must
-        refs:
-          - to: shared-a11y#touch-target
-            rel: same-as
+        statement: Sur mobile, une zone tactile d’au moins 44 px, même quand le composant est dessiné plus petit (32 px).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
       - level: should
         statement: "Mêmes props que <dsds:button> : design, intent, shape, size, isLoading avec loadingLabel."
       - level: must-not

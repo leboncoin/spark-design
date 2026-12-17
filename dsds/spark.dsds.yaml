@@ -143,14 +143,6 @@ shared:
                 role: Spark, page zeroheight, onglet Design Guidelines
             checks:
               - kind: manual
-          - id: touch-target
-            level: must
-            statement: Sur mobile, une zone tactile d’au moins 44 px, même quand le composant est dessiné plus petit (32 px).
-            evidence:
-              - href: https://spark.adevinta.com/1186e1705/p/2352e9
-                role: Spark, page zeroheight, onglet Design Guidelines
-            checks:
-              - kind: manual
           - id: visible-label
             level: must
             statement: "Un champ de saisie a un label visible : le placeholder n’en tient pas lieu."
