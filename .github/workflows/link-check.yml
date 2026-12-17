@@ -1,0 +1,59 @@
+name: Link check
+
+# This check reports broken external links. It never runs on a pull request,
+# because external hosts fail at random and the result must not block a merge.
+# The site generator already fails on broken internal links.
+on:
+  schedule:
+    # Monday at 06:00 UTC, when the repository is quiet.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Run one check at a time. A manual run waits for a scheduled run.
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  links:
+    name: External links
+    # Skip forks. Their scheduled runs only add load to the external hosts.
+    if: github.repository == 'leboncoin/spark-design'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Check the built site, not the YAML sources. The generator resolves the
+      # `dsds:` links and the Markdown, so lychee sees the links that readers click.
+      - run: npm run dsds:html -- --strict
+
+      # The action has no cache input, so restore and save the lychee cache here.
+      # The save step runs even when links fail, so a second run can reuse the results.
+      - name: Restore the lychee cache
+        id: cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: lychee-
+      # The settings are in .lychee.toml. The report goes to the job summary.
+      - name: Check the external links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config .lychee.toml dist/dsds
+      - name: Save the lychee cache
+        if: always()
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: .lycheecache
+          key: ${{ steps.cache.outputs.cache-primary-key }}
