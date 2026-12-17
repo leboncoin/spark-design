@@ -5,6 +5,7 @@ on:
     paths:
       - 'dsds/**'
       - 'script/dsds-html/**'
+      - 'specs/decision-tree/**'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/dsds.yml'
