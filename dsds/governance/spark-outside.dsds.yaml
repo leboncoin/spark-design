@@ -1,0 +1,27 @@
+kind: entry
+id: spark-outside
+name: "Hors Spark : thèmes, icônes, illustrations, composants natifs"
+description: "Ce qui ne fait pas partie du design system : seuls les éléments réutilisables, standardisés et génériques le composent."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - governance
+  group: governance
+sections:
+  - kind: definitions
+    for: all
+    title: Ce qui est hors de Spark
+    items:
+      - term: Thèmes
+        definition: Un thème est un ensemble de tokens (couleur, espacement, typographie). Tous les thèmes sont compatibles avec les composants de Spark et les composants natifs. L’équipe Visual les définit, les guildes iOS, Android et Web les implémentent.
+      - term: Les huit thèmes
+        definition: Pro et Part, chacun en mode clair et sombre, chacun en contraste normal et élevé. Les quatre thèmes Pro ont pour propriétaire LBC ; les quatre thèmes Part, Spark.
+      - term: Icônes et illustrations
+        definition: Des contenus variables, créés et gérés par l’équipe Visual. Le composant Icon et le composant Image, eux, font partie de Spark.
+      - term: Composants natifs
+        definition: Les composants d’Apple et de Google, open source, qui suivent les habitudes de chaque plateforme (gestes, transitions, apparence). Leur utilisation et leur maintenance sont à la charge de l’équipe qui les intègre (le carrousel des apps, par exemple).
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/990986
+    rel: relates-to
+    role: Page zeroheight « Hors Spark »

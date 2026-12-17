@@ -1,0 +1,123 @@
+kind: component
+id: avatar
+name: Avatar
+description: "La représentation d’une personne ou d’un compte : image, initiales ou icône."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - visual-assets
+  group: component.visual-assets
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Avatar pour représenter une identité.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight, onglet Overview
+      - level: must-not
+        statement: "Ne pas utiliser un Avatar pour représenter un contenu : une image, une vignette, un logo ou une icône dédiée."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Un Avatar n’est interactif que si l’action est claire, avec une action principale ; sur le web jamais un conteneur cliquable générique, sur les apps un composant natif interactif.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight, onglet Design guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Les ajouts (présence, modifier, ajouter) restent en bas à droite ; le bouton modifier ou ajouter n’existe qu’en 96 (2xl).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight, onglet Design guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Un Avatar non interactif n’est pas focusable, et un indicateur de présence est annoncé (« en ligne actuellement ») sans que l’avatar soit annoncé deux fois.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight, onglet A11Y
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Soit l’avatar entier est interactif, soit le bouton en surimpression porte l’action : jamais les deux."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spec du designer Spark, avatar.md, section Behavior (zh-draft)
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Prendre Avatar.User pour une personne ; sur Android, un compte pro est Avatar.Company.
+      - level: should
+        statement: Une bordure se pose avec les tokens de bordure, en couleur surface ou outline.
+      - level: may
+        statement: isOnline affiche un badge de présence ; Avatar.Placeholder couvre l’absence d’image.
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Avatar.User, Avatar.Image, Avatar.Placeholder
+        definition: L’image, ou son repli (initiales, icône) quand elle manque.
+      - id: part-2
+        term: Avatar.OnlineBadge
+        definition: La pastille de présence, en bas à droite.
+      - id: part-3
+        term: Avatar.Action
+        definition: Le bouton modifier ou ajouter, en bas à droite, à partir de la taille 2xl.
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/8342f3
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=30178-180
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=65000-15008
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/avatar
+source:
+  - platform: web
+    href: npm:@spark-ui/components/avatar
+    role: Spark web, Avatar
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkUserAvatar (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Avatar.User (exact)
+imports:
+  - platform: web
+    code: import { Avatar } from '@spark-ui/components/avatar'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/avatar
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 30178:180
+    componentSetKey: 8bcb9ea7210f1d933353e44cb6675cef0b993b55
+    name: Avatar
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 65000:15008

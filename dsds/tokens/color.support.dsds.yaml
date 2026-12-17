@@ -1,0 +1,16 @@
+kind: token
+id: color.support
+name: support
+description: La famille d’intent des actions secondaires, qui remplace basic.
+metadata:
+  status:
+    status: stable
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: bg-support avec text-on-support ; bg-support-container avec text-on-support-container.
+source: npm:@spark-ui/theme-utils
+tokenType: color

@@ -1,0 +1,23 @@
+kind: token
+id: color.basic
+name: basic (déprécié)
+description: La famille de couleurs basic, remplacée par support ; elle n’existe plus dans le thème installé.
+metadata:
+  status:
+    status: deprecated
+    deprecationNotice: basic est remplacé par support.
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must-not
+        statement: "Ne pas écrire bg-basic ni text-on-basic-container : la classe ne dessine rien. Écrire support."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+alternatives:
+  - to: color.support
+tokenType: color

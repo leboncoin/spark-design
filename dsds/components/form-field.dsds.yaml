@@ -1,0 +1,176 @@
+kind: component
+id: form-field
+name: FormField
+description: Réunit le label, l’aide, le message d’erreur ou d’alerte et l’état d’un champ de formulaire.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser FormField quand un champ a besoin d’un label, d’une aide ou d’états de validation, ou pour grouper label, champ et retour de façon cohérente.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter FormField hors d’un formulaire, ou quand rien n’est à valider. Les champs Spark l’utilisent déjà en interne.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Un formulaire qui a des champs obligatoires le dit en toutes lettres en tête de page, et marque chaque champ par isRequired.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: FormField.CharactersCount demande description et liveAnnouncement, pour les lecteurs d’écran.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Un formulaire à plusieurs champs obligatoires dit « Champs obligatoires » en haut de sa première page ; avec un seul champ obligatoire, le label dit « (obligatoire) » ; le texte alternatif de l’astérisque est « obligatoire ».
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/862ca3
+            role: Spark, page zeroheight « Required fields »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Détecter les erreurs à la validation du champ, pas pendant la frappe ; une erreur est explicite, relie au champ, propose une solution et un exemple de format attendu.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/339e38
+            role: Spark, page zeroheight « Error management »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        refs:
+          - to: shared-a11y#visible-label
+            rel: same-as
+      - level: should
+        statement: Dire pourquoi un champ est en erreur par FormField.ErrorMessage, et aider par FormField.HelperMessage.
+      - level: should
+        statement: Dans un FormField, utiliser le bouton d’effacement du champ, pas celui du FormField (sauf pour un <dsds:textarea> sur iOS).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Design guideline
+      - level: should
+        statement: Seul l’état d’erreur colore le texte d’aide ; les états d’erreur, de succès et d’alerte ajoutent une icône en tête.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Design guideline
+      - level: should
+        statement: L’astérisque d’un champ obligatoire suit le label, à 4 px (sm).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Design guideline
+      - level: should
+        statement: Dire le format attendu avant la saisie, pas dans le placeholder, qui se perd à la frappe.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/306772
+            role: Spark, page zeroheight « Help completion »
+      - level: may
+        statement: Poser state (alert, success, error) sur FormField plutôt que sur le champ.
+      - level: must-not
+        statement: Ne pas répéter la même information dans le label, le placeholder et l’aide.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/423a01
+            role: Spark, page zeroheight, onglet Design guideline
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:form-field> sur Android : Spark Android n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Label
+        definition: Le libellé du champ ; un astérisque le suit quand le champ est obligatoire.
+      - id: part-2
+        term: Control
+        definition: Le champ lui-même ; les composants de saisie de Spark l’utilisent déjà en interne.
+        uses:
+          - to: input
+          - to: textarea
+          - to: select
+          - to: checkbox
+          - to: radio-group
+          - to: switch
+      - id: part-3
+        term: HelperMessage
+        definition: L’aide sous le champ.
+      - id: part-4
+        term: ErrorMessage, AlertMessage, SuccessMessage
+        definition: Le retour d’état ; seul l’état d’erreur colore le texte, et chaque état ajoute une icône en tête.
+      - id: part-5
+        term: CharactersCount
+        definition: Le compteur de caractères ; maxLength est obligatoire.
+  - kind: steps
+    for: all
+    ordered: false
+    title: À vérifier avant de livrer
+    items:
+      - id: step-label
+        title: Le champ a un label
+        description: Court et clair ; ni le placeholder ni l’aide ne le répètent.
+      - id: step-required
+        title: Les champs obligatoires sont marqués
+        description: isRequired, et une note en tête du formulaire.
+      - id: step-clear
+        title: Le bouton d’effacement est celui du champ
+        description: Celui de FormField seulement pour un Textarea sur iOS.
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/423a01
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=64152-27655
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/form-field
+source:
+  - platform: web
+    href: npm:@spark-ui/components/form-field
+    role: Spark web, FormField
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: FormFieldView (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: aucun composant Spark Android
+imports:
+  - platform: web
+    code: import { FormField } from '@spark-ui/components/form-field'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/form-field
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: 0QchRdipAVuvVoDfTjLrgQ
+    nodeId: 64152:27655

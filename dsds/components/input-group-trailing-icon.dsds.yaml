@@ -1,0 +1,31 @@
+kind: component
+id: input-group-trailing-icon
+name: InputGroup.TrailingIcon
+description: Une icône après le champ ; l’indicateur d’état la remplace quand le champ est en erreur, en alerte ou en succès.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser InputGroup.TrailingIcon dans <dsds:input-group> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must-not
+        statement: "Ne pas y mettre un texte : il tombe sous la valeur ; utiliser un addon."
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+uses:
+  - to: input-group
+source:
+  - platform: web
+    href: npm:@spark-ui/components/input-group
+    role: InputGroup.TrailingIcon

@@ -1,0 +1,46 @@
+kind: entry
+id: spark-flexibility
+name: "Flexibilité : ce qu’on ne trouve pas dans Spark"
+description: Ce que Spark recommande quand un besoin n’est pas couvert, et l’interdiction de styler un composant à la volée.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - governance
+  group: governance
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Quand Spark ne couvre pas un besoin : vérifier d’abord que le composant n’a pas déjà la taille, la couleur ou la variante voulues ; puis itérer sur un composant existant, créer un composant, ou créer quelque chose hors du système (en jugeant si cela vaut mieux que de rester sur une solution proche, déjà dessinée et codée)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+      - level: should
+        statement: "Un changement de fonctionnement (une nouvelle forme) s’ajoute comme une prop du composant (shape : square, rounded, pill) ou devient un nouveau composant s’il est trop différent."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+      - level: should
+        statement: Un changement d’apparence (couleur, typographie, espacement) se règle dans le thème, tant qu’il vaut pour toutes les instances du composant.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+      - level: should
+        statement: "Une variation propre à une marque n’entre pas dans Spark : elle est un Snowflake ou une Drop of Water."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+      - level: must-not
+        statement: "Ne pas styler un composant par son className à la volée : pour le positionner, l’envelopper dans un div et régler ce div ; pour une couleur, passer par le thème. C’est la façon de garder l’application intacte quand Spark change."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/5063c5
+    rel: relates-to
+    role: Page zeroheight « Flexibility »

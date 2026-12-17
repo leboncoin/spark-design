@@ -1,0 +1,92 @@
+kind: entry
+id: decision-data-inputs
+name: Choisir une saisie
+description: "L’arbre de décision de Spark pour les saisies, par plateforme : des options prédéfinies (<dsds:select>, <dsds:dropdown>, <dsds:combobox>) ou une saisie libre (<dsds:input>, <dsds:textarea>)."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - decision-tree
+  group: decision-tree
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Sur le web, un Select (natif) pour une liste fermée d’options prédéfinies : un seul choix, obligatoire."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+      - level: should
+        statement: Sur le web, un Dropdown multiselect pour plusieurs choix, ou des options qui ne sont pas que du texte (images, plusieurs textes ; pas de bouton ni de lien focusable).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+      - level: should
+        statement: Un Combobox pour filtrer les options, en choix simple ou multiple, avec des icônes possibles.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+      - level: should
+        statement: Sur Android, un Dropdown avec Popover pour une liste fermée, en choix simple ou multiple.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+      - level: should
+        statement: Sur iOS, un champ de texte avec une BottomSheet pour une liste fermée, avec ou sans filtre.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+      - level: should
+        statement: Un Input (web) ou un TextField (apps) pour une saisie libre sur une ligne ; un Textarea (web) ou un TextView (apps) pour plusieurs lignes ; un Combobox pour une saisie libre avec suggestions (Android).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
+      - level: should
+        statement: "Un FormField autour de tout champ : c’est un composant de mise en page qui accepte tous les composants de saisie."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08868b
+            role: Spark, page zeroheight « Formfield »
+  - kind: definitions
+    for: all
+    title: Les noms par plateforme
+    items:
+      - term: Choix unique
+        definition: "Web : Select (natif). Android : Dropdown et Popover. iOS : Textfield et BottomSheet."
+      - term: Choix multiple
+        definition: "Web : Dropdown multiselect. Android : Dropdown et Popover. iOS : Textfield et BottomSheet."
+      - term: Filtre, saisie libre avec suggestions, icônes
+        definition: "Web : Combobox. Android : Combobox. iOS : Textfield et BottomSheet."
+      - term: Une ligne, sans suggestion
+        definition: "Web : Input. Android : TextField. iOS : Textfield."
+      - term: Plusieurs lignes, sans suggestion
+        definition: "Web : TextArea. Android : TextView. iOS : TextView."
+      - term: Saisie libre avec suggestions
+        definition: "Web : Combobox. Android : Combobox. iOS : TextView."
+uses:
+  - to: select
+  - to: dropdown
+  - to: combobox
+  - to: input
+  - to: textarea
+  - to: form-field

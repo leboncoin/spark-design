@@ -1,0 +1,109 @@
+kind: component
+id: switch
+name: Switch
+description: Basculer entre deux états, activé ou non.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Switch pour un réglage simple activé ou non (notifications, mode sombre, Wi-Fi), sans le mêler à des cases à cocher ni à des radios.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter un Switch pour une action à plusieurs étapes ou à confirmer (supprimer un compte, acheter : un bouton et une fenêtre de confirmation), pour plus de deux options, ou pour une action irréversible."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Décrire le réglage par FormField.HelperMessage.
+      - level: should
+        statement: "Sur iOS, les icônes du Switch ne servent qu’à l’accessibilité : elles ne sont pas décoratives ; l’aide dit l’effet du réglage, pas une règle de sélection."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: may
+        statement: reverse place le libellé à gauche ; checkedIcon et uncheckedIcon changent les icônes par défaut.
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Le Switch n’a que la taille Medium sur iOS et Android ; Small n’existe que sur le web.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spec du designer Spark, switch.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Switch
+        definition: L’interrupteur.
+      - id: part-2
+        term: Switch label
+        definition: Décrit l’information qui sera activée ou désactivée.
+      - id: part-3
+        term: Feedback message
+        definition: "Facultatif : le retour de l’état d’erreur d’une saisie invalide."
+uses:
+  - to: form-field
+alternatives:
+  - to: checkbox
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29160-23835
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/switch
+source:
+  - platform: web
+    href: npm:@spark-ui/components/switch
+    role: Spark web, Switch
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkToggle (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: SwitchLabelled (exact)
+imports:
+  - platform: web
+    code: import { Switch } from '@spark-ui/components/switch'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/switch
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29160:23835
+    componentSetKey: 08428921e76c87c85d1bac82e4ca4a41a2f8b32a
+    name: Switch

@@ -1,0 +1,109 @@
+kind: component
+id: dialog
+name: Dialog
+description: Une fenêtre modale qui s’affiche sur la page et demande une interaction avant de continuer.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Interruption intentionnelle pour confirmation, formulaire court, alerte critique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+      - level: should
+        statement: Flux nécessitant une décision ou action de l'utilisateur.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Contenu long ou navigation complexe → Drawer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Notifications non-bloquantes → Toast/Snackbar.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Le bouton de fermeture est à gauche sur Android et à droite sur iOS.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spec du designer Spark, modal-dialog.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS, le composant n’existe pas : une BottomSheet. Sur le web et Android, un Dialog pour une information critique ou une décision sans action obligatoire."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:dialog> est ModalScaffold, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:dialog> sur iOS : Spark iOS n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+alternatives:
+  - to: alert-dialog
+  - to: drawer
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/2427e1
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/dialog
+source:
+  - platform: web
+    href: npm:@spark-ui/components/dialog
+    role: Spark web, Dialog
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: ModalScaffold (approx)
+imports:
+  - platform: web
+    code: import { Dialog } from '@spark-ui/components/dialog'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/dialog
+    role: "Les types TypeScript du composant : props et valeurs permises"

@@ -1,0 +1,86 @@
+kind: component
+id: textarea
+name: Textarea
+description: Un champ de saisie de texte long ; TextareaGroup lui ajoute des icônes.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Textarea pour modifier un texte existant, ou pour une saisie libre longue (commentaire, note).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter un Textarea pour une saisie courte (nom, ville) ou limitée à une ligne (e-mail, mot de passe) : un <dsds:input> convient."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Utiliser FormField.CharactersCount pour afficher le nombre de caractères restants.
+      - level: should
+        statement: Poser disabled sur TextareaGroup, pas sur Textarea, quand le champ est dans un groupe.
+      - level: should
+        statement: Largeur minimale 280 ; hauteur minimale 44, ou 56 avec le label selon la plateforme.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+            role: Spark, page zeroheight, onglet Web
+      - level: should
+        statement: Le bouton d’effacement est celui du Textarea sur le web et Android, mais celui du <dsds:form-field> sur iOS.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+            role: Spark, page zeroheight, onglet Web
+uses:
+  - to: form-field
+alternatives:
+  - to: input
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/365c2e
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36225
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=55066-31731
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/textarea
+source:
+  - platform: web
+    href: npm:@spark-ui/components/textarea
+    role: Spark web, Textarea, TextareaGroup
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkTextEditor (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: MultilineTextField (exact)
+imports:
+  - platform: web
+    code: import { Textarea, TextareaGroup } from '@spark-ui/components/textarea'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/textarea
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36225
+    componentSetKey: fa950e5a6bab5fe57e76e087c2cc4b0b774c5663
+    name: Text-view area
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 55066:31731

@@ -1,0 +1,62 @@
+kind: component
+id: segmented-gauge
+name: SegmentedGauge
+description: Un indicateur à segments colorés qui montre un niveau sur une échelle.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Afficher une note ou score qualifié (ex. score de qualité d'annonce).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b
+            role: Spec du designer Spark, segmented-gauge.md, section When to use (zh-draft)
+      - level: should
+        statement: Quand la valeur est discrète et mappée à des niveaux sémantiques.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b
+            role: Spec du designer Spark, segmented-gauge.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Valeur continue et précise → utiliser `<dsds:meter>` ou `<dsds:circular-meter>`.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b
+            role: Spec du designer Spark, segmented-gauge.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Processus en cours → utiliser `ProgressBar`.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b
+            role: Spec du designer Spark, segmented-gauge.md, section When NOT to use (zh-draft)
+alternatives:
+  - to: meter
+  - to: circular-meter
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/71a76b
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/segmented-gauge
+source:
+  - platform: web
+    href: npm:@spark-ui/components/segmented-gauge
+    role: Spark web, SegmentedGauge
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkSegmentedGauge (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: SegmentedGauge (exact)
+imports:
+  - platform: web
+    code: import { SegmentedGauge } from '@spark-ui/components/segmented-gauge'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/segmented-gauge
+    role: "Les types TypeScript du composant : props et valeurs permises"

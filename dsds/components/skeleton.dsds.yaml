@@ -1,0 +1,110 @@
+kind: component
+id: skeleton
+name: Skeleton
+description: Un espace réservé qui montre un chargement par une animation.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Plusieurs éléments de contenu chargent en parallèle.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+      - level: should
+        statement: Quand un spinner seul n'est pas suffisamment visible.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+      - level: should
+        statement: Avatars, cartes, tableaux, listes, graphiques.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Contenu qui apparaît instantanément.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Actions inline ou feedback immédiat → utiliser `<dsds:spinner>`.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Chargement en arrière-plan → utiliser `<dsds:spinner>`.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Si un `<dsds:spinner>` est déjà utilisé comme indicateur principal.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Donner un label au Skeleton pour les lecteurs d’écran ; il n’est pas dans l’arbre d’accessibilité et il n’est pas focusable.
+        evidence:
+          - href: npm:@spark-ui/components/skeleton
+            role: Storybook, components-skeleton, Accessibility
+      - level: should
+        statement: Un Skeleton pour un grand espace ou plusieurs sections ; un <dsds:spinner> quand la mise en page du contenu est imprévisible.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/507599
+            role: Spark, page zeroheight « Loading components »
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:skeleton> est Modifier.placeholder, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:skeleton> sur iOS : Spark iOS n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+alternatives:
+  - to: spinner
+  - to: progress
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/43dea8
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/skeleton
+source:
+  - platform: web
+    href: npm:@spark-ui/components/skeleton
+    role: Spark web, Skeleton
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Modifier.placeholder (approx)
+imports:
+  - platform: web
+    code: import { Skeleton } from '@spark-ui/components/skeleton'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/skeleton
+    role: "Les types TypeScript du composant : props et valeurs permises"

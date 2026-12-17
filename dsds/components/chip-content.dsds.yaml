@@ -1,0 +1,28 @@
+kind: component
+id: chip-content
+name: Chip.Content
+description: Le texte d’une Chip, dans un span.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Chip.Content dans <dsds:chip> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Le libellé est court : il décrit la valeur filtrée ou l’action."
+uses:
+  - to: chip
+source:
+  - platform: web
+    href: npm:@spark-ui/components/chip
+    role: Chip.Content

@@ -1,0 +1,61 @@
+kind: component
+id: icon
+name: Icon
+description: Enveloppe un glyphe SVG avec une taille et une couleur cohérentes.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - visual-assets
+  group: component.visual-assets
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser Icon pour dessiner un glyphe avec une taille et une couleur cohérentes avec le texte.
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Une icône décorative (un label visible la double) est ignorée du lecteur d’écran ; une icône informative est lue.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/6462bb
+            role: Spark, page zeroheight « Screen readers › Images »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce.
+      - level: should
+        statement: Régler la taille par size (current, sm, md, lg, xl) et la couleur par intent (current reprend la couleur du texte).
+      - level: should
+        statement: Sur le web, la couleur de l’icône est par défaut celle du texte (current) ; au-delà des 9 intents, elle hérite de son parent par currentColor.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight, onglet Overview
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/11373f
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/icon
+source:
+  - platform: web
+    href: npm:@spark-ui/components/icon
+    role: Spark web, Icon
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkIcon (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Icon (exact)
+imports:
+  - platform: web
+    code: import { Icon } from '@spark-ui/components/icon'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/icon
+    role: "Les types TypeScript du composant : props et valeurs permises"

@@ -1,0 +1,78 @@
+kind: entry
+id: a11y-forms
+name: Accessibilité des formulaires
+description: Les règles de Spark pour les champs obligatoires, les labels, l’aide à la saisie et les erreurs d’un formulaire.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - accessibility
+  group: accessibility
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Un formulaire qui a plusieurs champs obligatoires dit « Champs obligatoires » en haut de sa première page ; même quand un seul champ est facultatif. Un formulaire en plusieurs écrans ne le dit qu’à la première étape.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/862ca3
+            role: Spark, page zeroheight « Required fields »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Sur chaque champ obligatoire, le texte alternatif de l’astérisque est « obligatoire ».
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/862ca3
+            role: Spark, page zeroheight « Required fields »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Un formulaire qui n’a qu’un champ obligatoire l’indique dans le label : « Message (obligatoire) »."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/862ca3
+            role: Spark, page zeroheight « Required fields »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Chaque champ a un label explicite, près du champ. Un placeholder n’est pas un label.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/760e2b
+            role: Spark, page zeroheight « Label »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Détecter les erreurs à la validation du champ, pas pendant la frappe.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/339e38
+            role: Spark, page zeroheight « Error management »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Une erreur est explicite : dans le label du champ, ou dans un texte relié techniquement au champ ; elle propose une solution et un exemple de format attendu (sans risque de spammer une vraie personne)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/339e38
+            role: Spark, page zeroheight « Error management »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: "Indiquer le format attendu en amont : pour un champ obligatoire, quand il y a un contrôle de saisie, et pour un mot de passe. Dans le placeholder, il se perd à la saisie."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/306772
+            role: Spark, page zeroheight « Help completion »
+      - level: should
+        statement: Laisser la personne relire ses réponses avant d’envoyer le formulaire.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/306772
+            role: Spark, page zeroheight « Help completion »
+uses:
+  - to: form-field
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/86e3e4
+    rel: relates-to
+    role: Page zeroheight « Forms »

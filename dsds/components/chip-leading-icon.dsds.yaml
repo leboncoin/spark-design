@@ -1,0 +1,28 @@
+kind: component
+id: chip-leading-icon
+name: Chip.LeadingIcon
+description: Une icône au début d’une Chip.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Chip.LeadingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Un filtre sélectionné ajoute une icône Check en tête.
+uses:
+  - to: chip
+source:
+  - platform: web
+    href: npm:@spark-ui/components/chip
+    role: Chip.LeadingIcon

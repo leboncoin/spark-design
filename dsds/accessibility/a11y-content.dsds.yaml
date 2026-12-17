@@ -1,0 +1,67 @@
+kind: entry
+id: a11y-content
+name: Accessibilité du contenu
+description: Les règles de Spark pour le texte des boutons, les images et les liens, vus par un lecteur d’écran.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - accessibility
+  group: accessibility
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Le texte d’un bouton est pertinent : un verbe d’action, au singulier. « Envoyer », « ok » ou « valider » seuls ne suffisent pas, surtout avec plusieurs boutons sur la page. Un texte court peut avoir un texte plus précis pour le lecteur d’écran."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/44c614
+            role: Spark, page zeroheight « Screen readers › Buttons »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Une image informative (un pack sérénité, des logos de moyens de paiement) est lue par le lecteur d’écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/6462bb
+            role: Spark, page zeroheight « Screen readers › Images »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Une image décorative (une illustration, une icône avec un label) est ignorée par le lecteur d’écran, parce qu’un texte visible la double.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/6462bb
+            role: Spark, page zeroheight « Screen readers › Images »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Une image complexe (une carte avec des points d’intérêt) a une description détaillée et structurée (tableau, paragraphe, liste), accessible à tous : à côté de l’image, dans un accordéon, ou par un lien (« Consulter la liste des points d’intérêt »)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/6462bb
+            role: Spark, page zeroheight « Screen readers › Images »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Chaque lien dit où il va, de façon explicite ; une image qui est le lien a un nom accessible ; pour une image avec un texte, vérifier si elle est décorative ou informative.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/56359a
+            role: Spark, page zeroheight « Screen readers › Links »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Un lien qui ouvre une nouvelle page porte une icône qui l’indique et « nouvelle page » dans l’attribut title.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/56359a
+            role: Spark, page zeroheight « Screen readers › Links »
+uses:
+  - to: button
+  - to: text-link
+  - to: icon
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/44c614
+    rel: relates-to
+    role: "Page zeroheight « Screen readers : Buttons »"

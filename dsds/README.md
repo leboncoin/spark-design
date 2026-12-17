@@ -1,0 +1,41 @@
+# DSDS: the Spark documentation in Design System Doc Spec
+
+DSDS means Design System Doc Spec. It is a YAML format that documents a design system as entries (system, components, tokens, themes) and sections (rules, definitions, steps, examples). People and agents can read it ([designsystemdocspec.org](https://designsystemdocspec.org), version 0.25.1, a draft).
+
+Each rule has a level (`must`, `should`, `may`, `should-not`, `must-not`), an audience (`for: all`, `human` or `agent`) and, when possible, a check (`checks`). The format points to the source of a fact and does not copy it. A token has a `source` and no value. A component has a `source` and `specs`, and no table of props.
+
+The files describe Spark only: what Spark requires of a screen, with the source of each rule. The text of the documents is in French.
+
+## Where to read
+
+| Path | Content |
+| --- | --- |
+| `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the conflicts between sources, the availability per platform, the shared accessibility rules, and the list of the other files. |
+| `components/` | One entry per component and per component part (Tabs, Card, Chip, InputGroup): when to use it, how, anatomy, examples, the iOS and Android equivalents, the link to Figma. |
+| `decisions/` | The four Spark decision trees: actions, overlays, loading, inputs (with the names per platform). |
+| `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
+| `governance/` | Flexibility (do not style a component with a class name), the source of truth, what is outside Spark (themes, icons, native components), the Spark specs and the Visual guideline. |
+| `foundations/` | The token families: colours, typography, spacing and `sz` sizes, radius, borders, shadows, opacities, layering, motion. |
+| `tokens/` | The tokens that have their own rule: `basic` and `danger` (deprecated), `support`, `error`, `on-accent-container` (frozen), `dim-3`. |
+| `themes/lbc-light.dsds.yaml` | The leboncoin light theme and where it differs from Figma. |
+| `ecosystem/` | The Figma libraries of the Spark ecosystem, and the ones not to use. |
+
+The base document lists the other files with `rel: file` links. Keep the file names unchanged so that those links keep working.
+
+## Sources
+
+The documents rely on these sources, in this order: Storybook and the Spark iOS and Android code, then zeroheight, then the Spark designer specs (the Markdown files in [`specs/`](../specs), status `zh-draft`), then Figma. When a designer spec contradicts the code, the code wins and the conflict is written in `spark.dsds.yaml`.
+
+## How the files are written
+
+- **Availability per platform is a `programmatic` check.** A component that is missing on a platform, or a difference between platforms, has a `checks` of kind `programmatic` that points to the inventory of that platform (`Package.swift` of Spark iOS, `Components.kt` of Spark Android, the Tailwind theme of Spark web). These rules are in a section named `Disponibilité par plateforme` (`tags: [platform]`).
+- **`$extensions`, namespace `com.figma`.** Each component points to its component in the Spark Design System Figma file (`nodeId`, `componentSetKey`) and to its page in the Spark Component Specs file.
+- **`<dsds:id>` links** connect rules to each other. A rule that several components share (`shared-a11y`) is written once and reused with `same-as`.
+- **A `manual` check** means that a person reads and decides: the design review.
+
+## Write a rule
+
+- For a component or a token, add a rule to `sections`. Give it a `level` and a `statement` in French. For a `must` or a `must-not`, add a `checks`: `programmatic` when a Spark source verifies it, otherwise `manual`.
+- For a rule that several components share, write it in `shared` of the base document, and add a `same-as` in each component.
+- Never write a value that Spark already holds. Point to it with `source` or `specs`.
+- A new rule cites its source (Storybook, zeroheight, Context7, Figma). A rule without a source does not enter.

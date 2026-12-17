@@ -1,0 +1,104 @@
+kind: component
+id: progress
+name: Progress
+description: La progression d’un événement qui a un début et une fin.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser Progress pour une tâche longue en cours, quand la durée est prévisible et que le retour d’état doit être clair.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter Progress pour une tâche très courte, quand la durée est imprévisible, ou quand l’information est déjà affichée ailleurs ; l’arbre « Choosing loading components » départage Progress, <dsds:spinner> et Skeleton.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter Progress quand le chargement est instantané (moins de 300 ms), et pour un niveau ou un score statique : un Meter."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spec du designer Spark, progress-bar.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Contraste d’au moins 4,5:1 pour le texte et 3:1 pour la barre ; la barre annonce sa valeur (« Progress 50 % ») aux lecteurs d’écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spark, page zeroheight, onglet Web
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: value={null} représente une durée inconnue ; getValueLabel donne un libellé lisible de la valeur.
+      - level: should
+        statement: Une Progress bar donne la durée et la progression d’un processus, ou un temps d’attente.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/507599
+            role: Spark, page zeroheight « Loading components »
+      - level: must-not
+        statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, ProgressTracker."
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Progress.Label, Progress.Track, Progress.Value
+        definition: Le libellé, la piste et la valeur de la barre.
+alternatives:
+  - to: progress-tracker
+  - to: meter
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/89544a
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29605-22945
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=54401-11590
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/progress
+source:
+  - platform: web
+    href: npm:@spark-ui/components/progress
+    role: Spark web, Progress
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkProgressBar (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Progressbar (exact)
+imports:
+  - platform: web
+    code: import { Progress } from '@spark-ui/components/progress'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/progress
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29605:22945
+    componentSetKey: 58e874ad5f38e06278062a2157176710948ee817
+    name: Progress bar
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 54401:11590

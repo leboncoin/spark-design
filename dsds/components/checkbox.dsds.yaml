@@ -1,0 +1,138 @@
+kind: component
+id: checkbox
+name: Checkbox
+description: Choisir une ou plusieurs options indépendantes ; CheckboxGroup les réunit.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser des Checkbox pour choisir zéro, une ou plusieurs options (par exemple des notifications).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter une Checkbox pour un choix exclusif (<dsds:radio-group>), une action immédiate ou critique (<dsds:switch> ou <dsds:button>), des options qui dépendent l’une de l’autre, ou une action unique (<dsds:button>).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Dans un groupe obligatoire, l’astérisque se met sur le label du groupe.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Guideline Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Un texte personnalisé d’une carte de sélection reste à 14 px au moins.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Guideline Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Un libellé sur plusieurs lignes n’a pas de ligne plus haute que la case, pour garder l’alignement vertical.
+      - level: should
+        statement: Régler la couleur par intent ; sur Android, seuls support et l’erreur existent.
+      - level: should
+        statement: Une case « Tout sélectionner » au-dessus de la liste prend l’état indeterminate quand la sélection est partielle.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should
+        statement: Aligner un groupe à la verticale quand c’est possible ; la case mesure toujours 24 px, avec une seule taille.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: may
+        statement: checked peut valoir indeterminate.
+      - level: must-not
+        statement: "Ne pas mettre de lien dans le label sur Android et iOS : du texte simple seulement."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight, onglet Guideline Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur iOS et Android, la zone tactile dépasse la case de 8 px.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spec du designer Spark, checkbox.md, section Platforms (zh-draft)
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Group label
+        definition: "Facultatif : dit ce qu’il faut cocher en dessous."
+      - id: part-2
+        term: Checkbox
+        definition: La case, de 24 px.
+      - id: part-3
+        term: Checkbox label
+        definition: Décrit l’information à cocher ou à décocher.
+uses:
+  - to: form-field
+alternatives:
+  - to: radio-group
+  - to: switch
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=27838-6888
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=53864-4605
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/checkbox
+source:
+  - platform: web
+    href: npm:@spark-ui/components/checkbox
+    role: Spark web, Checkbox, CheckboxGroup
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkCheckbox (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: CheckboxLabelled (exact)
+imports:
+  - platform: web
+    code: import { Checkbox, CheckboxGroup } from '@spark-ui/components/checkbox'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/checkbox
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 27838:6888
+    componentSetKey: 57d6aae43863bd73fea69b61c5b3fd94a03c84ad
+    name: Checkbox
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 53864:4605

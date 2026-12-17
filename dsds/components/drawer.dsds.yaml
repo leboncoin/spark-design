@@ -1,0 +1,96 @@
+kind: component
+id: drawer
+name: Drawer
+description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire ; un composant du web seulement.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Afficher du contenu secondaire sans quitter la page principale.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spec du designer Spark, drawer.md, section When to use (zh-draft)
+      - level: should
+        statement: Navigation latérale, formulaires secondaires, filtres.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spec du designer Spark, drawer.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Contenu principal de la page → utiliser une page dédiée.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spec du designer Spark, drawer.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Alertes ou confirmations courtes → utiliser Modal ou Toast.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spec du designer Spark, drawer.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Sur iOS et Android, le pendant d’un Drawer est la bottom sheet native.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur iOS, l’équivalent de <dsds:drawer> est .sheet, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:drawer> est BottomSheet, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+alternatives:
+  - to: dialog
+  - to: bottom-sheet
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/900abd
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/drawer
+source:
+  - platform: web
+    href: npm:@spark-ui/components/drawer
+    role: Spark web, Drawer
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: .sheet (approx)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: BottomSheet (approx)
+imports:
+  - platform: web
+    code: import { Drawer } from '@spark-ui/components/drawer'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/drawer
+    role: "Les types TypeScript du composant : props et valeurs permises"

@@ -1,0 +1,92 @@
+kind: component
+id: bottom-sheet
+name: BottomSheet
+description: Une feuille qui glisse depuis le bas de l’écran ; un composant des apps, natif sur iOS et Android.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - overlays
+  group: component.overlays
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Afficher une liste d'options ou d'actions (filtres, tri, partage).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+      - level: should
+        statement: Demander une saisie rapide sans quitter l'écran courant.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+      - level: should
+        statement: Afficher un détail ou résumé contextuel.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Naviguer vers une autre section de l'app → navigation standard.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Formulaire complexe avec nombreux champs → plein écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Remplacer un dialog de confirmation avec titre et bouton d'action clair.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Afficher des états permanents ou critiques.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS 26 et après, la sheet prend l’effet Liquid Glass sans réglage : ne pas le surcharger."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spec du designer Spark, bottom-sheet.md, section Platforms (zh-draft)
+      - level: must-not
+        statement: "Ne pas utiliser de bottom sheet sur le web : le composant n’y existe pas, le web a le <dsds:drawer>."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/components
+            role: inventory
+            note: Le paquet @spark-ui/components n’exporte pas de bottom sheet.
+alternatives:
+  - to: drawer
+  - to: dialog
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/67d41e
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29638-36064
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+source:
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: "BottomSheet : un module avec readHeight et PresentationDetent.maxHeight autour de la sheet de SwiftUI"
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: BottomSheet
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29638:36064
+    componentSetKey: fbf12392ac04622b776504141e8485d21be33147
+    name: Bottom Sheet

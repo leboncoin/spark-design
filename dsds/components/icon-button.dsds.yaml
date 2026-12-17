@@ -1,0 +1,140 @@
+kind: component
+id: icon-button
+name: IconButton
+description: Un bouton qui n’a qu’une icône, sans libellé visible.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should-not
+        statement: Éviter un IconButton pour une action peu connue ou abstraite qui demande un libellé, et pour les nouvelles personnes ou un parcours d’accueil, où les conventions d’icônes ne sont pas acquises.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
+      - level: must
+        statement: Un IconButton à bascule expose aria-pressed.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+          - kind: manual
+            to: icon-button#step-pressed
+      - level: must
+        statement: "Vérifier le contraste de chaque combinaison d’intent et d’état : ne jamais le supposer conforme dans tous les thèmes."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+          - kind: manual
+            to: icon-button#step-contrast
+      - level: must
+        refs:
+          - to: shared-a11y#touch-target
+            rel: same-as
+      - level: should
+        statement: "Mêmes props que <dsds:button> : design, intent, shape, size, isLoading avec loadingLabel."
+      - level: must-not
+        statement: "Ne pas mélanger les styles (filled, outlined, ghost) dans une même zone fonctionnelle : cela casse la hiérarchie visuelle."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: 'Éviter size="sm" sur iOS et Android : décision SPARK-IB-001 du propriétaire du DS (zone tactile). Spark Android a pourtant IconButtonSize.Small (32 dp, zone tactile de 44 dp).'
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: zeroheight, IconButton, Design Guidelines
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30064-1950
+            role: "Figma, composant Icon button : « The small size is not available on the App »"
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: "Spec du designer Spark, icon-button.md : décision DS Owner SPARK-IB-001-small-size"
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtons.md
+            role: inventory
+            note: "IconButtonSize : Small, Medium, Large."
+  - kind: steps
+    for: all
+    ordered: false
+    title: À vérifier avant de livrer
+    items:
+      - id: step-aria-label
+        title: L’IconButton a un aria-label
+        description: Il dit l’action ; sans libellé visible, c’est son seul nom.
+      - id: step-touch-target
+        title: La zone tactile fait 44 px au moins sur mobile
+        description: Même avec la taille Small (32 px).
+      - id: step-pressed
+        title: Un IconButton à bascule expose aria-pressed
+        description: Pour annoncer le changement d’état.
+      - id: step-contrast
+        title: Le contraste de chaque intent et de chaque état est vérifié
+        description: Ne jamais le supposer conforme dans tous les thèmes.
+alternatives:
+  - to: button
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/2352e9
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=30064-1950
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=70262-59042
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/icon-button
+source:
+  - platform: web
+    href: npm:@spark-ui/components/icon-button
+    role: Spark web, IconButton
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkButton (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: IconButtonFilled (exact)
+imports:
+  - platform: web
+    code: import { IconButton } from '@spark-ui/components/icon-button'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/icon-button
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 30064:1950
+    componentSetKey: 25a73dfedc63ac16ca1f1a6c45f6343c1fff41fb
+    name: Icon button
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 70262:59042

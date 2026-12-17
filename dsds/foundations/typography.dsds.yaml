@@ -1,0 +1,83 @@
+kind: entry
+id: typography
+name: Typographie
+description: "Les styles de texte de Spark : des tokens composites (taille, interligne, graisse) en classes text-*."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Écrire un style de texte Spark : text-display-1 à 3, text-headline-1, text-headline-2, text-subhead (tous en gras), text-body-1, text-body-2, text-caption, text-small, text-callout (le libellé d’une action)."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must
+        statement: Un niveau de titre par niveau de section, sans sauter de niveau.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Headline 1 ne sert qu’une fois par page : le H1 est unique, pour la hiérarchie sémantique, l’accessibilité et le référencement. Le style peut varier, mais le titre garde sa balise (H1, H2, H3) selon l’organisation du contenu."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/831208
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: Le texte courant fait 14 px au moins (Body). Le texte secondaire donne une information en plus, dont l’absence ne nuit pas à la compréhension.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/831208
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Le gras d’un contenu est la variante -highlight (text-body-2-highlight), pas font-bold.
+      - level: should
+        statement: La police est Nunito Sans, avec les graisses Regular et Bold seulement d’après zeroheight (voir le conflit avec les tokens font-medium et font-semi-bold dans spark.dsds.yaml).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/831208
+            role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: "Espacer les textes : Headline 1 → Headline 1 en 3xl, Headline 2 → Headline 2 en 2xl, Headline 2 → Subhead en lg, Headline 2 → texte en md, Body 1 → Body 1 en md, Caption → Caption en sm."
+      - level: must-not
+        statement: "Ne pas utiliser les styles Expanded (display-1-expanded…) : ils sont dépréciés."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must-not
+        statement: "Ne pas utiliser les styles Display pour des titres : ils sont décoratifs, pour attirer l’attention ; on structure avec Headline. Les titres Display sont pour le web et la tablette, pas pour un portrait mobile."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/831208
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: definitions
+    for: all
+    title: Les graisses et les familles
+    items:
+      - term: font-regular, font-medium, font-semi-bold, font-bold
+        definition: Les quatre graisses. small-highlight est en Medium 500, les autres -highlight en Bold 700.
+      - term: font-sans, font-mono
+        definition: "Les familles. Part : Nunito Sans sur le web, LBC Denim INK sur iOS, Nunito Sans sur Android."
+      - term: Les styles de lien
+        definition: Body 1 Link, Body 2 Link, Caption link, chacun avec une variante Highlight en Bold 700.
+refs:
+  - href: npm:@spark-ui/theme-utils
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/831208
+    rel: relates-to
+    role: Page zeroheight Typography

@@ -1,0 +1,158 @@
+kind: component
+id: card
+name: Card
+description: Un conteneur qui réunit un contenu et des actions sur une même surface ; non interactif par défaut.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - layout
+  group: component.layout
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser une Card pour grouper l’information de façon digeste, offrir une entrée courte vers un contenu détaillé ou une tâche complexe, ou ranger des ensembles d’informations liées.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter une Card quand elle n’apporte rien, quand le but est la navigation (une liste ou un menu), ou quand tous les éléments se ressemblent.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Le titre de la carte est un titre (h2 ou h3) dans Card.Content, jamais dans Card.Type, qui n’est qu’une étiquette.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: La bannière (Card.Type) ne sert qu’à catégoriser (« Nouveau », « Meilleure vente »), jamais à un statut ou une action (un <dsds:badge>) ; elle a toujours un titre court, qui ne remplace pas le titre de la carte.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428
+            role: Spark, page zeroheight, onglet Guidelines Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        statement: "Une carte statique est un conteneur ; une carte interactive l’est en entier. Si elle contient des boutons ou des liens, ne pas tout envelopper dans un a : LinkBox et LinkBox.Raised."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428
+            role: Spark, page zeroheight, onglet Guidelines Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Pour une carte cliquable, asChild sur un a ou un button ; un lien dans une carte-lien passe par LinkBox.
+      - level: should
+        statement: Avec une bannière, la bordure fait 2 px (border-width-md).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428
+            role: Spark, page zeroheight, onglet Guidelines Design
+      - level: may
+        statement: Card.Content prend inset pour retirer son remplissage.
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:card> est Card.Outlined, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: type
+        term: Banner
+        definition: Une bannière en dégradé, en haut de la carte, qui dit son type ou sa catégorie (« Best seller »).
+        uses:
+          - to: card-type
+      - id: content
+        term: Content
+        definition: Le contenu de la carte, avec son remplissage et ses espacements.
+        uses:
+          - to: card-content
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Carte avec bannière
+        description: |-
+          Card.Type porte la catégorie, Card.Content le contenu.
+
+          ```tsx
+          <Card>
+            <Card.Type>Featured</Card.Type>
+            <Card.Content>…</Card.Content>
+          </Card>
+          ```
+      - title: Bannière en success
+        description: |-
+          ```tsx
+          <Card>
+            <Card.Type intent="success">New product</Card.Type>
+            <Card.Content>…</Card.Content>
+          </Card>
+          ```
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/51f428
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36392
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=59075-1498
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/card
+source:
+  - platform: web
+    href: npm:@spark-ui/components/card
+    role: Spark web, Card
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkCard (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Card.Outlined (approx)
+imports:
+  - platform: web
+    code: import { Card } from '@spark-ui/components/card'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/card
+    role: "Les types TypeScript du composant : props et valeurs permises"
+traits:
+  - traitType: variant
+    kind: enum
+    id: design
+    description: Le style de la carte.
+    values:
+      - id: outlined
+        description: Avec un contour.
+      - id: tinted
+        description: En teinte claire.
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36392
+    componentSetKey: 390d85669b104041c8faaece41bb4427819dfdf2
+    name: Card
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 59075:1498

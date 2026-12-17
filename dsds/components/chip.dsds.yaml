@@ -1,0 +1,161 @@
+kind: component
+id: chip
+name: Chip
+description: Un élément compact et interactif pour filtrer, saisir, suggérer ou lancer une action contextuelle.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - actions
+  group: component.actions
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser une Chip pour parcourir des statuts dans une liste, pour des filtres ou des sélections interactifs, ou pour des valeurs d’un ensemble connu et limité.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: "Des chips vont en groupe : elles offrent des chemins différents selon le contenu, là où un bouton est une étape fixe d’un parcours."
+      - level: should-not
+        statement: Éviter une Chip pour une action (<dsds:button> ou <dsds:icon-button>), pour une confirmation brève (Toast) ou pour une confirmation qui bloque (<dsds:dialog>).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Overview
+      - level: must-not
+        statement: "Ne jamais utiliser une chip comme case à cocher ou comme radio dans un formulaire : elle lance une action, elle ne stocke pas de valeur."
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Chaque chip n’a qu’un seul indicateur de fermeture, avec une zone d’au moins 24 px.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Un filtre sélectionné prend pressed et une icône Check en tête ; sans sélection, tous les résultats s’affichent.
+      - level: should
+        statement: Chip.ClearButton (label obligatoire) remplace Chip.TrailingIcon.
+      - level: should
+        statement: Utiliser la taille Large (44 px) pour tout nouvel écran ; Medium (32 px) pour un tableau ou un espace très contraint.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Un groupe de chips garde de l’espace entre elles, car elles sont indépendantes ; le groupe défile quand il dépasse.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Design Guidelines
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: L’état sélectionné d’une Chip n’existe que sur le web d’après Figma.
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30747-352
+            role: "Figma, composant Chip : « except for selected state, only available on web »"
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: content
+        term: Content
+        definition: Le texte principal de la chip.
+        uses:
+          - to: chip-content
+      - id: leading-icon
+        term: Leading icon
+        definition: Une icône au début de la chip ; un filtre actif y met une coche.
+        uses:
+          - to: chip-leading-icon
+      - id: trailing-icon
+        term: Trailing icon
+        definition: Une icône à la fin de la chip ; absente quand Chip.ClearButton est là.
+        uses:
+          - to: chip-trailing-icon
+      - id: clear-button
+        term: Closing indicator
+        definition: Le bouton qui retire la chip ; label obligatoire.
+        uses:
+          - to: chip-clear-button
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Quatre usages
+        description: |-
+          Assist, filtre, saisie, suggestion.
+
+          ```tsx
+          <Chip onClick={…}><Chip.LeadingIcon>…</Chip.LeadingIcon><Chip.Content>Assist</Chip.Content></Chip>
+          <Chip pressed={pressed} onClick={…}><Chip.Content>Filter</Chip.Content></Chip>
+          <Chip><Chip.Content>Input</Chip.Content><Chip.ClearButton label="clear" /></Chip>
+          <Chip onClick={…}>Suggestion</Chip>
+          ```
+alternatives:
+  - to: button
+  - to: checkbox
+  - to: radio-group
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/17568d
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=30747-352
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/chip
+source:
+  - platform: web
+    href: npm:@spark-ui/components/chip
+    role: Spark web, Chip
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkChip (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Chip (exact)
+imports:
+  - platform: web
+    code: import { Chip } from '@spark-ui/components/chip'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/chip
+    role: "Les types TypeScript du composant : props et valeurs permises"
+traits:
+  - traitType: variant
+    kind: enum
+    id: design
+    description: "Le style de la chip : jamais filled."
+    values:
+      - id: outlined
+        description: Transparente, avec un contour.
+      - id: tinted
+        description: Remplie, en teinte claire.
+      - id: dashed
+        description: Transparente, avec un contour en tirets.
+  - traitType: state
+    kind: boolean
+    id: pressed
+    description: Fait de la chip un bouton à bascule (aria-pressed).
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 30747:352
+    componentSetKey: 514d71eab3cbe5529bc220e3360576a051a50526
+    name: Chip

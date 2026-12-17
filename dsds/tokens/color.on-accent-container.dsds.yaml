@@ -1,0 +1,19 @@
+kind: token
+id: color.on-accent-container
+name: on-accent-container
+description: Le texte sur un fond accent-container ; sa valeur est gelée par le propriétaire du DS depuis le 7 octobre 2026.
+metadata:
+  status:
+    status: stable
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Ne pas corriger l’écart entre le thème et Figma : le thème fait foi, la valeur est gelée."
+        checks:
+          - kind: manual
+            note: Écart connu et décidé par le propriétaire du DS.
+source: npm:@spark-ui/theme-utils
+tokenType: color

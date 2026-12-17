@@ -1,0 +1,100 @@
+kind: component
+id: input-group
+name: InputGroup
+description: Réunit un Input avec des addons, des icônes et un bouton d’effacement.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - other
+  group: component.other
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser InputGroup dès que le champ a une icône, un addon ou un bouton d’effacement.
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Poser disabled sur InputGroup, pas sur Input.
+      - level: may
+        statement: state (alert, success, error) change le contour du groupe.
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur iOS, l’équivalent de <dsds:input-group> est SparkTextField, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:input-group> est TextField, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: leading-addon
+        term: InputGroup.LeadingAddon
+        definition: "Un addon avant le champ : un texte, une unité ou une action ; design text, inline ou solid."
+        uses:
+          - to: input-group-leading-addon
+      - id: trailing-addon
+        term: InputGroup.TrailingAddon
+        definition: "Un addon après le champ : une unité (€, km, m²), un texte ou une action."
+        uses:
+          - to: input-group-trailing-addon
+      - id: leading-icon
+        term: InputGroup.LeadingIcon
+        definition: Une icône avant le champ.
+        uses:
+          - to: input-group-leading-icon
+      - id: trailing-icon
+        term: InputGroup.TrailingIcon
+        definition: Une icône après le champ ; l’indicateur d’état la remplace quand le champ est en erreur, en alerte ou en succès.
+        uses:
+          - to: input-group-trailing-icon
+      - id: clear-button
+        term: InputGroup.ClearButton
+        definition: Le bouton qui efface la valeur ; il n’apparaît que quand la personne a saisi quelque chose.
+        uses:
+          - to: input-group-clear-button
+uses:
+  - to: input
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/773c60
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/input-group
+source:
+  - platform: web
+    href: npm:@spark-ui/components/input-group
+    role: Spark web, Input, InputGroup
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkTextField (approx)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: TextField (approx)
+imports:
+  - platform: web
+    code: import { Input, InputGroup } from '@spark-ui/components/input-group'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/input-group
+    role: "Les types TypeScript du composant : props et valeurs permises"

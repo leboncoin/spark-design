@@ -1,0 +1,16 @@
+kind: token
+id: opacity.dim-3
+name: dim-3
+description: Le niveau d’opacité des éléments et des composants désactivés.
+metadata:
+  status:
+    status: stable
+  group: opacity
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: opacity-dim-3 sur un élément désactivé ; bg-overlay/dim-3 pour le voile d’une fenêtre.
+source: npm:@spark-ui/theme-utils
+tokenType: number

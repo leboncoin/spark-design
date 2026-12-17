@@ -1,0 +1,67 @@
+kind: component
+id: badge
+name: Badge
+description: Un compteur ou un statut posé sur un autre élément.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Badge pour un compteur ou un statut posé sur un autre élément (une icône de la barre, une carte).
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Donner un aria-label lisible : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue."
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: may
+        statement: count affiche un nombre ; overflowCount (99 par défaut) fixe le seuil du « 99+ ».
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/8711ec
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29605-21711
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=59954-4777
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/badge
+source:
+  - platform: web
+    href: npm:@spark-ui/components/badge
+    role: Spark web, Badge
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkBadge (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Badge (exact)
+imports:
+  - platform: web
+    code: import { Badge } from '@spark-ui/components/badge'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/badge
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29605:21711
+    componentSetKey: 7632edd66484b9e73b98e0c042c1ee3336bde416
+    name: Badge
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 59954:4777

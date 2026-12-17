@@ -1,0 +1,81 @@
+kind: component
+id: divider
+name: Divider
+description: Sépare le contenu en groupes distincts.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - layout
+  group: component.layout
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Divider pour séparer le contenu en groupes distincts.
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: isDecorative retire le rôle séparateur quand la ligne n’est que visuelle.
+      - level: should
+        statement: Sur Android, le composant s’appelle HorizontalDivider (Divider y est déprécié).
+      - level: should
+        statement: Préférer l’espace blanc à plusieurs séparateurs ; un séparateur est discret et sépare des groupes de contenu semblable.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should
+        statement: Sur surface et fond, le séparateur est outline en dim 3 ; sur un conteneur coloré, on-{couleur}-container en dim 3. Un séparateur module (plus visible) sépare des sujets différents, avec modération.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should
+        statement: Un séparateur purement visuel prend aria-hidden="true" ; sans label il fait 1 px de haut, avec label 24 px.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: must-not
+        statement: Ne pas finir une liste par un séparateur, ni en mettre un juste après un conteneur à contour.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47
+            role: Spark, page zeroheight, onglet Guideline Design
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/867b47
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36098
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/divider
+source:
+  - platform: web
+    href: npm:@spark-ui/components/divider
+    role: Spark web, Divider
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkDivider (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: HorizontalDivider (exact)
+imports:
+  - platform: web
+    code: import { Divider } from '@spark-ui/components/divider'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/divider
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36098
+    componentSetKey: 5543b14d6a6093dd8576b45d50de466c2473e771
+    name: Divider

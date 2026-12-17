@@ -1,0 +1,62 @@
+kind: entry
+id: decision-actions
+name: Choisir un composant d’action
+description: "L’arbre de décision de Spark pour les actions : <dsds:button>, <dsds:icon-button> ou <dsds:text-link>."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - decision-tree
+  group: decision-tree
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Un Button pour communiquer les actions que la personne peut faire.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/661e5c
+            role: Spark, page zeroheight « Actions components »
+      - level: should
+        statement: Un IconButton pour une action contextuelle, ou quand la place manque et qu’une représentation visuelle de l’action est plus efficace que du texte.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/661e5c
+            role: Spark, page zeroheight « Actions components »
+      - level: should
+        statement: Un TextLink quand l’action mène à une nouvelle page, ou pour faciliter la navigation dans l’interface ou hors d’elle.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/661e5c
+            role: Spark, page zeroheight « Actions components »
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Une page n’a qu’un seul bouton principal ; les autres appels à l’action sont des boutons de moindre emphase.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/661e5c
+            role: Spark, page zeroheight « Actions components »
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: may
+        statement: Un Button peut porter une icône, pour clarifier et attirer l’attention.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/661e5c
+            role: Spark, page zeroheight « Actions components »
+  - kind: definitions
+    for: all
+    title: Le cas d’usage et le composant
+    items:
+      - term: Une action principale (la plus importante ou la plus fréquente d’une page)
+        definition: Button.
+      - term: Une action secondaire (moins prioritaire, souvent à côté d’un bouton principal)
+        definition: Button ou IconButton.
+      - term: Une action tertiaire (« Aller à… »)
+        definition: Button ou IconButton.
+      - term: Faciliter la navigation dans l’interface ou hors d’elle
+        definition: TextLink.
+uses:
+  - to: button
+  - to: icon-button
+  - to: text-link

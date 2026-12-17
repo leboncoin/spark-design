@@ -1,0 +1,46 @@
+kind: entry
+id: shadow
+name: Ombres
+description: Les ombres de Spark, en classes shadow-*.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Une ombre nommée : shadow-none, shadow-xs, shadow-sm, shadow-md, shadow-lg, shadow-xl ; shadow-{famille} la colore. Jamais drop-shadow-*."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: should
+        statement: Les ombres internes ne servent qu’une fois confirmées pour le composant.
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur Android, les ombres sont dynamiques et suivent les propriétés d’élévation, pas ces tokens.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/39675a
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+refs:
+  - href: npm:@spark-ui/theme-utils
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/39675a
+    rel: relates-to
+    role: Page zeroheight Elevation

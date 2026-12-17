@@ -1,0 +1,34 @@
+kind: entry
+id: decision-loading
+name: Choisir un composant de chargement
+description: "L’arbre de décision de Spark pour le chargement : <dsds:progress>, <dsds:skeleton> ou <dsds:spinner>."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - decision-tree
+  group: decision-tree
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Une Progress bar pour montrer la durée et la progression d’un processus, ou un temps d’attente.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/507599
+            role: Spark, page zeroheight « Loading components »
+      - level: should
+        statement: "Un Skeleton pour indiquer qu’un grand espace ou plusieurs sections chargent : il donne une représentation temporaire du contenu à venir et réduit la sensation de lenteur."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/507599
+            role: Spark, page zeroheight « Loading components »
+      - level: should
+        statement: Un Spinner pour un chargement dynamique de contenu à la mise en page imprévisible, ou une tâche de fond.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/507599
+            role: Spark, page zeroheight « Loading components »
+uses:
+  - to: progress
+  - to: skeleton
+  - to: spinner

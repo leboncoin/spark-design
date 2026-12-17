@@ -1,0 +1,28 @@
+kind: component
+id: input-group-leading-addon
+name: InputGroup.LeadingAddon
+description: "Un addon avant le champ : un texte, une unité ou une action ; design text, inline ou solid."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser InputGroup.LeadingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Préférer l’addon solid quand il est interactif : la zone cliquable est plus grande."
+uses:
+  - to: input-group
+source:
+  - platform: web
+    href: npm:@spark-ui/components/input-group
+    role: InputGroup.LeadingAddon

@@ -1,0 +1,51 @@
+kind: entry
+id: radius
+name: Rayons
+description: Les rayons de coin de Spark, en classes rounded-*.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: may
+        statement: "Les composants ont leur alias : bouton full, chip et champ xl, tag sm."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "rounded-xl vaut 24 px sur le web et iOS, 28 dp sur Android : un écart voulu des tokens."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+      - level: may
+        statement: Le niveau medium (12 dp) n’existe que sur Android.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+refs:
+  - href: npm:@spark-ui/theme-utils
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark

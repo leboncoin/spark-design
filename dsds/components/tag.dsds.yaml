@@ -1,0 +1,168 @@
+kind: component
+id: tag
+name: Tag
+description: Une étiquette près d’un autre composant, qui en dit le statut ou une propriété.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - indicators
+  group: component.indicators
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un Tag pour étiqueter un contenu et en dire vite le statut ou le type ; il est non interactif et n’a pas besoin d’être cliquable.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "L’intent ai est réservé au contenu généré par une IA : ne pas l’utiliser pour autre chose."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spec du designer Spark, tag.md, section Types & Variants (zh-draft)
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Un texte court et clair ; pas de texte long dans un Tag, et du gras seulement dans un Tag.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Regrouper les tags pour lire toute l’information d’un coup ; ne pas les séparer dans un contenu.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Une information courte, de un ou deux mots.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spec du designer Spark, tag.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Éviter de porter une information critique par la couleur seule.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spec du designer Spark, tag.md, section When NOT to use (zh-draft)
+      - level: must-not
+        statement: 'Ne pas combiner intent="surface" avec un design autre que filled, ni intent="ai" avec un design autre que tinted : la story Intent les marque « N/A ».'
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/components
+            role: type-check
+            note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur le web, un Tag a une largeur maximale de 240 px, modifiable.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88
+            role: Spec du designer Spark, tag.md, section Platforms (zh-draft)
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Design et intent
+        description: |-
+          ```tsx
+          <Tag design="tinted" intent="success">success tag</Tag>
+          ```
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/295e88
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29628-25264
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=65481-26262
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/tag
+source:
+  - platform: web
+    href: npm:@spark-ui/components/tag
+    role: Spark web, Tag
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkTag (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: TagFilled (exact)
+imports:
+  - platform: web
+    code: import { Tag } from '@spark-ui/components/tag'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/tag
+    role: "Les types TypeScript du composant : props et valeurs permises"
+traits:
+  - traitType: variant
+    kind: enum
+    id: design
+    description: Le style du tag (défaut filled).
+    values:
+      - id: filled
+        description: Fond plein.
+      - id: outlined
+        description: Fond de surface, contour et texte colorés.
+      - id: tinted
+        description: Fond plein en teinte claire.
+  - traitType: variant
+    kind: enum
+    id: intent
+    description: La couleur du tag (défaut support).
+    values:
+      - id: main
+        description: Valeur `main` de la prop `intent`.
+      - id: surface
+        description: Valeur `surface` de la prop `intent`.
+      - id: support
+        description: Valeur `support` de la prop `intent`.
+      - id: alert
+        description: Valeur `alert` de la prop `intent`.
+      - id: accent
+        description: Valeur `accent` de la prop `intent`.
+      - id: ai
+        description: Valeur `ai` de la prop `intent`.
+      - id: success
+        description: Valeur `success` de la prop `intent`.
+      - id: danger
+        description: Valeur `danger` de la prop `intent`.
+      - id: info
+        description: Valeur `info` de la prop `intent`.
+      - id: neutral
+        description: Valeur `neutral` de la prop `intent`.
+combos:
+  - subject: intent.surface
+    level: must
+    items:
+      - design.filled
+    note: "Story Intent : surface n’existe qu’en filled."
+  - subject: intent.ai
+    level: must
+    items:
+      - design.tinted
+    note: "Story Intent : ai n’existe qu’en tinted."
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29628:25264
+    componentSetKey: 90d2c3fdc64f9e3c36f119d60271d124bdcd3b31
+    name: Tag
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 65481:26262

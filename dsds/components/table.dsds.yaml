@@ -1,0 +1,101 @@
+kind: component
+id: table
+name: Table
+description: "Un tableau de données : en-têtes, lignes, cellules, tri ; un composant du web seulement."
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - layout
+  group: component.layout
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Les utilisateurs doivent scanner et comparer plusieurs attributs sur de nombreux items.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+      - level: should
+        statement: Les données doivent rester alignées (colonnes, formats, unités cohérentes).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+      - level: should
+        statement: L'expérience bénéficie d'une vue dense (beaucoup d'items visibles à la fois).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Items mieux compris un par un → Spark <dsds:card> / List.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Seulement 1-2 colonnes et peu d'items → Spark List.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Sur mobile si la comparaison multi-colonnes n'est pas l'objectif principal.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:table> sur iOS : Spark iOS n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:table> sur Android : Spark Android n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+alternatives:
+  - to: card
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/350b57
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36824
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/table
+source:
+  - platform: web
+    href: npm:@spark-ui/components/table
+    role: Spark web, Table
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: aucun composant Spark iOS
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: aucun composant Spark Android
+imports:
+  - platform: web
+    code: import { Table } from '@spark-ui/components/table'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/table
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36824
+    componentSetKey: 7ec96bc3d1848e267c2fbf04481516670ed46ac3
+    name: Table

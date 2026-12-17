@@ -1,0 +1,75 @@
+kind: entry
+id: spacing
+name: Espacements et tailles
+description: L’échelle d’espacement de Spark (sm à 3xl) et l’échelle sz du web pour les tailles fixes.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Espacer sur l’échelle : 0, sm, md, lg, xl, 2xl, 3xl (p-lg, gap-md, m-sm). 4xl n’a pas d’alias iOS ni de classe web ; 5xl à 10xl sont expérimentaux."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must
+        statement: "Une taille fixe est un token sz du web, au pixel près : w-sz-48, h-sz-144, size-sz-32, min-h-sz-44. Jamais w-[120px] : prendre la valeur la plus proche."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Les espacements sm à 3xl valent 4, 8, 16, 24, 32 et 40 sur iOS (LayoutSpacing).
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+      - level: should-not
+        statement: "Ne pas utiliser l’échelle sz sur iOS ni sur Android : c’est un ajout du web, sans équivalent natif."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+  - kind: definitions
+    for: all
+    title: L’échelle sz (web seulement, sans équivalent natif)
+    items:
+      - term: Utilitaires
+        definition: w-, h-, size-, min-/max-, top, right, bottom, left, suivis de sz-<valeur> (--spacing-sz-<valeur>). Le nom est la valeur en pixels.
+      - term: Valeurs
+        definition: 0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 384, 400, 416, 432, 448, 464, 480, 512, 544, 576, 608, 640, 672, 704, 736, 768, 800, 832, 864.
+  - kind: definitions
+    for: all
+    title: La grille et les points de rupture
+    items:
+      - term: Points de rupture
+        definition: sm, md, lg, xl.
+      - term: Colonnes
+        definition: "Compact : 4 colonnes, gouttière lg. Tablette : 8. Desktop : 12, gouttière xl."
+refs:
+  - href: npm:@spark-ui/theme-utils
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/56c1bf
+    rel: relates-to
+    role: Page zeroheight Spacing

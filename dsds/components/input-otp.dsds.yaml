@@ -1,0 +1,86 @@
+kind: component
+id: input-otp
+name: InputOTP
+description: Un champ de saisie d’un code à usage unique, un chiffre par case.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Vérification 2FA/MFA avec code numérique court (4–6 chiffres).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/843453
+            role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)
+      - level: should
+        statement: Codes envoyés par SMS, email ou app d'authentification.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/843453
+            role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Mots de passe ou codes longs → utiliser <dsds:input> standard.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/843453
+            role: Spec du designer Spark, input-otp.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Quand une alternative plus robuste est disponible (biométrie, passkeys).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/843453
+            role: Spec du designer Spark, input-otp.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas utiliser <dsds:input-otp> sur Android : Spark Android n’a pas de composant équivalent."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+uses:
+  - to: form-field
+alternatives:
+  - to: input
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/843453
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36783
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/input-otp
+source:
+  - platform: web
+    href: npm:@spark-ui/components/input-otp
+    role: Spark web, InputOTP
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkInputOTP (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: aucun composant Spark Android
+imports:
+  - platform: web
+    code: import { InputOTP } from '@spark-ui/components/input-otp'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/input-otp
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 29792:36783
+    componentSetKey: 92ea5c92c9c3da784812b2e8fdf9cb459869f61a
+    name: Input OTP

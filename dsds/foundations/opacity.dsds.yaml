@@ -1,0 +1,37 @@
+kind: entry
+id: opacity
+name: Opacités (dim)
+description: Les niveaux d’opacité de Spark, agnostiques de la couleur, en classes opacity-dim-* et en modificateurs /dim-*.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: "Un niveau nommé : opacity-dim-1 à opacity-dim-5, opacity-dim-full, opacity-none."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must
+        statement: "Sur une couleur, le modificateur : bg-overlay/dim-3, text-main/dim-2."
+        checks:
+          - kind: programmatic
+            href: npm:@spark-ui/theme-utils
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: should
+        statement: dim-1 hiérarchise un texte, dim-2 atténue une icône, dim-3 marque un élément désactivé, dim-4 donne un fond léger, dim-5 une surface pressée.
+refs:
+  - href: npm:@spark-ui/theme-utils
+    rel: relates-to
+    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://spark.adevinta.com/1186e1705/p/08fa21
+    rel: relates-to
+    role: Page zeroheight Dim / Opacity

@@ -1,0 +1,106 @@
+kind: component
+id: tabs
+name: Tabs
+description: Des sections de contenu superposées, entre lesquelles on navigue par des onglets.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser des Tabs pour 2 à 5 onglets, avec des libellés courts et clairs et des sections de longueur et de structure proches.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter Tabs quand le contenu est trop long ou déséquilibré, quand il y a trop d’onglets, pour un parcours pas à pas (<dsds:progress-tracker>), ou quand une section affiche des statuts ou un contexte complexe.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
+      - level: must
+        statement: Au moins deux onglets, dont un actif. Les flèches de défilement n’existent que pour les onglets horizontaux, désactivées sur le premier et le dernier onglet (sauf avec loop).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: should
+        statement: Régler la couleur de l’onglet actif par intent (main, support) ; size xs, sm, md.
+      - level: should
+        statement: Des onglets avec icône seule seulement sur petit écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: may
+        statement: forceMount garde le contenu des onglets inactifs dans le DOM.
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: list
+        term: Tab list
+        definition: Contient les onglets, au-dessus des contenus.
+        uses:
+          - to: tabs-list
+      - id: trigger
+        term: Tab
+        definition: Un par contenu ; value obligatoire.
+        uses:
+          - to: tabs-trigger
+alternatives:
+  - to: segmented-control
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/7461a4
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=30064-2727
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=61762-1800
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/tabs
+source:
+  - platform: web
+    href: npm:@spark-ui/components/tabs
+    role: Spark web, Tabs
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkTab (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: TabGroup (exact)
+imports:
+  - platform: web
+    code: import { Tabs } from '@spark-ui/components/tabs'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/tabs
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 30064:2727
+    componentSetKey: 4c895724385e0e8b4293fba7bac9ffe93fee185a
+    name: Tabs group
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 61762:1800

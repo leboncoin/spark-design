@@ -1,0 +1,118 @@
+kind: component
+id: segmented-control
+name: SegmentedControl
+description: Un jeu de boutons à bascule pour passer d’une vue à une autre, ou choisir parmi 2 à 4 options courtes.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un SegmentedControl pour changer la vue d’un même écran (liste ou grille) ou trier, sans remplacer des onglets de navigation.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight, onglet Overview
+      - level: must-not
+        statement: "Ne jamais utiliser un SegmentedControl pour aller à une autre page : s’il change l’URL, c’est le mauvais composant (un lien ou une navigation dédiée)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Comme champ de formulaire, 2 à 4 options courtes seulement, dans un <dsds:form-field> qui lui donne son label.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
+      - level: must
+        statement: "De 2 à 4 segments au plus : à 2 ou moins, un radio ou une case ; à plus de 4, un groupe de radios, de cases, un <dsds:select> ou des chips de filtre."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: "Le spec du designer marque iOS « WIP » ; Spark iOS (Package.swift) a pourtant un SegmentedControl : le code l’emporte."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spec du designer Spark, segmented-control.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: SegmentedControl.Item
+        definition: Un segment ; value obligatoire.
+      - id: part-2
+        term: SegmentedControl.Indicator
+        definition: Le marqueur du segment actif ; on peut ne pas le rendre.
+alternatives:
+  - to: radio-group
+  - to: tabs
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/049d6e
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=30188-105
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=65227-17650
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/segmented-control
+source:
+  - platform: web
+    href: npm:@spark-ui/components/segmented-control
+    role: Spark web, SegmentedControl
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkSegmentedControl (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: SegmentedControl.Horizontal (exact)
+imports:
+  - platform: web
+    code: import { SegmentedControl } from '@spark-ui/components/segmented-control'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/segmented-control
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 30188:105
+    componentSetKey: 7ab70fac7126b28012a0dd3d2c7aa5c7203ac99f
+    name: Segmented control
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 65227:17650

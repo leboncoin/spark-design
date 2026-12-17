@@ -1,0 +1,31 @@
+kind: component
+id: card-type
+name: Card.Type
+description: La bannière de catégorie d’une Card ; design outlined ou tinted, intent, hasMediumBorder.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - layout
+  group: component.layout
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: "Utiliser Card.Type dans <dsds:card> seulement : c’est une partie du composant."
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Une bannière a toujours un titre court et catégoriel ; elle ne remplace pas le titre de la carte et n’est pas un titre de section.
+        checks:
+          - kind: manual
+            note: "Revue de design : comparer la maquette à la page de documentation du composant."
+uses:
+  - to: card
+source:
+  - platform: web
+    href: npm:@spark-ui/components/card
+    role: Card.Type

@@ -1,0 +1,89 @@
+kind: component
+id: image
+name: Image
+description: Une image avec un repli, pour des photos et des cartes ; un composant d’Android.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - visual-assets
+  group: component.visual-assets
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Clarifier des concepts ou enrichir l'aspect visuel.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+      - level: should
+        statement: Fournir des informations importantes (cartes, photos de produits).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+      - level: should
+        statement: Avec alt text et dans le respect des standards d'accessibilité.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+      - level: should
+        statement: Avec images optimisées (compression, taille correcte, responsive).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+      - level: should-not
+        statement: Images sans valeur — préférer texte ou icônes.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Images sans alt text.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Images non optimisées pour les performances.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
+      - level: should-not
+        statement: Images lourdes à chargement lent.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas chercher de composant Image dans Spark web ni dans Spark iOS : zeroheight les marque « Not available »."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spec du designer Spark, image.md, section Platforms (zh-draft)
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            role: inventory
+            note: "Les composants de la cible Spark d’iOS (Package.swift) : le composant y est, ou n’y est pas."
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/096e9f
+    rel: relates-to
+    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=26910-74194
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+source:
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: Image (registre Components.kt)
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 26910:74194
+    componentSetKey: 85d44565610d1c7835a26daa677a1a3871ebe0d8
+    name: Image

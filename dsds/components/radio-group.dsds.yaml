@@ -1,0 +1,119 @@
+kind: component
+id: radio-group
+name: RadioGroup
+description: Choisir une seule option dans une série.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser un RadioGroup quand une seule option est possible parmi deux choix ou plus, avec toutes les options visibles pour les comparer (formulaire, fenêtre, panneau, filtre à valeur unique).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98058f
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter un RadioGroup pour plusieurs choix (<dsds:checkbox>), pour un simple on/off (<dsds:switch>), pour moins de deux options, ou quand la place est limitée (<dsds:select>).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98058f
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: shared-a11y#visible-label
+            rel: same-as
+      - level: should
+        statement: Utiliser <dsds:form-field> pour le label du groupe et son message d’erreur.
+      - level: should
+        statement: Choisir RadioGroup plutôt que <dsds:segmented-control> dès qu’il y a plus de 4 options, ou des options longues.
+      - level: should
+        statement: Une carte de sélection ne mélange ni les dispositions horizontale et verticale ni les formats de médias ; si le radio est caché, une aide explique le choix unique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98058f
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should-not
+        statement: Éviter la disposition horizontale sur mobile.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98058f
+            role: Spec du designer Spark, radio-button.md, section Behavior (zh-draft)
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: may
+        statement: Sur Android, l’équivalent de <dsds:radio-group> est RadioButtonLabelled, une correspondance approchée.
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            role: inventory
+            note: "Le registre des composants de Spark Android (Components.kt) : le composant y est, ou n’y est pas."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Group label
+        definition: "Facultatif : dit ce qu’il faut choisir en dessous."
+      - id: part-2
+        term: Radio
+        definition: Le rond de choix.
+      - id: part-3
+        term: Radio label
+        definition: Décrit l’option ; en choisir une autre remplace la précédente.
+uses:
+  - to: form-field
+alternatives:
+  - to: segmented-control
+  - to: select
+  - to: checkbox
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/98058f
+    rel: relates-to
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=27838-6937
+    rel: design
+    role: Composant du fichier Figma Spark Design System
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=127-6137
+    rel: design
+    role: Page de specs du fichier Figma Spark Component Specs
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/radio-group
+source:
+  - platform: web
+    href: npm:@spark-ui/components/radio-group
+    role: Spark web, RadioGroup
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios
+    role: SparkRadioGroup (exact)
+  - platform: android
+    href: https://github.com/leboncoin/spark-android
+    role: RadioButtonLabelled (approx)
+imports:
+  - platform: web
+    code: import { RadioGroup } from '@spark-ui/components/radio-group'
+    package: "@spark-ui/components"
+specs:
+  - href: npm:@spark-ui/components/radio-group
+    role: "Les types TypeScript du composant : props et valeurs permises"
+$extensions:
+  com.figma:
+    context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
+    fileKey: NsGfE3UnbhEyAPpVf3B60P
+    nodeId: 27838:6937
+    componentSetKey: af379142994060d6e3c97d4f25794f9b36252011
+    name: Radio button
+    specs:
+      fileKey: 0QchRdipAVuvVoDfTjLrgQ
+      nodeId: 127:6137

@@ -1,0 +1,28 @@
+kind: entry
+id: motion
+name: Mouvement
+description: Les durées et les courbes d’animation nommées de Spark, pour le web seulement.
+metadata:
+  updated:
+    date: 2026-12-16
+  tags:
+    - foundation
+  group: foundation
+sections:
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas faire des durées nommées un écart entre iOS et Android : iOS n’a pas de durées nommées."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/0223ec
+    rel: relates-to
+    role: Page zeroheight Motion
