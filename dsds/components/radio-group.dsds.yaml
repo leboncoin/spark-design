@@ -44,18 +44,6 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98058f
             role: Spec du designer Spark, radio-button.md, section Behavior (zh-draft)
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: may
-        statement: Sur Android, l’équivalent de <dsds:radio-group> est RadioButtonLabelled, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
   - kind: definitions
     for: all
     title: Anatomie

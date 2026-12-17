@@ -67,12 +67,6 @@ sections:
     tags:
       - platform
     items:
-      - level: may
-        statement: Sur Android, l’équivalent de <dsds:skeleton> est Modifier.placeholder, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
       - level: should-not
         statement: "Ne pas utiliser <dsds:skeleton> sur iOS : Spark iOS n’a pas de composant équivalent."
         checks:

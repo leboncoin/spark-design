@@ -43,24 +43,6 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
             role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: may
-        statement: Sur iOS, l’équivalent de <dsds:meter> est SparkProgressBar, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
-      - level: may
-        statement: Sur Android, l’équivalent de <dsds:meter> est LinearProgressIndicator, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
 alternatives:
   - to: progress
   - to: circular-meter

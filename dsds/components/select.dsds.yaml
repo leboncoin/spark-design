@@ -64,12 +64,6 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-      - level: may
-        statement: Sur Android, l’équivalent de <dsds:select> est SingleChoiceDropdown, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
       - level: should-not
         statement: "Ne pas utiliser <dsds:select> sur iOS : Spark iOS n’a pas de composant équivalent."
         checks:

@@ -28,7 +28,8 @@ The documents rely on these sources, in this order: Storybook and the Spark iOS 
 
 ## How the files are written
 
-- **Availability per platform is a `programmatic` check.** A component that is missing on a platform, or a difference between platforms, has a `checks` of kind `programmatic` that points to the inventory of that platform (`Package.swift` of Spark iOS, `Components.kt` of Spark Android, the Tailwind theme of Spark web). These rules are in a section named `Disponibilité par plateforme` (`tags: [platform]`).
+- **The `source` of a component holds its equivalent per platform.** Each iOS or Android `source` names the equivalent and says whether the match is exact or approximate. Do not repeat that name in a rule.
+- **A missing component is a rule with a `programmatic` check.** The check points to the inventory of that platform (`Package.swift` of Spark iOS, `Components.kt` of Spark Android, the Tailwind theme of Spark web). These rules are in a section named `Disponibilité par plateforme` (`tags: [platform]`).
 - **`$extensions`, namespace `com.figma`.** Each component points to its component in the Spark Design System Figma file (`nodeId`, `componentSetKey`) and to its page in the Spark Component Specs file.
 - **`<dsds:id>` links** connect rules to each other. A rule that several components share (`shared-a11y`) is written once and reused with `same-as`.
 - **A `manual` check** means that a person reads and decides: the design review.

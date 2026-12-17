@@ -53,18 +53,6 @@ sections:
             role: Spark, page zeroheight, onglet Guidelines Design
       - level: may
         statement: Card.Content prend inset pour retirer son remplissage.
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: may
-        statement: Sur Android, l’équivalent de <dsds:card> est Card.Outlined, une correspondance approchée.
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
   - kind: definitions
     for: all
     title: Anatomie
