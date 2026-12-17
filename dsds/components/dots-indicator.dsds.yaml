@@ -28,26 +28,13 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/481e53
             role: Spec du designer Spark, dots-indicator.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Android ou iOS → non supporté selon ZH.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spec du designer Spark, dots-indicator.md, section When NOT to use (zh-draft)
-  - kind: guidelines
+  - kind: definitions
     for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
+    title: Conflit entre les sources
     items:
-      - level: may
-        statement: "Le spec du designer dit que le composant n’existe pas sur iOS ni Android, mais Spark iOS (Package.swift) et Spark Android (Components.kt) l’ont : le code l’emporte."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
-            role: inventory
+      - refs:
+          - to: spark#specs-absent-code-present
+            rel: same-as
 alternatives:
   - to: carousel
 refs:

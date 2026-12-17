@@ -66,6 +66,13 @@ entries:
                 role: inventory
       - kind: definitions
         for: all
+        title: Vocabulaire
+        items:
+          - id: natif
+            term: Natif
+            definition: "Qualifie le composant de la plateforme elle-même : un élément HTML sur le web, un composant SwiftUI ou UIKit sur iOS, un composant Material 3 de Jetpack Compose sur Android. Un composant Spark peut envelopper un composant natif : il en garde le comportement, y ajoute le style de Spark, et c’est lui qui s’utilise. Un composant natif qu’aucun composant Spark n’enveloppe est hors de Spark (<dsds:spark-outside>) : l’équipe qui l’intègre en a la charge."
+      - kind: definitions
+        for: all
         title: Les sources et leur état
         items:
           - term: Storybook de Spark web
@@ -84,8 +91,18 @@ entries:
         items:
           - term: size="sm" de Button et d’IconButton
             definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark Android a pourtant ButtonSize.Small et IconButtonSize.Small (32 dp, zone tactile de 44 dp), lus par Context7. Règle retenue : éviter sm sur iOS et Android ; le code d’Android le permet, la taille de Spark iOS n’a pas été relue."
-          - term: Les specs du designer Spark et le code des apps
-            definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP ») et que le Divider d’iOS est en cours. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl et Divider, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
+          - id: specs-absent-code-present
+            term: Les specs du designer Spark et le code des apps
+            definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP »), que le Divider d’iOS est en cours et que FileUpload n’existe pas sur iOS. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl, Divider et FileUpload, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
+          - id: alert-dialog-platforms
+            term: AlertDialog sur iOS et Android
+            definition: "Le spec du designer dit que l’AlertDialog est un composant du web seulement et que les apps utilisent le composant natif ; zeroheight (Overlays) dit que le composant n’existe pas sur les apps et demande une BottomSheet. Spark Android a un AlertDialog, expérimental, qui enveloppe celui de Material 3 ; Spark iOS n’en a pas. Le code l’emporte : un AlertDialog sur le web et Android, une BottomSheet sur iOS."
+          - id: dialog-ios
+            term: Dialog sur iOS
+            definition: "Le spec du designer marque le Dialog comme disponible sur iOS, avec le bouton de fermeture à droite. Le Package.swift de Spark iOS n’a pas de Dialog : le code l’emporte, une BottomSheet sur iOS."
+          - id: menu-native
+            term: Menu sur iOS et Android
+            definition: "Figma dit « iOS / Android = Natif », c’est-à-dire hors de Spark. Spark Android a un DropdownMenu qui enveloppe celui de Material 3, et Spark iOS un SparkButton qui ouvre le Menu de SwiftUI : le code l’emporte, le menu des apps est un composant Spark qui garde le comportement natif."
           - term: Intent basic de Button
             definition: Le spec du designer liste basic parmi les intents de Button ; Storybook ne le liste pas et basic est déprécié au profit de support. Storybook l’emporte.
           - term: Graisses de police

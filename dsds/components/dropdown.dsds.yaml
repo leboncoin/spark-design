@@ -42,9 +42,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
             role: Spec du designer Spark, dropdown.md, section Platforms (zh-draft)
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
+          - kind: manual
       - level: should
         refs:
           - to: decision-data-inputs#dropdown-multiselect

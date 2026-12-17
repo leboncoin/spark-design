@@ -52,14 +52,21 @@ sections:
     for: all
     items:
       - level: should
-        statement: Sur iOS et Android, le menu est le menu natif de la plateforme.
+        statement: "Sur iOS et Android, le menu de Spark enveloppe le menu natif de la plateforme (<dsds:spark#natif>) : il en garde le comportement."
         evidence:
-          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29792-36813
-            role: "Figma, composant Menu : « iOS / Android = Natif »"
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L368
+            role: Spark iOS, SparkButton.swift, le Menu de SwiftUI
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L140
+            role: Spark Android, DropdownMenu.kt, le DropdownMenu de Material 3
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
-            role: inventory
+          - kind: manual
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#menu-native
+            rel: same-as
 alternatives:
   - to: dropdown
 refs:

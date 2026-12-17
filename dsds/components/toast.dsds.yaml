@@ -58,12 +58,7 @@ sections:
           - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
             role: Figma, composant Snackbar - Toast
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
-            role: inventory
+          - kind: manual
 alternatives:
   - to: dialog
 refs:

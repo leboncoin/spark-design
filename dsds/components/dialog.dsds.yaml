@@ -37,14 +37,14 @@ sections:
     for: all
     items:
       - level: should
-        statement: Le bouton de fermeture est à gauche sur Android et à droite sur iOS.
+        statement: Sur Android, le bouton de fermeture est à gauche, au début de la barre du haut.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
             role: Spec du designer Spark, modal-dialog.md, section Platforms (zh-draft)
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L308-L310
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture en navigationIcon
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
-            role: inventory
+          - kind: manual
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -58,6 +58,13 @@ sections:
       - level: should-not
         refs:
           - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#dialog-ios
             rel: same-as
 alternatives:
   - to: alert-dialog

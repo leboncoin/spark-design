@@ -23,11 +23,13 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/737568
             role: Spec du designer Spark, file-upload.md, section When to use (zh-draft)
-      - level: should-not
-        statement: iOS → non disponible.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/737568
-            role: Spec du designer Spark, file-upload.md, section When NOT to use (zh-draft)
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#specs-absent-code-present
+            rel: same-as
 uses:
   - to: form-field
 alternatives:

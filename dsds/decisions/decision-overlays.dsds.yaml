@@ -13,12 +13,14 @@ sections:
     for: all
     framing: when-to-use
     items:
-      - id: alert-dialog-web-only
+      - id: alert-dialog-web-android
         level: should
-        statement: "Un AlertDialog sur le web, pour interrompre avec une action obligatoire. Sur Android et iOS, le composant n’existe pas : une BottomSheet."
+        statement: "Un AlertDialog sur le web et Android, pour interrompre avec une action obligatoire. Sur iOS, le composant n’existe pas : une BottomSheet."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
             role: Spark, page zeroheight « Overlays »
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L107
+            role: Spark Android, AlertDialog (exact)
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82

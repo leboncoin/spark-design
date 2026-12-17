@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Sur le web, un Select (natif) pour une liste fermée d’options prédéfinies : un seul choix, obligatoire."
+        statement: "Sur le web, un Select, qui enveloppe le select natif du navigateur (<dsds:spark#natif>), pour une liste fermée d’options prédéfinies : un seul choix, obligatoire."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
@@ -55,7 +55,7 @@ sections:
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
       - level: should
-        statement: Un Input (web) ou un TextField (apps) pour une saisie libre sur une ligne ; un Textarea (web) ou un TextView (apps) pour plusieurs lignes ; un Combobox pour une saisie libre avec suggestions (Android).
+        statement: Un Input (web) ou un TextField (apps) pour une saisie libre sur une ligne ; un Textarea (web), un TextEditor (iOS) ou un MultilineTextField (Android) pour plusieurs lignes ; un Combobox pour une saisie libre avec suggestions (web et Android).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
@@ -69,17 +69,17 @@ sections:
     title: Les noms par plateforme
     items:
       - term: Choix unique
-        definition: "Web : Select (natif). Android : Dropdown et Popover. iOS : Textfield et BottomSheet."
+        definition: "Web : Select, sur le select natif. Android : Dropdown et Popover. iOS : TextField et BottomSheet."
       - term: Choix multiple
-        definition: "Web : Dropdown multiselect. Android : Dropdown et Popover. iOS : Textfield et BottomSheet."
+        definition: "Web : Dropdown multiselect. Android : Dropdown et Popover. iOS : TextField et BottomSheet."
       - term: Filtre, saisie libre avec suggestions, icônes
-        definition: "Web : Combobox. Android : Combobox. iOS : Textfield et BottomSheet."
+        definition: "Web : Combobox. Android : Combobox. iOS : TextField et BottomSheet."
       - term: Une ligne, sans suggestion
-        definition: "Web : Input. Android : TextField. iOS : Textfield."
+        definition: "Web : Input. Android : TextField. iOS : TextField."
       - term: Plusieurs lignes, sans suggestion
-        definition: "Web : TextArea. Android : TextView. iOS : TextView."
+        definition: "Web : Textarea. Android : MultilineTextField. iOS : TextEditor."
       - term: Saisie libre avec suggestions
-        definition: "Web : Combobox. Android : Combobox. iOS : TextView."
+        definition: "Web : Combobox. Android : Combobox. iOS : TextField et BottomSheet."
 uses:
   - to: select
   - to: dropdown

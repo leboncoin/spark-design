@@ -43,21 +43,13 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
-  - kind: guidelines
+  - kind: definitions
     for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
+    title: Conflit entre les sources
     items:
-      - level: may
-        statement: "Le spec du designer marque iOS « WIP » ; Spark iOS (Package.swift) a pourtant un SegmentedControl : le code l’emporte."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spec du designer Spark, segmented-control.md, section Platforms (zh-draft)
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
+      - refs:
+          - to: spark#specs-absent-code-present
+            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie
