@@ -1,4 +1,5 @@
-// Own generator: the DSDS documents of dsds/ (Design System Doc Spec 0.25.1) to a static HTML site.
+// Own generator: the DSDS documents of dsds/ to a static HTML site. It follows the Design System Doc Spec version that package.json pins
+// as design-system-documentation-schema.
 // Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
 //   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds. Both resolve from the current folder.
 //   --strict  exit with code 1 when there is any problem, including those that the site leaves out (see shownProblems).
@@ -9,7 +10,8 @@
 // The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, and assets/ for the images.
 // The page of an entry is `<id>.html`: a character that a file name cannot hold is written `~` and its hex code, and the id `index` is `~index`.
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
-// a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5).
+// a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5),
+// succession (§7), chains and loops (§9), and where a problem is (§10).
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -27,7 +29,7 @@ export type Project = {
   files: string[]
   problems: Problem[]
   mentions: Map<string, Set<string>>
-  /** Images that the pages show: file name under `assets/` in the site, and the file to copy. */
+  /** Images that the pages show: file name under `assets/` in the site, and the file to copy. Empty after `loadProject`, filled while rendering. */
   assets: Map<string, string>
   /** Images must live under this folder (the parent of the base document's folder, the repository root). */
   assetRoot: string
@@ -43,10 +45,13 @@ export type InlineLink = {
   resolves?: string
 }
 export type Resolved = { entry: Entry; address?: string; addr?: Addr }
+/** `part` is true for an item in an `anatomy` section. A part that points back to its whole is not a loop (§9). */
 type Pointer = { from: Entry; node?: Obj; rel: string; to: string; toEntry: Entry; toAddress?: string; part: boolean }
 
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v as Obj[]) : v && typeof v === 'object' ? [v as Obj] : [])
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.length > 0 ? v : undefined)
+/** A count and a French word, plural from 2 on: `1 fichier`, `2 fichiers`. */
+const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 
 function esc(text: unknown): string {
   return String(text ?? '')
@@ -61,6 +66,10 @@ export function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
+/**
+ * Records a problem once per type, message and place (the types are listed above PROBLEM_LABEL).
+ * It returns `undefined`, so that a caller can write `return report(...)`.
+ */
 function report(project: Project, type: string, message: string, at?: string): undefined {
   if (!project.problems.some((p) => p.type === type && p.message === message && p.at === at)) project.problems.push({ type, message, at })
   return undefined
@@ -90,7 +99,7 @@ export function loadProject(baseFile: string): Project {
   const queue = [base]
   const add = (data: Obj, file: string, shared: boolean) => {
     const id = str(data.id)
-    if (!id) return void report(project, 'entry-without-id', `Une entrée sans id dans ${relative(baseDir, file)}`)
+    if (!id) return void report(project, 'entry-without-id', `Dans ${relative(baseDir, file)}`)
     if (project.byId.has(id)) return void report(project, 'duplicate-entry', `L’id « ${id} » est déjà pris (${relative(baseDir, file)})`, id)
     const kind = shared ? 'entry' : (str(data.kind) ?? 'entry')
     const entry: Entry = { id, kind, name: str(data.name) ?? id, data, file, shared, group: str(data.metadata?.group) }
@@ -277,8 +286,8 @@ function resolveTo(project: Project, to: string, at?: string): Resolved | undefi
   if (!entry) return report(project, 'unresolved-entry', `Cible introuvable : ${to}`, at)
   if (!address) return { entry }
   const addr = addressesOf(entry).get(address)
-  if (!addr) return report(project, 'unresolved-item', `Adresse introuvable : ${to}`, at)
-  if (addr.ambiguous) return report(project, 'ambiguous-address', `Adresse ambiguë : ${to}`, at)
+  if (!addr) return report(project, 'unresolved-item', `${id} n’a pas l’adresse ${address}`, at)
+  if (addr.ambiguous) return report(project, 'ambiguous-address', `${to} désigne deux items`, at)
   return { entry, address, addr }
 }
 
@@ -331,7 +340,7 @@ function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: str
   return out
 }
 
-/** The short name of an addressed thing, for an autolink (§2.4). */
+/** The short name of an addressed thing (§2.4). */
 function labelOf(project: Project, target: Resolved): string | undefined {
   const { addr, entry } = target
   if (!addr) return entry.name
@@ -395,7 +404,7 @@ function mdLink(url: string, node: MdNode, ctx: MdCtx, form: InlineLink['form'])
   const link: InlineLink = { target, form, resolved: false, offset: node.position?.start?.offset ?? 0 }
   ctx.links.push(link)
   const wellFormed = TO_PATTERN.test(target)
-  const resolved = wellFormed ? resolveTo(ctx.project, target, at) : report(ctx.project, 'malformed-link', `Lien dsds: mal formé : ${url}`, at)
+  const resolved = wellFormed ? resolveTo(ctx.project, target, at) : report(ctx.project, 'malformed-link', `${url} n’a pas la forme entrée#adresse`, at)
   if (!resolved) {
     link.text = autolink ? target : plainOf(node)
     const why = wellFormed ? `Cible introuvable : ${target}` : 'Lien mal formé'
@@ -568,7 +577,7 @@ function sameAsLinks(project: Project): SameAs[] {
   return out
 }
 
-/** Items that reuse a given item through same-as, by the node that is reused. */
+/** Items that reuse a given item through same-as, by the node that is reused, only when the kinds match. */
 function reusedBy(project: Project): Map<Obj, { entry: Entry; node: Obj }[]> {
   const cached = reusedCache.get(project)
   if (cached) return cached
@@ -587,7 +596,7 @@ function findLoops<T>(project: Project, rel: string, nodes: T[], next: (node: T)
   const walk = (node: T, path: T[]) => {
     const at = path.indexOf(node)
     if (at >= 0) {
-      report(project, 'cycle', `Boucle ${rel} : ${[...path.slice(at), node].map(label).join(' → ')}`, label(node))
+      report(project, 'cycle', `${rel} : ${[...path.slice(at), node].map(label).join(' → ')}`, label(node))
       return
     }
     if (done.has(node)) return
@@ -961,7 +970,7 @@ function successorsHtml(ctx: Ctx, status: Obj | undefined, node?: Obj): string {
   const succession = successionOf(ctx.project, status, atOf(ctx.entry, node))
   if (!succession) return ''
   const list = succession.successors.map((to) => `<li>${refHtml(ctx, { to })}</li>`).join('')
-  const choose = succession.choose ? '<p class="note">Plusieurs successeurs : Choisir selon l’avis de dépréciation.</p>' : ''
+  const choose = succession.choose ? '<p class="note">Plusieurs successeurs : choisir selon l’avis de dépréciation.</p>' : ''
   return `<div class="refs"><p class="group-label">À utiliser à la place</p><ul>${list}</ul>${choose}</div>`
 }
 
@@ -1004,7 +1013,7 @@ function pagerHtml(project: Project, entry: Entry): string {
 
 const SHORT_GROUP = (group: string) => group.split('.').pop() ?? group
 
-/** The navigation of every page: the entries by type and group, with the type of the current page open. */
+/** The navigation of every page: the entries by kind and group, with the kind of the current page open. */
 function navHtml(project: Project, current?: Entry): string {
   const link = (e: Entry) =>
     `<li><a href="${esc(pageFile(e.id))}"${e === current ? ' class="current" aria-current="page"' : ''}>${esc(e.name)}</a></li>`
@@ -1135,7 +1144,7 @@ function indexPage(project: Project): string {
   const li = (e: Entry) => `<li><a href="${esc(pageFile(e.id))}">${esc(e.name)}</a>` +
     `${str(e.data.description) ? `<span class="entry-desc">${esc(plainText(e.data.description).slice(0, 130))}</span>` : ''}</li>`
   const byKind = entriesByKind(project)
-  const byType = byKind.map(({ kind, list, groups }) => {
+  const kindSections = byKind.map(({ kind, list, groups }) => {
     const inner = groups.length === 1 && groups[0] === ''
       ? `<ul class="entries">${list.map(li).join('')}</ul>`
       : groups
@@ -1148,18 +1157,18 @@ function indexPage(project: Project): string {
     return `<section class="section" id="type-${esc(kind)}" data-kind="${esc(kind)}"><div class="section-head"><h2>${title}</h2></div>${inner}</section>`
   })
   const system = project.entries.find((e) => e.kind === 'system')
-  const typeNav = `<ul class="type-nav">${byKind.map(({ kind: k }) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
+  const kindNav = `<ul class="type-nav">${byKind.map(({ kind: k }) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
   const problems = shownProblems(project)
   const problemsHtml = problems.length > 0
-    ? `<p class="note">Ces points viennent de la lecture des documents : le site s'affiche quand même.</p><ul class="problems">${problems
+    ? `<p class="note">Ces points viennent de la lecture des documents : le site s’affiche quand même.</p><ul class="problems">${problems
         .map((p) => `<li><strong>${esc(PROBLEM_LABEL[p.type] ?? p.type)}</strong> ${esc(p.message)}${problemPlace(project, p)}</li>`)
         .join('')}</ul>`
     : '<p class="note">Aucun problème : tous les liens et toutes les adresses se résolvent.</p>'
   const main = `<header class="entry-head"><h1>${system ? esc(system.name) : 'Documentation DSDS'}</h1>` +
     `${system ? `<div class="lead md">${renderMarkdown(system.data.description ?? '', project, system).html}</div>` : ''}` +
-    `<ul class="facts"><li>${project.entries.length} entrées</li><li>${project.files.length} fichiers</li>` +
-    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${typeNav}</header>` +
-    `${byType.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
+    `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
+    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
+    `${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
   return page(project, 'Accueil', main)
 }
 
@@ -1173,7 +1182,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   // First pass: render every body to collect the inline links, because a "mentioned in" list needs all of them. The second pass keeps the output.
   for (const entry of project.entries) {
     for (const a of addressesOf(entry).values()) {
-      if (a.ambiguous) report(project, 'ambiguous-address', `L’adresse « ${a.address} » désigne deux items`, entry.id)
+      if (a.ambiguous) report(project, 'ambiguous-address', `« ${a.address} » désigne deux items`, entry.id)
     }
     entryBody(project, entry)
   }
@@ -1199,6 +1208,10 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   return { files, assets: project.assets, problems: project.problems }
 }
 
+/**
+ * Writes the site into `outDir`. `pages` is the number of entry pages (index.html is not counted), `files` the number of DSDS documents read,
+ * and `bytes` the size of everything written, the copied images included. `problems` holds every problem, also those the site leaves out.
+ */
 export function buildSite(baseFile: string, outDir: string) {
   const project = loadProject(baseFile)
   const { files, assets, problems } = renderSite(project)
@@ -1241,7 +1254,8 @@ if (import.meta.main) {
   const result = buildSite(resolve(flags.base), resolve(flags.out))
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
-  console.log(`DSDS : ${result.files} fichiers, ${result.pages} pages, ${size}, ${ms} ms, ${result.problems.length} problème(s) → ${result.out}`)
+  const counts = `${plural(result.files, 'fichier')}, ${plural(result.pages, 'page')}, ${size}, ${ms} ms, ${plural(result.problems.length, 'problème')}`
+  console.log(`DSDS : ${counts} → ${result.out}`)
   for (const p of result.problems) console.warn(`  ${p.type}: ${p.message}${p.at ? ` (${p.at})` : ''}`)
   if (flags.strict && result.problems.length > 0) process.exit(1)
 }

@@ -1,8 +1,10 @@
+// The search box: it finds an entry by its name, its id, its group, its description or the text of its items.
 (() => {
   const input = document.getElementById('q')
   const list = document.getElementById('results')
   let data = window.DSDS_INDEX || null
-  // The index is 90 KB: it loads when the search is used, not on every page.
+  // The index is large, so it loads when the search is used, not on every page. It is a script, search-index.js, and not JSON,
+  // because a script tag works when the site is opened from file:// and fetch does not.
   let loading
   const load = () => {
     if (data) return Promise.resolve()

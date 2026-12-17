@@ -1,4 +1,5 @@
-// The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations, pages.
+// The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations,
+// pages, search, succession, loops, layout, images and the command line.
 import assert from 'node:assert/strict'
 import { before as beforeAll, describe, test } from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -420,7 +421,7 @@ describe('the site', () => {
     button = files.get('button.html') ?? ''
   })
 
-  test('has an index, a page per entry, a stylesheet and a search index', () => {
+  test('has an index, a page per entry, a stylesheet, the search script and its index as a script, not JSON', () => {
     const pages = ['index.html', 'sys.html', 'button.html', 'link.html', 'icon-button.html', 'shared-a11y.html']
     for (const f of [...pages, 'style.css', 'search-index.js', 'search.js']) expect(files.has(f)).toBe(true)
     expect(files.has('search-index.json')).toBe(false)
@@ -433,7 +434,7 @@ describe('the site', () => {
     expect(files.get('index.html')).toContain('Système &lt;b&gt;X&lt;/b&gt;')
   })
 
-  test('groups sections by type, with when-to-use before how-to-use', () => {
+  test('groups sections by kind, with when-to-use before how-to-use', () => {
     const order = ['Quand l’utiliser', 'Pour un agent', 'Définitions', 'Étapes', 'Exemples'].map((t) => button.indexOf(t))
     expect(order.every((i) => i >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
@@ -486,7 +487,7 @@ describe('the site', () => {
     expect(chain).toContain('Énoncé par')
   })
 
-  test('shows the level and the link when a same-as target is missing', () => {
+  test('shows the rule text and a "cible introuvable" note when a same-as target is missing', () => {
     expect(button).toContain('Une règle dont la cible manque.')
     expect(button).toContain('introuvable')
     expect(site.problems.some((p) => p.type === 'unresolved-entry' && p.message.includes('ghost#nothing'))).toBe(true)
@@ -540,14 +541,14 @@ describe('the site', () => {
     expect(files.get('sys.html')).toContain('<a href="https://www.figma.com/design/SysKey">Ouvrir dans Figma</a>')
   })
 
-  test('has an index by type and by group', () => {
+  test('has an index by kind and by group', () => {
     const index = files.get('index.html') ?? ''
     expect(index).toContain('id="type-component"')
     expect(index).toContain('component.actions')
     expect(index).toContain('href="button.html"')
   })
 
-  test('marks each type with its hue in the navigation and on the home page', () => {
+  test('marks each kind with its hue in the navigation and on the home page', () => {
     expect(button).toContain('<details class="nav-kind" data-kind="component" open>')
     expect(files.get('index.html')).toContain('id="type-component" data-kind="component"')
     expect(button).toContain('kind kind-component')
@@ -590,6 +591,7 @@ describe('the site', () => {
     expect(await search('lien')).toContain('link.html')
     expect(window.document.querySelector('#results a[href="link.html"] .result-kind')?.textContent).toBe('Composant')
     expect(await search('zone tactile')).toEqual(['shared-a11y.html'])
+    expect(await search('icon-button')).toEqual(['icon-button.html'])
     expect(await search('nothing-like-this')).toEqual([])
   })
 
@@ -612,7 +614,7 @@ describe('the site', () => {
     expect(button.indexOf('id="section-')).toBeLessThan(button.indexOf('id="component"'))
   })
 
-  test('works without JavaScript: no script is needed to read a page', () => {
+  test('warns without JavaScript that the search needs it', () => {
     expect(button).toContain('<noscript>')
   })
 })
@@ -621,7 +623,8 @@ function singleProject(yaml: string): Project {
   return loadProject(join(writeTree('dsds-one-', { 'doc.dsds.yaml': yaml }), 'doc.dsds.yaml'))
 }
 
-describe('what the official vectors showed', () => {
+// Cases from the conformance vectors of the spec, in node_modules/design-system-documentation-schema/schema/conformance-suite.json.
+describe('conformance cases', () => {
   test('an example without an id has an address made from its title', () => {
     const project = singleProject(`
 entries:
@@ -742,7 +745,7 @@ entries:
     const files = renderSite(project).files
     expect(files.get('old.html')).toContain('À utiliser à la place')
     expect(files.get('old.html')).toContain('href="new.html"')
-    expect(files.get('pick.html')).toContain('Choisir selon l’avis de dépréciation')
+    expect(files.get('pick.html')).toContain('Plusieurs successeurs : choisir selon l’avis de dépréciation')
   })
 })
 
@@ -755,7 +758,8 @@ entries:
 `)
     const files = renderSite(project).files
     expect(files.get('a.html')).toContain('Mis à jour le 16 décembre 2026')
-    expect(files.get('index.html')).toContain('<strong>Boucle</strong> Boucle uses : a → b → a')
+    expect(files.get('index.html')).toContain('<strong>Boucle</strong> uses : a → b → a')
+    expect(files.get('index.html')).toContain('<li>2 entrées</li><li>1 fichier</li>')
     expect(files.get('index.html')).toContain('<a class="note" href="a.html">a</a>')
   })
 
@@ -770,7 +774,7 @@ entries:
   })
 })
 
-describe('layout', () => {
+describe('previous and next links', () => {
   test('links the previous and the next entry of the same group, and nothing for a lone entry', () => {
     const project = singleProject(`
 entries:
@@ -817,7 +821,7 @@ entries:
     expect(html).toContain('id="i-two_words_x"')
   })
 
-  test('reads a broken, empty or odd document without failing, and says so', () => {
+  test('reads a broken, empty or odd document without failing, and reports only the one that is not valid YAML', () => {
     const dir = writeTree('dsds-odd-', {
       'base.dsds.yaml': 'entries:\n  - {kind: entry, id: ok, name: Ok}\nrefs:\n  - {href: ./bad.yaml, rel: file}\n' +
         '  - {href: ./empty.yaml, rel: file}\n  - {href: ./scalar.yaml, rel: file}\n  - {href: ./nested.yaml, rel: file}\n',
@@ -828,7 +832,8 @@ entries:
     })
     const project = loadProject(join(dir, 'base.dsds.yaml'))
     const site = renderSite(project)
-    expect(project.problems.some((p) => p.type === 'file-unreadable')).toBe(true)
+    expect(project.problems.map((p) => p.type)).toEqual(['file-unreadable'])
+    expect(project.problems[0]?.message.startsWith('bad.yaml')).toBe(true)
     expect(project.byId.has('odd')).toBe(true)
     expect(site.files.get('odd.html')).toContain('odd')
     expect(site.files.has('index.html')).toBe(true)
@@ -854,7 +859,7 @@ entries:
   })
 })
 
-describe('polish', () => {
+describe('anatomy label and icon', () => {
   test('shows an anatomy section as a label, not as the raw word', () => {
     const project = singleProject(`
 entries:
@@ -886,12 +891,11 @@ describe('buildSite', () => {
     expect(result.pages).toBe(5)
   })
 
-  test('builds the real dsds project: 94 files, an entry each, no unresolved link and no loop', () => {
+  test('builds the real dsds project: no unresolved link, duplicate, loop, unlisted file or unusable image, and the decision-tree image', () => {
     const base = join(ROOT, 'dsds', 'spark.dsds.yaml')
     const out = join(mkdtempSync(join(tmpdir(), 'dsds-real-')), 'dsds')
     const result = buildSite(base, out)
-    expect(result.files).toBe(94)
-    expect(result.pages).toBeGreaterThanOrEqual(94)
+    expect(result.pages).toBeGreaterThanOrEqual(result.files)
     const broken = ['duplicate-entry', 'cycle', 'unlisted-file']
     expect(result.problems.filter((p) => p.type.startsWith('unresolved') || broken.includes(p.type))).toEqual([])
     const all = readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
@@ -913,7 +917,8 @@ describe('the command line', () => {
     expect(result.status).toBe(0)
     expect(existsSync(join(cwd, 'dist', 'dsds', 'index.html'))).toBe(true)
     expect(existsSync(join(cwd, 'dist', 'dsds', 'a.html'))).toBe(true)
-    expect(result.stdout).toContain('0 problème(s)')
+    expect(result.stdout).toContain('1 fichier, 1 page')
+    expect(result.stdout).toContain('0 problème →')
     expect(result.stderr).toBe('')
   })
 

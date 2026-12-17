@@ -1,4 +1,5 @@
-// Small touches, none of them needed to read a page: a copy button on code blocks, and a copy of the link of a rule.
+// Small touches, none of them needed to read a page: the current entry centred in the sidebar, a copy button on code blocks,
+// and a copy of the link of a rule.
 (() => {
   const flash = (button, text, back) => {
     button.textContent = text
