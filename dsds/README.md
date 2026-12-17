@@ -12,7 +12,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 | --- | --- |
 | `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the conflicts between sources, the availability per platform, the shared accessibility rules, and the list of the other files. |
 | `components/` | One entry per component and per component part (Tabs, Card, Chip, InputGroup): when to use it, how, anatomy, examples, the iOS and Android equivalents, the link to Figma. |
-| `decisions/` | The four Spark decision trees: actions, overlays, loading, inputs (with the names per platform). |
+| `decisions/` | The four Spark decision pages: actions, overlays, loading, inputs (with the names per platform), and `decision-tree`, which points at the full trees in [`specs/decision-tree`](../specs/decision-tree) and shows their diagrams. |
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
 | `governance/` | Flexibility (do not style a component with a class name), the source of truth, what is outside Spark (themes, icons, native components), the Spark specs and the Visual guideline. |
 | `foundations/` | The token families: colours, typography, spacing and `sz` sizes, radius, borders, shadows, opacities, layering, motion. |
@@ -42,15 +42,17 @@ The documents rely on these sources, in this order: Storybook and the Spark iOS 
 
 ## Check the documents
 
-The documents pass the official validator in strict mode:
-
 ```sh
 npm install
-npm run validate
+npm run check
 ```
+
+`npm run check` runs these steps, which you can also run alone: `npm run validate` (the official validator, strict), `npm run format:check` (field order, `npm run format` fixes it), `npm run lint` (the advisory documentation rules), `npm test` and a strict build of the site.
 
 ## Read as HTML
 
 `npm run dsds:html` writes a static site to `dist/dsds` (ignored by Git): one page per entry, an index per type and group, `dsds:` links as real links, the reverse relations ("used by") and an optional search. Open `dist/dsds/index.html` in a browser.
 
 The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing). Add `-- --strict` to exit with an error when a document has a problem. `npm test` runs its tests, including a build of these documents.
+
+A Markdown image in a document shows in the site when its path is relative to the document, the file is a PNG, JPEG, GIF, WebP or SVG image of 5 Mo at most, and it is inside this repository. The image is copied to `assets/`. Any other image shows its alternative text, and the build reports it. An entry can also set `metadata.preview` with `kind: image` to show a figure above its sections.

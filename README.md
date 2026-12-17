@@ -69,7 +69,9 @@ npm run dsds:html
 
 The generator writes a static site to `dist/dsds` (ignored by Git). Open `dist/dsds/index.html` in a browser, or serve the folder, for example with `npx serve dist/dsds`. Add `-- --strict` to the build command to fail when a document has a problem.
 
-To check the documents against the official validator, run `npm run validate`. To run the generator tests, run `npm test`.
+The DSDS documents are the intended source of truth for the Spark rules. The Markdown specs in `specs/` stay until each one is moved into a DSDS document. The decision trees stay in `specs/decision-tree`, and the DSDS entry [`decision-tree`](dsds/decisions/decision-tree.dsds.yaml) points at them and shows their diagrams.
+
+Before you open a pull request, run `npm run check`. It validates the documents in strict mode, checks their format, runs the advisory lint, runs the generator tests and builds the site. `npm run format` fixes the field order. The same check runs in GitHub Actions.
 
 ## 📱 Implementations
 
