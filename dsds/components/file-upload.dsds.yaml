@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Upload de documents, images ou fichiers.
+        statement: Envoyer des documents, des images ou des fichiers.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/737568
             role: Spec du designer Spark, file-upload.md, section When to use (zh-draft)

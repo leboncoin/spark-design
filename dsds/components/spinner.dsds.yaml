@@ -14,12 +14,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Action ou processus qui prend du temps et nécessite que l'utilisateur attende.
+        statement: Action ou processus qui prend du temps et nécessite que la personne attende.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When to use (zh-draft)
       - level: should
-        statement: Chargement d'un contenu dans une page, section ou overlay.
+        statement: Chargement d’un contenu dans une page, section ou overlay.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When to use (zh-draft)
@@ -34,12 +34,12 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Progression connue → utiliser `ProgressBar`.
+        statement: Progression connue → utiliser <dsds:progress>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Shift de layout perturbateur → utiliser <dsds:skeleton> à la place.
+        statement: Décalage gênant de la mise en page → utiliser <dsds:skeleton> à la place.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)

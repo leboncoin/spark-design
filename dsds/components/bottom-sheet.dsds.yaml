@@ -14,12 +14,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher une liste d'options ou d'actions (filtres, tri, partage).
+        statement: Afficher une liste d’options ou d’actions (filtres, tri, partage).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
       - level: should
-        statement: Demander une saisie rapide sans quitter l'écran courant.
+        statement: Demander une saisie rapide sans quitter l’écran courant.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
@@ -29,7 +29,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
       - level: should-not
-        statement: Naviguer vers une autre section de l'app → navigation standard.
+        statement: Naviguer vers une autre section de l’app → navigation standard.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
@@ -39,7 +39,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Remplacer un dialog de confirmation avec titre et bouton d'action clair.
+        statement: Remplacer un dialog de confirmation avec titre et bouton d’action clair.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)

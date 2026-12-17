@@ -19,7 +19,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
             role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
       - level: should
-        statement: Flux nécessitant une décision ou action de l'utilisateur.
+        statement: Flux nécessitant une décision ou action de la personne.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
             role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
@@ -29,7 +29,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
             role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Notifications non-bloquantes → Toast/Snackbar.
+        statement: Notifications non bloquantes → <dsds:toast> (le Snackbar des apps).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
             role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)

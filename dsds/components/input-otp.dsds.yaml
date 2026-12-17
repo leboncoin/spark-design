@@ -19,7 +19,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/843453
             role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)
       - level: should
-        statement: Codes envoyés par SMS, email ou app d'authentification.
+        statement: Codes envoyés par SMS, e-mail ou app d’authentification.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/843453
             role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)

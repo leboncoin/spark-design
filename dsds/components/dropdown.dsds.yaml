@@ -24,7 +24,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
             role: Spec du designer Spark, dropdown.md, section When to use (zh-draft)
       - level: should-not
-        statement: Sur iOS pour des sélections avancées → le comportement natif (Textfield + BottomSheet) s'applique automatiquement.
+        statement: Sur iOS, pour des sélections avancées → un TextField qui ouvre une <dsds:bottom-sheet>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
             role: Spec du designer Spark, dropdown.md, section When NOT to use (zh-draft)
@@ -37,7 +37,7 @@ sections:
     for: all
     items:
       - level: should
-        statement: "Sur iOS, un Dropdown est un champ de texte avec une bottom sheet native : il n’y a pas de menu déroulant natif."
+        statement: "Sur iOS, un Dropdown est un champ de texte qui ouvre une <dsds:bottom-sheet> : Spark iOS n’a pas de menu déroulant."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
             role: Spec du designer Spark, dropdown.md, section Platforms (zh-draft)

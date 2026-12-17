@@ -14,12 +14,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Proposer une liste d'actions liées à un élément ou contexte spécifique.
+        statement: Proposer une liste d’actions liées à un élément ou contexte spécifique.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/799d00
             role: Spec du designer Spark, menu.md, section When to use (zh-draft)
       - level: should
-        statement: Fournir des actions secondaires qui ne tiennent pas dans l'UI principale.
+        statement: Fournir des actions secondaires qui ne tiennent pas dans l’UI principale.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/799d00
             role: Spec du designer Spark, menu.md, section When to use (zh-draft)

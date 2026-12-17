@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Valeur numérique avec plage définie (ex: quantité de voyageurs, âge)."
+        statement: "Valeur numérique avec plage définie (ex. quantité de voyageurs, âge)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
             role: Spec du designer Spark, stepper.md, section When to use (zh-draft)

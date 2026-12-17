@@ -19,7 +19,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
             role: Spec du designer Spark, circular-meter.md, section When to use (zh-draft)
       - level: should
-        statement: Quand l'espace vertical est limité et la donnée est unique.
+        statement: Quand l’espace vertical est limité et la donnée est unique.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
             role: Spec du designer Spark, circular-meter.md, section When to use (zh-draft)
@@ -29,7 +29,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
             role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Processus en cours (chargement progressif) → utiliser `ProgressBar`.
+        statement: Processus en cours (chargement progressif) → utiliser <dsds:progress>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
             role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)

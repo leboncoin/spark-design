@@ -24,7 +24,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
       - level: should
-        statement: Quand l'utilisateur n'a besoin que d'une partie du contenu.
+        statement: Quand la personne n’a besoin que d’une partie du contenu.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
@@ -44,7 +44,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Petite quantité d'information affichable directement.
+        statement: Petite quantité d’information affichable directement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
@@ -54,7 +54,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Formulaires où l'utilisateur doit fournir des informations.
+        statement: Formulaires où la personne doit fournir des informations.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
             role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)

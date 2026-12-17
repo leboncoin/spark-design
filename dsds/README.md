@@ -121,17 +121,107 @@ A spec stays until its entry holds every rule worth keeping. [`specs/README.md`]
 
 ## Check the documents
 
+You need [Node.js](https://nodejs.org) 24.2 or later. Node runs the TypeScript generator directly, with no build step, and the generator uses `import.meta.main`, which Node has from 24.2. The `engines` field of `package.json` only warns, so an older Node can fail later with an unclear error.
+
 ```sh
-npm install
+npm ci
 npm run check
 ```
 
-`npm run check` runs these steps, which you can also run alone: `npm run validate` (the official validator, strict), `npm run format:check` (field order, `npm run format` fixes it), `npm run lint` (the advisory documentation rules), `npm test` and a strict build of the site.
+`npm ci` installs the versions in `package-lock.json` and leaves the file unchanged. `npm install` can rewrite it.
+
+`npm run check` runs these steps in order and stops at the first one that fails. You can also run each one alone. The last step writes the site to `dist/dsds`.
+
+1. `npm run validate`: the official validator, strict.
+2. `npm run format:check`: field and item order.
+3. `npm run lint`: the advisory documentation rules.
+4. `npm test`: the tests of the generator, including a build of these documents.
+5. `npm run dsds:html -- --strict`: a build of the site that fails on any problem.
+
+A green run ends with a line such as `DSDS : 94 fichiers, 96 pages, 6603 Ko, 168 ms, 0 problème → /path/to/dist/dsds`. The numbers change as the documents grow. What matters is `0 problème`.
+
+### When `npm run check` fails
+
+| Step | Typical cause | Fix |
+| --- | --- | --- |
+| `validate` | A document breaks the format: a field is unknown, misspelt or of the wrong type, or a link points at an entry that does not exist. | Read the file and the path in the message, for example `sections[1].items[1]`, and correct that field. |
+| `format:check` | Fields or items are not in the order that the format asks for. | Run `npm run format`, then `npm run check` again. |
+| `lint` | It does not fail. It prints advice. | Read the warnings and fix those that apply to your change. |
+| `test` | A test of the generator fails. A test also builds the real documents, so a problem in a document can fail it. | Read the name of the failing test. If you changed only documents, run the last step to see the problem. |
+| `dsds:html -- --strict` | A problem in a document. The build prints one line per problem on the screen. | Find the type in [Command line and problems](#command-line-and-problems). |
 
 ## Read as HTML
 
-`npm run dsds:html` writes a static site to `dist/dsds` (ignored by Git): one page per entry, an index per type and group, `dsds:` links as real links, the reverse relations ("used by") and an optional search. Open `dist/dsds/index.html` in a browser.
+`npm run dsds:html` writes a static site to `dist/dsds` (ignored by Git). It has one page per entry, one index page that lists the entries by kind and group, `dsds:` links as real links, the reverse relations ("used by") and a search box. The search needs JavaScript and loads its index when you use it. The text of the site is in French.
 
-The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing). Add `-- --strict` to exit with an error when a document has a problem. `npm test` runs its tests, including a build of these documents.
+Open `dist/dsds/index.html` in a browser. It works from disk, search included. To serve the folder, run `npx serve dist/dsds`. The first run needs the network, to download `serve`.
 
-A Markdown image in a document shows in the site when its path is relative to the document, the file is a PNG, JPEG, GIF, WebP or SVG image of 5 Mo at most, and it is inside this repository. The image is copied to `assets/`. Any other image shows its alternative text, and the build reports it. An entry can also set `metadata.preview` with `kind: image` to show a figure above its sections.
+No hosted copy of the site exists. The GitHub Actions workflow `DSDS` builds the site, checks it and discards it. It runs on every push to `main`, and on a pull request that changes one of these paths:
+
+- `dsds/**` and `script/dsds-html/**`
+- `specs/decision-tree/**`, `script/decision-tree-build.sh` and `.claude/skills/spark-decision-tree-update/**`
+- `package.json`, `package-lock.json` and the workflow file
+
+The decision-tree paths are there because the entry `decision-tree` shows images from `specs/decision-tree`. The workflow also rebuilds the trees without rendering and fails when the committed files differ from their sources.
+
+The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing).
+
+### Images
+
+A Markdown image in a document shows in the site when all of these are true:
+
+- Its path is relative to the file of the entry.
+- The file is a PNG, JPEG, GIF, WebP or SVG image of 5 MB at most.
+- The file is inside this repository.
+
+The image is copied to `assets/`. These cases differ:
+
+- A local image that cannot be used is reported as `image-not-embedded`, and the page shows its alternative text.
+- An image with a web address, a path that starts with `/` or an address that starts with `#` shows its alternative text. Nothing is reported, and `--strict` still passes.
+
+An entry can set `metadata.preview` to show a figure above its sections. It takes `kind: image`, `url`, `alt` and `note`. The `url` is a local path, under the rules above, or an `http` or `https` address. A preview that cannot be used shows nothing. A local file that cannot be used is also reported.
+
+### Command line and problems
+
+```sh
+node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
+```
+
+`npm run dsds:html -- <flags>` runs the same command.
+
+| Flag | Default | Meaning |
+| --- | --- | --- |
+| `--base` | `dsds/spark.dsds.yaml` | The base document. |
+| `--out` | `dist/dsds` | The folder for the site. |
+| `--strict` | off | Exit with code 1 when there is any problem. |
+
+Both paths resolve from the current folder.
+
+| Exit code | When |
+| --- | --- |
+| 0 | The site is written. Without `--strict`, this is true even when there are problems. |
+| 1 | `--strict` is set and there is at least one problem. |
+| 2 | A usage error: an unknown flag, an extra argument or a base document that does not exist. The message and the usage line go to the error output. |
+
+The summary line goes to the standard output. Each problem goes to the error output, as `type: message (place)`, in French. The folder gets `index.html`, one `<id>.html` per entry, `style.css`, `search.js`, `search-index.js`, `enhance.js` and `assets/`.
+
+The home page of the site lists the problems under "Problèmes de lecture". It leaves out the three `file-*` problems, so it can say "Aucun problème" while `--strict` fails. The command line and `--strict` count all of them.
+
+| Type | Cause | Fix |
+| --- | --- | --- |
+| `entry-without-id` | An entry has no `id`. | Add the `id`. |
+| `duplicate-entry` | Two entries have the same `id`. The second is dropped. | Rename one. |
+| `unlisted-file` | A `*.dsds.yaml` file under `dsds/` that no `rel: file` link reaches. Its entries are not read. | Add the link to `spark.dsds.yaml`, see [Add an entry](#add-an-entry). |
+| `file-unreadable` | A listed file is not valid YAML. Site: hidden. | Fix the syntax. `npm run validate` gives the line. |
+| `file-outside` | A `rel: file` link is a web address, or leaves the folder of the base document. Site: hidden. | Use a relative path inside `dsds/`. |
+| `file-missing` | A `rel: file` link names a file that does not exist. Site: hidden. | Correct the path. Update it when you rename a file. |
+| `image-not-embedded` | A local image is missing, of an unknown type, outside the repository or over 5 MB. | See [Images](#images). |
+| `unresolved-entry` | A `to` or a `dsds:` link names an entry that does not exist. | Correct the entry `id`. |
+| `unresolved-item` | A `to` or a `dsds:` link names an address that the entry does not have. | Add an `id` to the rule, or correct the address. |
+| `ambiguous-address` | Two items of an entry have the same address, or a link names such an address. | Give one of the items an `id`. |
+| `same-as-kind` | A `same-as` reuses an item of another kind. | Point at an item of the same kind. |
+| `level-mismatch` | A reusing rule states a level that differs from the rule that it reuses. | Remove the level, or make it the same. |
+| `malformed-link` | A `dsds:` link is not written as `entry#address`. | Write it as `<dsds:entry#address>`. |
+| `cycle` | A chain of `uses`, `extends`, `same-as` or `replaced-by` links leads back to its start. | Break the chain. |
+
+`npm test` runs the tests of the generator.

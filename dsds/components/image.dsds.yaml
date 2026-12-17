@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Clarifier des concepts ou enrichir l'aspect visuel.
+        statement: Clarifier des concepts ou enrichir l’aspect visuel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section When to use (zh-draft)
@@ -24,7 +24,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section When to use (zh-draft)
       - level: should
-        statement: Avec alt text et dans le respect des standards d'accessibilité.
+        statement: Avec un texte alternatif et dans le respect des standards d’accessibilité.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section When to use (zh-draft)
@@ -39,7 +39,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Images sans alt text.
+        statement: Images sans texte alternatif.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)

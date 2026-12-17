@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Les utilisateurs doivent scanner et comparer plusieurs attributs sur de nombreux items.
+        statement: Les personnes doivent parcourir et comparer plusieurs attributs sur de nombreux items.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When to use (zh-draft)
@@ -24,7 +24,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When to use (zh-draft)
       - level: should
-        statement: L'expérience bénéficie d'une vue dense (beaucoup d'items visibles à la fois).
+        statement: L’expérience bénéficie d’une vue dense (beaucoup d’items visibles à la fois).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When to use (zh-draft)
@@ -34,12 +34,12 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Seulement 1-2 colonnes et peu d'items → Spark List.
+        statement: Seulement 1 ou 2 colonnes et peu d’items → une liste plutôt qu’un tableau.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Sur mobile si la comparaison multi-colonnes n'est pas l'objectif principal.
+        statement: Sur mobile si la comparaison multi-colonnes n’est pas l’objectif principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
             role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)

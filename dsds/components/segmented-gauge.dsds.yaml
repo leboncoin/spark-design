@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher une note ou score qualifié (ex. score de qualité d'annonce).
+        statement: Afficher une note ou score qualifié (ex. score de qualité d’annonce).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/71a76b
             role: Spec du designer Spark, segmented-gauge.md, section When to use (zh-draft)
@@ -29,7 +29,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/71a76b
             role: Spec du designer Spark, segmented-gauge.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Processus en cours → utiliser `ProgressBar`.
+        statement: Processus en cours → utiliser <dsds:progress>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/71a76b
             role: Spec du designer Spark, segmented-gauge.md, section When NOT to use (zh-draft)

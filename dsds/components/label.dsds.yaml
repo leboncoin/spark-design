@@ -19,7 +19,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/59f539
             role: Spec du designer Spark, label.md, section When to use (zh-draft)
       - level: should
-        statement: Améliore la surface cliquable et l'accessibilité.
+        statement: Améliore la surface cliquable et l’accessibilité.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/59f539
             role: Spec du designer Spark, label.md, section When to use (zh-draft)

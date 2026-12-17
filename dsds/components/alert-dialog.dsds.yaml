@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Confirmer une action destructive ou irréversible ("Supprimer cet annonce ?").
+        statement: Confirmer une action destructive ou irréversible (« Supprimer cette annonce ? »).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/991cc1
             role: Spec du designer Spark, alert-dialog.md, section When to use (zh-draft)
@@ -29,7 +29,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/991cc1
             role: Spec du designer Spark, alert-dialog.md, section When to use (zh-draft)
       - level: should-not
-        statement: Notification ou message passif → Toast ou Alert inline.
+        statement: "Notification ou message passif → <dsds:toast>, ou un message affiché dans la page (Spark n’a pas de composant Alert)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/991cc1
             role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
@@ -39,7 +39,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/991cc1
             role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Confirmation peu risquée ou réversible → Dialog.
+        statement: Confirmation peu risquée ou réversible → <dsds:dialog>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/991cc1
             role: Spec du designer Spark, alert-dialog.md, section When NOT to use (zh-draft)

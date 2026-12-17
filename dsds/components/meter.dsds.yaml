@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher un score ou taux à un instant donné (ex. score qualité d'annonce, complétude de profil).
+        statement: Afficher un score ou taux à un instant donné (ex. score qualité d’annonce, complétude de profil).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
             role: Spec du designer Spark, meter.md, section When to use (zh-draft)
@@ -39,7 +39,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
             role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Tâche en cours → utiliser `ProgressBar`.
+        statement: Tâche en cours → utiliser <dsds:progress>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
             role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)

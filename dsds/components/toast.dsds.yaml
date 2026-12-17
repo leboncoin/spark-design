@@ -14,12 +14,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: 'Confirmer une action utilisateur (ex: "Annonce publiée").'
+        statement: Confirmer une action de la personne (ex. « Annonce publiée »).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
       - level: should
-        statement: Signaler une erreur non-bloquante.
+        statement: Signaler une erreur non bloquante.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
@@ -29,12 +29,12 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
       - level: should-not
-        statement: Actions nécessitant une confirmation → utiliser Modal/Dialog.
+        statement: Actions nécessitant une confirmation → utiliser <dsds:dialog>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Contenu persistant → utiliser Alert ou Banner.
+        statement: "Contenu persistant → un message qui reste affiché dans la page (Spark n’a pas de composant Alert ni Banner)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
