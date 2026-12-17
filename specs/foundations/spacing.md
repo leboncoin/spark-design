@@ -15,7 +15,7 @@ verification_method: >-
 # Foundation — Spacing
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/spacing.json](../../tokens/definitions/spacing.json)
+> **Canonical source:** [tokens/definitions/spacing.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ CSS custom properties not defined — utility classes only (web). Source: DTCG `$description`.
 
@@ -46,7 +46,7 @@ NOT_DOCUMENTED — no additional specific usage rule identified in the sources c
 
 **DTCG total: 14 tokens**
 
-Canonical source: [`tokens/definitions/spacing.json`](../../tokens/definitions/spacing.json) · verification 2026-10-29
+Canonical source: [`tokens/definitions/spacing.json`](https://github.com/leboncoin/spark-tokens) · verification 2026-10-29
 
 ### Stable tokens — DTCG status `stable`
 
@@ -59,7 +59,7 @@ DTCG `$description`: "confirmed all platforms". The native implementation has no
 - iOS: no named alias beyond `3xl` in the iOS code
 - Android: note present in the DTCG — independent verification not conducted
 
-Exact values in [`tokens/definitions/spacing.json`](../../tokens/definitions/spacing.json).
+Exact values in [`tokens/definitions/spacing.json`](https://github.com/leboncoin/spark-tokens).
 
 ### Experimental tokens — DTCG status `experimental`
 

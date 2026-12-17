@@ -14,7 +14,7 @@ verification_method: >-
 # Foundation — Border Width
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/border.json](../../tokens/definitions/border.json)
+> **Canonical source:** [tokens/definitions/border.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ Figma: 5 variables observed, 4 DTCG tokens defined — correspondence not established.
 
@@ -22,7 +22,7 @@ verification_method: >-
 
 ## Overview
 
-Spark defines 4 border width tokens. Canonical values in [`tokens/definitions/border.json`](../../tokens/definitions/border.json).
+Spark defines 4 border width tokens. Canonical values in [`tokens/definitions/border.json`](https://github.com/leboncoin/spark-tokens).
 
 The DTCG source mentions "cross-theme, cross-platform" in the `$description`. The native implementation has not been independently verified in this Personal OS.
 
@@ -40,7 +40,7 @@ NOT_DOCUMENTED — no additional specific usage rule identified in the sources c
 
 **DTCG total: 4 tokens**
 
-Canonical source: [`tokens/definitions/border.json`](../../tokens/definitions/border.json) · verification 2026-10-29
+Canonical source: [`tokens/definitions/border.json`](https://github.com/leboncoin/spark-tokens) · verification 2026-10-29
 
 DTCG names: `border.none`, `border.sm` (1px), `border.md` (2px), `border.lg` (4px)
 

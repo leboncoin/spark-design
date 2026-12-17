@@ -6,7 +6,7 @@
 Overview of the foundations documented in `specs/foundations/`.
 
 > **Source of values:** the code and the [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) repository (W3C DTCG)
-> **Reference narrative source (archive):** [`archive/legacy/foundation-spark.md`](../../archive/legacy/foundation-spark.md) — historical document, never canonical. For values, consult `tokens/`.
+> **Reference narrative source (archive):** `archive/legacy/foundation-spark.md` (not in this repository) — historical document, never canonical. For values, consult the code and `leboncoin/spark-tokens`.
 > **Figma (observed state):** Design System Spark — file `NsGfE3UnbhEyAPpVf3B60P`
 
 ---

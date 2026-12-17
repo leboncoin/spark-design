@@ -15,7 +15,7 @@ verification_method: >-
 # Foundation — Motion
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/motion.json](../../tokens/definitions/motion.json)
+> **Canonical source:** [tokens/definitions/motion.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ Web: DTCG_VERIFIED. iOS: no named duration token (DTCG `$description`). Android: UNVERIFIED (DTCG `$description`).
 
@@ -42,7 +42,7 @@ and **Easing** (7 tokens).
 CSS custom property confirmed on web: `--spark-animation-duration: 250ms`
 Source: DTCG `$description` (`motion.duration.default`) · `context/foundation-spark.md` §Duration guidance.
 
-Canonical values: [`tokens/definitions/motion.json`](../../tokens/definitions/motion.json)
+Canonical values: [`tokens/definitions/motion.json`](https://github.com/leboncoin/spark-tokens)
 
 ---
 
@@ -75,7 +75,7 @@ Canonical values: [`tokens/definitions/motion.json`](../../tokens/definitions/mo
 
 **DTCG total: 14 tokens** (7 duration + 7 easing)
 
-Canonical source: [`tokens/definitions/motion.json`](../../tokens/definitions/motion.json) ·
+Canonical source: [`tokens/definitions/motion.json`](https://github.com/leboncoin/spark-tokens) ·
 verification 2026-10-29
 
 ### Duration — 7 tokens
@@ -101,7 +101,7 @@ Corresponding CSS names (source: DTCG `$description`):
 `ease-standard` · `ease-decelerate` · `ease-accelerate` · `ease-linear` ·
 `ease-standard-back` · `ease-decelerate-back` · `ease-accelerate-back`
 
-Exact `cubicBezier` values: in [`tokens/definitions/motion.json`](../../tokens/definitions/motion.json).
+Exact `cubicBezier` values: in [`tokens/definitions/motion.json`](https://github.com/leboncoin/spark-tokens).
 
 > Use the CSS names first — raw values only if necessary.
 > Source: DTCG `$description` `motion.easing`.

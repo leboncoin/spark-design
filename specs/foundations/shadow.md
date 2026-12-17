@@ -14,7 +14,7 @@ verification_method: >-
 # Foundation — Shadow
 
 > **Status:** partial
-> **Canonical source:** [tokens/definitions/shadow.json](../../tokens/definitions/shadow.json)
+> **Canonical source:** [tokens/definitions/shadow.json](https://github.com/leboncoin/spark-tokens)
 > **DTCG verification:** 2026-10-29
 > ⚠️ Figma effect styles not verified. The `🫥 Dim` collection is READ_VERIFIED (count only) — correspondence with the shadows not established.
 
@@ -46,14 +46,14 @@ NOT_DOCUMENTED — no additional specific usage rule identified in the sources c
 
 **DTCG total: 10 tokens** (5 shadow + 5 shadow-inset)
 
-Canonical source: [`tokens/definitions/shadow.json`](../../tokens/definitions/shadow.json) · verification 2026-10-29
+Canonical source: [`tokens/definitions/shadow.json`](https://github.com/leboncoin/spark-tokens) · verification 2026-10-29
 
 ### Shadow — 5 levels
 
 DTCG names: `shadow.xs`, `shadow.sm`, `shadow.md`, `shadow.lg`, `shadow.xl`
 
 Common properties: `offsetX = 0px`, `spread = 0px`, `inset = false`, `color = {color.shadow}`.
-Increasing `offsetY` and `blur`: xs (1px/2px) → xl (12px/24px). Exact values in [`tokens/definitions/shadow.json`](../../tokens/definitions/shadow.json).
+Increasing `offsetY` and `blur`: xs (1px/2px) → xl (12px/24px). Exact values in [`tokens/definitions/shadow.json`](https://github.com/leboncoin/spark-tokens).
 
 ### Shadow Inset — 5 levels
 

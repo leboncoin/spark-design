@@ -58,7 +58,7 @@ Icon-only button without a visible label. Triggers an action with a single icon.
 | `md` | 44px | 16px |
 | `lg` | 56px | 24px |
 
-> ⚠️ `size=small` is **web only** (touch accessibility reasons) — confirmed by DS Owner decision [SPARK-IB-001](../../decisions/component/SPARK-IB-001-small-size.json).
+> ⚠️ `size=small` is **web only** (touch accessibility reasons) — confirmed by DS Owner decision SPARK-IB-001.
 
 ---
 
