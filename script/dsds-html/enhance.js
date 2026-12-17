@@ -33,13 +33,10 @@
     link.className = 'permalink'
     link.href = '#' + rule.id
     link.setAttribute('aria-label', 'Lien vers cette règle')
-    rule.prepend(link)
-  }
-  for (const link of document.querySelectorAll('.permalink')) {
     link.addEventListener('click', async () => {
-      const url = location.href.split('#')[0] + link.getAttribute('href')
-      if (await copy(url)) link.classList.add('copied')
+      if (await copy(link.href)) link.classList.add('copied')
       setTimeout(() => link.classList.remove('copied'), 1600)
     })
+    rule.prepend(link)
   }
 })()
