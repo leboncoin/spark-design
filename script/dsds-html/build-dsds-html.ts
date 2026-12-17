@@ -3,7 +3,8 @@
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5).
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
-import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path'
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { parseArgs } from 'node:util'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { parse } from 'yaml'
 
@@ -39,7 +40,7 @@ type Pointer = { from: Entry; node?: Obj; rel: string; to: string; toEntry: Entr
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v as Obj[]) : v && typeof v === 'object' ? [v as Obj] : [])
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.length > 0 ? v : undefined)
 
-export function esc(text: unknown): string {
+function esc(text: unknown): string {
   return String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -55,6 +56,11 @@ export function slugify(text: string): string {
 function report(project: Project, type: string, message: string, at?: string): undefined {
   if (!project.problems.some((p) => p.type === type && p.message === message && p.at === at)) project.problems.push({ type, message, at })
   return undefined
+}
+
+const isInside = (dir: string, file: string) => {
+  const path = relative(dir, file)
+  return !isAbsolute(path) && path !== '..' && !path.startsWith(`..${sep}`)
 }
 
 // ---------- reading the project (§3)
@@ -102,7 +108,7 @@ export function loadProject(baseFile: string): Project {
     for (const ref of arr(doc?.refs)) {
       if (ref.rel !== 'file' || !str(ref.href)) continue
       const target = resolveFile(dirname(file), ref.href)
-      if (!target || relative(baseDir, target).startsWith('..') || isAbsolute(relative(baseDir, target))) {
+      if (!target || !isInside(baseDir, target)) {
         report(project, 'file-outside', `La référence rel: file « ${ref.href} » sort du dossier du document : elle n’est pas suivie`)
       } else if (!existsSync(target)) report(project, 'file-missing', `Le fichier « ${ref.href} » n’existe pas`)
       else queue.push(realpathSync(target))
@@ -129,7 +135,7 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024
  * The file must exist, be an image of a known type under the asset root and weigh at most 5 Mo.
  * A path that does not qualify is reported and the page shows the alternative text instead.
  */
-export function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
+function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
   if (!entry || /^[a-z][a-z0-9+.-]*:|^[/#]/i.test(url)) return undefined
   const problem = (why: string) => report(project, 'image-not-embedded', `L’image « ${url} » n’est pas reprise : ${why}`, at ?? entry.id)
   let path: string
@@ -141,8 +147,7 @@ export function assetFor(project: Project, entry: Entry | undefined, url: string
   const file = resolveFile(dirname(entry.file), path)
   if (!file || !existsSync(file)) return problem('le fichier n’existe pas')
   if (!IMAGE_TYPES.has(extname(file).toLowerCase())) return problem('ce n’est pas une image connue')
-  const inside = relative(project.assetRoot, file)
-  if (inside.startsWith('..') || isAbsolute(inside)) return problem('elle sort du dépôt')
+  if (!isInside(project.assetRoot, file)) return problem('elle sort du dépôt')
   if (statSync(file).size > MAX_IMAGE_BYTES) return problem('elle pèse plus de 5 Mo')
   const known = [...project.assets].find(([, source]) => source === file)
   if (known) return `assets/${known[0]}`
@@ -164,7 +169,7 @@ const addressCache = new WeakMap<Entry, Map<string, Addr>>()
 const candidateCache = new WeakMap<Entry, Omit<Addr, 'ambiguous'>[]>()
 const anchorCache = new WeakMap<Entry, Map<Obj, string>>()
 
-export const sameAsOf = (node: Obj): string | undefined => str(arr(node.refs).find((r) => r.rel === 'same-as' && str(r.to))?.to)
+const sameAsOf =(node: Obj): string | undefined => str(arr(node.refs).find((r) => r.rel === 'same-as' && str(r.to))?.to)
 
 type ItemRef = { node: Obj; sectionKind: string; anatomy: boolean }
 
@@ -183,7 +188,7 @@ function* itemsOf(entry: Entry): Generator<ItemRef> {
 }
 
 /** Every thing that has an address on an entry, before two things with the same address are compared (§2.3). */
-export function addressCandidates(entry: Entry): Omit<Addr, 'ambiguous'>[] {
+function addressCandidates(entry: Entry): Omit<Addr, 'ambiguous'>[] {
   const cached = candidateCache.get(entry)
   if (cached) return cached
   const cands: Omit<Addr, 'ambiguous'>[] = []
@@ -206,10 +211,12 @@ export function addressCandidates(entry: Entry): Omit<Addr, 'ambiguous'>[] {
   return cands
 }
 
+/** The key of a thing a pointer starts from or leads to: `entry`, or `entry#address`. */
+const keyOf = (entry: Entry, address?: string) => (address ? `${entry.id}#${address}` : entry.id)
+
 /** Where a problem is: the entry, or `entry#address` for an item, whether or not its address won (§10). */
-export function atOf(entry: Entry, node?: Obj): string {
-  const address = node ? addressCandidates(entry).find((c) => c.node === node)?.address : undefined
-  return address ? `${entry.id}#${address}` : entry.id
+function atOf(entry: Entry, node?: Obj): string {
+  return keyOf(entry, node && addressCandidates(entry).find((c) => c.node === node)?.address)
 }
 
 export function addressesOf(entry: Entry): Map<string, Addr> {
@@ -226,7 +233,7 @@ export function addressesOf(entry: Entry): Map<string, Addr> {
   return table
 }
 
-export function anchorOf(entry: Entry, node: Obj): string | undefined {
+function anchorOf(entry: Entry, node: Obj): string | undefined {
   let byNode = anchorCache.get(entry)
   if (!byNode) {
     byNode = new Map()
@@ -243,11 +250,11 @@ const anchorId = (address: string) => `i-${address.replace(/[^A-Za-z0-9_.:-]/g, 
  * The file of an entry. Two ids never give the same file: a character that a file name cannot hold is written `~` and its code in hex,
  * and the id `index`, which is the home page, is written `~index`.
  */
-export const pageFile = (id: string) =>
+const pageFile =(id: string) =>
   `${id === 'index' ? '~index' : id.replace(/[^A-Za-z0-9._-]/g, (c) => `~${c.codePointAt(0)?.toString(16)}`)}.html`
 
 /** Resolves `entryId#address`, and reports what is missing. */
-export function resolveTo(project: Project, to: string, at?: string): Resolved | undefined {
+function resolveTo(project: Project, to: string, at?: string): Resolved | undefined {
   const hash = to.indexOf('#')
   const id = hash < 0 ? to : to.slice(0, hash)
   const address = hash < 0 ? undefined : to.slice(hash + 1)
@@ -268,9 +275,9 @@ const CONTENT: Record<string, string[]> = {
   steps: ['title', 'description'],
   examples: ['title', 'description'],
 }
-type Effective = { content: Obj; direct?: Resolved; statedBy?: Resolved; missing?: string }
+type Effective = { content: Obj; direct?: Resolved; statedBy?: Resolved }
 
-export function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: string): Effective {
+function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: string): Effective {
   const fields = CONTENT[sectionKind] ?? []
   const content: Obj = {}
   for (const f of fields) if (node[f] !== undefined) content[f] = node[f]
@@ -281,10 +288,7 @@ export function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKi
   for (let to = sameAsOf(cur); to; to = sameAsOf(cur)) {
     const here = atOf(curEntry, cur)
     const target = resolveTo(project, to, here)
-    if (!target?.addr) {
-      out.missing = to
-      break
-    }
+    if (!target?.addr) break
     if (seen.has(target.addr.node)) {
       out.statedBy = undefined
       break
@@ -307,13 +311,13 @@ export function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKi
 }
 
 /** The short name of an addressed thing, for an autolink (§2.4). */
-export function labelOf(project: Project, target: Resolved): string | undefined {
+function labelOf(project: Project, target: Resolved): string | undefined {
   const { addr, entry } = target
   if (!addr) return entry.name
   if (addr.sectionKind === 'trait' || addr.sectionKind === 'value') return str(addr.node.name)
   if (addr.sectionKind === 'freeform') return str(addr.node.title)
   if (addr.sectionKind === 'definitions' || addr.sectionKind === 'steps') {
-    return str(effectiveOf(project, entry, addr.node, addr.sectionKind).content[addr.sectionKind === 'steps' ? 'title' : 'term'])
+    return str(effectiveOf(project, entry, addr.node, addr.sectionKind).content[TEXT_KEY[addr.sectionKind] ?? ''])
   }
   return undefined
 }
@@ -336,7 +340,7 @@ function npmUrl(href: string): string {
 }
 
 /** A link to an external address: a web link, an npm package, or plain code for anything else (a relative path is not in the site). */
-export function linkFor(href: string, text?: string): string {
+function linkFor(href: string, text?: string): string {
   const label = esc(text ?? shortHref(href))
   const title = text ? ` title="${esc(href)}"` : ''
   if (isSafeUrl(href)) return `<a href="${esc(href)}"${title}>${label}</a>`
@@ -366,31 +370,31 @@ function mdLink(url: string, node: MdNode, ctx: MdCtx, form: InlineLink['form'])
     // keep the raw target: a malformed escape is reported below
   }
   const at = ctx.at ?? ctx.from?.id
+  const autolink = form === 'autolink'
   const link: InlineLink = { target, form, resolved: false, offset: node.position?.start?.offset ?? 0 }
   ctx.links.push(link)
-  const broken = (text: string, why: string) => `<span class="broken-link" title="${esc(why)}">${text}</span>`
-  if (!TO_PATTERN.test(target)) {
-    report(ctx.project, 'malformed-link', `Lien dsds: mal formé : ${url}`, at)
-    link.text = form === 'autolink' ? target : plainOf(node)
-    return broken(form === 'autolink' ? esc(target) : inner, 'Lien mal formé')
-  }
-  const resolved = resolveTo(ctx.project, target, at)
+  const wellFormed = TO_PATTERN.test(target)
+  const resolved = wellFormed ? resolveTo(ctx.project, target, at) : report(ctx.project, 'malformed-link', `Lien dsds: mal formé : ${url}`, at)
   if (!resolved) {
-    link.text = form === 'autolink' ? target : plainOf(node)
-    return broken(form === 'autolink' ? esc(target) : inner, `Cible introuvable : ${target}`)
+    link.text = autolink ? target : plainOf(node)
+    const why = wellFormed ? `Cible introuvable : ${target}` : 'Lien mal formé'
+    return `<span class="broken-link" title="${esc(why)}">${autolink ? esc(target) : inner}</span>`
   }
+  const label = autolink ? (labelOf(ctx.project, resolved) ?? target) : plainOf(node)
   link.resolved = true
-  link.resolves = `${resolved.entry.id}${resolved.address ? `#${resolved.address}` : ''}`
-  link.text = form === 'autolink' ? (labelOf(ctx.project, resolved) ?? target) : plainOf(node)
+  link.resolves = keyOf(resolved.entry, resolved.address)
+  link.text = label
   if (ctx.from && resolved.entry !== ctx.from) {
     if (!ctx.project.mentions.has(resolved.entry.id)) ctx.project.mentions.set(resolved.entry.id, new Set())
     ctx.project.mentions.get(resolved.entry.id)?.add(ctx.from.id)
   }
-  return `<a href="${esc(targetHref(resolved))}">${form === 'autolink' ? esc(labelOf(ctx.project, resolved) ?? target) : inner}</a>`
+  return `<a href="${esc(targetHref(resolved))}">${autolink ? esc(label) : inner}</a>`
 }
 
+/** The text of a Markdown node, with the blocks of a document joined by a space. */
 function plainOf(node: MdNode): string {
-  return node.type === 'text' || node.type === 'inlineCode' ? String(node.value) : (node.children ?? []).map(plainOf).join('')
+  if (node.type === 'text' || node.type === 'inlineCode') return String(node.value)
+  return (node.children ?? []).map(plainOf).join(node.type === 'root' ? ' ' : '')
 }
 
 function mdNode(node: MdNode, ctx: MdCtx, tight: boolean): string {
@@ -459,11 +463,7 @@ export function renderMarkdown(md: unknown, project: Project, from?: Entry, at?:
 }
 
 function plainText(md: unknown): string {
-  const text = (n: MdNode): string => {
-    if (n.type === 'text' || n.type === 'inlineCode') return String(n.value)
-    return (n.children ?? []).map(text).join(n.type === 'root' ? ' ' : '')
-  }
-  return text(fromMarkdown(String(md ?? '')) as MdNode).replace(/\s+/g, ' ').trim()
+  return plainOf(fromMarkdown(String(md ?? '')) as MdNode).replace(/\s+/g, ' ').trim()
 }
 
 // ---------- relations (§5)
@@ -489,6 +489,8 @@ const IN_LABEL: Record<string, string> = {
 const IN_ORDER = ['uses', 'extends', 'alternative-to', 'replaced-by', 'relates-to', 'refines', 'cites', 'checked-by']
 const pointerCache = new WeakMap<Project, Pointer[]>()
 const reusedCache = new WeakMap<Project, Map<Obj, { entry: Entry; node: Obj }[]>>()
+type SameAs = { entry: Entry; node: Obj; sectionKind: string; target: Addr }
+const sameAsCache = new WeakMap<Project, SameAs[]>()
 
 function itemLabel(node: Obj): string {
   return plainText(str(node.statement) ?? str(node.term) ?? str(node.title) ?? str(node.id) ?? '').slice(0, 70)
@@ -529,27 +531,35 @@ function pointersOf(project: Project): Pointer[] {
   return out
 }
 
+/** Every item whose same-as reference resolves, with the item that it reuses. */
+function sameAsLinks(project: Project): SameAs[] {
+  const cached = sameAsCache.get(project)
+  if (cached) return cached
+  const out: SameAs[] = []
+  for (const entry of project.entries) {
+    for (const { node, sectionKind } of itemsOf(entry)) {
+      const to = sameAsOf(node)
+      const target = to ? resolveTo(project, to, atOf(entry, node)) : undefined
+      if (target?.addr) out.push({ entry, node, sectionKind, target: target.addr })
+    }
+  }
+  sameAsCache.set(project, out)
+  return out
+}
+
 /** Items that reuse a given item through same-as, by the node that is reused. */
 function reusedBy(project: Project): Map<Obj, { entry: Entry; node: Obj }[]> {
   const cached = reusedCache.get(project)
   if (cached) return cached
   const map = new Map<Obj, { entry: Entry; node: Obj }[]>()
   reusedCache.set(project, map)
-  for (const entry of project.entries) {
-    for (const { node, sectionKind } of itemsOf(entry)) {
-      const to = sameAsOf(node)
-      const target = to ? resolveTo(project, to, atOf(entry, node)) : undefined
-      if (!target?.addr || target.addr.sectionKind !== sectionKind) continue
-      map.set(target.addr.node, [...(map.get(target.addr.node) ?? []), { entry, node }])
-    }
+  for (const { entry, node, sectionKind, target } of sameAsLinks(project)) {
+    if (target.sectionKind === sectionKind) map.set(target.node, [...(map.get(target.node) ?? []), { entry, node }])
   }
   return map
 }
 
 // ---------- chains and successors (§7, §9)
-
-/** The key of a thing a pointer starts from or leads to: `entry`, or `entry#address`. */
-const keyOf = (entry: Entry, address?: string) => (address ? `${entry.id}#${address}` : entry.id)
 
 function findLoops<T>(project: Project, rel: string, nodes: T[], next: (node: T) => T[], label: (node: T) => string) {
   const done = new Set<T>()
@@ -580,23 +590,20 @@ function reportLoops(project: Project) {
     const map = edges(rel, (p) => p.from.id, (p) => p.toEntry.id)
     findLoops(project, rel, ids, (n) => map.get(n) ?? [], (n) => n)
   }
-  const replaced = edges('replaced-by', (p) => keyOf(p.from, p.node && addressCandidates(p.from).find((c) => c.node === p.node)?.address),
-    (p) => keyOf(p.toEntry, p.toAddress))
+  const replaced = edges('replaced-by', (p) => atOf(p.from, p.node), (p) => keyOf(p.toEntry, p.toAddress))
   findLoops(project, 'replaced-by', [...replaced.keys()], (n) => replaced.get(n) ?? [], (n) => n)
-  const reuses = new Map<Obj, Obj[]>()
-  const labels = new Map<Obj, string>()
-  for (const entry of project.entries) {
-    for (const { node } of itemsOf(entry)) {
-      const to = sameAsOf(node)
-      const target = to ? resolveTo(project, to, atOf(entry, node)) : undefined
-      labels.set(node, atOf(entry, node))
-      if (target?.addr) reuses.set(node, [target.addr.node])
-    }
+  const reuses = new Map(sameAsLinks(project).map((s) => [s.node, s]))
+  const reused = (n: Obj) => {
+    const s = reuses.get(n)
+    return s ? [s.target.node] : []
   }
-  findLoops(project, 'same-as', [...labels.keys()], (n) => reuses.get(n) ?? [], (n) => labels.get(n) ?? '?')
+  findLoops(project, 'same-as', [...reuses.keys()], reused, (n) => {
+    const s = reuses.get(n)
+    return s ? atOf(s.entry, s.node) : '?'
+  })
 }
 
-export type Succession = { replacedBy: string[]; successors: string[]; choose: boolean }
+type Succession = { successors: string[]; choose: boolean }
 
 /** What replaces something deprecated: the last successors of the `replaced-by` chain, and whether a reader must choose (§7). */
 export function successionOf(project: Project, status: Obj | undefined, at?: string): Succession | undefined {
@@ -611,7 +618,7 @@ export function successionOf(project: Project, status: Obj | undefined, at?: str
     return further.flatMap((f) => last(f, new Set([...seen, key])))
   }
   const successors = [...new Set(direct.flatMap((d) => last(d, new Set())))]
-  return { replacedBy: direct.map((d) => keyOf(d.entry, d.address)), successors, choose: successors.length > 1 }
+  return { successors, choose: successors.length > 1 }
 }
 
 // ---------- rendering the parts of a page
@@ -718,53 +725,46 @@ function reuseNote(ctx: Ctx, eff: Effective, node: Obj): string {
 }
 
 function guidelineHtml(ctx: Ctx, node: Obj): string {
-  return inItem(ctx, node, () => guidelineHtmlInner(ctx, node))
-}
-
-function guidelineHtmlInner(ctx: Ctx, node: Obj): string {
-  const eff = effectiveOf(ctx.project, ctx.entry, node, 'guidelines')
-  const id = anchorOf(ctx.entry, node)
-  const note = reuseNote(ctx, eff, node)
-  const body = `${md(ctx, eff.content.statement)}${checksHtml(ctx, eff.content.checks)}`
-  const level = eff.content.level ?? node.level
-  return `<li class="rule"${id ? ` id="${esc(anchorId(id))}"` : ''}><div class="rule-head">${levelPill(level)}${tagChips(node.tags)}</div>` +
-    `<div class="rule-body">${note ? `<div class="same-as">${note}${body}</div>` : body}${itemRelations(ctx, node)}</div></li>`
+  return inItem(ctx, node, () => {
+    const eff = effectiveOf(ctx.project, ctx.entry, node, 'guidelines')
+    const id = anchorOf(ctx.entry, node)
+    const note = reuseNote(ctx, eff, node)
+    const body = `${md(ctx, eff.content.statement)}${checksHtml(ctx, eff.content.checks)}`
+    const level = eff.content.level ?? node.level
+    return `<li class="rule"${id ? ` id="${esc(anchorId(id))}"` : ''}><div class="rule-head">${levelPill(level)}${tagChips(node.tags)}</div>` +
+      `<div class="rule-body">${note ? `<div class="same-as">${note}${body}</div>` : body}${itemRelations(ctx, node)}</div></li>`
+  })
 }
 
 function definitionHtml(ctx: Ctx, node: Obj): string {
-  return inItem(ctx, node, () => definitionHtmlInner(ctx, node))
-}
-
-function definitionHtmlInner(ctx: Ctx, node: Obj): string {
-  const eff = effectiveOf(ctx.project, ctx.entry, node, 'definitions')
-  const id = anchorOf(ctx.entry, node)
-  const note = reuseNote(ctx, eff, node)
-  const usage = str(eff.content.usage) ? `<div class="usage"><strong>Usage</strong>${md(ctx, eff.content.usage)}</div>` : ''
-  return `<dt${id ? ` id="${esc(anchorId(id))}"` : ''}>${esc(eff.content.term ?? '')}</dt>` +
-    `<dd>${note}${md(ctx, eff.content.definition)}${usage}${itemRelations(ctx, node)}</dd>`
+  return inItem(ctx, node, () => {
+    const eff = effectiveOf(ctx.project, ctx.entry, node, 'definitions')
+    const id = anchorOf(ctx.entry, node)
+    const note = reuseNote(ctx, eff, node)
+    const usage = str(eff.content.usage) ? `<div class="usage"><strong>Usage</strong>${md(ctx, eff.content.usage)}</div>` : ''
+    return `<dt${id ? ` id="${esc(anchorId(id))}"` : ''}>${esc(eff.content.term ?? '')}</dt>` +
+      `<dd>${note}${md(ctx, eff.content.definition)}${usage}${itemRelations(ctx, node)}</dd>`
+  })
 }
 
 function exampleHtml(ctx: Ctx, ex: Obj): string {
-  return inItem(ctx, ex, () => exampleHtmlInner(ctx, ex))
-}
-
-function exampleHtmlInner(ctx: Ctx, ex: Obj): string {
-  const id = anchorOf(ctx.entry, ex)
-  return `<article class="example"${id ? ` id="${esc(anchorId(id))}"` : ''}>${str(ex.title) ? `<h3>${esc(ex.title)}</h3>` : ''}${md(ctx, ex.description)}` +
-    `${ex.ref ? refList(ctx, 'Démo', [ex.ref]) : ''}</article>`
+  return inItem(ctx, ex, () => {
+    const id = anchorOf(ctx.entry, ex)
+    const title = str(ex.title) ? `<h3>${esc(ex.title)}</h3>` : ''
+    return `<article class="example"${id ? ` id="${esc(anchorId(id))}"` : ''}>${title}${md(ctx, ex.description)}` +
+      `${ex.ref ? refList(ctx, 'Démo', [ex.ref]) : ''}</article>`
+  })
 }
 
 function stepHtml(ctx: Ctx, node: Obj): string {
-  return inItem(ctx, node, () => stepHtmlInner(ctx, node))
-}
-
-function stepHtmlInner(ctx: Ctx, node: Obj): string {
-  const eff = effectiveOf(ctx.project, ctx.entry, node, 'steps')
-  const id = anchorOf(ctx.entry, node)
-  return `<li class="step"${id ? ` id="${esc(anchorId(id))}"` : ''}><strong>${esc(eff.content.title ?? '')}</strong>` +
-    `${node.optional ? ' <span class="tag">facultatif</span>' : ''}${reuseNote(ctx, eff, node)}${md(ctx, eff.content.description)}` +
-    `${refList(ctx, OUT_LABEL.uses ?? '', node.uses)}${arr(node.examples).map((e) => exampleHtml(ctx, e)).join('')}` +
-    `${itemRelations(ctx, { ...node, uses: undefined })}</li>`
+  return inItem(ctx, node, () => {
+    const eff = effectiveOf(ctx.project, ctx.entry, node, 'steps')
+    const id = anchorOf(ctx.entry, node)
+    return `<li class="step"${id ? ` id="${esc(anchorId(id))}"` : ''}><strong>${esc(eff.content.title ?? '')}</strong>` +
+      `${node.optional ? ' <span class="tag">facultatif</span>' : ''}${reuseNote(ctx, eff, node)}${md(ctx, eff.content.description)}` +
+      `${refList(ctx, OUT_LABEL.uses ?? '', node.uses)}${arr(node.examples).map((e) => exampleHtml(ctx, e)).join('')}` +
+      `${itemRelations(ctx, { ...node, uses: undefined })}</li>`
+  })
 }
 
 function freeformHtml(ctx: Ctx, list: Obj[], depth: number): string {
@@ -978,13 +978,9 @@ const SHORT_GROUP = (group: string) => group.split('.').pop() ?? group
 
 /** The navigation of every page: the entries by type and group, with the type of the current page open. */
 function navHtml(project: Project, current?: Entry): string {
-  const entries = sortedEntries(project)
-  const kinds = [...new Set([...KIND_ORDER, ...project.entries.map((e) => e.kind)])].filter((k) => project.entries.some((e) => e.kind === k))
   const link = (e: Entry) =>
     `<li><a href="${esc(pageFile(e.id))}"${e === current ? ' class="current" aria-current="page"' : ''}>${esc(e.name)}</a></li>`
-  const blocks = kinds.map((kind) => {
-    const list = entries.filter((e) => e.kind === kind)
-    const groups = [...new Set(list.map((e) => e.group ?? ''))].sort((a, b) => a.localeCompare(b))
+  const blocks = entriesByKind(project).map(({ kind, list, groups }) => {
     const inner = groups
       .map((g) => {
         const title = g && groups.length > 1 ? `<p class="nav-group">${esc(SHORT_GROUP(g))}</p>` : ''
@@ -1002,7 +998,7 @@ function navHtml(project: Project, current?: Entry): string {
 const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
 
 function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
-  const problems = project.problems.filter((p) => !p.type.startsWith('file-')).length
+  const problems = shownProblems(project).length
   const tocHtml = toc.length > 1
     ? `<aside class="toc"><nav aria-label="Sur cette page"><p>Sur cette page</p><ul>` +
       `${toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav></aside>`
@@ -1047,6 +1043,19 @@ function sortedEntries(project: Project): Entry[] {
   return [...project.entries].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
 }
 
+/** The entries of each kind that the project has, in KIND_ORDER then any other kind, with their groups in order. */
+function entriesByKind(project: Project): { kind: string; list: Entry[]; groups: string[] }[] {
+  const entries = sortedEntries(project)
+  const kinds = [...new Set([...KIND_ORDER, ...project.entries.map((e) => e.kind)])].filter((k) => project.entries.some((e) => e.kind === k))
+  return kinds.map((kind) => {
+    const list = entries.filter((e) => e.kind === kind)
+    return { kind, list, groups: [...new Set(list.map((e) => e.group ?? ''))].sort((a, b) => a.localeCompare(b)) }
+  })
+}
+
+/** The problems that the site lists: a file that cannot be read or followed is only reported on the command line. */
+const shownProblems = (project: Project) => project.problems.filter((p) => !p.type.startsWith('file-'))
+
 const PROBLEM_LABEL: Record<string, string> = {
   cycle: 'Boucle',
   'unresolved-entry': 'Entrée introuvable',
@@ -1070,13 +1079,10 @@ function problemPlace(project: Project, problem: Problem): string {
 }
 
 function indexPage(project: Project): string {
-  const entries = sortedEntries(project)
   const li = (e: Entry) => `<li><a href="${esc(pageFile(e.id))}">${esc(e.name)}</a>` +
     `${str(e.data.description) ? `<span class="entry-desc">${esc(plainText(e.data.description).slice(0, 130))}</span>` : ''}</li>`
-  const kinds = [...new Set([...KIND_ORDER, ...project.entries.map((e) => e.kind)])].filter((k) => project.entries.some((e) => e.kind === k))
-  const byType = kinds.map((kind) => {
-    const list = entries.filter((e) => e.kind === kind)
-    const groups = [...new Set(list.map((e) => e.group ?? ''))].sort((a, b) => a.localeCompare(b))
+  const byKind = entriesByKind(project)
+  const byType = byKind.map(({ kind, list, groups }) => {
     const inner = groups.length === 1 && groups[0] === ''
       ? `<ul class="entries">${list.map(li).join('')}</ul>`
       : groups
@@ -1089,8 +1095,8 @@ function indexPage(project: Project): string {
     return `<section class="section" id="type-${esc(kind)}" data-kind="${esc(kind)}"><div class="section-head"><h2>${title}</h2></div>${inner}</section>`
   })
   const system = project.entries.find((e) => e.kind === 'system')
-  const typeNav = `<ul class="type-nav">${kinds.map((k) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
-  const problems = project.problems.filter((p) => !p.type.startsWith('file-'))
+  const typeNav = `<ul class="type-nav">${byKind.map(({ kind: k }) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
+  const problems = shownProblems(project)
   const problemsHtml = problems.length > 0
     ? `<p class="note">Ces points viennent de la lecture des documents : le site s'affiche quand même.</p><ul class="problems">${problems
         .map((p) => `<li><strong>${esc(PROBLEM_LABEL[p.type] ?? p.type)}</strong> ${esc(p.message)}${problemPlace(project, p)}</li>`)
@@ -1131,9 +1137,9 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
       texts.push(plainText(str(node.statement) ?? str(node.term) ?? str(node.title) ?? ''), plainText(str(node.definition) ?? str(node.body) ?? ''))
     }
     const desc = plainText(e.data.description ?? '').slice(0, 220)
-    return { id: e.id, name: e.name, kind: e.kind, group: e.group ?? '', url: pageFile(e.id), desc, text: texts.join(' ').slice(0, 3000) }
+    const text = texts.join(' ').slice(0, 3000)
+    return { id: e.id, name: e.name, kind: e.kind, label: kindLabel(e.kind), group: e.group ?? '', url: pageFile(e.id), desc, text }
   })
-  files.set('search-index.json', JSON.stringify(index))
   files.set('search-index.js', `window.DSDS_INDEX = ${JSON.stringify(index)}\n`)
   files.set('search.js', SEARCH_JS)
   files.set('enhance.js', ENHANCE_JS)
@@ -1158,13 +1164,18 @@ export function buildSite(baseFile: string, outDir: string) {
 }
 
 if (import.meta.main) {
-  const args = process.argv.slice(2)
-  const flag = (name: string, fallback: string) => (args.includes(name) ? (args[args.indexOf(name) + 1] ?? fallback) : fallback)
+  const { values: flags } = parseArgs({
+    options: {
+      base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
+      out: { type: 'string', default: 'dist/dsds' },
+      strict: { type: 'boolean', default: false },
+    },
+  })
   const started = performance.now()
-  const result = buildSite(resolve(flag('--base', 'dsds/spark.dsds.yaml')), resolve(flag('--out', 'dist/dsds')))
+  const result = buildSite(resolve(flags.base), resolve(flags.out))
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
   console.log(`DSDS : ${result.files} fichiers, ${result.pages} pages, ${size}, ${ms} ms, ${result.problems.length} problème(s) → ${result.out}`)
   for (const p of result.problems) console.warn(`  ${p.type}: ${p.message}${p.at ? ` (${p.at})` : ''}`)
-  if (args.includes('--strict') && result.problems.length > 0) process.exit(1)
+  if (flags.strict && result.problems.length > 0) process.exit(1)
 }

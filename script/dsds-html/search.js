@@ -16,7 +16,6 @@
     return loading
   }
   if (!input || !list) return
-  const KINDS = { system: 'Système', component: 'Composant', token: 'Token', theme: 'Thème', entry: 'Entrée' }
   const find = (query) => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
     if (words.length === 0) return []
@@ -35,7 +34,7 @@
       a.href = e.url
       a.append(document.createTextNode(e.name))
       kind.className = 'result-kind'
-      kind.textContent = KINDS[e.kind] || e.kind
+      kind.textContent = e.label || e.kind
       a.append(kind)
       li.append(a)
       return li

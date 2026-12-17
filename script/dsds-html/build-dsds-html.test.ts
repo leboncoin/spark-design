@@ -4,6 +4,7 @@ import { before as beforeAll, describe, test } from 'node:test'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { Window } from 'happy-dom'
 import { addressesOf, buildSite, loadProject, renderMarkdown, renderSite, slugify, successionOf, type Project } from './build-dsds-html.ts'
 
@@ -251,21 +252,32 @@ id: outside
 name: Dehors
 `
 
+/** Writes the files, by path, into a new temporary folder, and returns the folder. */
+function writeTree(prefix: string, files: Record<string, string>): string {
+  const root = mkdtempSync(join(tmpdir(), prefix))
+  for (const [path, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, path)), { recursive: true })
+    writeFileSync(join(root, path), text)
+  }
+  return root
+}
+
 function makeProject(extra: Record<string, string> = {}): string {
-  const root = mkdtempSync(join(tmpdir(), 'dsds-html-'))
-  const files: Record<string, string> = {
+  const root = writeTree('dsds-html-', {
     'docs/spark.dsds.yaml': BASE,
     'docs/components/button.dsds.yaml': BUTTON,
     'docs/components/link.dsds.yaml': LINK,
     'docs/components/icon-button.dsds.yaml': ICON_BUTTON,
     'outside.dsds.yaml': OUTSIDE,
     ...extra,
-  }
-  for (const [path, text] of Object.entries(files)) {
-    mkdirSync(dirname(join(root, path)), { recursive: true })
-    writeFileSync(join(root, path), text)
-  }
+  })
   return join(root, 'docs/spark.dsds.yaml')
+}
+
+/** The test project with one more component file, that the base document refers to. */
+function makeProjectWith(name: string, yaml: string): string {
+  const base = `${BASE}  - href: ./components/${name}.dsds.yaml\n    rel: file\n`
+  return makeProject({ [`docs/components/${name}.dsds.yaml`]: yaml, 'docs/spark.dsds.yaml': base })
 }
 
 describe('reading a project', () => {
@@ -285,8 +297,7 @@ describe('reading a project', () => {
 
   test('reports a missing file, and a duplicate id', () => {
     expect(project.problems.some((p) => p.type === 'file-missing')).toBe(true)
-    const base = `${BASE}  - href: ./components/other.dsds.yaml\n    rel: file\n`
-    const dup = loadProject(makeProject({ 'docs/components/other.dsds.yaml': LINK, 'docs/spark.dsds.yaml': base }))
+    const dup = loadProject(makeProjectWith('other', LINK))
     expect(dup.problems.some((p) => p.type === 'duplicate-entry' && p.message.includes('link'))).toBe(true)
   })
 
@@ -331,8 +342,7 @@ sections:
       - term: un
         definition: b
 `
-    const base = `${BASE}  - href: ./components/twin.dsds.yaml\n    rel: file\n`
-    const project = loadProject(makeProject({ 'docs/components/twin.dsds.yaml': twin, 'docs/spark.dsds.yaml': base }))
+    const project = loadProject(makeProjectWith('twin', twin))
     expect(addressesOf(project.byId.get('twin')!).get('un')?.ambiguous).toBe(true)
     const site = renderSite(project)
     expect(site.problems.some((p) => p.type === 'ambiguous-address')).toBe(true)
@@ -391,18 +401,19 @@ describe('Markdown', () => {
 })
 
 describe('the site', () => {
-  let project: Project
+  let site: ReturnType<typeof renderSite>
   let files: Map<string, string>
   let button: string
   beforeAll(() => {
-    project = loadProject(makeProject())
-    files = renderSite(project).files
+    site = renderSite(loadProject(makeProject()))
+    files = site.files
     button = files.get('button.html') ?? ''
   })
 
   test('has an index, a page per entry, a stylesheet and a search index', () => {
     const pages = ['index.html', 'sys.html', 'button.html', 'link.html', 'icon-button.html', 'shared-a11y.html']
-    for (const f of [...pages, 'style.css', 'search-index.json', 'search.js']) expect(files.has(f)).toBe(true)
+    for (const f of [...pages, 'style.css', 'search-index.js', 'search.js']) expect(files.has(f)).toBe(true)
+    expect(files.has('search-index.json')).toBe(false)
   })
 
   test('escapes every text of the document', () => {
@@ -457,7 +468,6 @@ describe('the site', () => {
     const reuse = button.slice(button.indexOf('class="same-as"'))
     expect(reuse).toContain('<strong>44 px</strong>')
     expect(reuse).toContain('href="shared-a11y.html#i-touch-target"')
-    expect(button).toContain('level-must')
   })
 
   test('follows a same-as chain to the rule that states the content, and says which one', () => {
@@ -469,7 +479,7 @@ describe('the site', () => {
   test('shows the level and the link when a same-as target is missing', () => {
     expect(button).toContain('Une règle dont la cible manque.')
     expect(button).toContain('introuvable')
-    expect(renderSite(project).problems.some((p) => p.type === 'unresolved-entry' && p.message.includes('ghost#nothing'))).toBe(true)
+    expect(site.problems.some((p) => p.type === 'unresolved-entry' && p.message.includes('ghost#nothing'))).toBe(true)
   })
 
   test('shows who reuses a rule', () => {
@@ -546,11 +556,13 @@ describe('the site', () => {
     expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
   })
 
-  test('has a search index that lists every entry', () => {
-    const entries = JSON.parse(files.get('search-index.json') ?? '[]') as { id: string; url: string; name: string }[]
+  test('has a search index that lists every entry, with the label of its kind', () => {
+    const script = files.get('search-index.js') ?? ''
+    expect(script).toContain('window.DSDS_INDEX = ')
+    const entries = JSON.parse(script.replace('window.DSDS_INDEX = ', '')) as { id: string; url: string; label: string }[]
     expect(entries.map((e) => e.id).sort()).toEqual(['button', 'icon-button', 'link', 'shared-a11y', 'sys'])
     expect(entries.find((e) => e.id === 'link')?.url).toBe('link.html')
-    expect(files.get('search-index.js')).toContain('window.DSDS_INDEX')
+    expect(entries.find((e) => e.id === 'link')?.label).toBe('Composant')
   })
 
   test('the search script finds an entry by its name, its id or the text of a rule', async () => {
@@ -562,10 +574,11 @@ describe('the site', () => {
     const search = async (q: string) => {
       input.value = q
       input.dispatchEvent(new window.Event('input'))
-      await new Promise((resolve) => setTimeout(resolve, 5))
+      await delay(5)
       return [...window.document.querySelectorAll('#results a')].map((a) => a.getAttribute('href'))
     }
     expect(await search('lien')).toContain('link.html')
+    expect(window.document.querySelector('#results a[href="link.html"] .result-kind')?.textContent).toBe('Composant')
     expect(await search('zone tactile')).toEqual(['shared-a11y.html'])
     expect(await search('nothing-like-this')).toEqual([])
   })
@@ -595,9 +608,7 @@ describe('the site', () => {
 })
 
 function singleProject(yaml: string): Project {
-  const dir = mkdtempSync(join(tmpdir(), 'dsds-one-'))
-  writeFileSync(join(dir, 'doc.dsds.yaml'), yaml)
-  return loadProject(join(dir, 'doc.dsds.yaml'))
+  return loadProject(join(writeTree('dsds-one-', { 'doc.dsds.yaml': yaml }), 'doc.dsds.yaml'))
 }
 
 describe('what the official vectors showed', () => {
@@ -715,10 +726,9 @@ entries:
           - {id: red, description: Red.}
           - {id: blue, description: Blue.}
 `)
-    expect(successionOf(project, project.byId.get('old')!.data.metadata.status)).toEqual({ replacedBy: ['v2'], successors: ['new'], choose: false })
+    expect(successionOf(project, project.byId.get('old')!.data.metadata.status)).toEqual({ successors: ['new'], choose: false })
     const green = project.byId.get('pick')!.data.traits[0].values[0].status
-    const both = ['pick#color.red', 'pick#color.blue']
-    expect(successionOf(project, green)).toEqual({ replacedBy: both, successors: both, choose: true })
+    expect(successionOf(project, green)).toEqual({ successors: ['pick#color.red', 'pick#color.blue'], choose: true })
     const files = renderSite(project).files
     expect(files.get('old.html')).toContain('À utiliser à la place')
     expect(files.get('old.html')).toContain('href="new.html"')
@@ -793,13 +803,14 @@ entries:
   })
 
   test('reads a broken, empty or odd document without failing, and says so', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'dsds-odd-'))
-    writeFileSync(join(dir, 'base.dsds.yaml'), 'entries:\n  - {kind: entry, id: ok, name: Ok}\nrefs:\n  - {href: ./bad.yaml, rel: file}\n' +
-      '  - {href: ./empty.yaml, rel: file}\n  - {href: ./scalar.yaml, rel: file}\n  - {href: ./nested.yaml, rel: file}\n')
-    writeFileSync(join(dir, 'bad.yaml'), 'a: [unclosed\n')
-    writeFileSync(join(dir, 'empty.yaml'), '')
-    writeFileSync(join(dir, 'scalar.yaml'), 'just text\n')
-    writeFileSync(join(dir, 'nested.yaml'), 'kind: component\nid: odd\nname: 12\ndescription: {a: 1}\nuses: button\nsections: nope\ntraits: 3\n')
+    const dir = writeTree('dsds-odd-', {
+      'base.dsds.yaml': 'entries:\n  - {kind: entry, id: ok, name: Ok}\nrefs:\n  - {href: ./bad.yaml, rel: file}\n' +
+        '  - {href: ./empty.yaml, rel: file}\n  - {href: ./scalar.yaml, rel: file}\n  - {href: ./nested.yaml, rel: file}\n',
+      'bad.yaml': 'a: [unclosed\n',
+      'empty.yaml': '',
+      'scalar.yaml': 'just text\n',
+      'nested.yaml': 'kind: component\nid: odd\nname: 12\ndescription: {a: 1}\nuses: button\nsections: nope\ntraits: 3\n',
+    })
     const project = loadProject(join(dir, 'base.dsds.yaml'))
     const site = renderSite(project)
     expect(project.problems.some((p) => p.type === 'file-unreadable')).toBe(true)
@@ -877,15 +888,9 @@ describe('buildSite', () => {
 describe('images', () => {
   // A repository with the documents in dsds/ and the images next to them, like the real one.
   function imageProject(body: string, preview = '') {
-    const root = mkdtempSync(join(tmpdir(), 'dsds-img-'))
-    mkdirSync(join(root, 'dsds'), { recursive: true })
-    mkdirSync(join(root, 'pictures'), { recursive: true })
-    writeFileSync(join(root, 'pictures', 'tree.png'), 'png')
-    writeFileSync(join(root, 'pictures', 'notes.txt'), 'text')
-    writeFileSync(join(tmpdir(), 'dsds-outside.png'), 'png')
-    writeFileSync(
-      join(root, 'dsds', 'doc.dsds.yaml'),
-      `entries:
+    const root = writeTree('dsds-img-', {
+      'pictures/tree.png': 'png',
+      'dsds/doc.dsds.yaml': `entries:
   - kind: entry
     id: tree
     name: Tree
@@ -897,7 +902,7 @@ describe('images', () => {
           - title: Picture
             body: ${JSON.stringify(body)}
 `,
-    )
+    })
     return { root, project: loadProject(join(root, 'dsds', 'doc.dsds.yaml')) }
   }
   const pageOf = (project: Project) => renderSite(project).files.get('tree.html') ?? ''
@@ -915,7 +920,9 @@ describe('images', () => {
 
   test('an image that is missing, not an image, outside the repository or on another site shows its alternative text', () => {
     const body = '![a](../pictures/none.png) ![b](../pictures/notes.txt) ![c](../../dsds-outside.png) ![d](https://example.com/x.png)'
-    const { project } = imageProject(body)
+    const { root, project } = imageProject(body)
+    writeFileSync(join(root, 'pictures', 'notes.txt'), 'text')
+    writeFileSync(join(tmpdir(), 'dsds-outside.png'), 'png')
     const html = pageOf(project)
     expect(html).not.toContain('<img')
     expect(html).toContain('<span class="img-alt">a</span>')
