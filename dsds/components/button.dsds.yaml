@@ -92,7 +92,7 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: 'Éviter size="sm" sur iOS et Android : zeroheight et Figma disent que la taille sm n’existe que sur le web. Spark Android a pourtant ButtonSize.Small (zone tactile de 44 dp) ; la taille de Spark iOS n’a pas été relue.'
+        statement: 'Éviter size="sm" sur iOS et Android : zeroheight et Figma disent que la taille sm n’existe que sur le web. Spark iOS déprécie la taille small, et Spark Android l’a retirée.'
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/34b742
             role: zeroheight, Button, Overview
@@ -102,7 +102,11 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonSize.kt#L31-L51
             role: inventory
-            note: "ButtonSize : Small, Medium, Large."
+            note: "ButtonSize : Medium, Large."
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/Enum/Public/ButtonSize.swift#L15-L16
+            role: inventory
+            note: "ButtonSize.small : dépréciée."
   - kind: examples
     for: all
     title: Exemples

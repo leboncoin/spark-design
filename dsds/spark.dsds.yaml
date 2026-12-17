@@ -24,10 +24,10 @@ entries:
         for: all
         items:
           - level: must
-            statement: En cas de désaccord entre deux sources, suivre le code (Storybook, puis Spark iOS et Android), puis zeroheight (les guidelines), puis Figma (l’état observé).
+            statement: En cas de désaccord entre deux sources, suivre le code (Storybook, puis Spark iOS et Android), puis zeroheight (les guidelines), puis les specs du designer Spark (tirées de zeroheight), puis Figma (l’état observé).
             checks:
               - kind: manual
-                note: "Ordre des sources : le code décrit ce qui existe, zeroheight ce qui est recommandé, Figma ce qui est dessiné."
+                note: "Ordre des sources : le code décrit ce qui existe, zeroheight ce qui est recommandé, les specs du designer le résument, Figma montre ce qui est dessiné."
           - level: must
             statement: Un composant Spark d’abord, ses tokens ensuite, des classes Tailwind standard seulement quand aucun composant ni token Spark ne convient.
             checks:
@@ -53,10 +53,7 @@ entries:
           - platform
         items:
           - level: should
-            statement: "Les composants récents ne sont pas sur toutes les plateformes : Segmented Control, Table, Meter, Circular Meter et Input OTP sur le web (2026) ; Card sur iOS et Android (2026) ; Carousel et Avatar sur le web, File Upload sur le web et Android, Combobox sur Android, Stepper sur Android et iOS, Textview sur iOS (2025)."
-            evidence:
-              - href: https://spark.adevinta.com/1186e1705/p/25ae4e-spark
-                role: zeroheight, page d’accueil, Nouveaux composants 2026 et Composants 2025
+            statement: "Les composants ne sont pas sur toutes les plateformes : le champ source de chaque composant donne son équivalent sur le web, iOS et Android, et un composant absent d’une plateforme renvoie à <dsds:shared-platform>."
             checks:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -71,6 +68,9 @@ entries:
           - id: natif
             term: Natif
             definition: "Qualifie le composant de la plateforme elle-même : un élément HTML sur le web, un composant SwiftUI ou UIKit sur iOS, un composant Material 3 de Jetpack Compose sur Android. Un composant Spark peut envelopper un composant natif : il en garde le comportement, y ajoute le style de Spark, et c’est lui qui s’utilise. Un composant natif qu’aucun composant Spark n’enveloppe est hors de Spark (<dsds:spark-outside>) : l’équipe qui l’intègre en a la charge."
+          - id: lire-un-composant
+            term: Comment lire un composant
+            definition: "Le champ source donne l’équivalent du composant sur le web, iOS et Android, et dit si la correspondance est exacte (exact) ou approchée (approx) ; specs pointe vers ses types. Les règles when-to-use disent quand l’utiliser et quand ne pas l’utiliser. La section Disponibilité par plateforme renvoie aux règles de <dsds:shared-platform>. Une règle avec un lien same-as reprend une règle écrite une fois ailleurs, dans shared ou dans une autre entrée, sans la répéter."
       - kind: definitions
         for: all
         title: Les sources et leur état
@@ -78,19 +78,19 @@ entries:
           - term: Storybook de Spark web
             definition: "La source de vérité du code, lue avec docs-list et docs-show : les tokens (Styling/Design Tokens), Button, Card, Chip et Tag en direct, les autres composants par leur doc."
           - term: zeroheight, styleguide Spark (100904)
-            definition: "Les guidelines. Le MCP échoue : « This zeroheight team has used all 500 of the MCP calls included in its Starter plan this month, so the zeroheight MCP has stopped responding until it resets on 1 January 2027. » (list-styleguides, list-pages et list-token-sets avaient répondu avant). Les pages sont sur spark.adevinta.com/1186e1705/p/<id> : 57 pages relevées, dont 25 composants et 8 fondations (tous leurs onglets sauf Code), puis 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
+            definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Soixante-deux fichiers Markdown (48 composants, 10 fondations), tirés de zeroheight (statut zh-draft) : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
-          - term: Spark iOS et Spark Android (Context7)
-            definition: Les inventaires de composants (Package.swift pour iOS, Components.kt pour Android) et les migrations (UPGRADING.md d’Android).
+            definition: "Cinquante-neuf fichiers Markdown (49 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+          - term: Spark iOS et Spark Android (GitHub)
+            definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
-            definition: "La bibliothèque Spark Design System (3 appels : recherche de composants, métadonnées de la couverture du fichier Spark Component Specs) ; les pages de zeroheight donnent le lien de chaque page de specs. Figma est un état observé, jamais la valeur de référence."
+            definition: "La bibliothèque Spark Design System (recherche de composants) et la couverture du fichier Spark Component Specs ; les pages de zeroheight donnent le lien de chaque page de specs. Figma est un état observé, jamais la valeur de référence."
       - kind: definitions
         for: all
         title: Les conflits entre les sources
         items:
           - term: size="sm" de Button et d’IconButton
-            definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark Android a pourtant ButtonSize.Small et IconButtonSize.Small (32 dp, zone tactile de 44 dp), lus par Context7. Règle retenue : éviter sm sur iOS et Android ; le code d’Android le permet, la taille de Spark iOS n’a pas été relue."
+            definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark iOS déprécie la taille small de ButtonSize, qui sert aussi aux IconButton (ButtonSize.swift). Spark Android a retiré la petite taille de Button (UPGRADING.md) et garde IconButtonSize.Small (32 dp, zone tactile de 44 dp). Règle retenue : éviter sm sur iOS et Android."
           - id: specs-absent-code-present
             term: Les specs du designer Spark et le code des apps
             definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP »), que le Divider d’iOS est en cours et que FileUpload n’existe pas sur iOS. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl, Divider et FileUpload, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
@@ -122,7 +122,7 @@ entries:
         title: Ce que ce relevé ne couvre pas
         items:
           - term: Pages de zeroheight non lues
-            definition: "Le contenu (UX writing, ton de voix, Content Pattern), les fondations Iconography et Breakpoints, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : leurs entrées viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
+            definition: "Le contenu (UX writing, ton de voix, Content Pattern), les fondations Iconography et Breakpoints, qui n’ont pas d’entrée, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : les entrées de ces composants viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
           - term: Fichier Figma Spark Component Specs
             definition: "Lié page par page (les nodeId sont dans $extensions), mais pas lu : seule sa page de couverture a été lue, les autres pages demandent des ids de nœuds."
           - term: Onglet Code des pages lues
@@ -134,7 +134,7 @@ entries:
           - title: Les plateformes
             body: Spark existe pour le web (React et Tailwind, @spark-ui/components), Android (Jetpack Compose, spark-android) et iOS (SwiftUI, spark-ios). Les apps iOS et Android partagent les tokens ; le web ajoute l’échelle sz, les z-index et les durées nommées.
           - title: Les documents
-            body: Une entrée par composant (components/), par famille de tokens (foundations/), pour quelques tokens à règle propre (tokens/), pour le thème leboncoin (themes/) et pour les bibliothèques Figma (ecosystem/). Les règles partagées sont dans shared, à la fin de ce fichier.
+            body: "Huit dossiers à côté de ce fichier : components/, une entrée par composant et par partie de composant ; decisions/, les arbres de décision (actions, superpositions, chargement, saisies, et l’arbre complet de chaque plateforme) ; accessibility/, les principes, les formulaires, les couleurs et les contenus ; governance/, les règles du design system lui-même (flexibilité, source de vérité, ce qui est hors de Spark, structure de la documentation) ; foundations/, une entrée par famille de tokens ; tokens/, quelques tokens à règle propre ; themes/, le thème leboncoin ; ecosystem/, les bibliothèques Figma. Ce fichier tient aussi shared, à la fin : deux ensembles de règles écrites une fois, <dsds:shared-a11y> et <dsds:shared-platform>, qu’une entrée reprend avec un lien same-as."
     $extensions:
       com.figma:
         context: "Les fichiers Figma de Spark : la bibliothèque de composants et les specs."

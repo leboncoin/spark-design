@@ -43,13 +43,16 @@ sections:
           - kind: manual
           - kind: manual
             to: icon-button#step-contrast
-      - level: must
+      - id: touch-target
+        level: must
         statement: Sur mobile, une zone tactile d’au moins 44 px, même quand le composant est dessiné plus petit (32 px).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2352e9
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
+          - kind: manual
+            to: icon-button#step-touch-target
       - level: should
         statement: "Mêmes props que <dsds:button> : design, intent, shape, size, isLoading avec loadingLabel."
       - level: must-not
@@ -66,7 +69,7 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: 'Éviter size="sm" sur iOS et Android : décision SPARK-IB-001 du propriétaire du DS (zone tactile). Spark Android a pourtant IconButtonSize.Small (32 dp, zone tactile de 44 dp).'
+        statement: 'Éviter size="sm" sur iOS et Android : décision SPARK-IB-001 du propriétaire du DS (zone tactile). Spark iOS déprécie la taille small ; Spark Android garde IconButtonSize.Small (32 dp, zone tactile de 44 dp).'
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2352e9
             role: zeroheight, IconButton, Design Guidelines
