@@ -1,0 +1,119 @@
+{
+ "_doc": "Components added on top of the upstream web tree / platform adaptations. Each entry splits the node `at` (node id or component name) into a yes/no question: yes -> `component`, no -> the existing node. `label` = edge label of the new component (default: component name), `elseLabel` = new edge label of the existing node (default: its current label). `nodeLabel` = edge label of the new question node (default: the existing node's label; required when `at` is a component leaf, whose label is just its name).",
+ "web": [
+  {
+   "at": "Dropdown",
+   "id": "action-menu",
+   "question": "Does it list actions to trigger (not a value to select)?",
+   "component": "Menu",
+   "elseLabel": "Not an action menu",
+   "nodeLabel": "Contextual menu"
+  },
+  {
+   "at": "Checkbox",
+   "id": "toggle-buttons",
+   "question": "Are choices shown as a group of toggle buttons?",
+   "component": "ToggleGroup",
+   "elseLabel": "Not toggle buttons",
+   "nodeLabel": "Not chips"
+  },
+  {
+   "at": "Meter",
+   "id": "star-rating-display",
+   "question": "Is it a read-only star rating?",
+   "component": "RatingDisplay",
+   "elseLabel": "Not a star rating",
+   "nodeLabel": "Linear"
+  }
+ ],
+ "ios": [
+  {
+   "at": "Checkbox",
+   "id": "checkbox-card",
+   "question": "Are options shown as large selectable cards?",
+   "component": "CheckboxCard",
+   "elseLabel": "Not cards",
+   "nodeLabel": "Checkbox"
+  },
+  {
+   "at": "RadioButton",
+   "id": "radio-card",
+   "question": "Are options shown as large selectable cards?",
+   "component": "RadioCard",
+   "elseLabel": "Not cards",
+   "nodeLabel": "RadioButton"
+  }
+ ],
+ "android": [
+  {
+   "at": "selection",
+   "id": "selection-card",
+   "question": "Are options shown as large selectable cards?",
+   "component": "SelectionCard",
+   "elseLabel": "Not cards"
+  },
+  {
+   "at": "IconButton",
+   "id": "icon-toggle",
+   "question": "Does it toggle between on and off states?",
+   "component": "IconToggleButton",
+   "elseLabel": "Not a toggle",
+   "nodeLabel": "Icon only"
+  },
+  {
+   "at": "Card",
+   "id": "top-app-bar",
+   "question": "Is it the top bar of a screen (title, navigation, actions)?",
+   "component": "TopAppBar",
+   "elseLabel": "Not a top bar",
+   "nodeLabel": "Layout structure"
+  },
+  {
+   "at": "Tab",
+   "id": "navigation-bar",
+   "question": "Is it the main app navigation shown as a bottom bar?",
+   "component": "NavigationBar",
+   "elseLabel": "Not a bottom bar",
+   "nodeLabel": "Primary navigation"
+  },
+  {
+   "at": "NavigationBar",
+   "id": "navigation-rail",
+   "question": "Is it shown as a vertical side bar (large screens)?",
+   "component": "NavigationRail",
+   "elseLabel": "Bottom bar",
+   "nodeLabel": "Main app navigation"
+  },
+  {
+   "at": "NavigationRail",
+   "id": "navigation-drawer",
+   "question": "Is it a side menu that slides in from the screen edge?",
+   "component": "NavigationDrawer",
+   "elseLabel": "Always visible rail",
+   "nodeLabel": "Vertical side bar"
+  },
+  {
+   "at": "TopAppBar",
+   "id": "bottom-app-bar",
+   "question": "Is it at the bottom of the screen (actions, FAB)?",
+   "component": "BottomAppBar",
+   "elseLabel": "Top of the screen",
+   "nodeLabel": "Screen bar"
+  },
+  {
+   "at": "top-app-bar",
+   "id": "scaffold",
+   "question": "Is it the whole screen layout (bars, content, FAB, snackbar slots)?",
+   "component": "Scaffold",
+   "elseLabel": "A part of the screen"
+  },
+  {
+   "at": "Card",
+   "id": "list-item",
+   "question": "Is it a row of a list (text, icon, trailing action)?",
+   "component": "ListItem",
+   "elseLabel": "Not a list row",
+   "nodeLabel": "Content container"
+  }
+ ]
+}

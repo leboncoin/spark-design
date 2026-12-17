@@ -1,0 +1,20 @@
+flowchart LR
+  n0{{"Does it primarily serve as a control for user input, actions, or navigation?"}}
+  n1{{"Does it collect or modify data?"}}
+  n2[["Data entry ↗"]]
+  class n2 family
+  n1 -->|"Collects / modifies data"| n2
+  n3[["Actions & navigation ↗"]]
+  class n3 family
+  n1 -->|"Action or navigation"| n3
+  n0 -->|"A control (input, action, or navigation)"| n1
+  n4{{"Does it communicate status or progress?"}}
+  n5[["Status & feedback ↗"]]
+  class n5 family
+  n4 -->|"Status or feedback"| n5
+  n6[["Structure & utility ↗"]]
+  class n6 family
+  n4 -->|"Structure, layout, or utility"| n6
+  n0 -->|"Display, structure, or utility component"| n4
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

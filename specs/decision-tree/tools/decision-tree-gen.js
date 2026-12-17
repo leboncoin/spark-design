@@ -1,0 +1,60 @@
+// Generates the decision tree markdown + mermaid diagrams, split by family
+// (overview diagram + one diagram per family, the grand-children of the root).
+const fs=require('fs'),path=require('path');
+const [treeFile,outDir,name='decision-tree',title='Decision tree',source='Source: Spark Storybook, *Components list > Decision tree*.']=process.argv.slice(2);
+const t=JSON.parse(fs.readFileSync(treeFile));
+const specs=new Set(fs.readdirSync(path.join(outDir,'..','..','components')));
+const alias={TextEditor:'text-area',TextField:'input',Toggle:'switch',ButtonImage:'icon-button',UserAvatar:'avatar',RatingInput:'rating',BottomSheet:'bottom-sheet',ProgressBar:'progress-bar',TextInput:'input',RadioButton:'radio-button',Snackbar:'toast-snackbar',Textarea:'text-area',TextLink:'textlink',Toast:'toast-snackbar',Dialog:'modal-dialog',AlertDialog:'alert-dialog',RadioGroup:'radio-button',Radio:'radio-button',Tabs:'tab',Tab:'tab',SegmentedControl:'segmented-control',MultilineTextField:'text-area',ComboBox:'combobox',DropdownMenu:'menu',ModalScaffold:'modal-dialog',Progressbar:'progress-bar',Placeholder:'skeleton',RatingDisplay:'rating',IconToggleButton:'icon-button',FloatingActionButton:'button',CheckboxCard:'checkbox',RadioCard:'radio-button',NavigationDrawer:'drawer'};
+const familyTitles={'data-entry':'Data entry','action-or-nav':'Actions & navigation','feedback':'Status & feedback','structure-utility':'Structure & utility'};
+const kebab=s=>s.replace(/([a-z0-9])([A-Z])/g,'$1-$2').replace(/([A-Z])([A-Z][a-z])/g,'$1-$2').toLowerCase();
+const link=c=>{let f=(alias[c]||kebab(c))+'.md';return specs.has(f)?`[${c}](../../components/${f})`:`**${c}**`;};
+const missing=new Set();
+const q=s=>'"'+s.replace(/"/g,'#quot;')+'"';
+const CLASSES=['  classDef comp fill:#094171,color:#fff,stroke:#094171','  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px'];
+
+// Families: non-component grand-children of the root (component leaves stay in the overview).
+const families=[];
+for(const l1 of t.children||[])for(const l2 of l1.children||[])if(!l2.component)families.push({node:l2,parent:l1,slug:l2.id,title:familyTitles[l2.id]||l2.label});
+const famOf=new Map(families.map(f=>[f.node,f]));
+
+// Markdown list
+function walk(n,d,md){
+  for(const c of n.children||[]){
+    const ind='  '.repeat(d);
+    if(c.component){const l=link(c.component);if(l.startsWith('**'))missing.add(c.component);md.push(`${ind}- ${c.label===c.component?'→':c.label+' →'} ${l}`);}
+    else{md.push(`${ind}- ${c.label}`);if(c.question)md.push(`${ind}  - *${c.question}*`);walk(c,d+2,md);}
+  }
+}
+// Mermaid
+function mermaid(rootNode,stopAt){
+  const mm=['flowchart LR'];let i=0;const id=new Map();const nid=n=>{if(!id.has(n))id.set(n,'n'+(i++));return id.get(n);};
+  (function m(n){const a=nid(n);const f=stopAt&&famOf.get(n);
+    if(f){mm.push(`  ${a}[[${q(f.title+' ↗')}]]`,`  class ${a} family`);return;}
+    mm.push(`  ${a}${n.component?'(['+q(n.component)+'])':'{{'+q(n.question||n.label)+'}}'}`);
+    if(n.component)mm.push(`  class ${a} comp`);
+    for(const c of n.children||[]){m(c);mm.push(c.component?`  ${a} --> ${nid(c)}`:`  ${a} -->|${q(c.label)}| ${nid(c)}`);}
+  })(rootNode);
+  return [...mm,...CLASSES];
+}
+const writeMmd=(file,mm)=>fs.writeFileSync(path.join(outDir,'assets',file+'.mmd'),mm.join('\n')+'\n');
+
+
+const md=['# '+title,'','Answer the questions to find the component to use.','',source,''];
+md.push('## Overview','','Start here, then go to the family section.','',`![${title} – overview](assets/${name}-overview.png)`,'');
+md.push(...families.map(f=>`- [${f.title}](#${kebab(f.title).replace(/[^a-z0-9 -]/g,'').replace(/ /g,'-')})`),'');
+const overview=mermaid(t,true);writeMmd(name+'-overview',overview);
+const sources=[['Overview',overview]];
+for(const f of families){
+  md.push('## '+f.title,'',`*${t.question}* → ${f.parent.label}  `,`*${f.parent.question}* → ${f.node.label}`,'',`![${title} – ${f.title}](assets/${name}-${f.slug}.png)`,'',`**${f.node.question}**`,'');
+  walk(f.node,0,md);md.push('');
+  const mm=mermaid(f.node,false);writeMmd(`${name}-${f.slug}`,mm);sources.push([f.title,mm]);
+}
+// Components directly in the overview (not in a family)
+const direct=[];for(const l1 of t.children||[])for(const l2 of l1.children||[])if(l2.component)direct.push(l2);
+if(direct.length){md.push('## Other','');walk({children:direct},0,md);md.push('');}
+const full=mermaid(t,false);writeMmd(name,full);sources.push(['Full tree',full]);
+md.push('## Full tree','','All families in one diagram.','',`![${title} – full tree](assets/${name}.png)`,'');
+md.push('## Diagram sources','');
+for(const [n,mm] of sources)md.push('<details>',`<summary>${n}</summary>`,'','```mermaid',...mm,'```','','</details>','');
+fs.writeFileSync(path.join(outDir,name+'.md'),md.join('\n'));
+console.log(name,'families:',families.map(f=>f.slug).join(', '),'| no spec file:',[...missing].join(', '));

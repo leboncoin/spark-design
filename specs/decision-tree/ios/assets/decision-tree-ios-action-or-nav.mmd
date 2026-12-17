@@ -1,0 +1,55 @@
+flowchart LR
+  n0{{"Does it trigger an action (a button)?"}}
+  n1{{"Does it show only an icon (no text label)?"}}
+  n2(["IconButton"])
+  class n2 comp
+  n1 --> n2
+  n3(["Button"])
+  class n3 comp
+  n1 --> n3
+  n0 -->|"A button"| n1
+  n4{{"Does it navigate to a different page or in-page section?"}}
+  n5{{"Is it for in-page navigation?"}}
+  n6{{"Does it switch between content panels (tabs)?"}}
+  n7{{"Is it primary navigation between distinct sections/pages?"}}
+  n8(["Tab"])
+  class n8 comp
+  n7 --> n8
+  n9(["SegmentedControl"])
+  class n9 comp
+  n7 --> n9
+  n6 -->|"Tabs or segmented control"| n7
+  n10{{"Does it track steps in a multi-step flow?"}}
+  n11(["ProgressTracker"])
+  class n11 comp
+  n10 --> n11
+  n12(["DotsIndicator"])
+  class n12 comp
+  n10 --> n12
+  n6 -->|"Not tabs"| n10
+  n5 -->|"In-page"| n6
+  n13{{"Is it an inline text hyperlink?"}}
+  n14(["TextLink"])
+  class n14 comp
+  n13 --> n14
+  n15(["Button"])
+  class n15 comp
+  n13 --> n15
+  n5 -->|"Cross-page"| n13
+  n4 -->|"Navigation"| n5
+  n16{{"Does it cover the full screen (modal)?"}}
+  n17(["BottomSheet"])
+  class n17 comp
+  n16 --> n17
+  n18{{"Does it open a contextual action menu?"}}
+  n19(["BottomSheet"])
+  class n19 comp
+  n18 --> n19
+  n20(["Popover"])
+  class n20 comp
+  n18 --> n20
+  n16 -->|"Floating / anchored"| n18
+  n4 -->|"Overlay / popup"| n16
+  n0 -->|"Navigation or overlay"| n4
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

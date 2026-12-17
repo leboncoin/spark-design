@@ -1,0 +1,70 @@
+flowchart LR
+  n0{{"Is it a text input field?"}}
+  n1{{"Can it hold multiple lines?"}}
+  n2(["Textarea"])
+  class n2 comp
+  n1 --> n2
+  n3{{"Is it for a one-time password / code?"}}
+  n4(["InputOTP"])
+  class n4 comp
+  n3 --> n4
+  n5(["Input"])
+  class n5 comp
+  n3 --> n5
+  n1 -->|"Single-line only"| n3
+  n0 -->|"A text input field"| n1
+  n6{{"Is it a binary on/off toggle?"}}
+  n7(["Switch"])
+  class n7 comp
+  n6 --> n7
+  n8{{"Is it a selection control (choose from options)?"}}
+  n9{{"Can the user select multiple items?"}}
+  n10{{"Are choices shown as dismissible chips / pills?"}}
+  n11(["Chip"])
+  class n11 comp
+  n10 --> n11
+  n12{{"Are choices shown as a group of toggle buttons?"}}
+  n13(["ToggleGroup"])
+  class n13 comp
+  n12 --> n13
+  n14(["Checkbox"])
+  class n14 comp
+  n12 --> n14
+  n10 -->|"Not chips"| n12
+  n9 -->|"Multiple items selectable"| n10
+  n15{{"Are options always visible (not in a dropdown)?"}}
+  n16(["RadioGroup"])
+  class n16 comp
+  n15 --> n16
+  n17{{"Is it searchable / filterable?"}}
+  n18(["Combobox"])
+  class n18 comp
+  n17 --> n18
+  n19(["Select"])
+  class n19 comp
+  n17 --> n19
+  n15 -->|"In a dropdown"| n17
+  n9 -->|"Single item only"| n15
+  n8 -->|"A selection control"| n9
+  n20{{"Is it a continuous range (slider)?"}}
+  n21(["Slider"])
+  class n21 comp
+  n20 --> n21
+  n22{{"Does it increment / decrement a value step by step?"}}
+  n23(["Stepper"])
+  class n23 comp
+  n22 --> n23
+  n24{{"Is it for uploading files?"}}
+  n25(["FileUpload"])
+  class n25 comp
+  n24 --> n25
+  n26(["Rating"])
+  class n26 comp
+  n24 --> n26
+  n22 -->|"Not a stepper"| n24
+  n20 -->|"Not a slider"| n22
+  n8 -->|"Numeric or file control"| n20
+  n6 -->|"Not a toggle"| n8
+  n0 -->|"Not a text field"| n6
+  classDef comp fill:#094171,color:#fff,stroke:#094171
+  classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px
