@@ -149,10 +149,10 @@ source:
     href: npm:@spark-ui/components/form-field
     role: Spark web, FormField
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FormField/Sources/Core/View/SwiftUI/FormFieldView.swift#L45
     role: FormFieldView (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
     role: aucun composant Spark Android
 imports:
   - platform: web

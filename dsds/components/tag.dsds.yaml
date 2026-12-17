@@ -94,10 +94,10 @@ source:
     href: npm:@spark-ui/components/tag
     role: Spark web, Tag
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tag/Sources/Core/View/SwiftUI/SparkTag.swift#L149
     role: SparkTag (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/TagFilled.kt#L47
     role: TagFilled (exact)
 imports:
   - platform: web

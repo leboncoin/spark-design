@@ -29,11 +29,11 @@ sections:
         statement: "Ne pas chercher de z-index sur iOS ni sur Android : c’est un concept CSS, les apps ont leur propre architecture de vues et d’élévation."
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Theme/Theme.swift#L13
             role: inventory
             note: Les tokens du thème de Spark iOS.
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Elevation.kt#L42
             role: inventory
             note: Les tokens du thème de Spark Android.
 refs:

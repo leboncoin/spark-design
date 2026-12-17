@@ -58,7 +58,7 @@ sections:
             role: "Figma, composant Menu : « iOS / Android = Natif »"
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
 alternatives:
   - to: dropdown
@@ -77,10 +77,10 @@ source:
     href: npm:@spark-ui/components/menu
     role: Spark web, Menu
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton+InitMenuExtension.swift#L10
     role: SparkButton (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L131
     role: DropdownMenu (exact)
 imports:
   - platform: web

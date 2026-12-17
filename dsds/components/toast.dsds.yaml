@@ -59,10 +59,10 @@ sections:
             role: Figma, composant Snackbar - Toast
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
 alternatives:
   - to: dialog
@@ -81,10 +81,10 @@ source:
     href: npm:@spark-ui/components/toast
     role: Spark web, ToastProvider
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58
     role: .sparkSnackbar (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L264
     role: Snackbar (approx)
 imports:
   - platform: web

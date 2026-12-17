@@ -48,10 +48,10 @@ source:
     href: npm:@spark-ui/components/circular-meter
     role: Spark web, CircularMeter
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/CircularMeter/Sources/Core/View/SparkCircularMeter.swift#L130
     role: SparkCircularMeter (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/meter/Meter.kt#L68
     role: Meter.Circular (exact)
 imports:
   - platform: web

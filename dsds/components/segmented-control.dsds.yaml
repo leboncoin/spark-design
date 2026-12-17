@@ -56,7 +56,7 @@ sections:
             role: Spec du designer Spark, segmented-control.md, section Platforms (zh-draft)
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
   - kind: definitions
     for: all
@@ -90,10 +90,10 @@ source:
     href: npm:@spark-ui/components/segmented-control
     role: Spark web, SegmentedControl
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedControl/Sources/Core/View/Public/SparkSegmentedControl.swift#L189
     role: SparkSegmentedControl (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L150
     role: SegmentedControl.Horizontal (exact)
 imports:
   - platform: web

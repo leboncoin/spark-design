@@ -31,18 +31,18 @@ sections:
         statement: "rounded-xl vaut 24 px sur le web et iOS, 28 dp sur Android : un écart voulu des tokens."
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkBorder.swift#L19-L24
             role: inventory
             note: Les tokens du thème de Spark iOS.
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
             role: inventory
             note: Les tokens du thème de Spark Android.
       - level: may
         statement: Le niveau medium (12 dp) n’existe que sur Android.
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
             role: inventory
             note: Les tokens du thème de Spark Android.
 refs:

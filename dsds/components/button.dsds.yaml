@@ -100,7 +100,7 @@ sections:
             role: "Figma, composant Button : « The small size isn’t available on the App »"
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/docs/COMPONENT_CREATION_GUIDE.md
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonSize.kt#L31-L51
             role: inventory
             note: "ButtonSize : Small, Medium, Large."
   - kind: examples
@@ -151,10 +151,10 @@ source:
     href: npm:@spark-ui/components/button
     role: Spark web, Button
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L196
     role: SparkButton (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonFilled.kt#L75
     role: ButtonFilled (exact)
 imports:
   - platform: web

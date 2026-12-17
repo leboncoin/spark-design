@@ -76,7 +76,7 @@ sections:
             role: "Spec du designer Spark, icon-button.md : décision DS Owner SPARK-IB-001-small-size"
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtons.md
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtonSize.kt#L28-L56
             role: inventory
             note: "IconButtonSize : Small, Medium, Large."
   - kind: steps
@@ -116,10 +116,10 @@ source:
     href: npm:@spark-ui/components/icon-button
     role: Spark web, IconButton
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L196
     role: SparkButton (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtonFilled.kt#L62
     role: IconButtonFilled (exact)
 imports:
   - platform: web

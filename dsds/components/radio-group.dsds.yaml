@@ -82,10 +82,10 @@ source:
     href: npm:@spark-ui/components/radio-group
     role: Spark web, RadioGroup
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/RadioButton/View/SwiftUI/SparkRadioGroup.swift#L39
     role: SparkRadioGroup (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/RadioButton.kt#L260
     role: RadioButtonLabelled (approx)
 imports:
   - platform: web

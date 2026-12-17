@@ -36,18 +36,18 @@ sections:
         statement: Les espacements sm à 3xl valent 4, 8, 16, 24, 32 et 40 sur iOS (LayoutSpacing).
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkLayout.swift#L15-L22
             role: inventory
             note: Les tokens du thème de Spark iOS.
       - level: should-not
         statement: "Ne pas utiliser l’échelle sz sur iOS ni sur Android : c’est un ajout du web, sans équivalent natif."
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Spacing/LayoutSpacing.swift#L12
             role: inventory
             note: Les tokens du thème de Spark iOS.
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/tree/main/spark-core
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60
             role: inventory
             note: Les tokens du thème de Spark Android.
   - kind: definitions

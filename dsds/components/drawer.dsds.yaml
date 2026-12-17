@@ -40,10 +40,10 @@ sections:
         statement: Sur iOS et Android, le pendant d’un Drawer est la bottom sheet native.
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
 alternatives:
   - to: dialog
@@ -60,10 +60,10 @@ source:
     href: npm:@spark-ui/components/drawer
     role: Spark web, Drawer
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L12
     role: .sheet (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L91
     role: BottomSheet (approx)
 imports:
   - platform: web

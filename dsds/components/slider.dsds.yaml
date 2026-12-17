@@ -86,10 +86,10 @@ source:
     href: npm:@spark-ui/components/slider
     role: Spark web, Slider
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Slider/Sources/Core/View/SwiftUI/SparkSlider.swift#L109
     role: SparkSlider (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/slider/Slider.kt#L410
     role: Slider (exact)
 imports:
   - platform: web

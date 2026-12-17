@@ -60,10 +60,10 @@ source:
     href: npm:@spark-ui/components/popover
     role: Spark web, Popover
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/View/SwiftUI/View+SparkPopoverExtension.swift#L49
     role: .sparkPopover (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/popover/Popover.kt#L93
     role: Popover (exact)
 imports:
   - platform: web

@@ -59,10 +59,10 @@ entries:
                 role: zeroheight, page d’accueil, Nouveaux composants 2026 et Composants 2025
             checks:
               - kind: programmatic
-                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
                 role: inventory
               - kind: programmatic
-                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
                 role: inventory
       - kind: definitions
         for: all
@@ -168,14 +168,14 @@ shared:
             statement: "Ne pas utiliser ce composant sur iOS : Spark iOS n’a pas de composant équivalent."
             checks:
               - kind: programmatic
-                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
                 role: inventory
           - id: absent-android
             level: should-not
             statement: "Ne pas utiliser ce composant sur Android : Spark Android n’a pas de composant équivalent."
             checks:
               - kind: programmatic
-                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
                 role: inventory
 refs:
   - href: ./components/button.dsds.yaml

@@ -53,7 +53,7 @@ sections:
             role: Spec du designer Spark, stepper.md, section Platforms (zh-draft)
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
 uses:
   - to: form-field
@@ -72,10 +72,10 @@ source:
     href: npm:@spark-ui/components/stepper
     role: Spark web, Stepper
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L44
     role: SparkStepper (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.kt#L320
     role: Stepper.Input (exact)
 imports:
   - platform: web

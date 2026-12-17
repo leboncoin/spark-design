@@ -57,10 +57,10 @@ source:
     href: npm:@spark-ui/components/progress-tracker
     role: Spark web, ProgressTracker
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressTracker/Sources/Core/View/SwiftUI/ProgressTrackerView.swift#L14
     role: ProgressTrackerView (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L122
     role: ProgressTrackerRow (exact)
 imports:
   - platform: web

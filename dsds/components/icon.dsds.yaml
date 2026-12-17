@@ -46,10 +46,10 @@ source:
     href: npm:@spark-ui/components/icon
     role: Spark web, Icon
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L54
     role: SparkIcon (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/icons/Icon.kt#L64
     role: Icon (exact)
 imports:
   - platform: web

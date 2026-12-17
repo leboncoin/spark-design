@@ -21,10 +21,10 @@ sections:
             role: Spark, page zeroheight « Overlays »
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
       - id: dialog-not-ios
         level: should
@@ -34,7 +34,7 @@ sections:
             role: Spark, page zeroheight « Overlays »
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
       - level: should
         statement: Une BottomSheet sur les apps seulement, pour un contenu ou des options en plus, depuis le bas de l’écran. Sur le web, un Drawer.
@@ -43,10 +43,10 @@ sections:
             role: Spark, page zeroheight « Overlays »
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
       - level: should
         statement: Un Popover pour une information, des options ou des actions de contexte, non essentielles, liées à l’élément déclencheur. Sur Android, une simple information sans action est un Tooltip.

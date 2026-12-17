@@ -43,10 +43,10 @@ sections:
         statement: "Le spec du designer dit que le composant n’existe pas sur iOS ni Android, mais Spark iOS (Package.swift) et Spark Android (Components.kt) l’ont : le code l’emporte."
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
 alternatives:
   - to: carousel
@@ -56,8 +56,8 @@ refs:
     role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
 source:
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L162
     role: DotsIndicator (module du Package.swift)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.kt#L57
     role: DotsIndicator (registre Components.kt)

@@ -62,10 +62,10 @@ source:
     href: npm:@spark-ui/components/textarea
     role: Spark web, Textarea, TextareaGroup
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L62
     role: SparkTextEditor (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/MultilineTextField.kt#L112
     role: MultilineTextField (exact)
 imports:
   - platform: web

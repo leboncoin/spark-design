@@ -66,7 +66,7 @@ sections:
             role: Spec du designer Spark, image.md, section Platforms (zh-draft)
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/096e9f
@@ -77,7 +77,7 @@ refs:
     role: Composant du fichier Figma Spark Design System
 source:
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L218
     role: Image (registre Components.kt)
 $extensions:
   com.figma:

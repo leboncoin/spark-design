@@ -65,10 +65,10 @@ source:
     href: npm:@spark-ui/components/combobox
     role: Spark web, Combobox
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
     role: aucun composant Spark iOS
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L113
     role: SingleChoiceComboBox (approx)
 imports:
   - platform: web

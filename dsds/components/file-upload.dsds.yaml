@@ -44,10 +44,10 @@ source:
     href: npm:@spark-ui/components/file-upload
     role: Spark web, FileUpload
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FileUpload/Sources/Core/Components/Dropzone/View/SparkFileUploadDropzone.swift#L77
     role: SparkFileUploadDropzone (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/fileupload/FileUpload.kt#L93
     role: FileUpload.Button (approx)
 imports:
   - platform: web

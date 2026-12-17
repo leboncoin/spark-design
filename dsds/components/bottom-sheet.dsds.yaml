@@ -78,10 +78,10 @@ refs:
     role: Composant du fichier Figma Spark Design System
 source:
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L12
     role: "BottomSheet : un module avec readHeight et PresentationDetent.maxHeight autour de la sheet de SwiftUI"
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L91
     role: BottomSheet
 $extensions:
   com.figma:

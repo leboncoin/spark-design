@@ -81,10 +81,10 @@ source:
     href: npm:@spark-ui/components/tabs
     role: Spark web, Tabs
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tab/Sources/Core/View/SwiftUI/Public/SparkTab.swift#L123
     role: SparkTab (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/TabGroup.kt#L326
     role: TabGroup (exact)
 imports:
   - platform: web

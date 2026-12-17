@@ -94,10 +94,10 @@ source:
     href: npm:@spark-ui/components/avatar
     role: Spark web, Avatar
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Avatar/Sources/Core/View/Public/User/SparkUserAvatar.swift#L57
     role: SparkUserAvatar (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarUser.kt#L110
     role: Avatar.User (exact)
 imports:
   - platform: web

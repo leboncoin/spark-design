@@ -19,7 +19,7 @@ sections:
         statement: "Ne pas faire des durées nommées un écart entre iOS et Android : iOS n’a pas de durées nommées."
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/tree/main/Modules/Theming
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Theme/Theme.swift#L13
             role: inventory
             note: Les tokens du thème de Spark iOS.
 refs:

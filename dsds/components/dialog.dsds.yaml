@@ -43,7 +43,7 @@ sections:
             role: Spec du designer Spark, modal-dialog.md, section Platforms (zh-draft)
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
   - kind: guidelines
     for: all
@@ -74,10 +74,10 @@ source:
     href: npm:@spark-ui/components/dialog
     role: Spark web, Dialog
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
     role: aucun composant Spark iOS
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L125
     role: ModalScaffold (approx)
 imports:
   - platform: web

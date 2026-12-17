@@ -62,10 +62,10 @@ source:
     href: npm:@spark-ui/components/meter
     role: Spark web, Meter
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L57
     role: SparkProgressBar (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/LinearProgressIndicator.kt#L74
     role: LinearProgressIndicator (approx)
 imports:
   - platform: web

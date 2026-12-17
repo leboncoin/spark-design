@@ -59,10 +59,10 @@ source:
     href: npm:@spark-ui/components/divider
     role: Spark web, Divider
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Divider/Sources/Core/View/SwiftUI/SparkDivider.swift#L78
     role: SparkDivider (exact)
   - platform: android
-    href: https://github.com/leboncoin/spark-android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/divider/Divider.kt#L81
     role: HorizontalDivider (exact)
 imports:
   - platform: web
