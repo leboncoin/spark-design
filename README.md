@@ -20,6 +20,7 @@ It gives designers and developers on every platform (**iOS**, **Android**, **Web
 | [`specs/foundations`](specs/foundations/README.md) | Design foundations (color, typography, spacing, radius, …) |
 | [`specs/components`](specs/components/README.md) | Component specifications (anatomy, variants, states, behavior, accessibility) |
 | [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)) |
+| [`dsds`](dsds/README.md) | The Spark documentation as YAML documents in the [Design System Doc Spec](https://designsystemdocspec.org) format, with a generator for an HTML site |
 
 ## 🎨 Foundations
 
@@ -54,6 +55,21 @@ Not sure which component to use? Follow the decision tree: [Web](specs/decision-
 <p align="center">
   <img alt="Spark components decision tree" src="specs/decision-tree/web/assets/decision-tree-web.png" width="600">
 </p>
+
+## 📄 DSDS documents
+
+The [`dsds`](dsds) folder holds the Spark documentation in the [Design System Doc Spec](https://designsystemdocspec.org) (DSDS) format, version 0.25.1. These are YAML files that people and agents can read. The text is in French. [`dsds/README.md`](dsds/README.md) explains how the files are organised and written.
+
+To read them as a website, you need [Bun](https://bun.sh):
+
+```sh
+bun install
+bun run dsds:html
+```
+
+The generator writes a static site to `dist/dsds` (ignored by Git). Open `dist/dsds/index.html` in a browser, or serve the folder, for example with `bunx serve dist/dsds`. Add `-- --strict` to the build command to fail when a document has a problem.
+
+To check the documents against the official validator, run `bun run validate`. To run the generator tests, run `bun test`.
 
 ## 📱 Implementations
 

@@ -24,7 +24,7 @@ The base document lists the other files with `rel: file` links. Keep the file na
 
 ## Sources
 
-The documents rely on these sources, in this order: Storybook and the Spark iOS and Android code, then zeroheight, then the Spark designer specs (the Markdown files in [`specs/`](../specs), status `zh-draft`), then Figma. When a designer spec contradicts the code, the code wins and the conflict is written in `spark.dsds.yaml`.
+The documents rely on these sources, in this order: Storybook and the Spark iOS and Android code, then zeroheight, then the Spark designer specs (Markdown, status `zh-draft`, see [`specs/`](../specs)), then Figma. When a designer spec contradicts the code, the code wins and the conflict is written in `spark.dsds.yaml`.
 
 ## How the files are written
 
@@ -39,3 +39,18 @@ The documents rely on these sources, in this order: Storybook and the Spark iOS 
 - For a rule that several components share, write it in `shared` of the base document, and add a `same-as` in each component.
 - Never write a value that Spark already holds. Point to it with `source` or `specs`.
 - A new rule cites its source (Storybook, zeroheight, Context7, Figma). A rule without a source does not enter.
+
+## Check the documents
+
+The documents pass the official validator in strict mode:
+
+```sh
+bun install
+bun run validate
+```
+
+## Read as HTML
+
+`bun run dsds:html` writes a static site to `dist/dsds` (ignored by Git): one page per entry, an index per type and group, `dsds:` links as real links, the reverse relations ("used by") and an optional search. Open `dist/dsds/index.html` in a browser.
+
+The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing). Add `-- --strict` to exit with an error when a document has a problem. `bun test` runs its tests, including a build of these documents.
