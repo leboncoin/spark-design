@@ -1,7 +1,7 @@
 kind: component
 id: drawer
 name: Drawer
-description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire ; un composant du web seulement.
+description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire.
 metadata:
   updated:
     date: 2026-12-16
@@ -37,7 +37,7 @@ sections:
     for: all
     items:
       - level: should
-        statement: Sur iOS et Android, le pendant d’un Drawer est la bottom sheet native.
+        statement: Sur iOS et Android, le pendant d’un Drawer est la <dsds:bottom-sheet>, qui enveloppe la sheet native de la plateforme.
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -60,8 +60,8 @@ source:
     href: npm:@spark-ui/components/drawer
     role: Spark web, Drawer
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L12
-    role: .sheet (approx)
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L11
+    role: PresentationDetent.maxHeight (approx)
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L91
     role: BottomSheet (approx)

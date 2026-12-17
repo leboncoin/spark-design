@@ -1,7 +1,7 @@
 kind: component
 id: breadcrumb
 name: Breadcrumb
-description: Le chemin de la page courante dans la hiérarchie du site ; un composant du web seulement.
+description: Le chemin de la page courante dans la hiérarchie du site.
 metadata:
   updated:
     date: 2026-12-16

@@ -40,12 +40,9 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "Le texte d’un bouton est un verbe d’action, au singulier : « Envoyer », « ok » ou « valider » seuls ne suffisent pas, surtout avec plusieurs boutons sur la page."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/44c614
-            role: Spark, page zeroheight « Screen readers › Buttons »
-        checks:
-          - kind: manual
+        refs:
+          - to: a11y-content#button-text
+            rel: same-as
       - level: should
         statement: "Choisir le style par design et intent (11 intents : main, surface, support, alert, accent, ai, success, danger, info, neutral, surfaceInverse)."
       - level: should

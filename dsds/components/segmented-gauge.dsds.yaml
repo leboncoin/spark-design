@@ -24,7 +24,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/71a76b
             role: Spec du designer Spark, segmented-gauge.md, section When to use (zh-draft)
       - level: should-not
-        statement: Valeur continue et précise → utiliser `<dsds:meter>` ou `<dsds:circular-meter>`.
+        statement: Valeur continue et précise → utiliser <dsds:meter> ou <dsds:circular-meter>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/71a76b
             role: Spec du designer Spark, segmented-gauge.md, section When NOT to use (zh-draft)

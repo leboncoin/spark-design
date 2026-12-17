@@ -60,14 +60,19 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: "Ne pas chercher de composant Image dans Spark web ni dans Spark iOS : zeroheight les marque « Not available »."
+        statement: "Ne pas chercher de composant Image dans Spark web : le composant n’y existe pas."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
             role: Spec du designer Spark, image.md, section Platforms (zh-draft)
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            href: npm:@spark-ui/components
             role: inventory
+            note: Le paquet @spark-ui/components n’exporte pas de composant Image.
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/096e9f
     rel: relates-to
@@ -78,7 +83,7 @@ refs:
 source:
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L218
-    role: Image (registre Components.kt)
+    role: Image (exact)
 $extensions:
   com.figma:
     context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.

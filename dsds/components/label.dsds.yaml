@@ -1,7 +1,7 @@
 kind: component
 id: label
 name: Label
-description: Le texte qui décrit un champ de formulaire et lui donne son nom accessible ; un composant du web seulement.
+description: Le texte qui décrit un champ de formulaire et lui donne son nom accessible.
 metadata:
   updated:
     date: 2026-12-16

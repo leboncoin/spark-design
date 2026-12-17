@@ -78,11 +78,11 @@ refs:
     role: Composant du fichier Figma Spark Design System
 source:
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L12
-    role: "BottomSheet : un module avec readHeight et PresentationDetent.maxHeight autour de la sheet de SwiftUI"
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L11
+    role: PresentationDetent.maxHeight (approx)
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L91
-    role: BottomSheet
+    role: BottomSheet (exact)
 $extensions:
   com.figma:
     context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.

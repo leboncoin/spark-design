@@ -39,7 +39,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Shift de layout perturbateur → utiliser `<dsds:skeleton>` à la place.
+        statement: Shift de layout perturbateur → utiliser <dsds:skeleton> à la place.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spec du designer Spark, spinner.md, section When NOT to use (zh-draft)

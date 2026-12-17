@@ -34,17 +34,17 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
             role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Actions inline ou feedback immédiat → utiliser `<dsds:spinner>`.
+        statement: Actions inline ou feedback immédiat → utiliser <dsds:spinner>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
             role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Chargement en arrière-plan → utiliser `<dsds:spinner>`.
+        statement: Chargement en arrière-plan → utiliser <dsds:spinner>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
             role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
       - level: should-not
-        statement: Si un `<dsds:spinner>` est déjà utilisé comme indicateur principal.
+        statement: Si un <dsds:spinner> est déjà utilisé comme indicateur principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
             role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)

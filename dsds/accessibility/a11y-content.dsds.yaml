@@ -12,7 +12,8 @@ sections:
   - kind: guidelines
     for: all
     items:
-      - level: must
+      - id: button-text
+        level: must
         statement: "Le texte d’un bouton est pertinent : un verbe d’action, au singulier. « Envoyer », « ok » ou « valider » seuls ne suffisent pas, surtout avec plusieurs boutons sur la page. Un texte court peut avoir un texte plus précis pour le lecteur d’écran."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/44c614
