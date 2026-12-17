@@ -7,7 +7,12 @@
   },
   "scripts": {
     "dsds:html": "node script/dsds-html/build-dsds-html.ts",
-    "test": "node --test 'script/**/*.test.ts'"
+    "validate": "dsds-validate --strict dsds/spark.dsds.yaml dsds/*/*.yaml",
+    "format": "dsds-format dsds/spark.dsds.yaml dsds/*/*.yaml",
+    "format:check": "dsds-format --check dsds/spark.dsds.yaml dsds/*/*.yaml",
+    "lint": "dsds-lint dsds/spark.dsds.yaml dsds/*/*.yaml",
+    "test": "node --test 'script/**/*.test.ts'",
+    "check": "npm run validate && npm run format:check && npm run lint && npm test && npm run dsds:html -- --strict"
   },
   "devDependencies": {
     "design-system-documentation-schema": "0.25.1",

@@ -1,0 +1,27 @@
+name: DSDS
+
+on:
+  pull_request:
+    paths:
+      - 'dsds/**'
+      - 'script/dsds-html/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/dsds.yml'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
