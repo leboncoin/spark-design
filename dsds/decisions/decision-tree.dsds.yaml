@@ -20,7 +20,7 @@ sections:
     freeform:
       - title: Web
         body: |
-          Source : Storybook de Spark, *Components list > Decision tree*. L’arbre complet, avec ses liens, est dans `specs/decision-tree/web/decision-tree-web.md`.
+          Source : Storybook de Spark, *Components list > Decision tree*. L’arbre complet, avec ses liens, est dans [`specs/decision-tree/web/decision-tree-web.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/web/decision-tree-web.md).
 
           ![Web : les saisies](../../specs/decision-tree/web/assets/decision-tree-web-data-entry.png)
 
@@ -31,7 +31,7 @@ sections:
           ![Web : la structure et les utilitaires](../../specs/decision-tree/web/assets/decision-tree-web-structure-utility.png)
       - title: iOS
         body: |
-          Adapté de l’arbre du web : les composants absents d’iOS sont retirés et chaque composant porte son nom iOS, sans le préfixe `Spark`. L’arbre complet est dans `specs/decision-tree/ios/decision-tree-ios.md`.
+          Adapté de l’arbre du web : les composants absents d’iOS sont retirés et chaque composant porte son nom iOS, sans le préfixe `Spark`. L’arbre complet est dans [`specs/decision-tree/ios/decision-tree-ios.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/ios/decision-tree-ios.md).
 
           ![iOS : vue d’ensemble](../../specs/decision-tree/ios/assets/decision-tree-ios-overview.png)
 
@@ -44,7 +44,7 @@ sections:
           ![iOS : la structure et les utilitaires](../../specs/decision-tree/ios/assets/decision-tree-ios-structure-utility.png)
       - title: Android
         body: |
-          Les noms des composants de Spark Android (Jetpack Compose). L’arbre complet est dans `specs/decision-tree/android/decision-tree-android.md`.
+          Les noms des composants de Spark Android (Jetpack Compose). L’arbre complet est dans [`specs/decision-tree/android/decision-tree-android.md`](https://github.com/leboncoin/spark-design/blob/main/specs/decision-tree/android/decision-tree-android.md).
 
           ![Android : vue d’ensemble](../../specs/decision-tree/android/assets/decision-tree-android-overview.png)
 

@@ -57,3 +57,7 @@ script/decision-tree-build.sh   # --no-render to skip the png
 ```
 
 Check: no `FAIL` / error in the output, `node scripts/tree-components.js` now contains the new components, and view the overview + the impacted family png (Read tool) to check the labels. Report the added components, their question, and the generated files (3 `.md`, 18 `.mmd` + 18 `.png`).
+
+## 4. Update the DSDS entry
+
+If the families change (added, removed or renamed), update the family images in `dsds/decisions/decision-tree.dsds.yaml`, then run `npm run check`.
