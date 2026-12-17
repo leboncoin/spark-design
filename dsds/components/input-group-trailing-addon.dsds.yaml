@@ -26,5 +26,5 @@ uses:
   - to: input-group
 source:
   - platform: web
-    href: npm:@spark-ui/components/input-group
+    href: npm:@spark-ui/components/input
     role: InputGroup.TrailingAddon
