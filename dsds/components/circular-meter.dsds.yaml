@@ -33,11 +33,6 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
             role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Android ou iOS → composant non disponible.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spec du designer Spark, circular-meter.md, section When NOT to use (zh-draft)
 alternatives:
   - to: meter
   - to: progress

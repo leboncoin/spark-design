@@ -48,17 +48,13 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: "Ne pas utiliser <dsds:scrolling-list> sur iOS : Spark iOS n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
       - level: should-not
-        statement: "Ne pas utiliser <dsds:scrolling-list> sur Android : Spark Android n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie

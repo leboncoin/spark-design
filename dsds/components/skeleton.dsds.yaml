@@ -68,11 +68,9 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: "Ne pas utiliser <dsds:skeleton> sur iOS : Spark iOS n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
 alternatives:
   - to: spinner
   - to: progress

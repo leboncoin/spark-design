@@ -67,18 +67,6 @@ entries:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
                 role: inventory
-          - level: should-not
-            statement: "Ne pas utiliser sur Android Breadcrumb, Pagination, ScrollingList, Accordion, Carousel ni Table : le registre de Spark Android ne les a pas."
-            checks:
-              - kind: programmatic
-                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-                role: inventory
-          - level: must-not
-            statement: "Ne pas utiliser sur iOS Accordion, AlertDialog, Breadcrumb, Carousel, Combobox, Dialog, Dropdown, Menu, Pagination, Select, Skeleton, Table, Toast, Tooltip ni ToggleGroup : Spark iOS n’a pas ces composants."
-            checks:
-              - kind: programmatic
-                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-                role: inventory
       - kind: definitions
         for: all
         title: Les sources et leur état
@@ -174,6 +162,30 @@ shared:
                 role: Spark, page zeroheight, onglet Design Guidelines
             checks:
               - kind: manual
+  - id: shared-platform
+    name: Disponibilité partagée
+    description: La règle des composants absents d’une plateforme, écrite une fois. Chaque composant concerné y renvoie.
+    sections:
+      - kind: guidelines
+        for: all
+        title: Règles partagées
+        tags:
+          - platform
+        items:
+          - id: absent-ios
+            level: should-not
+            statement: "Ne pas utiliser ce composant sur iOS : Spark iOS n’a pas de composant équivalent."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
+                role: inventory
+          - id: absent-android
+            level: should-not
+            statement: "Ne pas utiliser ce composant sur Android : Spark Android n’a pas de composant équivalent."
+            checks:
+              - kind: programmatic
+                href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
+                role: inventory
 refs:
   - href: ./components/button.dsds.yaml
     rel: file

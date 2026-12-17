@@ -10,7 +10,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 
 | Path | Content |
 | --- | --- |
-| `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the conflicts between sources, the availability per platform, the shared accessibility rules, and the list of the other files. |
+| `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the conflicts between sources, the availability per platform, the shared accessibility and platform rules, and the list of the other files. |
 | `components/` | One entry per component and per component part (Tabs, Card, Chip, InputGroup): when to use it, how, anatomy, examples, the iOS and Android equivalents, the link to Figma. |
 | `decisions/` | The four Spark decision pages: actions, overlays, loading, inputs (with the names per platform), and `decision-tree`, which points at the full trees in [`specs/decision-tree`](../specs/decision-tree) and shows their diagrams. |
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
@@ -29,9 +29,9 @@ The documents rely on these sources, in this order: Storybook and the Spark iOS 
 ## How the files are written
 
 - **The `source` of a component holds its equivalent per platform.** Each iOS or Android `source` names the equivalent and says whether the match is exact or approximate. Do not repeat that name in a rule.
-- **A missing component is a rule with a `programmatic` check.** The check points to the inventory of that platform (`Package.swift` of Spark iOS, `Components.kt` of Spark Android, the Tailwind theme of Spark web). These rules are in a section named `Disponibilité par plateforme` (`tags: [platform]`).
+- **A shared rule holds the absence from a platform.** `shared-platform#absent-ios` and `shared-platform#absent-android` in the base document have a `programmatic` check that points to the inventory of that platform (`Package.swift` of Spark iOS, `Components.kt` of Spark Android). A component that is missing on a platform links to the rule with `same-as`, in a section named `Disponibilité par plateforme` (`tags: [platform]`).
 - **`$extensions`, namespace `com.figma`.** Each component points to its component in the Spark Design System Figma file (`nodeId`, `componentSetKey`) and to its page in the Spark Component Specs file.
-- **`<dsds:id>` links** connect rules to each other. A rule that several components share (`shared-a11y`) is written once and reused with `same-as`.
+- **`<dsds:id>` links** connect rules to each other. A rule that several components share (`shared-a11y`, `shared-platform`) is written once and reused with `same-as`.
 - **A `manual` check** means that a person reads and decides: the design review.
 
 ## Write a rule

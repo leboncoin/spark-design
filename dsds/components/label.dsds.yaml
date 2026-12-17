@@ -23,11 +23,6 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/59f539
             role: Spec du designer Spark, label.md, section When to use (zh-draft)
-      - level: should-not
-        statement: Android / iOS → non disponible (labels gérés nativement).
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/59f539
-            role: Spec du designer Spark, label.md, section When NOT to use (zh-draft)
   - kind: guidelines
     for: all
     items:
@@ -43,17 +38,13 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: "Ne pas utiliser <dsds:label> sur iOS : Spark iOS n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
       - level: should-not
-        statement: "Ne pas utiliser <dsds:label> sur Android : Spark Android n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/59f539
     rel: relates-to

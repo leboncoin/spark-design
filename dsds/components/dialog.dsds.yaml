@@ -64,11 +64,9 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
       - level: should-not
-        statement: "Ne pas utiliser <dsds:dialog> sur iOS : Spark iOS n’a pas de composant équivalent."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
 alternatives:
   - to: alert-dialog
   - to: drawer
