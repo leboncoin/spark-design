@@ -6,50 +6,51 @@ updated: 2026-10-30
 spec_version: v2.2
 ---
 
-# Spark Personal OS — specs/components/
+# Spark component specs
+
+> **Status:** these specs are input to the DSDS documents in [`dsds/`](../../dsds), which hold the rules. The code and `leboncoin/spark-tokens` hold the values.
+> See [`specs/README.md`](../README.md) for the state of each spec.
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Status:** zh-draft — 48 components documented in D-07 (2026-10-30) + IconButton pilot (partial).
-> **Writing:** any file in this directory requires an explicit and separate D-05 WRITE
-> authorization from the DS Owner. No spec is created without this authorization.
+> **Content:** zh-draft. 49 components: 48 documented in D-07 (2026-10-30) and the IconButton pilot (partial).
+> **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
 
 ## Purpose
 
-This directory contains the **AI-ready** narrative specs of Spark components.
-They do not replace, merge or modify:
-- `archive/migration/` — execution logs of the Component Intelligence audit
-- `decisions/component/` — formal DS Owner decisions (JSON format)
-- `tokens/` — canonical DTCG source of values
+This directory contains the narrative specs of Spark components. They are a
+**synthetic reading layer**: multi-source and structured. They are input to the
+DSDS entries in [`dsds/components/`](../../dsds/components), and each one stays until it is moved.
 
-The `specs/components/` specs constitute a **synthetic reading layer**:
-multi-source, structured, consumable by skills and agents.
-They have no authority over the sources listed above.
+They do not replace, merge or modify:
+- `archive/migration/`: execution logs of the Component Intelligence audit (not in this repository)
+- `decisions/component/`: formal DS Owner decisions, in JSON (not in this repository)
+- the [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) repository, which holds the values
+
+The DSDS entries hold the rules. A rule that a spec and an entry both state belongs in the entry.
 
 ---
 
-## Sources of truth — strict hierarchy
+## Sources used to write the specs
 
-The hierarchy below applies to implementation and documentation information
-corresponding to the scope of each source:
+The order of the sources is in the "Sources" section of [`dsds/README.md`](../../dsds/README.md): Storybook and the Spark iOS and Android code, then zeroheight, then these specs, then Figma. When a spec contradicts the code, the code wins.
 
-| Priority | Source | Scope |
-|---|---|---|
-| 1 | MCP Storybook | Web specs — props, variants, component behaviors |
-| 2 | `github-spark-android` | Android implementation |
-| 3 | `github-spark-ios` | iOS implementation |
-| 4 | Figma Design System file | Components, variants, visuals |
-| 5 | Figma Guideline file | Usage rules, do/don't |
+The specs were written from these sources, each for its own scope:
 
-**Distinct canonical sources — not substitutable by a spec:**
-- `tokens/` (W3C DTCG) remains the canonical source for all **token values**.
-  A spec references tokens by name — it never reproduces their values.
-- `decisions/component/` remains the canonical source for all **DS Owner decisions**.
-  A spec documents the outcome of a decision — it does not replace it.
+| Source | Scope |
+|---|---|
+| MCP Storybook | Web specs: props, variants, component behaviours |
+| `github-spark-android` | Android implementation |
+| `github-spark-ios` | iOS implementation |
+| Figma Design System file | Components, variants, visuals |
+| Figma Guideline file | Usage rules, do and do not |
 
-**A spec replaces none of these sources.** In case of conflict, the official sources prevail.
+Two kinds of information stay outside a spec:
+- Token values come from the code and from `leboncoin/spark-tokens`.
+  A spec references tokens by name and never reproduces their values.
+- DS Owner decisions belong to the design team. A spec documents the outcome of a decision and does not replace it.
 
 No value, prop, variant or behavior absent from these sources may appear
 in a spec. If a piece of information is not verifiable → qualify it explicitly
@@ -169,7 +170,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Component | Storybook | Note |
 |---|---|---|
 | Kbd | `components-kbd` | Keyboard key display — web |
-| Label | `components-label` | Form label — web |
 | LinkBox | `components-linkbox` | Semantic link composition — web |
 | Portal | `components-portal` | DOM utility — web |
 | Slot | `components-slot` | Polymorphic composition — web |
@@ -270,8 +270,7 @@ No skill modification is required or authorized to access these specs.
 
 ## Contribution rules
 
-- **Read-only** for everyone, except the DS Owner for maintenance.
-- Any modification requires an explicit and separate D-05 WRITE authorization.
+- The D-05 WRITE authorization and the DS Owner role belong to the design team. This repository does not enforce them, and the skills do not require them.
 - Spec format: 9 sections in the defined order — see `icon-button.md` as the pilot reference.
 - Never duplicate `tokens/` values in a spec.
 - Never create a component, token or variant absent from the sources.
