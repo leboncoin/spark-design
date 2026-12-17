@@ -13,7 +13,8 @@ sections:
     for: all
     framing: when-to-use
     items:
-      - level: should
+      - id: progress-bar
+        level: should
         statement: Une Progress bar pour montrer la durée et la progression d’un processus, ou un temps d’attente.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599

@@ -19,9 +19,9 @@ sections:
     for: all
     items:
       - level: must
-        statement: Chaque chip n’a qu’un seul indicateur de fermeture, avec une zone d’au moins 24 px.
-        checks:
-          - kind: manual
+        refs:
+          - to: chip#single-close-indicator
+            rel: same-as
 uses:
   - to: chip
 source:

@@ -43,12 +43,9 @@ entries:
                 role: type-check
                 note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
           - level: must-not
-            statement: "Ne pas styler un composant Spark par son className à la volée : l’envelopper dans un div pour le positionner, régler les couleurs dans le thème."
-            evidence:
-              - href: https://spark.adevinta.com/1186e1705/p/5063c5
-                role: zeroheight, Flexibility
-            checks:
-              - kind: manual
+            refs:
+              - to: spark-flexibility#classname-styling
+                rel: same-as
       - kind: guidelines
         for: all
         title: Disponibilité par plateforme
@@ -160,6 +157,8 @@ shared:
             evidence:
               - href: https://spark.adevinta.com/1186e1705/p/85c535
                 role: Spark, page zeroheight, onglet Design Guidelines
+              - href: https://spark.adevinta.com/1186e1705/p/760e2b
+                role: Spark, page zeroheight « Label »
             checks:
               - kind: manual
   - id: shared-platform

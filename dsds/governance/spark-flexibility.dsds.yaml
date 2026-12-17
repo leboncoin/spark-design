@@ -32,7 +32,8 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/5063c5
             role: Spark, page zeroheight « Flexibility »
-      - level: must-not
+      - id: classname-styling
+        level: must-not
         statement: "Ne pas styler un composant par son className à la volée : pour le positionner, l’envelopper dans un div et régler ce div ; pour une couleur, passer par le thème. C’est la façon de garder l’application intacte quand Spark change."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/5063c5

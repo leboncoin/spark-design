@@ -52,17 +52,9 @@ sections:
       - platform
     items:
       - level: should
-        statement: "Sur iOS, le composant n’existe pas : une BottomSheet. Sur le web et Android, un Dialog pour une information critique ou une décision sans action obligatoire."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
-            role: Spark, page zeroheight « Overlays »
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
-            role: inventory
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
-            role: inventory
+        refs:
+          - to: decision-overlays#dialog-not-ios
+            rel: same-as
       - level: should-not
         refs:
           - to: shared-platform#absent-ios

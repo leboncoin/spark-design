@@ -48,13 +48,10 @@ sections:
             role: Storybook, components-toast
         checks:
           - kind: manual
-      - level: must
-        statement: "Un Snackbar ne se déclenche pas à la demande de la personne : seulement en lien avec certaines actions qu’elle a faites."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
-            role: Spark, page zeroheight « Overlays »
-        checks:
-          - kind: manual
+      - level: should
+        refs:
+          - to: decision-overlays#snackbar-after-action
+            rel: same-as
       - level: should
         statement: Sur iOS, un Snackbar disparaît tout seul (recommandation Apple) et n’a pas de bouton de fermeture ; sur le web et Android, un bouton de fermeture existe.
         evidence:

@@ -34,12 +34,9 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: Chaque champ a un label explicite, près du champ. Un placeholder n’est pas un label.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/760e2b
-            role: Spark, page zeroheight « Label »
-        checks:
-          - kind: manual
+        refs:
+          - to: shared-a11y#visible-label
+            rel: same-as
       - level: must
         statement: Détecter les erreurs à la validation du champ, pas pendant la frappe.
         evidence:

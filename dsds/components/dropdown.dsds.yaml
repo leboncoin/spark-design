@@ -46,10 +46,9 @@ sections:
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift
             role: inventory
       - level: should
-        statement: Un Dropdown multiselect autorise plusieurs choix et des options qui ne sont pas que du texte (images, plusieurs textes).
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/63bea1
-            role: Spark, page zeroheight « Data inputs »
+        refs:
+          - to: decision-data-inputs#dropdown-multiselect
+            rel: same-as
       - level: must-not
         statement: "Pas d’élément interactif dans les items d’un Dropdown : ni case à cocher, ni radio, ni switch."
         evidence:

@@ -32,7 +32,8 @@ sections:
   - kind: guidelines
     for: all
     items:
-      - level: must
+      - id: single-close-indicator
+        level: must
         statement: Chaque chip n’a qu’un seul indicateur de fermeture, avec une zone d’au moins 24 px.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/17568d

@@ -41,10 +41,9 @@ sections:
       - level: should
         statement: value={null} représente une durée inconnue ; getValueLabel donne un libellé lisible de la valeur.
       - level: should
-        statement: Une Progress bar donne la durée et la progression d’un processus, ou un temps d’attente.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/507599
-            role: Spark, page zeroheight « Loading components »
+        refs:
+          - to: decision-loading#progress-bar
+            rel: same-as
       - level: must-not
         statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, ProgressTracker."
         checks:

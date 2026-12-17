@@ -25,7 +25,8 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-      - level: should
+      - id: dropdown-multiselect
+        level: should
         statement: Sur le web, un Dropdown multiselect pour plusieurs choix, ou des options qui ne sont pas que du texte (images, plusieurs textes ; pas de bouton ni de lien focusable).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1

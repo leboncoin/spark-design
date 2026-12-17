@@ -13,7 +13,8 @@ sections:
     for: all
     framing: when-to-use
     items:
-      - level: should
+      - id: alert-dialog-web-only
+        level: should
         statement: "Un AlertDialog sur le web, pour interrompre avec une action obligatoire. Sur Android et iOS, le composant n’existe pas : une BottomSheet."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
@@ -25,7 +26,8 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt
             role: inventory
-      - level: should
+      - id: dialog-not-ios
+        level: should
         statement: "Un Dialog sur le web et Android, pour une information critique ou une décision sans action obligatoire. Sur iOS, il n’existe pas : une BottomSheet."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
@@ -51,7 +53,8 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
             role: Spark, page zeroheight « Overlays »
-      - level: should
+      - id: snackbar-after-action
+        level: should
         statement: "Un Snackbar pour un retour bref sur une action de la personne : il n’est pas déclenchable à la demande, seulement en lien avec certaines actions."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
