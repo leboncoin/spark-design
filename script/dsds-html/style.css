@@ -431,6 +431,9 @@ td:first-child { white-space: nowrap; }
 .problems { padding-left: 1.2rem; font-size: var(--t-sm); }
 .broken-link { color: var(--danger); text-decoration: underline wavy; }
 .img-alt { color: var(--muted); font-style: italic; }
+.md img, .preview img { display: block; max-width: 100%; height: auto; margin: var(--s-4) 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.preview { margin: 0 0 var(--s-8); }
+.preview figcaption { color: var(--muted); font-size: 0.875rem; }
 
 @media (max-width: 1240px) {
   .shell { grid-template-columns: 16rem minmax(0, 1fr); }

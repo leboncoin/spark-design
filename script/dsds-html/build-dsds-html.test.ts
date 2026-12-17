@@ -10,14 +10,15 @@ import { addressesOf, buildSite, loadProject, renderMarkdown, renderSite, slugif
 const ROOT = resolve(import.meta.dirname, '..', '..')
 
 // The few matchers this suite uses, on top of node:assert.
+const shown = (value: unknown) => JSON.stringify(value).slice(0, 200)
 const expect = (actual: any) => ({
   toBe: (expected: unknown) => assert.strictEqual(actual, expected),
   toEqual: (expected: unknown) => assert.deepStrictEqual(actual, expected),
-  toContain: (expected: unknown) => assert.ok(actual.includes(expected), `expected ${JSON.stringify(actual).slice(0, 200)} to contain ${JSON.stringify(expected)}`),
+  toContain: (expected: unknown) => assert.ok(actual.includes(expected), `expected ${shown(actual)} to contain ${JSON.stringify(expected)}`),
   toBeLessThan: (expected: number) => assert.ok(actual < expected, `expected ${actual} to be less than ${expected}`),
   toBeGreaterThanOrEqual: (expected: number) => assert.ok(actual >= expected, `expected ${actual} to be at least ${expected}`),
   not: {
-    toContain: (expected: unknown) => assert.ok(!actual.includes(expected), `expected ${JSON.stringify(actual).slice(0, 200)} not to contain ${JSON.stringify(expected)}`),
+    toContain: (expected: unknown) => assert.ok(!actual.includes(expected), `expected ${shown(actual)} not to contain ${JSON.stringify(expected)}`),
   },
 })
 
@@ -868,5 +869,61 @@ describe('buildSite', () => {
     expect(result.problems.filter((p) => p.type.startsWith('unresolved') || p.type === 'duplicate-entry' || p.type === 'cycle')).toEqual([])
     const all = readdirSync(out).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(out, f), 'utf8')).join('\n')
     expect(all).not.toContain('href="dsds:')
+  })
+})
+
+describe('images', () => {
+  // A repository with the documents in dsds/ and the images next to them, like the real one.
+  function imageProject(body: string, preview = '') {
+    const root = mkdtempSync(join(tmpdir(), 'dsds-img-'))
+    mkdirSync(join(root, 'dsds'), { recursive: true })
+    mkdirSync(join(root, 'pictures'), { recursive: true })
+    writeFileSync(join(root, 'pictures', 'tree.png'), 'png')
+    writeFileSync(join(root, 'pictures', 'notes.txt'), 'text')
+    writeFileSync(join(tmpdir(), 'dsds-outside.png'), 'png')
+    writeFileSync(
+      join(root, 'dsds', 'doc.dsds.yaml'),
+      `entries:
+  - kind: entry
+    id: tree
+    name: Tree
+    ${preview}
+    sections:
+      - kind: section
+        for: all
+        freeform:
+          - title: Picture
+            body: ${JSON.stringify(body)}
+`,
+    )
+    return { root, project: loadProject(join(root, 'dsds', 'doc.dsds.yaml')) }
+  }
+  const pageOf = (project: Project) => renderSite(project).files.get('tree.html') ?? ''
+
+  test('a Markdown image under the repository is shown and its file is copied', () => {
+    const { root, project } = imageProject('![The tree](../pictures/tree.png)')
+    const html = pageOf(project)
+    expect(html).toContain('<img src="assets/tree.png" alt="The tree" loading="lazy">')
+    const out = join(root, 'out')
+    const result = buildSite(join(root, 'dsds', 'doc.dsds.yaml'), out)
+    expect(existsSync(join(out, 'assets', 'tree.png'))).toBe(true)
+    expect(result.problems).toEqual([])
+  })
+
+  test('an image that is missing, not an image, outside the repository or on another site shows its alternative text', () => {
+    const body = '![a](../pictures/none.png) ![b](../pictures/notes.txt) ![c](../../dsds-outside.png) ![d](https://example.com/x.png)'
+    const { project } = imageProject(body)
+    const html = pageOf(project)
+    expect(html).not.toContain('<img')
+    expect(html).toContain('<span class="img-alt">a</span>')
+    expect(html).toContain('<span class="img-alt">d</span>')
+    expect(project.problems.filter((p) => p.type === 'image-not-embedded').length).toBe(3)
+  })
+
+  test('metadata.preview of kind image is shown above the sections', () => {
+    const preview = 'metadata:\n      preview:\n        kind: image\n        url: ../pictures/tree.png\n        alt: The whole tree\n        note: Web'
+    const { project } = imageProject('text', preview)
+    const html = pageOf(project)
+    expect(html).toContain('<figure class="preview"><img src="assets/tree.png" alt="The whole tree" loading="lazy"><figcaption>Web</figcaption></figure>')
   })
 })

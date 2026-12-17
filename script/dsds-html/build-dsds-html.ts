@@ -2,8 +2,8 @@
 // Usage: node script/dsds-html/build-dsds-html.ts [--out dist/dsds] [--base dsds/spark.dsds.yaml] [--strict]
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5).
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { basename, dirname, extname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { parse } from 'yaml'
 
@@ -18,6 +18,10 @@ export type Project = {
   files: string[]
   problems: Problem[]
   mentions: Map<string, Set<string>>
+  /** Images that the pages show: file name under `assets/` in the site, and the file to copy. */
+  assets: Map<string, string>
+  /** Images must live under this folder (the parent of the base document's folder, the repository root). */
+  assetRoot: string
 }
 export type Strength = 'id' | 'text' | 'reused'
 export type Addr = { address: string; source: Strength; ambiguous: boolean; node: Obj; sectionKind: string }
@@ -58,7 +62,16 @@ function report(project: Project, type: string, message: string, at?: string): u
 export function loadProject(baseFile: string): Project {
   const base = realpathSync(resolve(baseFile))
   const baseDir = dirname(base)
-  const project: Project = { baseFile: base, entries: [], byId: new Map(), files: [], problems: [], mentions: new Map() }
+  const project: Project = {
+    baseFile: base,
+    entries: [],
+    byId: new Map(),
+    files: [],
+    problems: [],
+    mentions: new Map(),
+    assets: new Map(),
+    assetRoot: resolve(baseDir, '..'),
+  }
   const seen = new Set<string>()
   const queue = [base]
   const add = (data: Obj, file: string, shared: boolean) => {
@@ -106,6 +119,32 @@ function resolveFile(dir: string, href: string): string | undefined {
   } catch {
     return target
   }
+}
+
+const IMAGE_TYPES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'])
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024
+
+/**
+ * The site address of a local image that a page shows, or nothing. The path is relative to the entry's file.
+ * The file must exist, be an image of a known type under the asset root and weigh at most 5 Mo.
+ * A path that does not qualify is reported and the page shows the alternative text instead.
+ */
+export function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
+  if (!entry || /^[a-z][a-z0-9+.-]*:|^[/#]/i.test(url)) return undefined
+  const path = decodeURI(url.split(/[?#]/)[0] ?? '')
+  const file = resolveFile(dirname(entry.file), path)
+  const problem = (why: string) => report(project, 'image-not-embedded', `L’image « ${url} » n’est pas reprise : ${why}`, at ?? entry.id)
+  if (!file || !existsSync(file)) return problem('le fichier n’existe pas')
+  if (!IMAGE_TYPES.has(extname(file).toLowerCase())) return problem('ce n’est pas une image connue')
+  const inside = relative(project.assetRoot, file)
+  if (inside.startsWith('..') || isAbsolute(inside)) return problem('elle sort du dépôt')
+  if (statSync(file).size > MAX_IMAGE_BYTES) return problem('elle pèse plus de 5 Mo')
+  const known = [...project.assets].find(([, source]) => source === file)
+  if (known) return `assets/${known[0]}`
+  let name = basename(file)
+  for (let n = 2; project.assets.has(name); n++) name = `${basename(file, extname(file))}-${n}${extname(file)}`
+  project.assets.set(name, file)
+  return `assets/${name}`
 }
 
 // ---------- addresses (§2.2, §2.3)
@@ -388,8 +427,10 @@ function mdNode(node: MdNode, ctx: MdCtx, tight: boolean): string {
       return '<br>'
     case 'thematicBreak':
       return '<hr>'
-    case 'image':
-      return `<span class="img-alt">${esc(node.alt)}</span>`
+    case 'image': {
+      const src = assetFor(ctx.project, ctx.from, String(node.url), ctx.at)
+      return src ? `<img src="${esc(src)}" alt="${esc(node.alt)}" loading="lazy">` : `<span class="img-alt">${esc(node.alt)}</span>`
+    }
     default:
       return node.children ? kids() : esc(node.value)
   }
@@ -853,6 +894,17 @@ function frenchDate(value: unknown): string {
   return date ? date.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }) : text
 }
 
+/** The visual sample of an entry (`metadata.preview`), when it is a local or a web image. */
+function previewHtml(project: Project, entry: Entry): string {
+  const preview = entry.data.metadata?.preview
+  if (!preview || preview.kind !== 'image' || !str(preview.url)) return ''
+  const url = String(preview.url)
+  const src = isSafeUrl(url) ? url : assetFor(project, entry, url, entry.id)
+  if (!src) return ''
+  const note = str(preview.note) ? `<figcaption>${esc(preview.note)}</figcaption>` : ''
+  return `<figure class="preview"><img src="${esc(src)}" alt="${esc(preview.alt ?? '')}" loading="lazy">${note}</figure>`
+}
+
 function metaHtml(entry: Entry): string {
   const m = entry.data.metadata ?? {}
   const facts = [
@@ -895,7 +947,7 @@ function entryBody(project: Project, entry: Entry): { html: string; toc: { id: s
   ]
   const lead = str(entry.data.description) ? `<div class="lead md">${renderMarkdown(entry.data.description, project, entry).html}</div>` : ''
   const head = `<header class="entry-head"><h1>${esc(entry.name)}</h1>${lead}${metaHtml(entry)}${figmaLinks(entry)}</header>`
-  const body = `${head}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
+  const body = `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
   return { html: `${body}${pagerHtml(project, entry)}`, toc }
 }
 
@@ -1048,7 +1100,7 @@ const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
 
-export function renderSite(project: Project): { files: Map<string, string>; problems: Problem[] } {
+export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
   // First pass: render every body to collect the inline links, because a "mentioned in" list needs all of them. The second pass keeps the output.
   for (const entry of project.entries) {
@@ -1076,17 +1128,22 @@ export function renderSite(project: Project): { files: Map<string, string>; prob
   files.set('search-index.js', `window.DSDS_INDEX = ${JSON.stringify(index)}\n`)
   files.set('search.js', SEARCH_JS)
   files.set('enhance.js', ENHANCE_JS)
-  return { files, problems: project.problems }
+  return { files, assets: project.assets, problems: project.problems }
 }
 
 export function buildSite(baseFile: string, outDir: string) {
   const project = loadProject(baseFile)
-  const { files, problems } = renderSite(project)
+  const { files, assets, problems } = renderSite(project)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
   for (const [name, content] of files) {
     writeFileSync(join(outDir, name), content)
     bytes += Buffer.byteLength(content)
+  }
+  if (assets.size > 0) mkdirSync(join(outDir, 'assets'), { recursive: true })
+  for (const [name, source] of assets) {
+    copyFileSync(source, join(outDir, 'assets', name))
+    bytes += statSync(source).size
   }
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
