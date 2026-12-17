@@ -131,9 +131,14 @@ const MAX_IMAGE_BYTES = 5 * 1024 * 1024
  */
 export function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
   if (!entry || /^[a-z][a-z0-9+.-]*:|^[/#]/i.test(url)) return undefined
-  const path = decodeURI(url.split(/[?#]/)[0] ?? '')
-  const file = resolveFile(dirname(entry.file), path)
   const problem = (why: string) => report(project, 'image-not-embedded', `L’image « ${url} » n’est pas reprise : ${why}`, at ?? entry.id)
+  let path: string
+  try {
+    path = decodeURI(url.split(/[?#]/)[0] ?? '')
+  } catch {
+    return problem('son chemin est mal encodé')
+  }
+  const file = resolveFile(dirname(entry.file), path)
   if (!file || !existsSync(file)) return problem('le fichier n’existe pas')
   if (!IMAGE_TYPES.has(extname(file).toLowerCase())) return problem('ce n’est pas une image connue')
   const inside = relative(project.assetRoot, file)

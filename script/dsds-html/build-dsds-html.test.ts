@@ -923,6 +923,12 @@ describe('images', () => {
     expect(project.problems.filter((p) => p.type === 'image-not-embedded').length).toBe(3)
   })
 
+  test('an image path with a malformed escape is reported and shows its alternative text, without stopping the build', () => {
+    const { project } = imageProject('![e](img%zz.png)')
+    expect(pageOf(project)).toContain('<span class="img-alt">e</span>')
+    expect(project.problems.filter((p) => p.type === 'image-not-embedded' && p.message.includes('img%zz.png')).length).toBe(1)
+  })
+
   test('metadata.preview of kind image is shown above the sections', () => {
     const preview = 'metadata:\n      preview:\n        kind: image\n        url: ../pictures/tree.png\n        alt: The whole tree\n        note: Web'
     const { project } = imageProject('text', preview)
