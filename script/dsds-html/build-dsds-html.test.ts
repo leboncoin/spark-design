@@ -975,6 +975,36 @@ describe('images', () => {
     expect(result.problems).toEqual([])
   })
 
+  test('a PNG image gets the width and height from its header, so that it holds its place before it loads', () => {
+    const { root, project } = imageProject('![The tree](../pictures/real.png)')
+    // A valid 1 by 1 PNG, then the same signature and IHDR tag with a width of 3 and a height of 2 patched in.
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
+    writeFileSync(join(root, 'pictures', 'real.png'), png)
+    expect(pageOf(project)).toContain('<img src="assets/real.png" alt="The tree" width="1" height="1" loading="lazy"></a>')
+    const wide = Buffer.from(png)
+    wide.writeUInt32BE(3, 16)
+    wide.writeUInt32BE(2, 20)
+    const again = imageProject('![The tree](../pictures/wide.png)')
+    writeFileSync(join(again.root, 'pictures', 'wide.png'), wide)
+    expect(pageOf(again.project)).toContain('alt="The tree" width="3" height="2" loading="lazy"')
+  })
+
+  test('a truncated PNG, or a file named .png that is not one, keeps the image without a size', () => {
+    const { root, project } = imageProject('![a](../pictures/short.png) ![b](../pictures/fake.png)')
+    writeFileSync(join(root, 'pictures', 'short.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUg==', 'base64'))
+    writeFileSync(join(root, 'pictures', 'fake.png'), 'not a PNG, but long enough to fill 24 bytes')
+    const html = pageOf(project)
+    expect(html).toContain('<img src="assets/short.png" alt="a" loading="lazy"></a>')
+    expect(html).toContain('<img src="assets/fake.png" alt="b" loading="lazy"></a>')
+    expect(project.problems).toEqual([])
+  })
+
+  test('an SVG image keeps its markup without a size', () => {
+    const { root, project } = imageProject('![Logo](../pictures/logo.svg)')
+    writeFileSync(join(root, 'pictures', 'logo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>')
+    expect(pageOf(project)).toContain('<img src="assets/logo.svg" alt="Logo" loading="lazy"></a>')
+  })
+
   test('a local image that is missing, not an image or outside the repository is reported, a web image is not, and both show their alternative text', () => {
     const body = '![a](../pictures/none.png) ![b](../pictures/notes.txt) ![c](../../dsds-outside.png) ![d](https://example.com/x.png)'
     const { root, project } = imageProject(body)

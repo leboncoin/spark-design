@@ -12,7 +12,7 @@
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5),
 // succession (§7), chains and loops (§9), and where a problem is (§10).
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
 import { fromMarkdown } from 'mdast-util-from-markdown'
@@ -178,12 +178,44 @@ function assetFor(project: Project, entry: Entry | undefined, url: string, at?: 
   let name = basename(file)
   for (let n = 2; project.assets.has(name); n++) name = `${basename(file, extname(file))}-${n}${extname(file)}`
   project.assets.set(name, file)
+  const size = pngSize(file)
+  if (size) {
+    if (!sizeCache.has(project)) sizeCache.set(project, new Map())
+    sizeCache.get(project)?.set(`assets/${name}`, size)
+  }
   return `assets/${name}`
 }
 
+type Size = { width: number; height: number }
+/** The size of each copied PNG, by its site address, so that a lazy image holds its place before it loads. */
+const sizeCache = new WeakMap<Project, Map<string, Size>>()
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+
+/** The width and height in the IHDR header of a PNG, from its first 24 bytes, or nothing if the file is not a PNG that can be read. */
+function pngSize(file: string): Size | undefined {
+  if (extname(file).toLowerCase() !== '.png') return undefined
+  const head = Buffer.alloc(24)
+  let fd: number | undefined
+  try {
+    fd = openSync(file, 'r')
+    if (readSync(fd, head, 0, 24, 0) < 24) return undefined
+  } catch {
+    return undefined
+  } finally {
+    if (fd !== undefined) closeSync(fd)
+  }
+  if (!head.subarray(0, 8).equals(PNG_SIGNATURE) || head.toString('latin1', 12, 16) !== 'IHDR') return undefined
+  const width = head.readUInt32BE(16)
+  const height = head.readUInt32BE(20)
+  return width > 0 && height > 0 ? { width, height } : undefined
+}
+
 /** An image that opens at full size in its own tab, because a wide diagram is small in the column. */
-const imageHtml = (src: string, alt: unknown) =>
-  `<a class="image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt ?? '')}" loading="lazy"></a>`
+function imageHtml(project: Project, src: string, alt: unknown): string {
+  const size = sizeCache.get(project)?.get(src)
+  const dims = size ? ` width="${size.width}" height="${size.height}"` : ''
+  return `<a class="image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt ?? '')}"${dims} loading="lazy"></a>`
+}
 
 // ---------- addresses (§2.2, §2.3)
 
@@ -472,7 +504,7 @@ function mdNode(node: MdNode, ctx: MdCtx, tight: boolean): string {
       return '<hr>'
     case 'image': {
       const src = assetFor(ctx.project, ctx.from, String(node.url), ctx.at)
-      return src ? imageHtml(src, node.alt) : `<span class="img-alt">${esc(node.alt)}</span>`
+      return src ? imageHtml(ctx.project, src, node.alt) : `<span class="img-alt">${esc(node.alt)}</span>`
     }
     default:
       return node.children ? kids() : esc(node.value)
@@ -948,7 +980,7 @@ function previewHtml(project: Project, entry: Entry): string {
   const src = /^https?:/i.test(url) ? url : assetFor(project, entry, url, entry.id)
   if (!src) return ''
   const note = str(preview.note) ? `<figcaption>${esc(preview.note)}</figcaption>` : ''
-  return `<figure class="preview">${imageHtml(src, preview.alt)}${note}</figure>`
+  return `<figure class="preview">${imageHtml(project, src, preview.alt)}${note}</figure>`
 }
 
 function metaHtml(entry: Entry): string {
