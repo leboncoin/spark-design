@@ -745,7 +745,7 @@ function itemRelations(ctx: Ctx, node: Obj): string {
 }
 
 /** The line that names the reused item and, when the chain goes further, the item that states the content. */
-function reuseNote(ctx: Ctx, eff: Effective, node: Obj): string {
+function reuseNote(eff: Effective, node: Obj): string {
   const to = sameAsOf(node)
   if (!to) return ''
   if (!eff.direct) return `<p class="same-as-note">Reprise de <code>${esc(to)}</code> (cible introuvable)</p>`
@@ -758,7 +758,7 @@ function guidelineHtml(ctx: Ctx, node: Obj): string {
   return inItem(ctx, node, () => {
     const eff = effectiveOf(ctx.project, ctx.entry, node, 'guidelines')
     const id = anchorOf(ctx.entry, node)
-    const note = reuseNote(ctx, eff, node)
+    const note = reuseNote(eff, node)
     const body = `${md(ctx, eff.content.statement)}${checksHtml(ctx, eff.content.checks)}`
     const level = eff.content.level ?? node.level
     return `<li class="rule"${id ? ` id="${esc(anchorId(id))}"` : ''}><div class="rule-head">${levelPill(level)}${tagChips(node.tags)}</div>` +
@@ -770,7 +770,7 @@ function definitionHtml(ctx: Ctx, node: Obj): string {
   return inItem(ctx, node, () => {
     const eff = effectiveOf(ctx.project, ctx.entry, node, 'definitions')
     const id = anchorOf(ctx.entry, node)
-    const note = reuseNote(ctx, eff, node)
+    const note = reuseNote(eff, node)
     const usage = str(eff.content.usage) ? `<div class="usage"><strong>Usage</strong>${md(ctx, eff.content.usage)}</div>` : ''
     return `<dt${id ? ` id="${esc(anchorId(id))}"` : ''}>${esc(eff.content.term ?? '')}</dt>` +
       `<dd>${note}${md(ctx, eff.content.definition)}${usage}${itemRelations(ctx, node)}</dd>`
@@ -791,7 +791,7 @@ function stepHtml(ctx: Ctx, node: Obj): string {
     const eff = effectiveOf(ctx.project, ctx.entry, node, 'steps')
     const id = anchorOf(ctx.entry, node)
     return `<li class="step"${id ? ` id="${esc(anchorId(id))}"` : ''}><strong>${esc(eff.content.title ?? '')}</strong>` +
-      `${node.optional ? ' <span class="tag">facultatif</span>' : ''}${reuseNote(ctx, eff, node)}${md(ctx, eff.content.description)}` +
+      `${node.optional ? ' <span class="tag">facultatif</span>' : ''}${reuseNote(eff, node)}${md(ctx, eff.content.description)}` +
       `${refList(ctx, OUT_LABEL.uses ?? '', node.uses)}${arr(node.examples).map((e) => exampleHtml(ctx, e)).join('')}` +
       `${itemRelations(ctx, { ...node, uses: undefined })}</li>`
   })
