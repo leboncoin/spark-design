@@ -212,16 +212,14 @@ The home page of the site lists the problems under "Problèmes de lecture". It l
 | `entry-without-id` | An entry has no `id`. | Add the `id`. |
 | `duplicate-entry` | Two entries have the same `id`. The second is dropped. | Rename one. |
 | `unlisted-file` | A `*.dsds.yaml` file under `dsds/` that no `rel: file` link reaches. Its entries are not read. | Add the link to `spark.dsds.yaml`, see [Add an entry](#add-an-entry). |
-| `file-unreadable` | A listed file is not valid YAML. Site: hidden. | Fix the syntax. `npm run validate` gives the line. |
-| `file-outside` | A `rel: file` link is a web address, or leaves the folder of the base document. Site: hidden. | Use a relative path inside `dsds/`. |
-| `file-missing` | A `rel: file` link names a file that does not exist. Site: hidden. | Correct the path. Update it when you rename a file. |
+| `file-unreadable` | A listed file is not valid YAML. The site hides it. | Fix the syntax. `npm run validate` gives the line. |
+| `file-outside` | A `rel: file` link is a web address, or leaves the folder of the base document. The site hides it. | Use a relative path inside `dsds/`. |
+| `file-missing` | A `rel: file` link names a file that does not exist. The site hides it. | Correct the path. Update it when you rename a file. |
 | `image-not-embedded` | A local image is missing, of an unknown type, outside the repository or over 5 MB. | See [Images](#images). |
 | `unresolved-entry` | A `to` or a `dsds:` link names an entry that does not exist. | Correct the entry `id`. |
 | `unresolved-item` | A `to` or a `dsds:` link names an address that the entry does not have. | Add an `id` to the rule, or correct the address. |
 | `ambiguous-address` | Two items of an entry have the same address, or a link names such an address. | Give one of the items an `id`. |
 | `same-as-kind` | A `same-as` reuses an item of another kind. | Point at an item of the same kind. |
 | `level-mismatch` | A reusing rule states a level that differs from the rule that it reuses. | Remove the level, or make it the same. |
-| `malformed-link` | A `dsds:` link is not written as `entry#address`. | Write it as `<dsds:entry#address>`. |
+| `malformed-link` | A `dsds:` link is not an entry `id`, optionally followed by `#` and an address. It has a space or another character that an `id` cannot hold. | Write `<dsds:entry-id>` or `<dsds:entry-id#address>`. |
 | `cycle` | A chain of `uses`, `extends`, `same-as` or `replaced-by` links leads back to its start. | Break the chain. |
-
-`npm test` runs the tests of the generator.
