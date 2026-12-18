@@ -1,30 +1,7 @@
 # Spark specs
 
-> [!IMPORTANT]
-> DSDS is the source of truth for the rules. The files in [`dsds/`](../dsds) hold the rules. The code and the [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) repository hold the values. The files in `specs/` are input. They stay until each spec is moved into DSDS. A new component gets a DSDS entry only, with no spec file.
+This folder holds the decision trees. The rules of Spark are in [`dsds/`](../dsds). The code and the [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) repository hold the values.
 
-The Markdown specs in this folder are the designer drafts (status `zh-draft`). Each one is moved into a DSDS entry, then deleted. The steps are in the checklist "Move a spec into DSDS" in [`dsds/README.md`](../dsds/README.md).
+[`decision-tree/`](decision-tree) holds the decision trees for the web, iOS and Android, and the tools that build them. The DSDS entry [`decision-tree`](../dsds/decisions/decision-tree.dsds.yaml) shows them.
 
-When a spec and a DSDS entry disagree, read the sources in the order that [`dsds/README.md`](../dsds/README.md) gives. The code wins over a spec.
-
-## State of each spec
-
-State values:
-
-- **Covered**: a DSDS entry exists for the same topic. The spec is not deleted yet, because the migration checklist has not run on it.
-- **Partial**: an entry exists, but it covers only a part of the spec.
-- **No entry**: no DSDS entry exists. Keep the spec.
-
-The date is the day that the mapping was checked against `dsds/`.
-
-### Components
-
-No component spec is left. Each one moved into its entry in [`dsds/components/`](../dsds/components) and is deleted. The folder `specs/components` is deleted too.
-
-### Foundations
-
-No foundation spec is left. Each one moved into its entry in [`dsds/foundations/`](../dsds/foundations) and is deleted.
-
-## Other folders
-
-[`decision-tree/`](decision-tree) holds the decision trees and their build tools. This table does not cover it.
+The trees are generated files. Do not edit one by hand. Change a tree with the `spark-decision-tree-update` skill, and rebuild all trees with `sh script/decision-tree-build.sh`.

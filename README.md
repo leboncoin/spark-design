@@ -11,21 +11,18 @@
 
 This repository holds the documentation of Spark: components, design tokens and patterns, with their anatomy, variants, states, behaviour, accessibility and best practices. It gives designers and developers on every platform (**iOS**, **Android**, **Web**) one shared reference.
 
-The Design System Doc Spec (DSDS) files in [`dsds/`](dsds) are the source of truth for the rules. The code and [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) hold the values. The Markdown specs in `specs/` are input that stays until each one is moved into DSDS.
+The Design System Doc Spec (DSDS) files in [`dsds/`](dsds) are the source of truth for the rules. The code and [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) hold the values. The folder [`specs/`](specs) holds the decision trees.
 
 ## 📚 Contents
 
 | Folder | Description | Status |
 |---|---|---|
 | [`dsds`](dsds/README.md) | The Spark documentation as YAML documents in the [Design System Doc Spec](https://designsystemdocspec.org) format, with a generator for an HTML site | Rules in DSDS |
-| [`specs/foundations`](specs/foundations/README.md) | Design foundations (colour, typography, spacing, radius, …) | Specs pending migration |
 | [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)) | Stays in `specs/`, shown by the DSDS entry [`decision-tree`](dsds/decisions/decision-tree.dsds.yaml) |
-
-[`specs/README.md`](specs/README.md) lists each spec, its DSDS entry and its state.
 
 ## 📄 DSDS documents
 
-The [`dsds`](dsds) folder holds the DSDS documents. They are YAML files that people and agents can read, and their text is in French. [`dsds/README.md`](dsds/README.md) explains how to read them, add an entry, write a rule and move a spec into DSDS.
+The [`dsds`](dsds) folder holds the DSDS documents. They are YAML files that people and agents can read, and their text is in French. [`dsds/README.md`](dsds/README.md) explains how to read them, add an entry and write a rule.
 
 To read them as a website, you need [Node.js](https://nodejs.org) 24.2 or later. Node runs the TypeScript generator directly, so an older version fails. The file [`.nvmrc`](.nvmrc) selects Node 24 for `nvm`.
 
@@ -58,7 +55,7 @@ Design tokens and icons are managed in [leboncoin/spark-tokens](https://github.c
 
 ## 🤝 Contributing
 
-- Edit the rules in [`dsds/`](dsds), not in `specs/`. A new component gets a DSDS entry and no spec file.
+- Edit the rules in [`dsds/`](dsds). A new component gets a DSDS entry. Change a decision tree with the `spark-decision-tree-update` skill, not by hand.
 - Run `npm run check` before you open a pull request. It also runs in GitHub Actions, and [`dsds/README.md`](dsds/README.md) lists its steps and the paths that trigger it.
 - Never invent a value, behaviour or rule that is not backed by a verified source.
 - Reference design tokens instead of copying their values.

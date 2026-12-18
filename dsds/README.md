@@ -12,7 +12,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 - **Section**: a block of an entry, with a `kind` such as `guidelines`, `definitions`, `steps` or `examples`.
 - **Rule**: one item in `items` of a `guidelines` section. It has a `level` and, when it needs to be linked, an `id`.
 - **Shared rule**: a rule written once, in `shared` of the base document, and reused by other entries with `same-as`.
-- **Spec**: a Markdown file of the Spark designers in [`specs/`](../specs). Its state is in [`specs/README.md`](../specs/README.md). The `specs` field of an entry is a different thing: it points at the code that states the props and values.
+- **`specs` field**: a field of an entry. It points at the code that states the props and values.
 
 ## Where to read
 
@@ -32,7 +32,7 @@ The base document lists the other files with `rel: file` links. Keep the file na
 
 ## Sources
 
-The documents rely on these sources, in this order: the code (Storybook, and the Spark iOS and Android code), then zeroheight, then the designer specs (Markdown, status `zh-draft`, see [`specs/`](../specs)), then Figma. Figma shows the observed state only. When a source contradicts a higher one, the higher one wins and the conflict is written in `spark.dsds.yaml`.
+The documents rely on these sources, in this order: the code (Storybook, and the Spark iOS and Android code), then zeroheight, then the designer specs (Markdown, status `zh-draft`, now deleted, so a rule that comes from one says so in its evidence), then Figma. Figma shows the observed state only. When a source contradicts a higher one, the higher one wins and the conflict is written in `spark.dsds.yaml`.
 
 DSDS holds the rules. The code and [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) hold the values. Context7 and the zeroheight MCP are tools to read a source, not sources.
 
@@ -102,22 +102,6 @@ A rule that several components share goes in `shared` of the base document. Each
 ```
 
 Give the same `level` as the target, or none. A different level is reported as `level-mismatch`. Never write a value that Spark already holds. Point to it with `source` or `specs`.
-
-## Move a spec into DSDS
-
-A spec stays until its entry holds every rule worth keeping. [`specs/README.md`](../specs/README.md) lists each spec, its entry and its state. For each spec:
-
-1. Find the entry in that table, or create it with [Add an entry](#add-an-entry). The names differ for some specs, for example `modal-dialog` is `dialog`.
-2. Keep each rule that has a verified source. Check it against the code first.
-3. Translate the rule to French.
-4. Give each rule a level, an audience (`for`) and a check.
-5. Drop the value tables, the prop tables and anything that the spec marks as unverified. Write a real conflict between sources in `spark.dsds.yaml`, once.
-6. Point instead of copy: tokens and platform equivalents in `source`, Figma in `$extensions`, shared rules with `same-as`.
-7. Move the image to `metadata.preview` of the entry, for example `dsds/components/assets/<id>.png`.
-8. Rewrite the citations that name the spec. Search `grep -rn "<name>.md" dsds`. Each match is a `role` that reads "Spec du designer Spark, `<name>.md`". Cite the zeroheight page, Storybook or the code instead, or a permalink to the last commit that holds the file.
-9. Delete the spec and update [`specs/README.md`](../specs/README.md).
-10. Rebuild the decision trees with `sh script/decision-tree-build.sh`, then commit the files that changed. A tree links a component to its entry.
-11. Run `npm run check`.
 
 ## Check the documents
 

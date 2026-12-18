@@ -56,7 +56,7 @@ Add a `rel: file` item to `refs` in `dsds/spark.dsds.yaml`, next to the componen
 1. `spark-component-asset-add`: add the dark image from the Spark Component Specs Figma file as the entry's `metadata.preview`. If no dark image exists, report it and continue.
 2. `spark-decision-tree-update`: place the component in the web, iOS and Android decision trees. Ask the user first if the component is a utility or a primitive.
 
-Do not add a component count or a list of components by hand. `specs/README.md` lists the specs that are not yet migrated.
+Do not add a component count or a list of components by hand.
 
 ### 5. Check
 
