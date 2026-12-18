@@ -1,0 +1,28 @@
+# https://docs.github.com/code-security/reference/supply-chain-security/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci(deps)"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build(deps)"
+    groups:
+      tooling:
+        patterns:
+          - "*"
+        exclude-patterns:
+          # A new schema version needs a matching schemaVersion in
+          # dsds/spark.dsds.yaml. Keep it out of the group so that its bump
+          # arrives as its own pull request.
+          - "design-system-documentation-schema"
