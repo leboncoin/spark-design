@@ -971,6 +971,30 @@ describe('the command line', () => {
   })
 })
 
+describe('the palette option', () => {
+  const SCRIPT = join(import.meta.dirname, 'build-dsds-html.ts')
+  const clean = 'entries:\n  - {kind: component, id: a, name: A}\n'
+
+  test('`--palette lbc` adds the Part palette and writes dist/dsds-lbc, and the default build stays as it is', () => {
+    const cwd = writeTree('dsds-palette-', { 'dsds/spark.dsds.yaml': clean })
+    const run = (...args: string[]) => spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' })
+    expect(run().status).toBe(0)
+    expect(run('--palette', 'lbc').status).toBe(0)
+    const plain = readFileSync(join(cwd, 'dist', 'dsds', 'a.html'), 'utf8')
+    const part = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')
+    expect(plain).not.toContain('palette-lbc.css')
+    expect(existsSync(join(cwd, 'dist', 'dsds', 'palette-lbc.css'))).toBe(false)
+    expect(part).toContain('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="palette-lbc.css">')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'palette-lbc.css'), 'utf8')).toContain('--part-main-variant: light-dark(#b84a14, #f49d71)')
+    // Only the link differs: the markup, the default styles and the scripts are the same.
+    expect(part.replace('\n<link rel="stylesheet" href="palette-lbc.css">', '').replace('content="#ffffff"', 'content="#fdf8ff"').replace('content="#202730"', 'content="#141218"')).toBe(plain)
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')).toBe(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8'))
+    const unknown = run('--palette', 'nope')
+    expect(unknown.status).toBe(2)
+    expect(unknown.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
+  })
+})
+
 describe('images', () => {
   // A repository with the documents in dsds/ and the images next to them, like the real one.
   function imageProject(body: string, preview = '') {

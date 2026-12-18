@@ -33,7 +33,10 @@ export type Project = {
   assets: Map<string, string>
   /** Images must live under this folder (the parent of the base document's folder, the repository root). */
   assetRoot: string
+  /** The colour palette of the site. Unset is the default one. `lbc` adds the leboncoin Part palette (`palette-lbc.css`) after the default styles. */
+  palette?: Palette
 }
+export type Palette = 'lbc'
 export type Strength = 'id' | 'text' | 'reused'
 export type Addr = { address: string; source: Strength; ambiguous: boolean; node: Obj; sectionKind: string }
 export type InlineLink = {
@@ -1089,10 +1092,10 @@ function page(project: Project, title: string, main: string, current?: Entry, to
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fdf8ff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${project.palette === 'lbc' ? '#ffffff' : '#fdf8ff'}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${project.palette === 'lbc' ? '#202730' : '#141218'}" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">${project.palette === 'lbc' ? '\n<link rel="stylesheet" href="palette-lbc.css">' : ''}
 <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
 <script>${THEME_INIT}</script>
 </head>
@@ -1222,6 +1225,8 @@ const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
+/** The Part palette of leboncoin, loaded after `style.css` when the site is built with `--palette lbc`. */
+const PALETTE_LBC = readFileSync(join(ASSETS, 'palette-lbc.css'), 'utf8')
 /** The Spark logos of the repository (`.art`), copied as they are: the header uses the one that suits the theme, the tab icon uses the mark. */
 const ART = join(ASSETS, '..', '..', '.art')
 const LOGOS = ['spark-logo-light.svg', 'spark-logo-dark.svg', 'logo-icon.svg']
@@ -1242,6 +1247,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   }
   files.set('index.html', indexPage(project))
   files.set('style.css', STYLE)
+  if (project.palette === 'lbc') files.set('palette-lbc.css', PALETTE_LBC)
   for (const logo of LOGOS) files.set(logo, readFileSync(join(ART, logo), 'utf8'))
   const index = project.entries.map((e) => {
     const texts: string[] = [e.name]
@@ -1262,8 +1268,9 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  * Writes the site into `outDir`. `pages` is the number of entry pages (index.html is not counted), `files` the number of DSDS documents read,
  * and `bytes` the size of everything written, the copied images included. `problems` holds every problem, also those the site leaves out.
  */
-export function buildSite(baseFile: string, outDir: string) {
+export function buildSite(baseFile: string, outDir: string, options: { palette?: Palette } = {}) {
   const project = loadProject(baseFile)
+  project.palette = options.palette
   const { files, assets, problems } = renderSite(project)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
@@ -1279,7 +1286,7 @@ export function buildSite(baseFile: string, outDir: string) {
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1287,21 +1294,26 @@ function usageError(message: string): never {
 }
 
 if (import.meta.main) {
-  let flags: { base: string; out: string; strict: boolean }
+  let flags: { base: string; out?: string; palette?: string; strict: boolean }
   try {
     flags = parseArgs({
       options: {
         base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
-        out: { type: 'string', default: 'dist/dsds' },
+        out: { type: 'string' },
+        palette: { type: 'string' },
         strict: { type: 'boolean', default: false },
       },
     }).values
   } catch (error) {
     usageError((error as Error).message)
   }
+  if (flags.palette !== undefined && flags.palette !== 'lbc') usageError(`La palette « ${flags.palette} » n’existe pas : seule « lbc » est connue.`)
+  const palette = flags.palette as Palette | undefined
+  // `--palette lbc` writes next to the default site unless `--out` says otherwise.
+  const outDir = flags.out ?? (palette ? 'dist/dsds-lbc' : 'dist/dsds')
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()
-  const result = buildSite(resolve(flags.base), resolve(flags.out))
+  const result = buildSite(resolve(flags.base), resolve(outDir), { palette })
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
   const counts = `${plural(result.files, 'fichier')}, ${plural(result.pages, 'page')}, ${size}, ${ms} ms, ${plural(result.problems.length, 'problème')}`
