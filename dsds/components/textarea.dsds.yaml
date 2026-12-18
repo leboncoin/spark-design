@@ -4,9 +4,14 @@ name: Textarea
 description: Un champ de saisie de texte long ; TextareaGroup lui ajoute des icônes.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/textarea.webp
+    alt: "Aperçu de Textarea : un champ de saisie à contour arrondi, avec deux lignes de texte."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -26,20 +31,83 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: "Donner un label visible au Textarea : le placeholder n’en tient pas lieu. Sur le web, le label reste dans un FormField.Label ; dans certains cas, le cacher à l’écran en l’enveloppant dans VisuallyHidden, pour que les lecteurs d’écran le lisent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L138-L142
+            role: Spark web, documentation Storybook de Textarea, section Hidden label (« In certain cases, a visible label may not be necessary »)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.stories.tsx#L62-L72
+            role: Spark web, story FieldHiddenLabel, un FormField.Label qui enveloppe VisuallyHidden
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/48febf
+            role: Spark, page zeroheight de Select, onglet Design Guidelines (règle commune aux champs de saisie)
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
+            role: Spark, page zeroheight, onglet Web, section Content (Label) ; un champ de texte a toujours un label
+        checks:
+          - kind: manual
       - level: should
         statement: Utiliser FormField.CharactersCount pour afficher le nombre de caractères restants.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L128
+            role: Storybook de Spark web, Textarea, section Characters count
       - level: should
         statement: Poser disabled sur TextareaGroup, pas sur Textarea, quand le champ est dans un groupe.
-      - level: should
-        statement: Largeur minimale 280 ; hauteur minimale 44, ou 56 avec le label selon la plateforme.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L94
+            role: Storybook de Spark web, Textarea, section Disabled
+      - level: should
+        statement: Prévoir une largeur minimale de 280 et une hauteur minimale de 44, ou de 56 avec le label selon la plateforme.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
             role: Spark, page zeroheight, onglet Web
       - level: should
         statement: Le bouton d’effacement est celui du Textarea sur le web et Android, mais celui du <dsds:form-field> sur iOS.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/365c2e
-            role: Spark, page zeroheight, onglet Web
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/TextareaClearButton.tsx#L11-L13
+            role: Spark web, TextareaClearButton, le bouton d’effacement du Textarea
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/MultilineTextField.kt#L144
+            role: Spark Android, MultilineTextField, l’icône d’effacement du champ
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L18
+            role: Spark iOS, SparkTextEditor, le bouton d’effacement vient du FormField
+      - level: may
+        statement: Sur le web, laisser le champ redimensionnable (isResizable, vrai par défaut) ou le fixer avec isResizable à false. Android n’a pas de poignée de redimensionnement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L9
+            role: Spark web, Textarea, prop isResizable
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L104
+            role: Storybook de Spark web, Textarea, section Resizable
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#textarea-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Label
+        definition: "Visible, comme pour tout champ de saisie (le placeholder n’en tient pas lieu). Sur le web, il vient de FormField.Label, car Textarea n’a pas de prop label, et VisuallyHidden peut le cacher à l’écran ; sur Android, c’est le paramètre label de MultilineTextField, qui accepte null dans le code."
+      - id: part-2
+        term: Marqueur obligatoire
+        definition: "Facultatif : un astérisque après le label, lu « label obligatoire » (required sur Android)."
+      - id: part-3
+        term: Conteneur
+        definition: La zone de saisie (Textarea sur le web, MultilineTextField sur Android).
+      - id: part-4
+        term: Icône de tête
+        definition: Facultatif (TextareaGroup.LeadingIcon sur le web).
+      - id: part-5
+        term: Icône de fin ou bouton d’effacement
+        definition: Facultatif (TextareaGroup.TrailingIcon ou TextareaGroup.ClearButton sur le web).
+      - id: part-6
+        term: Texte d’aide
+        definition: Facultatif (FormField.HelperMessage sur le web, helper sur Android).
+      - id: part-7
+        term: Compteur de caractères
+        definition: Facultatif (FormField.CharactersCount sur le web, counter sur Android).
 uses:
   - to: form-field
 alternatives:

@@ -1,12 +1,17 @@
 kind: component
 id: bottom-sheet
 name: BottomSheet
-description: "Une feuille qui glisse depuis le bas de l’écran, sur les apps : sur iOS et Android, Spark enveloppe la sheet native de la plateforme."
+description: "Une feuille qui glisse depuis le bas de l’écran, sur les apps : sur Android, Spark enveloppe la sheet de Material 3 ; sur iOS, il fournit des aides pour la sheet native de SwiftUI et d’UIKit."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - overlays
+  preview:
+    kind: image
+    url: assets/bottom-sheet.webp
+    alt: "Aperçu de BottomSheet : une feuille sombre au bas de l’écran, avec une poignée de glissement et deux lignes de texte grises, sous un fond assombri, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.overlays
 sections:
   - kind: guidelines
@@ -14,51 +19,97 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher une liste d’options ou d’actions (filtres, tri, partage).
+        statement: Réserver la BottomSheet aux interactions courtes.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/02056b
+            role: Spark, page zeroheight, onglet Guidelines design
       - level: should
-        statement: Demander une saisie rapide sans quitter l’écran courant.
+        statement: Utiliser la BottomSheet pour afficher une liste d’options ou d’actions (filtres, tri, partage).
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L76-L78
+            role: Spark Android, documentation de BottomSheet, alternative aux menus en ligne et aux dialogs simples, surtout pour une longue liste d’actions
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Afficher un détail ou résumé contextuel.
+        statement: Utiliser la BottomSheet pour demander une saisie rapide sans quitter l’écran courant.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: Utiliser la BottomSheet pour afficher un détail ou un résumé qui a besoin de la page courante comme contexte.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Naviguer vers une autre section de l’app → navigation standard.
+        statement: "Éviter une BottomSheet pour naviguer vers une autre section de l’app : utiliser la navigation standard."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Formulaire complexe avec nombreux champs → plein écran.
+        statement: "Éviter une BottomSheet pour un formulaire complexe avec de nombreux champs : utiliser un écran plein."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Remplacer un dialog de confirmation avec titre et bouton d’action clair.
+        statement: "Sur Android, ne pas remplacer un dialog de confirmation avec titre et bouton d’action clair par une BottomSheet. Sur iOS, qui n’a pas de Dialog, la BottomSheet en tient lieu (<dsds:decision-overlays#dialog-not-ios>)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Afficher des états permanents ou critiques.
+        statement: Éviter une BottomSheet pour afficher un état permanent ou critique.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Sur Android, utiliser BottomSheetScaffold pour une sheet persistante : elle reste au bas de l’écran, sans voile, et laisse interagir avec le contenu principal."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/scaffold/BottomSheetScaffold.kt#L78
+            role: Spark Android, BottomSheetScaffold
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/02056b
+            role: Spark, page zeroheight, onglet Guidelines design
+      - level: should
+        statement: "Sur iOS, laisser la hauteur de la sheet suivre son contenu (readHeight), sans dépasser la hauteur de l’écran (maxHeight)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/View-Height.swift#L54
+            role: Spark iOS, readHeight, relève la hauteur du contenu pour régler le detent
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L11
+            role: Spark iOS, PresentationDetent.maxHeight, detent à la hauteur maximale de l’écran
+      - level: should
+        statement: Annoncer le titre de la sheet à l’ouverture.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/2778cf
+            role: Spark, page zeroheight, onglet A11Y
+      - level: should
+        statement: "Placer le focus sur le premier élément interactif à l’ouverture, et le rendre au déclencheur à la fermeture."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/2778cf
+            role: Spark, page zeroheight, onglet A11Y
+      - level: should
+        statement: Garder le focus dans la sheet tant qu’elle est ouverte.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/2778cf
+            role: Spark, page zeroheight, onglet A11Y
+      - level: may
+        statement: "Sur Android, omettre la poignée de glissement (dragHandle à null) : l’espace au-dessus du contenu se réduit alors de lui-même."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L95-L97
+            role: Spark Android, BottomSheet, paramètre dragHandle facultatif
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/SheetDefaults.kt#L52-L53
+            role: Spark Android, SheetDefaults, espaces au-dessus du contenu avec et sans poignée
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
     tags:
       - platform
     items:
-      - level: should
-        statement: "Sur iOS 26 et après, la sheet prend l’effet Liquid Glass sans réglage : ne pas le surcharger."
+      - level: should-not
+        statement: "Sur iOS 26 et après, ne pas régler de couleur de fond sur la sheet : le système lui applique l’effet Liquid Glass sans réglage."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/67d41e
-            role: Spec du designer Spark, bottom-sheet.md, section Platforms (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/02056b
+            role: Spark, page zeroheight, onglet Guidelines design
       - level: must-not
         statement: "Ne pas utiliser de bottom sheet sur le web : le composant n’y existe pas, le web a le <dsds:drawer>."
         checks:
@@ -66,13 +117,50 @@ sections:
             href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
             role: inventory
             note: Le paquet @spark-ui/components n’exporte pas de bottom sheet.
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - term: BottomSheet (Android)
+        definition: "Une sheet modale : onDismissRequest, sheetState, dragHandle (une poignée par défaut, null pour l’omettre) et le contenu. Elle demande l’opt-in à ExperimentalMaterial3Api."
+      - term: BottomSheetScaffold (Android)
+        definition: "Un scaffold qui porte la sheet persistante : sheetContent, sheetPeekHeight, sheetSwipeEnabled, topBar, snackbarHost et le contenu de l’écran."
+      - term: readHeight (iOS)
+        definition: Relève la hauteur de la vue dans une liaison, pour régler le detent de la sheet de SwiftUI.
+      - term: Detents de UISheetPresentationController (iOS)
+        definition: "expandedHeight(of:) et compressedHeight(of:) donnent la hauteur du contenu, maxHeight() presque la hauteur de l’écran."
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Une sheet sur Android
+        description: |-
+          La sheet se ferme dans onDismissRequest ; elle demande l’opt-in à ExperimentalMaterial3Api.
+
+          ```kotlin
+          BottomSheet(onDismissRequest = { openBottomSheet = false }) {
+              Text("Contenu de la sheet")
+          }
+          ```
+      - title: Une sheet à la hauteur de son contenu sur iOS
+        description: |-
+          readHeight relève la hauteur du contenu, que presentationDetents reprend.
+
+          ```swift
+          .sheet(isPresented: $showingSheet) {
+              content
+                  .readHeight($height)
+                  .presentationDetents([.height(height), .large])
+          }
+          ```
 alternatives:
   - to: drawer
   - to: dialog
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/67d41e
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Overview (les onglets Guidelines design et A11Y n’ont pas pu être relus)
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29638-36064
     rel: design
     role: Composant du fichier Figma Spark Design System

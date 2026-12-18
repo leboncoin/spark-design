@@ -4,7 +4,7 @@ name: leboncoin clair
 description: "Le thème Part clair de la marque leboncoin : les variables --color-* de [data-theme='light'], qui donnent leurs valeurs aux tokens de couleur de Spark."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   status:
     status: stable
 sections:
@@ -13,6 +13,9 @@ sections:
     items:
       - level: must
         statement: Écrire les couleurs par les classes du thème (bg-main), jamais par la variable ni par la valeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: Spark web, thème Tailwind de Spark (base.css), où seules les classes du thème dessinent une couleur ; l’interdiction d’écrire la variable ou la valeur vient du spec du designer, supprimé depuis
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
@@ -20,14 +23,35 @@ sections:
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
   - kind: definitions
     for: all
+    title: Portée et noms du thème
+    items:
+      - term: Portée
+        definition: "Ce fichier décrit le thème Part clair. L’id lbc-light ne désigne pas un thème Pro : les thèmes Pro ont pour propriétaire LBC (<dsds:spark-outside>), et aucune entrée de ce DSDS n’en décrit un."
+      - term: Les noms du thème Part clair
+        definition: "light dans Spark web (data-theme='light', light-theme.css), part-light dans spark-tokens (themes/part-light.tokens.json) et « Color - Private Light Theme » dans Figma. Le rouge-orangé de main (#ec5a13) est le même dans Spark web et dans spark-tokens."
+      - term: Les autres thèmes Part
+        definition: "Sans entrée ici : dark, light-more-contrast et dark-more-contrast dans Spark web correspondent à part-dark, a11y-light et a11y-dark dans spark-tokens. Leurs valeurs sont les mêmes dans Spark web et dans spark-tokens, sauf pour quelques tokens : overlay (les trois thèmes), accent-hovered, accent-variant-hovered et la famille ai (dark), surface-hovered et shadow (light-more-contrast), on-overlay (dark-more-contrast). Spark web a un token focus que spark-tokens n’a pas : il a focus-ring1 et focus-ring2. Les valeurs sont dans les fichiers de thème de Spark web et dans build/dtcg/spark/themes de spark-tokens."
+      - term: Le contraste élevé
+        definition: "spark-tokens a deux thèmes a11y, un clair et un sombre, sans variante par marque. <dsds:spark-outside> compte huit thèmes (Pro et Part, clairs et sombres, en contraste normal et élevé) : spark-tokens en a six."
+      - term: Les thèmes Pro
+        definition: "spark-tokens a pro-light et pro-dark, avec une autre palette (main y est #3961f0 en clair). Spark web n’a aucun thème Pro."
+  - kind: definitions
+    for: all
     title: Les écarts connus entre le thème et Figma
     items:
       - term: on-accent-container
-        definition: Le thème et Figma diffèrent ; le thème fait foi (valeur gelée par le propriétaire du DS).
+        definition: "Le thème et Figma diffèrent ; le thème fait foi (valeur gelée par le propriétaire du DS). Spark web donne #362555 à on-accent-container, et part-light de spark-tokens palette.part.plum.800, soit #360f57."
       - term: ai-container-hovered
-        definition: Le thème et Figma diffèrent ; non tranché, la famille ai migre. À demander à l’équipe Spark.
+        definition: "Le thème et Figma diffèrent ; non tranché, la famille ai migre. À demander à l’équipe Spark. Dans le thème clair, la famille ai est mauve dans Spark web (ai-container-hovered vaut #f0cde6) et bleue dans spark-tokens (ai vaut #0c5291)."
       - term: overlay
         definition: Figma porte l’opacité dans la couleur ; le thème la laisse au modificateur /dim-N.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#on-accent-container-ai-hovered
+            rel: same-as
 refs:
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=17771-2089
     rel: design

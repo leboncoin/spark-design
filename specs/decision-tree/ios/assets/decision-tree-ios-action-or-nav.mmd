@@ -42,12 +42,17 @@ flowchart LR
   class n17 comp
   n16 --> n17
   n18{{"Does it open a contextual action menu?"}}
-  n19(["BottomSheet"])
-  class n19 comp
-  n18 --> n19
-  n20(["Popover"])
+  n19{{"Does it list actions to trigger (not a value to select)?"}}
+  n20(["Menu"])
   class n20 comp
-  n18 --> n20
+  n19 --> n20
+  n21(["BottomSheet"])
+  class n21 comp
+  n19 --> n21
+  n18 -->|"Contextual menu"| n19
+  n22(["Popover"])
+  class n22 comp
+  n18 --> n22
   n16 -->|"Floating / anchored"| n18
   n4 -->|"Overlay / popup"| n16
   n0 -->|"Navigation or overlay"| n4

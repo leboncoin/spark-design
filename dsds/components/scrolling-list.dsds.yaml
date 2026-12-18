@@ -4,9 +4,14 @@ name: ScrollingList
 description: Une liste horizontale qui défile, avec des points d’arrêt et des contrôles facultatifs.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
+  preview:
+    kind: image
+    url: assets/scrolling-list.png
+    alt: "Aperçu de ScrollingList : des éléments en ligne, dont les deux voisins sont coupés sur les bords, et une flèche vers la droite."
+    note: Aperçu du composant ScrollingList.
   group: component.layout
 sections:
   - kind: guidelines
@@ -14,33 +19,51 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Utiliser une ScrollingList pour afficher un ou cinq éléments à la fois dans le même espace quand la hauteur manque ; le défilement s’arrête toujours sur un élément ou une page entière.
+        statement: Utiliser une ScrollingList pour parcourir un grand nombre d’éléments semblables quand la hauteur manque ; le défilement est libre et continu, et un élément peut être coupé. Pour s’arrêter sur un élément ou une page entière, utiliser un Carousel.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx
+            role: Spark web, documentation Storybook de ScrollingList
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/324010
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Éviter pour un contenu critique qui doit rester visible, pour comparer côte à côte, pour de très longues listes sans recherche ni filtre, ou pour un contenu lourd.
+        statement: Éviter une ScrollingList pour un contenu critique qui doit rester visible, pour comparer côte à côte, pour de très longues listes sans recherche ni filtre, ou pour un contenu lourd.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/324010
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: ScrollingList.SkipButton permet au clavier de passer la liste entière.
+        statement: Ajouter ScrollingList.SkipButton, pour que le clavier puisse passer la liste entière.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L25
+            role: Spark web, documentation Storybook de ScrollingList, SkipButton obligatoire
         checks:
           - kind: manual
       - level: must
         statement: Si les contrôles de défilement sont cachés, une autre commande proche de la liste les remplace.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingListControls.tsx#L5-L13
+            role: Spark web, ScrollingList.Controls, prop visibility
         checks:
           - kind: manual
       - level: must
-        statement: Les flèches sont masquées par défaut (au survol ou au toucher pour l’accessibilité), toujours en surface avec une icône cohérente ; zone tactile d’au moins 44 × 44 px, même en Small.
+        statement: Les flèches ont une icône cohérente et une zone tactile d’au moins 44 × 44 px, même en Small.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/9492e9
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords avec withFade, pour montrer qu’il reste du contenu.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L176
+            role: Spark web, documentation Storybook de ScrollingList, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.tsx#L32-L35
+            role: Spark web, ScrollingList, prop withFade
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -61,11 +84,21 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: Navigation arrow
-        definition: Une flèche gauche ou droite, un IconButton avec une ombre facultative ; masquée au début et à la fin de la liste.
+        term: ScrollingList.PrevButton, ScrollingList.NextButton
+        definition: "Les flèches gauche et droite, des IconButton de taille sm, de design filled et d’intent surface, avec une ombre. Une flèche désactivée devient invisible : au bord de la liste, sauf avec loop, ou quand la liste ne déborde pas."
       - id: part-2
         term: ScrollingList.SkipButton
         definition: Un bouton visible au clavier seulement, pour passer toute la liste.
+      - id: part-3
+        term: ScrollingList.Item
+        definition: Un élément de la liste, qui garde sa largeur naturelle.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#scrolling-list-defaults
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/215cff
     rel: relates-to

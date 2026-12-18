@@ -4,9 +4,14 @@ name: Dialog
 description: Une fenêtre modale qui s’affiche sur la page et demande une interaction avant de continuer.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - overlays
+  preview:
+    kind: image
+    url: assets/dialog.webp
+    alt: "Aperçu de Dialog : une fenêtre sombre sur un fond en dégradé violet et bleu, avec un titre en haut à gauche, une croix de fermeture en haut à droite, trois lignes de texte et deux boutons en bas à droite, l’un en contour et l’autre plein."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.overlays
 sections:
   - kind: guidelines
@@ -14,37 +19,118 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Interruption intentionnelle pour confirmation, formulaire court, alerte critique.
+        statement: "Utiliser un Dialog avec parcimonie, car il interrompt volontairement : pour faire accomplir une tâche, faire confirmer ou choisir une option, montrer des détails liés à la tâche ou recueillir des données, comme une connexion ou une inscription."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
-            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Flux nécessitant une décision ou action de la personne.
+        statement: Utiliser un Dialog quand le flux demande une décision à la personne, sans action obligatoire.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/2427e1
-            role: Spec du designer Spark, modal-dialog.md, section When to use (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
       - level: should-not
-        statement: Contenu long ou navigation complexe → Drawer.
+        statement: "Éviter un Dialog pour un message urgent ou une erreur : utiliser une <dsds:alert-dialog>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
-            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Notifications non bloquantes → <dsds:toast> (le Snackbar des apps).
+        statement: "Éviter un Dialog pour une information simple, qui n’a pas besoin du focus : une bannière ou un message en ligne convient."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2427e1
-            role: Spec du designer Spark, modal-dialog.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter un Dialog pour un contenu trop grand : utiliser un nouvel écran."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2427e1
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter un Dialog pour un retour bref sur une action : utiliser un <dsds:toast> (le Snackbar des apps)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
   - kind: guidelines
     for: all
+    title: Contenu, fermeture et accessibilité
+    tags:
+      - platform
     items:
-      - level: should
-        statement: Sur Android, le bouton de fermeture est à gauche, au début de la barre du haut.
+      - level: must
+        statement: "Sur le web, donner un Dialog.Title à chaque Dialog : il sert de nom accessible ; pour ne pas l’afficher, l’envelopper dans VisuallyHidden."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/2427e1
-            role: Spec du designer Spark, modal-dialog.md, section Platforms (zh-draft)
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L308-L310
-            role: Spark Android, ModalScaffold.kt, le bouton de fermeture en navigationIcon
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L191
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
         checks:
           - kind: manual
+      - level: must
+        statement: "Sur le web, placer Dialog.CloseButton en dernier enfant de Dialog.Content : à l’ouverture, le focus va au premier élément interactif, qui ne doit pas être le bouton de fermeture."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L192
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, suivre le patron WAI-ARIA Dialog : garder le focus dans un Dialog modal et laisser Échap le fermer, en rendant le focus à Dialog.Trigger."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L15-L19
+            role: Spark web, documentation Storybook de Dialog, fonctions du composant
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L187
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L201
+            role: Spark web, documentation Storybook de Dialog, section Keyboard Interactions
+      - level: may
+        statement: Sur le web, passer withFade au Dialog quand le corps défile, pour signaler le contenu qui dépasse.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L143
+            role: Spark web, documentation Storybook de Dialog, section Fade effect
+      - level: may
+        statement: Sur le web, passer inset à Dialog.Body pour retirer son padding, par exemple pour une image pleine largeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L149
+            role: Spark web, documentation Storybook de Dialog, section Inset
+      - level: may
+        statement: "Sur le web, omettre Dialog.Header ou Dialog.Footer quand le contenu n’en a pas besoin : Dialog.Content ajoute alors lui-même le padding du haut ou du bas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L7-L8
+            role: Spark web, DialogContent.styles.tsx, le padding quand l’en-tête ou le pied manque
+      - level: should-not
+        statement: Sur le web, éviter qu’un contenu recouvre Dialog.CloseButton, dont la zone cliquable est large.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L193
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+      - level: should-not
+        statement: "Sur le web, éviter d’imbriquer des dialogues, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation dans un Dialog ou un <dsds:drawer>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L175-L179
+            role: Spark web, documentation Storybook de Dialog, section Nested dialogs
+  - kind: guidelines
+    for: all
+    title: Sur Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur Android, mettre le bouton de fermeture à gauche, au début de la barre du haut. Sur tablette ou pliable, il n’apparaît que sans bouton d’action (mainButton et supportButton).
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L308-L310
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture en navigationIcon sur téléphone
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L231-L236
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture sur tablette, seulement sans bouton d’action
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur Android, prévoir que ModalScaffold s’affiche en plein écran sur téléphone, en portrait comme en paysage, et en fenêtre centrée sur tablette ou pliable ; le composant est expérimental : il demande l’opt-in à ExperimentalSparkApi."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L101-L107
+            role: Spark Android, ModalScaffold.kt, la mise en page selon la taille de l’écran
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L123
+            role: Spark Android, ModalScaffold.kt, annotation @ExperimentalSparkApi
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur Android, donner à mainButton un ButtonFilled dans la plupart des cas, et à supportButton un bouton qui n’est pas un ButtonFilled.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L113-L114
+            role: Spark Android, ModalScaffold.kt, KDoc de mainButton et supportButton
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -61,18 +147,92 @@ sections:
             rel: same-as
   - kind: definitions
     for: all
+    title: Anatomie sur le web
+    context: anatomy
+    items:
+      - id: part-1
+        term: Dialog.Trigger
+        definition: Le bouton qui ouvre le Dialog.
+      - id: part-2
+        term: Dialog.Overlay
+        definition: Une couche qui couvre la partie inerte de la vue quand le Dialog est ouvert.
+      - id: part-3
+        term: Dialog.Content
+        definition: Contient l’en-tête, le corps et le pied du Dialog ouvert.
+      - id: part-4
+        term: Dialog.Header
+        definition: L’en-tête fixe, avec le Dialog.Title.
+      - id: part-5
+        term: Dialog.Body
+        definition: Le contenu principal ; il défile quand il dépasse de l’écran.
+      - id: part-6
+        term: Dialog.Footer
+        definition: Le pied fixe, pour les actions.
+      - id: part-7
+        term: Dialog.CloseButton
+        definition: Un bouton avec une croix, en haut à droite du Dialog, qui le ferme.
+      - id: part-8
+        term: Dialog.Portal
+        definition: Monte l’overlay et le contenu dans le body de la page.
+      - id: part-9
+        term: Dialog.Title
+        definition: Le titre accessible, annoncé à l’ouverture du Dialog.
+      - id: part-10
+        term: Dialog.Description
+        definition: La description accessible, annoncée à l’ouverture du Dialog.
+      - id: part-11
+        term: Dialog.Close
+        definition: Un bouton abstrait qui ferme le Dialog, à placer dans le contenu ou à utiliser comme bouton.
+  - kind: definitions
+    for: all
     title: Conflit entre les sources
     items:
       - refs:
           - to: spark#dialog-ios
             rel: same-as
+      - refs:
+          - to: spark#dialog-spec-code
+            rel: same-as
+      - refs:
+          - to: spark#dialog-critical-information
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Un Dialog avec un titre, un corps et une action
+        description: |-
+          Sur le web, Dialog.CloseButton est le dernier enfant de Dialog.Content et porte un aria-label.
+
+          ```tsx
+          <Dialog>
+            <Dialog.Trigger asChild>
+              <Button>Edit profile</Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay />
+              <Dialog.Content size="lg">
+                <Dialog.Header>
+                  <Dialog.Title>Accessibilité</Dialog.Title>
+                </Dialog.Header>
+                <Dialog.Body>…</Dialog.Body>
+                <Dialog.Footer className="gap-md flex justify-end">
+                  <Dialog.Close asChild>
+                    <Button>Close</Button>
+                  </Dialog.Close>
+                </Dialog.Footer>
+                <Dialog.CloseButton aria-label="Close edit profile" />
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog>
+          ```
 alternatives:
   - to: alert-dialog
   - to: drawer
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/2427e1
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Overview
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/dialog

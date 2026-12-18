@@ -4,9 +4,14 @@ name: Progress
 description: La progression d’un événement qui a un début et une fin.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/progress.webp
+    alt: "Aperçu de Progress : une barre fine hachurée, remplie à peu près à moitié, sur un fond en dégradé du violet au bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
@@ -16,36 +21,69 @@ sections:
       - level: should
         statement: Utiliser Progress pour une tâche longue en cours, quand la durée est prévisible et que le retour d’état doit être clair.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/89544a
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
             role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: "Utiliser Progress pour un téléversement, un téléchargement ou une conversion de fichier (exemples de la page : une grosse vidéo, des mises à jour logicielles, une conversion à durée estimée)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
+            role: Spark, page zeroheight, section Usages, When to Use It
       - level: should-not
         statement: Éviter Progress pour une tâche très courte, quand la durée est imprévisible, ou quand l’information est déjà affichée ailleurs ; l’arbre « Choosing loading components » départage Progress, <dsds:spinner> et Skeleton.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/89544a
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: "Éviter Progress quand le chargement est instantané (moins de 300 ms), et pour un niveau ou un score statique : un Meter."
+        statement: Éviter Progress pour un niveau ou un score qui décrit un état au lieu de bouger dans le temps (un <dsds:meter>).
+        alternatives:
+          - to: meter
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/89544a
-            role: Spec du designer Spark, progress-bar.md, section When NOT to use (zh-draft)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L21
+            role: Spark web, documentation Storybook de Progress, avertissement sur le Meter
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
+            role: Spark, page zeroheight, section Progress bar vs Meter
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Contraste d’au moins 4,5:1 pour le texte et 3:1 pour la barre ; la barre annonce sa valeur (« Progress 50 % ») aux lecteurs d’écran.
+        statement: Respecter un contraste d’au moins 4,5:1 pour le texte et 3:1 pour la barre ; la barre annonce sa valeur (« Progress 50 % ») aux lecteurs d’écran.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/89544a
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/71cec9
             role: Spark, page zeroheight, onglet Web
         checks:
           - kind: manual
+      - level: must
+        statement: Donner à Progress un nom accessible qui dit le but de la barre, par un aria-label ou un Progress.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L108
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L51
+            role: Spark iOS, SparkProgressBar, accessibilityLabel obligatoire
+        checks:
+          - kind: manual
       - level: should
-        statement: value={null} représente une durée inconnue ; getValueLabel donne un libellé lisible de la valeur.
+        statement: Fournir aria-valuenow, aria-valuemin et aria-valuemax, sauf aria-valuenow quand la valeur est indéterminée, et les mettre à jour avec la barre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L110-L112
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+      - level: should
+        statement: value={null} représente une durée inconnue ; getAriaValueText donne un libellé lisible de la valeur (getValueLabel est déprécié).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L87
+            role: Spark web, documentation Storybook de Progress, section Indeterminate
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L19-L22
+            role: Spark web, Progress, getValueLabel déprécié au profit de getAriaValueText
       - level: should
         refs:
           - to: decision-loading#progress-bar
             rel: same-as
       - level: must-not
-        statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, ProgressTracker."
+        statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, utiliser <dsds:progress-tracker>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L19
+            role: Spark web, documentation Storybook de Progress, avertissement
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
+            role: "Spark, page zeroheight, section Progress bar vs Meter ; la table cite « Multi-step form » parmi les usages typiques de la barre, ce que l’avertissement du code contredit : la règle suit le code"
         checks:
           - kind: manual
   - kind: definitions
@@ -56,6 +94,16 @@ sections:
       - id: part-1
         term: Progress.Label, Progress.Track, Progress.Value
         definition: Le libellé, la piste et la valeur de la barre.
+      - id: part-2
+        term: Indicator
+        definition: La partie active de la piste, qui suit la progression ; elle boucle quand la valeur est nulle.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#progress-spec-code
+            rel: same-as
 alternatives:
   - to: progress-tracker
   - to: meter

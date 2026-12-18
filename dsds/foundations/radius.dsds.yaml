@@ -4,7 +4,7 @@ name: Rayons
 description: Les rayons de coin de Spark, en classes rounded-*.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -13,14 +13,30 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        statement: "Sur le web, choisir un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133-L138
+            role: Spark web, thème Tailwind, --radius-0 à --radius-full
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1584
+            role: Storybook, Styling/Design Tokens, Border Radius Tokens
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: may
-        statement: "Les composants ont leur alias : bouton full, chip et champ xl, tag sm."
+        statement: "Sur le web, les composants ont leur alias de rayon : rounded-button, rounded-chip, rounded-input et rounded-tag."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L141-L144
+            role: Spark web, thème Tailwind, --radius-button, --radius-chip, --radius-input, --radius-tag
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L89
+            role: Spark web, Button, rounded-button
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.styles.tsx#L8
+            role: Spark web, Chip, rounded-chip
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.styles.ts#L42
+            role: Spark web, Input, rounded-l-input et rounded-r-input
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.styles.tsx#L31
+            role: Spark web, Tag, rounded-tag
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -28,7 +44,14 @@ sections:
       - platform
     items:
       - level: should
-        statement: "rounded-xl vaut 24 px sur le web et iOS, 28 dp sur Android : un écart voulu des tokens."
+        statement: "Lire le rayon dans le thème de chaque plateforme, sans reporter une valeur de l’une sur l’autre : sur Android, extraLarge n’a pas la valeur de rounded-xl du web ni de xLarge d’iOS."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L137
+            role: Spark web, thème Tailwind, --radius-xl
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkBorder.swift#L19-L24
+            role: Spark iOS, SparkBorder, BorderRadiusDefault
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L84
+            role: Spark Android, SparkShapes, extraLarge
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkBorder.swift#L19-L24
@@ -38,14 +61,43 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
             role: inventory
             note: Les tokens du thème de Spark Android.
-      - level: may
-        statement: Le niveau medium (12 dp) n’existe que sur Android.
+      - level: should-not
+        statement: "Ne pas chercher d’équivalent du niveau medium d’Android sur le web ni sur iOS : md du web et medium d’iOS correspondent à small d’Android."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
+            role: Spark Android, SparkShapes, extraSmall, small, medium, large, extraLarge
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkBorder.swift#L19-L24
+            role: Spark iOS, SparkBorder, small, medium, large, xLarge
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133-L138
+            role: Spark web, thème Tailwind, --radius-0 à --radius-full, sans niveau intermédiaire entre md et lg
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
             role: inventory
             note: Les tokens du thème de Spark Android.
+  - kind: definitions
+    for: all
+    title: Où se trouvent les valeurs
+    items:
+      - term: Web
+        definition: "Les six niveaux sont des variables --radius-0, --radius-sm à --radius-xl et --radius-full du thème Tailwind (base.css, qui remet à zéro l’échelle de Tailwind), avec les classes rounded-0 à rounded-full. Les valeurs en rem sont multipliées par --spacing-factor. Les quatre alias sont --radius-button, --radius-chip, --radius-input et --radius-tag."
+      - term: iOS
+        definition: "Le protocole BorderRadius a six niveaux : none, small, medium, large, xLarge et full. SparkBorder.swift donne les valeurs de small à xLarge."
+      - term: Android
+        definition: "SparkShapes (Shape.kt) a sept niveaux : none, extraSmall, small, medium, large, extraLarge et full (CircleShape). Par la taille, sm, md, lg et xl du web correspondent à extraSmall, small, large et extraLarge."
+      - term: leboncoin/spark-tokens
+        definition: "Les tokens de fondation de spark-tokens sont générés dans build/dtcg/spark/foundation.tokens.json : radius, spacing, borderWidth, opacity, font, typography, shadow et grid. radius va de none à xl, plus full. Le seul alias de composant est component.button.radius, dans components.tokens.json ; le dépôt n’a pas de fichier radius.json."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#radius-spec-code
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1584
     rel: relates-to
-    role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+    role: Storybook, Styling/Design Tokens ; Border Radius Tokens
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L2-L41
+    rel: relates-to
+    role: spark-tokens, radius

@@ -13,52 +13,57 @@ flowchart LR
   class n5 comp
   n4 --> n5
   n6{{"Is it a selection control (choose from options)?"}}
-  n7{{"Are options shown as large selectable cards?"}}
-  n8(["SelectionCard"])
-  class n8 comp
-  n7 --> n8
-  n9{{"Can the user select multiple items?"}}
-  n10{{"Are choices shown as dismissible chips / pills?"}}
-  n11(["Chip"])
+  n7{{"Can the user select multiple items?"}}
+  n8{{"Are choices shown as dismissible chips / pills?"}}
+  n9(["Chip"])
+  class n9 comp
+  n8 --> n9
+  n10{{"Are options shown as large selectable cards?"}}
+  n11(["Checkbox.Card"])
   class n11 comp
   n10 --> n11
   n12(["Checkbox"])
   class n12 comp
   n10 --> n12
-  n9 -->|"Multiple items selectable"| n10
+  n8 -->|"Checkbox"| n10
+  n7 -->|"Multiple items selectable"| n8
   n13{{"Are options always visible (not in a dropdown)?"}}
-  n14(["RadioButton"])
-  class n14 comp
-  n13 --> n14
-  n15{{"Is it searchable / filterable?"}}
-  n16(["ComboBox"])
+  n14{{"Are options shown as large selectable cards?"}}
+  n15(["RadioButton.Card"])
+  class n15 comp
+  n14 --> n15
+  n16(["RadioButton"])
   class n16 comp
-  n15 --> n16
-  n17(["Dropdown"])
-  class n17 comp
-  n15 --> n17
-  n13 -->|"In a dropdown"| n15
-  n9 -->|"Single item only"| n13
-  n7 -->|"Not cards"| n9
-  n6 -->|"A selection control"| n7
-  n18{{"Is it a continuous range (slider)?"}}
-  n19(["Slider"])
+  n14 --> n16
+  n13 -->|"RadioButton"| n14
+  n17{{"Is it searchable / filterable?"}}
+  n18(["ComboBox"])
+  class n18 comp
+  n17 --> n18
+  n19(["Dropdown"])
   class n19 comp
-  n18 --> n19
-  n20{{"Does it increment / decrement a value step by step?"}}
-  n21(["Stepper"])
+  n17 --> n19
+  n13 -->|"In a dropdown"| n17
+  n7 -->|"Single item only"| n13
+  n6 -->|"A selection control"| n7
+  n20{{"Is it a continuous range (slider)?"}}
+  n21(["Slider"])
   class n21 comp
   n20 --> n21
-  n22{{"Is it for uploading files?"}}
-  n23(["FileUpload"])
+  n22{{"Does it increment / decrement a value step by step?"}}
+  n23(["Stepper"])
   class n23 comp
   n22 --> n23
-  n24(["Rating"])
-  class n24 comp
-  n22 --> n24
-  n20 -->|"Not a stepper"| n22
-  n18 -->|"Not a slider"| n20
-  n6 -->|"Numeric or file control"| n18
+  n24{{"Is it for uploading files?"}}
+  n25(["FileUpload"])
+  class n25 comp
+  n24 --> n25
+  n26(["Rating"])
+  class n26 comp
+  n24 --> n26
+  n22 -->|"Not a stepper"| n24
+  n20 -->|"Not a slider"| n22
+  n6 -->|"Numeric or file control"| n20
   n4 -->|"Not a toggle"| n6
   n0 -->|"Not a text field"| n4
   classDef comp fill:#094171,color:#fff,stroke:#094171

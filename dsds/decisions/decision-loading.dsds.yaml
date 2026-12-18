@@ -4,7 +4,7 @@ name: Choisir un composant de chargement
 description: "L’arbre de décision de Spark pour le chargement : <dsds:progress>, <dsds:skeleton> ou <dsds:spinner>."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - decision-tree
   group: decision-tree
@@ -20,7 +20,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
       - level: should
-        statement: "Un Skeleton pour indiquer qu’un grand espace ou plusieurs sections chargent : il donne une représentation temporaire du contenu à venir et réduit la sensation de lenteur."
+        statement: "Sur le web, un Skeleton pour indiquer qu’un grand espace ou plusieurs sections chargent : il donne une représentation temporaire du contenu à venir et réduit la sensation de lenteur."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
@@ -29,6 +29,23 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
+            role: Spark Android, documentation de Placeholder, section Modifiers
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L57
+            role: Spark Android, Modifier.placeholder
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
 uses:
   - to: progress
   - to: skeleton

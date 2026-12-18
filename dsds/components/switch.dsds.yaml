@@ -4,9 +4,14 @@ name: Switch
 description: Basculer entre deux états, activé ou non.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/switch.webp
+    alt: "Aperçu de Switch : deux interrupteurs côte à côte, l’un activé avec une coche et le curseur de la souris dessus, l’autre désactivé avec une croix, sur un fond en dégradé."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -16,25 +21,80 @@ sections:
       - level: should
         statement: Utiliser un Switch pour un réglage simple activé ou non (notifications, mode sombre, Wi-Fi), sans le mêler à des cases à cocher ni à des radios.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/74b17f
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
         statement: "Éviter un Switch pour une action à plusieurs étapes ou à confirmer (supprimer un compte, acheter : un bouton et une fenêtre de confirmation), pour plus de deux options, ou pour une action irréversible."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/74b17f
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     items:
       - level: should
-        statement: Décrire le réglage par FormField.HelperMessage.
+        statement: "Sur le web, donner un libellé au Switch, par ses enfants ou par <dsds:form-field> ; sans libellé, ajouter un aria-label."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L95-L96
+            role: Spark web, documentation Storybook de Switch, section Accessibility
+      - level: should
+        statement: Appliquer la nouvelle valeur tout de suite, sans confirmation.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L215-L218
+            role: Spark Android, documentation de SwitchLabelled
+      - level: should
+        statement: Sur le web, décrire le réglage par FormField.HelperMessage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L75-L77
+            role: Spark web, documentation Storybook de Switch, section Helper message
       - level: should
         statement: "Sur iOS, les icônes du Switch ne servent qu’à l’accessibilité : elles ne sont pas décoratives ; l’aide dit l’effet du réglage, pas une règle de sélection."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Toggle/View/SwiftUI/SparkToggle.swift#L332-L337
+            role: Spark iOS, SparkToggle, réglage d’accessibilité isOnOffSwitchLabelsEnabled transmis au ToggleViewModel
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
             role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: "Garder la couleur support du Switch : aucune plateforme n’expose d’intent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/SwitchInput.styles.ts#L13
+            role: Spark web, styles de SwitchInput, couleur support
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L220
+            role: Spark Android, SwitchLabelled, SparkSwitch interne pour changer la couleur
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Toggle/View/SwiftUI/SparkToggle.swift#L145-L151
+            role: Spark iOS, SparkToggle, initialiseur sans paramètre d’intent
       - level: may
-        statement: reverse place le libellé à gauche ; checkedIcon et uncheckedIcon changent les icônes par défaut.
+        statement: Sur le web, reverse place le libellé à gauche, et checkedIcon et uncheckedIcon changent les icônes par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L55-L65
+            role: Spark web, documentation Storybook de Switch, sections Reverse et Icons
+  - kind: guidelines
+    for: all
+    title: Carte de sélection
+    items:
+      - level: should
+        statement: Sur Android, réserver Switch.Card à un réglage indépendant des autres, qui s’active ou se désactive seul.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L172-L173
+            role: Spark Android, documentation de Switch.Card
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Sur Android, afficher l’interrupteur de Switch.Card par défaut, pour montrer l’état activé ou désactivé.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L183-L185
+            role: Spark Android, documentation de Switch.Card, paramètre toggle
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Reprendre les tokens de contour, Support et désactivation (Dim) de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Écrire des libellés courts et des descriptions concises, avec des cartes de même taille dans un groupe.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -44,8 +104,10 @@ sections:
       - level: should
         statement: Le Switch n’a que la taille Medium sur iOS et Android ; Small n’existe que sur le web.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
-            role: Spec du designer Spark, switch.md, section Platforms (zh-draft)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/SwitchInput.styles.ts#L23-L26
+            role: Spark web, styles de SwitchInput, tailles sm et md
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/74b17f
+            role: Spark, page zeroheight, onglet Overview, tableau des tailles
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -53,6 +115,13 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#switch-spec-code
+            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie

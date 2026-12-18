@@ -4,9 +4,14 @@ name: Dropdown
 description: Une liste d’options qui s’affiche quand on touche son déclencheur.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/dropdown.webp
+    alt: "Aperçu de Dropdown : un champ arrondi avec un texte et une flèche vers le bas, au-dessus d’une liste de deux options, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -14,52 +19,90 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Sélection dans une liste prédéfinie.
+        statement: Utiliser un Dropdown pour choisir une option dans une liste prédéfinie, présentée dans un menu repliable.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When to use (zh-draft)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L13-L17
+            role: Spark web, documentation Storybook de Dropdown, une liste fermée d’options qui s’ouvre depuis un bouton
+          - href: https://spark.adevinta.com/1186e1705/p/323b83-dropdown/b/356209
+            role: Spark, page zeroheight, onglet Design guideline
       - level: should
-        statement: Alternatives à <dsds:select> quand les plateformes mobiles sont incluses.
+        statement: "Utiliser le Dropdown - Select du design pour les écrans clés qui existent sur le web, sur Android et sur iOS : son apparence est la même, mais son implémentation diffère selon la plateforme."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When to use (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/323b83-dropdown/b/356209
+            role: Spark, page zeroheight, onglet Design guideline
       - level: should-not
-        statement: Sur iOS, pour des sélections avancées → un TextField qui ouvre une <dsds:bottom-sheet>.
+        statement: "Éviter un Dropdown de plus d’une quinzaine d’items, difficiles à parcourir : utiliser un <dsds:combobox> avec saisie semi-automatique."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Interactions complexes dans les items → utiliser Combobox.
+          - href: https://spark.adevinta.com/1186e1705/p/323b83-dropdown/b/356209
+            role: Spark, page zeroheight, onglet Design guideline
+      - level: must-not
+        statement: "Sur le web et sur Android, ne jamais mettre d’élément interactif dans les items d’un Dropdown, ni case à cocher, ni radio, ni switch : seuls des éléments non interactifs (tags, icônes, images, pastilles de couleur) sont permis."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When NOT to use (zh-draft)
-  - kind: guidelines
-    for: all
-    items:
-      - level: should
-        statement: "Sur iOS, un Dropdown est un champ de texte qui ouvre une <dsds:bottom-sheet> : Spark iOS n’a pas de menu déroulant."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section Platforms (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/323b83-dropdown/b/356209
+            role: Spark, page zeroheight, onglet Design guideline, sections Dos & Don’ts et Dropdown Menu item (Web & Android)
         checks:
           - kind: manual
+  - kind: guidelines
+    for: all
+    title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, mettre un Dropdown.ItemText dans un Dropdown.Item dont le contenu n’est pas du texte brut, pour lui donner un nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L261-L265
+            role: Spark web, documentation Storybook de Dropdown, section Custom item
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/DropdownItem.tsx#L93
+            role: Spark web, Dropdown.Item, aria-labelledby pointe vers l’id du Dropdown.ItemText
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, mettre un Dropdown.Label dans chaque Dropdown.Group, pour donner un nom accessible au groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L205-L209
+            role: Spark web, documentation Storybook de Dropdown, section Groups
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/DropdownGroup.tsx#L30
+            role: Spark web, Dropdown.Group, aria-labelledby pointe vers l’id du Dropdown.Label
       - level: should
         refs:
           - to: decision-data-inputs#dropdown-multiselect
             rel: same-as
-      - level: must-not
-        statement: "Pas d’élément interactif dans les items d’un Dropdown : ni case à cocher, ni radio, ni switch."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section Accessibility (zh-draft)
-        checks:
-          - kind: manual
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
     tags:
       - platform
     items:
+      - level: should
+        statement: "Sur iOS, ouvrir la liste dans une <dsds:bottom-sheet> depuis un champ de texte : Spark iOS n’a pas de menu déroulant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: Spark iOS, inventaire des composants, ni Dropdown ni menu, mais TextInput et BottomSheet
+          - href: https://spark.adevinta.com/1186e1705/p/323b83-dropdown/b/356209
+            role: Spark, page zeroheight, onglet Design guideline
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur Android, utiliser Dropdown, un champ de texte en lecture seule qui ouvre un menu : SingleChoiceDropdown pour un choix simple, MultiChoiceDropdown pour un choix multiple. Ces composants sont expérimentaux : ils demandent l’opt-in à ExperimentalSparkApi."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L373-L375
+            role: Spark Android, Dropdown, annotation @ExperimentalSparkApi
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L471-L473
+            role: Spark Android, SingleChoiceDropdown, annotation @ExperimentalSparkApi
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L692-L695
+            role: Spark Android, MultiChoiceDropdown, annotation @ExperimentalSparkApi
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur Android, pour ouvrir une <dsds:bottom-sheet>, un dialogue ou un écran à la place du menu, utiliser le Dropdown qui prend onClick et onClickLabel : le libellé dit où la personne va."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L740-L742
+            role: Spark Android, Dropdown avec onClick et onClickLabel, KDoc d’onClickLabel
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L777-L778
+            role: Spark Android, Dropdown avec onClick et onClickLabel, paramètres onClick et onClickLabel
+        checks:
+          - kind: manual
       - level: should-not
         refs:
           - to: shared-platform#absent-ios
@@ -69,7 +112,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/323b83
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Design Guidelines, que le catalogue Android de Spark lie
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36133
     rel: design
     role: Composant du fichier Figma Spark Design System

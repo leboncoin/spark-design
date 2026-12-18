@@ -4,9 +4,14 @@ name: Slider
 description: Un contrôle qui choisit une valeur dans une plage continue, en glissant une poignée.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/slider.webp
+    alt: "Aperçu de Slider : une poignée ronde claire sur un rail fin, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -14,67 +19,148 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Valeur numérique et ordonnée (ex. 0–100)."
+        statement: "Utiliser un Slider pour une valeur numérique et ordonnée (par exemple de 0 à 100)."
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L14
+            role: Spark web, documentation Storybook de Slider
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Ajustement progressif (volume, luminosité, prix).
+        statement: Utiliser un Slider pour ajuster une valeur progressivement (volume, luminosité, zoom, filtre de prix, rayon de distance).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Feedback visuel immédiat utile.
+        statement: Utiliser un Slider quand un retour visuel immédiat aide la personne.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Plage limitée et facile à comprendre.
+        statement: Utiliser un Slider pour une plage limitée et facile à comprendre.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Valeur exacte requise → utiliser Input.
+        statement: "Éviter un Slider quand une valeur exacte est requise : un <dsds:input>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Plage trop large ou abstraite.
+        statement: "Éviter un Slider pour une plage trop large ou abstraite (par exemple de 1 à 1 000 000)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Valeurs non continues ou très limitées → utiliser Radio ou Select.
+        statement: "Éviter un Slider pour des valeurs non continues ou très limitées : un <dsds:radio-group> ou un <dsds:select>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Interaction binaire → utiliser Switch.
+        statement: "Éviter un Slider pour une interaction binaire : un <dsds:switch>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
-            role: Spec du designer Spark, slider.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur Android, utiliser RangeSlider pour choisir deux valeurs bornées qui ne se croisent pas ; Slider n’en choisit qu’une.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/slider/RangeSlider.kt#L101-L103
+            role: Spark Android, documentation de RangeSlider
+  - kind: guidelines
+    for: all
+    title: Règles du web
+    tags:
+      - platform
     items:
       - level: must
-        statement: "Un Slider prend une seule valeur (value est un nombre) : pour une fourchette, deux champs."
+        statement: "Sur le web, un Slider prend une seule valeur et une seule poignée (value est un nombre)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
-            role: Storybook, components-slider, props
+            role: Spark web, Slider, prop value
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L170
+            role: Spark web, documentation Storybook de Slider, section Accessibility
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
             role: type-check
-            note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
+      - level: should
+        statement: Sur le web, donner un nom accessible à chaque Slider.Thumb, par un aria-label ou par un Slider.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L172
+            role: Spark web, documentation Storybook de Slider, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/SliderThumb.tsx#L31
+            role: Spark web, Slider.Thumb, aria-labelledby tiré du Slider.Label
+      - level: should
+        statement: "Sur le web, donner à chaque Slider.Thumb une valeur lisible (getAriaValueText, qui écrit aria-valuetext), par exemple « 50 % » ou « 20 € »."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.test.tsx#L286-L307
+            role: Spark web, test de Slider, getAriaValueText
+      - level: should
+        statement: Sur le web, dans un FormField, nommer le Slider avec Slider.Label plutôt qu’avec FormField.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L157-L162
+            role: Spark web, documentation Storybook de Slider, section Form field
+      - level: should
+        statement: "Sur le web, pour un ensemble fixe de valeurs : régler max au nombre de valeurs moins un, convertir la valeur du Slider vers l’ensemble, et donner à aria-valuetext la valeur convertie."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L136-L151
+            role: Spark web, documentation Storybook de Slider, section Restricted values
+      - level: must-not
+        statement: Sur le web, ne pas retirer l’anneau de focus du Slider.Thumb (ring-focus au focus clavier) sans le remplacer par un équivalent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/SliderThumb.styles.ts#L7
+            role: Spark web, styles de Slider.Thumb, anneau de focus visible
+        checks:
+          - kind: manual
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Slider.Label
+        definition: Le label du Slider, qui lui donne son nom accessible.
+      - id: part-2
+        term: Slider.Value
+        definition: La valeur courante, facultative ; dans Slider.Thumb, elle s’affiche au-dessus de la poignée.
+      - id: part-3
+        term: Slider.Track
+        definition: Le rail, qui montre la plage choisissable.
+      - id: part-4
+        term: Slider.Indicator
+        definition: La partie du rail qui montre la sélection.
+      - id: part-5
+        term: Slider.Thumb
+        definition: La poignée que la personne glisse.
+      - id: part-6
+        term: Slider.MinValue, Slider.MaxValue
+        definition: "Facultatifs, sous le contrôle : la valeur minimale à gauche, la maximale à droite."
+  - kind: definitions
+    for: all
+    title: Clavier sur le web
+    items:
+      - term: Flèches
+        definition: Droite et Haut augmentent la valeur d’un pas (step) ; Gauche et Bas la diminuent d’un pas.
+      - term: Page précédente, Page suivante
+        definition: Augmentent ou diminuent la valeur d’un pas plus grand ; Maj avec Haut ou Bas fait de même.
+      - term: Début, Fin
+        definition: Vont à la valeur minimale, puis à la valeur maximale.
 uses:
   - to: form-field
 alternatives:
   - to: input
+  - to: radio-group
+  - to: select
   - to: switch
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/25cceb
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Overview
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=28812-7910
     rel: design
     role: Composant du fichier Figma Spark Design System

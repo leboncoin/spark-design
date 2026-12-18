@@ -4,9 +4,14 @@ name: Tabs
 description: Des sections de contenu superposées, entre lesquelles on navigue par des onglets.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
+  preview:
+    kind: image
+    url: assets/tabs.webp
+    alt: "Aperçu de Tabs : le libellé « Label » en blanc, avec un trait clair dessous qui marque l’onglet actif, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.navigation
 sections:
   - kind: guidelines
@@ -18,6 +23,11 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7461a4
             role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter Tabs pour naviguer entre des pages sans rapport ou des sections distinctes ; les onglets changent la vue de la même page, sans la quitter.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight, onglet Overview, section When not to use
       - level: should-not
         statement: Éviter Tabs quand le contenu est trop long ou déséquilibré, quand il y a trop d’onglets, pour un parcours pas à pas (<dsds:progress-tracker>), ou quand une section affiche des statuts ou un contexte complexe.
         evidence:
@@ -31,21 +41,86 @@ sections:
           - to: shared-a11y#icon-only-name
             rel: same-as
       - level: must
-        statement: Au moins deux onglets, dont un actif. Les flèches de défilement n’existent que pour les onglets horizontaux, désactivées sur le premier et le dernier onglet (sauf avec loop).
+        statement: Prévoir au moins deux onglets, dont un actif.
         evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tab/Sources/Core/View/SwiftUI/Public/SparkTab.swift#L15
+            role: Spark iOS, documentation de SparkTab
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/Tab.md#L3-L6
+            role: Spark Android, documentation de Tab
           - href: https://spark.adevinta.com/1186e1705/p/7461a4
-            role: Spark, page zeroheight, onglet Design Guidelines
+            role: Spark, page zeroheight, introduction
         checks:
           - kind: manual
       - level: should
-        statement: Régler la couleur de l’onglet actif par intent (main, support) ; size xs, sm, md.
-      - level: should
-        statement: Des onglets avec icône seule seulement sur petit écran.
+        statement: Écrire des libellés courts et clairs, d’un à deux mots.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4-tab/b/847265
+            role: Spark, page zeroheight, onglet Content, section Labels
+      - level: should
+        statement: Régler la couleur de l’onglet actif avec intent et la taille des onglets avec size.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L79-L83
+            role: Spark web, documentation Storybook de Tabs, section Intent
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L97-L99
+            role: Spark web, documentation Storybook de Tabs, section Size
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/Tab.md#L13-L29
+            role: Spark Android, documentation de Tab, section Styles
+      - level: should
+        statement: Réserver les onglets à icône seule aux petits écrans.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4-tab/b/98dc74
             role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Placer l’icône avant le libellé.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/Tab.kt#L75
+            role: Spark Android, Tab, paramètre icon affiché avant le texte
+      - level: should
+        statement: "Sur Android, laisser les onglets défiler à l’horizontale quand ils ne tiennent pas dans la largeur : sans flèches ni boucle."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/TabGroup.kt#L308-L309
+            role: Spark Android, TabGroup, défilement des onglets qui ne tiennent pas à l’écran
+      - level: should
+        statement: "Sur iOS, activer sparkTabApportionsSegmentWidthsByContent pour que les onglets défilent à l’horizontale : par défaut, les onglets ont la même largeur et ne défilent pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tab/Sources/Core/View/SwiftUI/Public/SparkTab.swift#L278-L283
+            role: Spark iOS, SparkTab, ScrollView horizontal seulement quand la valeur d’environnement est à true
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Tab/Sources/Core/Environment/Public/TabFitToParentWidthEnvironmentValues.swift#L12
+            role: Spark iOS, valeur par défaut à false (le commentaire de la fonction dit true)
+      - level: should
+        statement: "Sur le web, garder les touches du patron WAI-ARIA Tabs : Tab met le focus sur l’onglet actif, puis sur son contenu ; les flèches passent à l’onglet suivant ou précédent selon orientation et activent son contenu ; Début et Fin vont au premier et au dernier onglet."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L121-L141
+            role: Spark web, documentation Storybook de Tabs, section Accessibility
+      - level: should
+        statement: "Donner à chaque Tabs.Content la même value que son Tabs.Trigger : la value associe l’onglet à son contenu."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsContent.tsx#L11-L14
+            role: Spark web, Tabs.Content, prop value qui associe le contenu à un onglet
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsTrigger.tsx#L14-L17
+            role: Spark web, Tabs.Trigger, prop value qui associe l’onglet à un contenu
+      - level: should
+        statement: Quand toute la zone d’onglets a un titre, le relier à Tabs.List avec aria-labelledby.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L125
+            role: Spark web, documentation Storybook de Tabs, section Tips
+      - level: should
+        statement: Mettre asChild sur chaque Tabs.Trigger, avec la balise de titre qui convient à la structure de la page.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L126
+            role: Spark web, documentation Storybook de Tabs, section Tips
       - level: may
-        statement: forceMount garde le contenu des onglets inactifs dans le DOM.
+        statement: Sur le web, régler orientation sur vertical pour mettre les onglets en colonne ; horizontal par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L85-L89
+            role: Spark web, documentation Storybook de Tabs, section Orientation
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.tsx#L40
+            role: Spark web, Tabs, orientation horizontale par défaut
+      - level: may
+        statement: forceMount garde le contenu des onglets inactifs dans le DOM, utile quand un contenu charge des ressources lourdes.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L103-L109
+            role: Spark web, documentation Storybook de Tabs, section forceMount
   - kind: definitions
     for: all
     title: Anatomie
@@ -61,6 +136,29 @@ sections:
         definition: Un par contenu ; value obligatoire.
         uses:
           - to: tabs-trigger
+      - id: content
+        term: Tab content
+        definition: Tabs.Content, un par onglet, relié à son onglet par la même value ; seul le contenu de l’onglet actif reste dans le DOM, sauf forceMount.
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Des onglets et leurs contenus
+        description: |-
+          ```tsx
+          import { Tabs } from '@spark-ui/components/tabs'
+
+          export default () => (
+            <Tabs defaultValue="description">
+              <Tabs.List>
+                <Tabs.Trigger value="description">Description</Tabs.Trigger>
+                <Tabs.Trigger value="avis">Avis</Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.Content value="description">Le texte de l’annonce.</Tabs.Content>
+              <Tabs.Content value="avis">Les avis des acheteurs.</Tabs.Content>
+            </Tabs>
+          )
+          ```
 alternatives:
   - to: segmented-control
 refs:

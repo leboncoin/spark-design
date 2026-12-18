@@ -4,7 +4,7 @@ name: Opacités (dim)
 description: Les niveaux d’opacité de Spark, agnostiques de la couleur, en classes opacity-dim-* et en modificateurs /dim-*.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -13,25 +13,70 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Un niveau nommé : opacity-dim-1 à opacity-dim-5, opacity-dim-full, opacity-none."
+        statement: "Sur le web, choisir un niveau nommé : opacity-dim-1 à opacity-dim-5, opacity-dim-full (transparence totale) ou opacity-none (aucune atténuation). Lire les pourcentages dans base.css, sans les recopier."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L125-L131
+            role: Spark web, thème Tailwind, --opacity-none à --opacity-dim-full ; none est le niveau plein, dim-full le niveau nul
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-full est la transparence totale
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L125
-            role: tailwind-theme
-            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+          - kind: manual
+            note: "Le thème Tailwind de Spark ne remet pas à zéro l’échelle d’opacité (pas de --opacity-*: initial) : une classe comme opacity-50 dessine encore. Le contrôle est une relecture."
       - level: must
-        statement: "Sur une couleur, le modificateur : bg-overlay/dim-3, text-main/dim-2."
+        statement: "Sur le web, appliquer le niveau à une couleur par le modificateur : bg-overlay/dim-1, text-main/dim-2."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1668-L1670
+            role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L125
-            role: tailwind-theme
-            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+          - kind: manual
+            note: "Le thème Tailwind de Spark ne remet pas à zéro l’échelle d’opacité (pas de --opacity-*: initial) : bg-main/50 dessine encore. Le contrôle est une relecture."
+      - level: must
+        statement: Dans un thème, un niveau dim a le même pourcentage en clair et en sombre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L192-L196
+            role: Spark Android, lightSparkColors, dimContent1 à dimContent5
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L350-L354
+            role: Spark Android, darkSparkColors, les mêmes dimContent
+          - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L120-L137
+            role: spark-tokens, opacity, un seul jeu de niveaux dim ; les thèmes part-light et part-dark y renvoient par opacity.dim1 à dim5
+        checks:
+          - kind: manual
+            note: "Revue du thème : comparer les niveaux dim du thème clair et du thème sombre."
       - level: should
         statement: dim-1 hiérarchise un texte, dim-2 atténue une icône, dim-3 marque un élément désactivé, dim-4 donne un fond léger, dim-5 une surface pressée.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L838-L842
+            role: Spark Android, SparkColors, doc de dim1 à dim5
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-1 Text, dim-2 Icon, dim-3 Disabled, dim-4 Low element, dim-5 Press & Ripple
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, lire un niveau dans le thème (SparkTheme.colors.dim1 à dim5, Color.dim3) ; sur iOS, dans Dims du thème. Ne pas recopier le pourcentage. Android n’a pas de niveau full ni none."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L1644-L1670
+            role: Spark Android, extensions Color.dim1 à Color.dim5
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Dims/Dims.swift#L13-L19
+            role: Spark iOS, protocole Dims, none, dim1 à dim5 et full
+      - level: should-not
+        statement: "Sur Android, ne pas utiliser dim-5 : la doc de SparkColors le déconseille."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L842
+            role: Spark Android, SparkColors, dim5
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1668
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/opacity/dim.json5
+    rel: relates-to
+    role: spark-tokens, opacity/dim.json5, la source que lit seulement npm run dtcg (helpers/dtcg/colorTokens.js) ; le build lit build/dtcg/spark. Le fichier a aussi un niveau overlay
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L120-L137
+    rel: relates-to
+    role: spark-tokens, opacity, les niveaux dim 1 à 5 dans les fondations générées, que le build lit
   - href: https://spark.adevinta.com/1186e1705/p/08fa21
     rel: relates-to
     role: Page zeroheight Dim / Opacity

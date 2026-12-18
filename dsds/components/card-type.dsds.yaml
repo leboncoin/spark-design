@@ -1,10 +1,10 @@
 kind: component
 id: card-type
 name: Card.Type
-description: La bannière de catégorie d’une Card ; design outlined ou tinted, intent, hasMediumBorder.
+description: "La bannière de catégorie d’une Card. Son intent est celui de la Card, ou le sien (prop intent) ; son design et l’épaisseur de sa bordure viennent toujours de la Card."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
   group: component.layout
@@ -15,13 +15,30 @@ sections:
     items:
       - level: should
         statement: "Utiliser Card.Type dans <dsds:card> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Type.tsx#L68
+            role: Spark web, code de Card.Type, qui lit le contexte de Card (intent, design et bordure)
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Une bannière a toujours un titre court et catégoriel ; elle ne remplace pas le titre de la carte et n’est pas un titre de section.
+        statement: La bannière dit le type, la catégorie ou le statut de la carte (« Nouveau », « Meilleure vente »), jamais une action ; son texte est toujours court, ne remplace pas le titre de la carte et n’est pas un titre de section.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L64
+            role: Spark web, documentation Storybook de Card, section Type (type, catégorie ou statut)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L123
+            role: Spark web, documentation Storybook de Card, section Semantic HTML (texte qui n’est pas un titre)
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/342b48
+            role: Spark, page zeroheight, onglet Guidelines Design (jamais une action ; l’onglet exclut aussi le statut, voir le conflit card-spec-code)
         checks:
           - kind: manual
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#card-spec-code
+            rel: same-as
 uses:
   - to: card
 source:

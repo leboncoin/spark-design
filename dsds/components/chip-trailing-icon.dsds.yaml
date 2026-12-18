@@ -4,7 +4,7 @@ name: Chip.TrailingIcon
 description: Une icône à la fin d’une Chip.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
   group: component.actions
@@ -14,12 +14,20 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser Chip.TrailingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser Chip.TrailingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L99-L102
+            role: Spark web, useChipElement, la Chip cherche ses parties parmi ses enfants
   - kind: guidelines
     for: all
     items:
       - level: should-not
         statement: "Éviter Chip.TrailingIcon quand Chip.ClearButton est présent : le bouton d’effacement prend cette place."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L114
+            role: Spark web, useChipElement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L141
+            role: Spark web, documentation Storybook de Chip
 uses:
   - to: chip
 source:

@@ -4,7 +4,7 @@ name: Chip.ClearButton
 description: Le bouton d’effacement d’une Chip, dans un span ; label obligatoire.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
   group: component.actions
@@ -14,13 +14,32 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser Chip.ClearButton dans <dsds:chip> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser Chip.ClearButton dans <dsds:chip> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L99-L102
+            role: Spark web, useChipElement, la Chip cherche ses parties parmi ses enfants
   - kind: guidelines
     for: all
     items:
       - level: must
         refs:
           - to: chip#single-close-indicator
+            rel: same-as
+      - level: should
+        statement: Sur le web, utiliser Chip.ClearButton pour une chip de saisie, qui représente une valeur entrée par la personne et qu’elle peut retirer.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L204-L206
+            role: Spark web, documentation Storybook de Chip, section Input, les chips de saisie représentent une information saisie
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.stories.tsx#L305-L316
+            role: Spark web, story Input, des Chip avec onClear et Chip.ClearButton qui retirent chacune leur valeur de la liste
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L241-L251
+            role: Spark web, documentation Storybook de Chip, section Cleanable, le retrait de la Chip et le gestionnaire onClear
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#target-size
             rel: same-as
 uses:
   - to: chip

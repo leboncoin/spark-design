@@ -1,50 +1,40 @@
 flowchart LR
   n0{{"Is it structural content (layout or display)?"}}
-  n1{{"Is it the whole screen layout (bars, content, FAB, snackbar slots)?"}}
-  n2(["Scaffold"])
-  class n2 comp
-  n1 --> n2
-  n3{{"Is it the top bar of a screen (title, navigation, actions)?"}}
-  n4{{"Is it at the bottom of the screen (actions, FAB)?"}}
-  n5(["BottomAppBar"])
+  n1{{"Is it a bar at the top or bottom edge of a screen?"}}
+  n2{{"Is it at the bottom of the screen?"}}
+  n3(["BottomAppBar"])
+  class n3 comp
+  n2 --> n3
+  n4(["TopAppBar"])
+  class n4 comp
+  n2 --> n4
+  n1 -->|"Screen bar"| n2
+  n5(["Card"])
   class n5 comp
-  n4 --> n5
-  n6(["TopAppBar"])
-  class n6 comp
-  n4 --> n6
-  n3 -->|"Screen bar"| n4
-  n7{{"Is it a row of a list (text, icon, trailing action)?"}}
-  n8(["ListItem"])
+  n1 --> n5
+  n0 -->|"Content structure"| n1
+  n6{{"Is it an icon or a user image?"}}
+  n7{{"Is it a user profile picture?"}}
+  n8(["Avatar"])
   class n8 comp
   n7 --> n8
-  n9(["Card"])
-  class n9 comp
-  n7 --> n9
-  n3 -->|"Content container"| n7
-  n1 -->|"A part of the screen"| n3
-  n0 -->|"Layout structure"| n1
-  n10{{"Is it an icon or a user image?"}}
-  n11{{"Is it a user profile picture?"}}
-  n12(["Avatar"])
-  class n12 comp
-  n11 --> n12
-  n13{{"Is it a picture or an illustration?"}}
-  n14(["Image"])
+  n9{{"Is it a picture or an illustration?"}}
+  n10(["Image"])
+  class n10 comp
+  n9 --> n10
+  n11(["Icon"])
+  class n11 comp
+  n9 --> n11
+  n7 -->|"Not a profile picture"| n9
+  n6 -->|"Icon or image"| n7
+  n12{{"Is it a separator line between sections?"}}
+  n13(["Divider"])
+  class n13 comp
+  n12 --> n13
+  n14(["Tag"])
   class n14 comp
-  n13 --> n14
-  n15(["Icon"])
-  class n15 comp
-  n13 --> n15
-  n11 -->|"Not a profile picture"| n13
-  n10 -->|"Icon or image"| n11
-  n16{{"Is it a separator line between sections?"}}
-  n17(["Divider"])
-  class n17 comp
-  n16 --> n17
-  n18(["Tag"])
-  class n18 comp
-  n16 --> n18
-  n10 -->|"Text or separator"| n16
-  n0 -->|"Visual element or utility"| n10
+  n12 --> n14
+  n6 -->|"Text or separator"| n12
+  n0 -->|"Visual element or utility"| n6
   classDef comp fill:#094171,color:#fff,stroke:#094171
   classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

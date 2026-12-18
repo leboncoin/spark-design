@@ -4,6 +4,8 @@ Answer the questions to find the component to use.
 
 Source: Spark Storybook, *Components list > Decision tree*.
 
+Each link opens the DSDS entry of the component, a YAML file in French. A name in bold has no DSDS entry yet.
+
 ## Overview
 
 Start here, then go to the family section.
@@ -26,42 +28,42 @@ Start here, then go to the family section.
 
 - A text input field
   - *Can it hold multiple lines?*
-    - → [Textarea](../../components/text-area.md)
+    - → [Textarea](../../../dsds/components/textarea.dsds.yaml)
     - Single-line only
       - *Is it for a one-time password / code?*
-        - → [InputOTP](../../components/input-otp.md)
-        - → [Input](../../components/input.md)
+        - → [InputOTP](../../../dsds/components/input-otp.dsds.yaml)
+        - → [Input](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
-    - → [Switch](../../components/switch.md)
+    - → [Switch](../../../dsds/components/switch.dsds.yaml)
     - Not a toggle
       - *Is it a selection control (choose from options)?*
         - A selection control
           - *Can the user select multiple items?*
             - Multiple items selectable
               - *Are choices shown as dismissible chips / pills?*
-                - → [Chip](../../components/chip.md)
+                - → [Chip](../../../dsds/components/chip.dsds.yaml)
                 - Not chips
                   - *Are choices shown as a group of toggle buttons?*
                     - → **ToggleGroup**
-                    - Not toggle buttons → [Checkbox](../../components/checkbox.md)
+                    - Not toggle buttons → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
             - Single item only
               - *Are options always visible (not in a dropdown)?*
-                - → [RadioGroup](../../components/radio-button.md)
+                - → [RadioGroup](../../../dsds/components/radio-group.dsds.yaml)
                 - In a dropdown
                   - *Is it searchable / filterable?*
-                    - → [Combobox](../../components/combobox.md)
-                    - → [Select](../../components/select.md)
+                    - → [Combobox](../../../dsds/components/combobox.dsds.yaml)
+                    - → [Select](../../../dsds/components/select.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
-            - → [Slider](../../components/slider.md)
+            - → [Slider](../../../dsds/components/slider.dsds.yaml)
             - Not a slider
               - *Does it increment / decrement a value step by step?*
-                - → [Stepper](../../components/stepper.md)
+                - → [Stepper](../../../dsds/components/stepper.dsds.yaml)
                 - Not a stepper
                   - *Is it for uploading files?*
-                    - → [FileUpload](../../components/file-upload.md)
-                    - → [Rating](../../components/rating.md)
+                    - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
+                    - → [Rating](../../../dsds/components/rating-input.dsds.yaml)
 
 ## Actions & navigation
 
@@ -74,8 +76,8 @@ Start here, then go to the family section.
 
 - A button
   - *Does it show only an icon (no text label)?*
-    - → [IconButton](../../components/icon-button.md)
-    - → [Button](../../components/button.md)
+    - → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
+    - → [Button](../../../dsds/components/button.dsds.yaml)
 - Navigation or overlay
   - *Does it navigate to a different page or in-page section?*
     - Navigation
@@ -84,35 +86,35 @@ Start here, then go to the family section.
           - *Does it switch between content panels (tabs)?*
             - Tabs or segmented control
               - *Is it primary navigation between distinct sections/pages?*
-                - → [Tabs](../../components/tab.md)
-                - → [SegmentedControl](../../components/segmented-control.md)
+                - → [Tabs](../../../dsds/components/tabs.dsds.yaml)
+                - → [SegmentedControl](../../../dsds/components/segmented-control.dsds.yaml)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
-                - → [ProgressTracker](../../components/progress-tracker.md)
-                - → [Pagination](../../components/pagination.md)
+                - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
+                - → [Pagination](../../../dsds/components/pagination.dsds.yaml)
         - Cross-page
           - *Is it an inline text hyperlink?*
-            - → [TextLink](../../components/textlink.md)
+            - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
             - Not a text link
               - *Is it a breadcrumb trail?*
-                - → [Breadcrumb](../../components/breadcrumb.md)
+                - → [Breadcrumb](../../../dsds/components/breadcrumb.dsds.yaml)
                 - → **LinkBox**
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
         - Full-screen modal
           - *Is it specifically for destructive / confirmation actions?*
-            - → [AlertDialog](../../components/alert-dialog.md)
+            - → [AlertDialog](../../../dsds/components/alert-dialog.dsds.yaml)
             - General-purpose modal
               - *Does it slide in from the side?*
-                - → [Drawer](../../components/drawer.md)
-                - → [Dialog](../../components/modal-dialog.md)
+                - → [Drawer](../../../dsds/components/drawer.dsds.yaml)
+                - → [Dialog](../../../dsds/components/dialog.dsds.yaml)
         - Floating / anchored
           - *Does it open a contextual action menu?*
             - Contextual menu
               - *Does it list actions to trigger (not a value to select)?*
-                - → [Menu](../../components/menu.md)
-                - Not an action menu → [Dropdown](../../components/dropdown.md)
-            - → [Popover](../../components/popover.md)
+                - → [Menu](../../../dsds/components/menu.dsds.yaml)
+                - Not an action menu → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
+            - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
 
@@ -123,29 +125,29 @@ Start here, then go to the family section.
 
 **Is it a temporary notification?**
 
-- → [Toast](../../components/toast-snackbar.md)
+- → [Toast](../../../dsds/components/toast.dsds.yaml)
 - Not a notification
   - *Is it a small label attached to another element?*
-    - → [Badge](../../components/badge.md)
+    - → [Badge](../../../dsds/components/badge.dsds.yaml)
     - Progress or gauge
       - *Is it showing a loading / indeterminate state?*
         - Loading state
           - *Is it a content placeholder skeleton?*
-            - → [Skeleton](../../components/skeleton.md)
+            - → [Skeleton](../../../dsds/components/skeleton.dsds.yaml)
             - Not a skeleton
               - *Is it a spinning / animated indicator?*
-                - → [Spinner](../../components/spinner.md)
-                - → [Progress](../../components/progress-bar.md)
+                - → [Spinner](../../../dsds/components/spinner.dsds.yaml)
+                - → [Progress](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
-            - → [CircularMeter](../../components/circular-meter.md)
+            - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
             - Linear or segmented
               - *Is it divided into discrete segments?*
-                - → [SegmentedGauge](../../components/segmented-gauge.md)
+                - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
                 - Linear
                   - *Is it a read-only star rating?*
-                    - → [RatingDisplay](../../components/rating.md)
-                    - Not a star rating → [Meter](../../components/meter.md)
+                    - → [RatingDisplay](../../../dsds/components/rating-display.dsds.yaml)
+                    - Not a star rating → [Meter](../../../dsds/components/meter.dsds.yaml)
 
 ## Structure & utility
 
@@ -160,39 +162,39 @@ Start here, then go to the family section.
   - *Does it show or hide content on demand?*
     - Shows / hides content
       - *Does it have multiple independent collapsible sections?*
-        - → [Accordion](../../components/accordion.md)
+        - → [Accordion](../../../dsds/components/accordion.dsds.yaml)
         - → **Collapsible**
     - Always visible content
       - *Is it a scrollable list or gallery?*
         - Scrollable
           - *Is it a horizontal media gallery (slides)?*
-            - → [Carousel](../../components/carousel.md)
-            - → [ScrollingList](../../components/scrolling-list.md)
+            - → [Carousel](../../../dsds/components/carousel.dsds.yaml)
+            - → [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
         - Static container
           - *Is it a data grid (rows and columns)?*
-            - → [Table](../../components/table.md)
+            - → [Table](../../../dsds/components/table.dsds.yaml)
             - Not a data grid
               - *Is it a content card?*
-                - → [Card](../../components/card.md)
+                - → [Card](../../../dsds/components/card.dsds.yaml)
                 - Form or label structure
                   - *Does it wrap an input with validation and helper text?*
-                    - → [FormField](../../components/form-field.md)
-                    - → [Label](../../components/label.md)
+                    - → [FormField](../../../dsds/components/form-field.dsds.yaml)
+                    - → [Label](../../../dsds/components/label.dsds.yaml)
 - Visual element or utility
   - *Is it a visual / decorative element?*
     - Visual / decorative
       - *Is it an icon or a user image?*
         - Icon or image
           - *Is it a user profile picture?*
-            - → [Avatar](../../components/avatar.md)
-            - → [Icon](../../components/icon.md)
+            - → [Avatar](../../../dsds/components/avatar.dsds.yaml)
+            - → [Icon](../../../dsds/components/icon.dsds.yaml)
         - Text or separator
           - *Is it a keyboard shortcut display?*
             - → **Kbd**
             - Divider or tag
               - *Is it a separator line between sections?*
-                - → [Divider](../../components/divider.md)
-                - → [Tag](../../components/tag.md)
+                - → [Divider](../../../dsds/components/divider.dsds.yaml)
+                - → [Tag](../../../dsds/components/tag.dsds.yaml)
     - Low-level utility
       - *Does it render content outside the current DOM hierarchy?*
         - → **Portal**

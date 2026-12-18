@@ -4,9 +4,14 @@ name: Button
 description: "Déclenche une action ou un événement sur l’écran courant : envoyer un formulaire, ouvrir une fenêtre, annuler, supprimer."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
+  preview:
+    kind: image
+    url: assets/button.webp
+    alt: "Aperçu de Button : deux boutons en forme de pilule, sur un fond en dégradé violet et bleu, avec un curseur de souris sur le second."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.actions
 sections:
   - kind: guidelines
@@ -19,23 +24,36 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/34b742
             role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Utiliser un Button pour une action qui se produit sur place (envoyer un formulaire, ouvrir une fenêtre, annuler, supprimer).
+        statement: Utiliser un Button pour exécuter une action visible qui attire l’attention (envoyer, supprimer, acheter), et un <dsds:text-link> pour mener à une autre page ou à une autre information.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/34b742
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: "Ne pas dépasser 3 boutons dans un même groupe : au-delà, ce sont des chips."
+        statement: "Ne pas dépasser 3 boutons dans un même ensemble : les chips, elles, vont en groupe."
         alternatives:
           - to: chip
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight de Chip, onglet Overview
       - level: should-not
         statement: Éviter un Button pour un simple lien vers une autre page ou une autre information (un <dsds:text-link>), pour une action qui n’est pas principale, ou pour de petits éléments secondaires.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/34b742
             role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: "Éviter un Button pour indiquer le statut ou une propriété d’un contenu : c’est le rôle d’un <dsds:tag>."
+        alternatives:
+          - to: tag
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.doc.mdx#L10-L11
+            role: Spark web, documentation Storybook de Tag, un Tag est un indicateur visuel du statut ou d’une propriété
   - kind: guidelines
     for: all
     items:
       - level: must
         statement: "Une seule action principale (Primary : main, filled) par écran, hors fenêtres modales ; elle n’est jamais dupliquée ni placée à côté d’une autre."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/34b742
+          - href: https://spark.adevinta.com/1186e1705/p/34b742-button/b/71782b
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
@@ -44,39 +62,24 @@ sections:
           - to: a11y-content#button-text
             rel: same-as
       - level: should
-        statement: "Choisir le style par design et intent (11 intents : main, surface, support, alert, accent, ai, success, danger, info, neutral, surfaceInverse)."
-      - level: should
-        statement: Pour un bouton qui est un lien, utiliser asChild avec un élément a ; le style et l’accessibilité restent ceux du bouton.
-      - level: should
-        statement: Un bouton en chargement a isLoading, avec loadingLabel (nom accessible) ou loadingText (texte visible, qui peut décaler la mise en page).
-      - level: should
-        statement: Un bouton à bascule prend aria-pressed.
-      - level: should
         statement: "Choisir la variante par l’usage : Secondary (support, outlined) pour une alternative ou une annulation, Tertiary (support ou neutral, tinted) pour les actions diverses, Ghost pour la moins visible, Danger (error, filled) pour une action destructive, Contrast sur un fond complexe (une image, une carte géographique), AI pour une fonction d’IA."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/34b742
+          - href: https://spark.adevinta.com/1186e1705/p/34b742-button/b/71782b
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
         statement: Une icône aide à reconnaître l’action, mais jamais trop d’icônes ni une icône complexe ; un Ghost sans icône prend la variante soulignée.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/34b742
-            role: Spark, page zeroheight, onglet Design Guidelines
-      - level: may
-        statement: ariaDisabled garde le bouton désactivé focusable, pour expliquer pourquoi il l’est (envoi d’un formulaire).
-      - level: may
-        statement: Sur iOS, la variante soulignée est un <dsds:text-link> pour des raisons techniques, et le bouton en chargement n’existe pas.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/34b742
+          - href: https://spark.adevinta.com/1186e1705/p/34b742-button/b/71782b
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: must-not
-        statement: "Ne pas écrire la prop appearance : elle est en bêta, Spark la déconseille en production, et elle ignore design et intent."
-        checks:
-          - kind: manual
-      - level: must-not
-        statement: 'Ne pas écrire intent="basic" : basic est déprécié (support) et absent de Storybook, alors que le spec du designer le liste pour Button.'
+        statement: 'Ne pas écrire intent="basic" : basic est déprécié (support) et absent du code, alors que le spec du designer (supprimé depuis) le liste pour Button.'
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/34b742
-            role: Spec du designer Spark, button.md, section Types & Variants (zh-draft)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L49
+            role: Spark web, Button.styles, liste des intents
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonIntent.kt#L31
+            role: Spark Android, ButtonIntent
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/Enum/Public/ButtonIntent.swift#L13
+            role: Spark iOS, ButtonIntent
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L49
@@ -84,15 +87,60 @@ sections:
             note: Les types TypeScript du paquet refusent une valeur hors des listes de la prop.
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, choisir le style par design et intent (11 intents : main, surface, support, alert, accent, ai, success, danger, info, neutral, surfaceInverse)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L36
+            role: Spark web, Button.styles, listes des valeurs de design et d’intent
+      - level: should
+        statement: Sur le web, pour un bouton qui est un lien, utiliser asChild avec un élément a ; le style et l’accessibilité restent ceux du bouton.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.doc.mdx#L86
+            role: Spark web, documentation Storybook de Button, section Link
+      - level: should
+        statement: Sur le web, un bouton en chargement a isLoading, avec loadingLabel (nom accessible) ou loadingText (texte visible, qui peut décaler la mise en page).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.doc.mdx#L61
+            role: Spark web, documentation Storybook de Button, section Loading
+      - level: should
+        statement: Sur le web, un bouton à bascule prend aria-pressed.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.doc.mdx#L102
+            role: Spark web, documentation Storybook de Button, section Toggle
+      - level: may
+        statement: Sur le web, ariaDisabled garde le bouton désactivé focusable, pour expliquer pourquoi il l’est (envoi d’un formulaire).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.tsx#L52
+            role: Spark web, Button, prop ariaDisabled
+      - level: may
+        statement: Sur iOS, la variante soulignée est un <dsds:text-link> pour des raisons techniques.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/34b742-button/b/71782b
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: must-not
+        statement: "Sur le web, ne pas écrire la prop appearance : elle est en bêta, Spark la déconseille en production, et elle ignore design et intent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.doc.mdx#L108
+            role: Spark web, documentation Storybook de Button, section Appearance (Experimental)
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
     title: Disponibilité par plateforme
     tags:
       - platform
     items:
       - level: should-not
-        statement: 'Éviter size="sm" sur iOS et Android : zeroheight et Figma disent que la taille sm n’existe que sur le web. Spark iOS déprécie la taille small, et Spark Android l’a retirée.'
+        statement: 'Éviter size="sm" sur iOS et Android : zeroheight et Figma disent que la taille sm n’existe que sur le web. Spark iOS déprécie la taille small, et Spark Android l’a retirée de Button.'
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/34b742
             role: zeroheight, Button, Overview
+          - href: https://github.com/leboncoin/spark-android/blob/main/UPGRADING.md#L388
+            role: Spark Android, UPGRADING.md, la petite taille de Button est retirée
           - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30064-22
             role: "Figma, composant Button : « The small size isn’t available on the App »"
         checks:
@@ -104,6 +152,33 @@ sections:
             href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/Enum/Public/ButtonSize.swift#L15-L16
             role: inventory
             note: "ButtonSize.small : dépréciée."
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: container
+        term: Container
+        definition: L’élément button, ou l’élément enfant quand asChild est utilisé ; sur le web, sa forme est pill par défaut. Sur Android, la forme par défaut est shapes.full (ButtonTokens) ; sur iOS, c’est rounded (ButtonShape.default).
+      - id: content
+        term: Content
+        definition: Le texte du bouton, avec une icône à gauche ou à droite composée avec <dsds:icon>.
+      - id: spinner
+        term: Spinner
+        definition: Un spinner ajouté devant le contenu pendant le chargement (isLoading) ; le bouton garde sa largeur.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#button-spec-code
+            rel: same-as
+      - refs:
+          - to: spark#button-icon-button-size-sm
+            rel: same-as
+      - refs:
+          - to: spark#button-intent-basic
+            rel: same-as
   - kind: examples
     for: all
     title: Exemples
@@ -183,7 +258,7 @@ traits:
   - traitType: variant
     kind: enum
     id: size
-    description: "La taille du bouton (défaut md). sm : web seulement d’après Figma et zeroheight, mais Spark Android l’a (32 dp, zone tactile de 44 dp)."
+    description: "La taille du bouton (défaut md). sm : web seulement d’après Figma et zeroheight ; Spark iOS déprécie la taille small et Spark Android l’a retirée de Button (elle reste sur IconButton)."
     values:
       - id: sm
         description: Valeur `sm` de la prop `size`.

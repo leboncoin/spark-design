@@ -4,9 +4,14 @@ name: Drawer
 description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - overlays
+  preview:
+    kind: image
+    url: assets/drawer.webp
+    alt: "Aperçu de Drawer : un panneau sombre occupe le côté droit d’une fenêtre, avec une flèche et une croix en haut et un bouton en bas, devant un contenu plus clair, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.overlays
 sections:
   - kind: guidelines
@@ -14,44 +19,146 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher du contenu secondaire sans quitter la page principale.
+        statement: Sur le web, utiliser le Drawer pour afficher du contenu secondaire, ou faire accomplir une tâche, sans quitter la page principale.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L13
+            role: Spark web, documentation Storybook de Drawer
           - href: https://spark.adevinta.com/1186e1705/p/900abd
-            role: Spec du designer Spark, drawer.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Usage
       - level: should
-        statement: Navigation latérale, formulaires secondaires, filtres.
+        statement: Sur le web, utiliser le Drawer avec parcimonie, car il interrompt volontairement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/900abd
-            role: Spec du designer Spark, drawer.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Introduction
       - level: should-not
-        statement: Contenu principal de la page → utiliser une page dédiée.
+        statement: "Sur le web, éviter le Drawer pour interrompre avec une action obligatoire ou pour un retour bref sur une action : utiliser une <dsds:alert-dialog> ou un <dsds:toast>."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/900abd
-            role: Spec du designer Spark, drawer.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Alertes ou confirmations courtes → utiliser Modal ou Toast.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/900abd
-            role: Spec du designer Spark, drawer.md, section When NOT to use (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
   - kind: guidelines
     for: all
+    title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, donner un Drawer.Title à chaque Drawer : il sert de nom accessible ; pour ne pas l’afficher, l’envelopper dans VisuallyHidden."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L165
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Accessibility - Guidelines
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, placer Drawer.CloseButton en dernier enfant de Drawer.Content : à l’ouverture, le focus va au premier élément interactif, qui ne doit pas être le bouton de fermeture."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L166
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, garder le focus dans un Drawer modal et laisser Échap le fermer, en rendant le focus à Drawer.Trigger.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L17-L21
+            role: Spark web, documentation Storybook de Drawer, fonctions du composant
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L175
+            role: Spark web, documentation Storybook de Drawer, section Keyboard Interactions
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Accessibility - Guidelines
+      - level: should
+        statement: "Sur le web, mettre les actions du Drawer dans Drawer.Footer, qui reste fixe : elles restent accessibles dans toutes les conditions."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L106
+            role: Spark web, documentation Storybook de Drawer, section Footer
+      - level: may
+        statement: Sur le web, passer withFade quand le corps du Drawer défile, pour signaler le contenu qui dépasse.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L121
+            role: Spark web, documentation Storybook de Drawer, section Fade effect
+      - level: may
+        statement: Sur le web, passer inset à Drawer.Body pour retirer son padding, par exemple pour une image pleine largeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L127
+            role: Spark web, documentation Storybook de Drawer, section Inset
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Usage
+      - level: should-not
+        statement: Sur le web, éviter qu’un contenu recouvre Drawer.CloseButton, dont la zone cliquable est large.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L167
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+      - level: should-not
+        statement: "Sur le web, éviter d’imbriquer des dialogues dans un Drawer, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L147-L151
+            role: Spark web, documentation Storybook de Drawer, section Nested dialog
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
     items:
       - level: should
-        statement: Sur iOS et Android, le pendant d’un Drawer est la <dsds:bottom-sheet>, qui enveloppe la sheet native de la plateforme.
+        statement: "Sur iOS, utiliser la <dsds:bottom-sheet> à la place d’un Drawer."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
+      - level: should
+        statement: "Sur Android, utiliser la <dsds:bottom-sheet> à la place d’un Drawer, ou, pour un menu latéral de navigation, un panneau de navigation (voir source)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/drawer/ModalNavigationDrawer.kt#L94-L96
+            role: Spark Android, ModalNavigationDrawer, panneau de navigation latéral
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
+  - kind: definitions
+    for: all
+    title: Anatomie sur le web
+    context: anatomy
+    items:
+      - id: part-1
+        term: Drawer.Trigger
+        definition: Le bouton qui ouvre le Drawer.
+      - id: part-2
+        term: Drawer.Overlay
+        definition: Une couche qui couvre la partie inerte de la vue quand le Drawer est ouvert.
+      - id: part-3
+        term: Drawer.Content
+        definition: Contient l’en-tête, le corps et le pied du Drawer ouvert.
+      - id: part-4
+        term: Drawer.Header
+        definition: L’en-tête fixe, avec le Drawer.Title.
+      - id: part-5
+        term: Drawer.Body
+        definition: Le contenu principal ; il défile quand il dépasse de l’écran.
+      - id: part-6
+        term: Drawer.Footer
+        definition: Le pied fixe, pour les actions.
+      - id: part-7
+        term: Drawer.CloseButton
+        definition: Un bouton avec une croix, en haut à droite du Drawer, qui le ferme.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#drawer-spec-code
+            rel: same-as
 alternatives:
   - to: dialog
   - to: bottom-sheet
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/900abd
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant (Drawer, web seulement)
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/drawer
@@ -64,7 +171,7 @@ source:
     role: PresentationDetent.maxHeight (approx)
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L91
-    role: BottomSheet (approx)
+    role: BottomSheet (approx) ; pour un menu latéral de navigation, ModalNavigationDrawer (approx)
 imports:
   - platform: web
     code: import { Drawer } from '@spark-ui/components/drawer'

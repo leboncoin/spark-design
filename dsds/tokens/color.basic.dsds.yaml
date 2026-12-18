@@ -4,7 +4,7 @@ name: basic (déprécié)
 description: La famille de couleurs basic, remplacée par support ; elle n’existe plus dans le thème installé.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   status:
     status: deprecated
     deprecationNotice: basic est remplacé par support.
@@ -14,7 +14,12 @@ sections:
     for: all
     items:
       - level: must-not
-        statement: "Ne pas écrire bg-basic ni text-on-basic-container : la classe ne dessine rien. Écrire support."
+        statement: "Sur le web, ne pas écrire bg-basic ni text-on-basic-container : la classe ne dessine rien. Écrire support."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: Spark web, thème Tailwind ; basic n’est pas un token du thème
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/CHANGELOG.md#L731-L735
+            role: "Spark web, CHANGELOG de theme-utils : la famille de couleurs basic est supprimée, support la remplace"
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7

@@ -8,7 +8,7 @@ entries:
     description: "Le design system de leboncoin (Adevinta) : des composants et des tokens pour le web (React, Tailwind), Android (Jetpack Compose) et iOS (SwiftUI). Ce DSDS dit ce que Spark impose, avec la source de chaque règle."
     metadata:
       updated:
-        date: 2026-12-17
+        date: 2026-12-18
       tags:
         - spark
         - leboncoin
@@ -23,12 +23,14 @@ entries:
       - kind: guidelines
         for: all
         items:
-          - level: must
-            statement: En cas de désaccord entre deux sources, suivre le code (Storybook, puis Spark iOS et Android), puis zeroheight (les guidelines), puis les specs du designer Spark (tirées de zeroheight), puis Figma (l’état observé).
+          - id: source-order
+            level: must
+            statement: "En cas de désaccord entre deux sources de ce DSDS, suivre le code (Storybook, puis Spark iOS et Android ; pour la valeur d’un token, spark-tokens), puis zeroheight (les guidelines), puis les specs du designer Spark (tirées de zeroheight, supprimées depuis : une règle qui en vient le dit dans son evidence), puis Figma (l’état observé). Cet ordre règle les sources de ce DSDS ; l’écart entre Figma et le code d’un produit se règle comme le dit <dsds:spark-source-of-truth>."
             checks:
               - kind: manual
-                note: "Ordre des sources : le code décrit ce qui existe, zeroheight ce qui est recommandé, les specs du designer le résument, Figma montre ce qui est dessiné."
-          - level: must
+                note: "Ordre des sources : le code décrit ce qui existe, zeroheight ce qui est recommandé, les specs du designer le résumaient, Figma montre ce qui est dessiné."
+          - id: spark-first
+            level: must
             statement: Un composant Spark d’abord, ses tokens ensuite, des classes Tailwind standard seulement quand aucun composant ni token Spark ne convient.
             checks:
               - kind: programmatic
@@ -54,6 +56,11 @@ entries:
         items:
           - level: should
             statement: "Les composants ne sont pas sur toutes les plateformes : le champ source de chaque composant donne son équivalent sur le web, iOS et Android, et un composant absent d’une plateforme renvoie à <dsds:shared-platform>."
+            evidence:
+              - href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+                role: Spark iOS, Package.swift, les composants listés dans les dependencies de la cible Spark
+              - href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+                role: Spark Android, liste des composants du catalogue
             checks:
               - kind: programmatic
                 href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -71,26 +78,53 @@ entries:
           - id: lire-un-composant
             term: Comment lire un composant
             definition: "Le champ source donne l’équivalent du composant sur le web, iOS et Android, et dit si la correspondance est exacte (exact) ou approchée (approx) ; specs pointe vers ses types. Les règles when-to-use disent quand l’utiliser et quand ne pas l’utiliser. La section Disponibilité par plateforme renvoie aux règles de <dsds:shared-platform>. Une règle avec un lien same-as reprend une règle écrite une fois ailleurs, dans shared ou dans une autre entrée, sans la répéter."
+          - id: lire-un-conflit
+            term: Comment lire un conflit
+            definition: "La section Les conflits entre les sources a un item par désaccord : il dit ce que chaque source affirme, puis ce que l’entrée retient. « Le code l’emporte » (ou « Storybook l’emporte ») veut dire qu’une source de rang plus haut tranche, dans l’ordre de <dsds:spark#source-order>. « Non tranché » veut dire que deux sources de même rang divergent : l’item dit alors ce que l’entrée retient. Une entrée concernée reprend l’item avec un lien same-as vers spark#<id de l’item>."
+      - kind: definitions
+        for: all
+        title: Pour trouver
+        items:
+          - term: Quel composant ?
+            definition: "Les arbres de décision : <dsds:decision-actions>, <dsds:decision-overlays>, <dsds:decision-loading> et <dsds:decision-data-inputs>, puis <dsds:decision-tree> pour l’arbre complet de chaque plateforme. Pour lire la fiche d’un composant, voir <dsds:spark#lire-un-composant>."
+          - term: Un composant manque sur ma plateforme
+            definition: "<dsds:shared-platform> donne la règle des composants absents d’iOS ou d’Android. Pour un besoin que Spark ne couvre pas, voir <dsds:spark-flexibility> ; pour ce qui est hors de Spark (thèmes, icônes, composants natifs), voir <dsds:spark-outside>."
+          - term: Quel contraste, quelle taille de cible, quel label ?
+            definition: "<dsds:a11y-colors> pour le contraste, <dsds:a11y-principles> pour les principes (dont la taille de la zone cliquable, voir <dsds:spark#target-size>), <dsds:a11y-forms> pour les formulaires et <dsds:a11y-content> pour les contenus. <dsds:shared-a11y> tient les deux règles que plusieurs composants partagent."
+          - term: Quel token ou quel thème ?
+            definition: "Les familles de tokens sont dans foundations, par exemple <dsds:color>, <dsds:typography>, <dsds:spacing> et <dsds:radius> ; les tokens qui ont leur propre règle sont dans tokens, par exemple <dsds:color.on-accent-container>. Le thème documenté est <dsds:lbc-light>."
+          - term: Qui gagne en cas de désaccord ?
+            definition: "Entre les sources de ce DSDS, <dsds:spark#source-order>. Entre Figma et le code d’un produit, <dsds:spark-source-of-truth>."
+          - term: Comment lire un conflit ?
+            definition: "La réponse est dans <dsds:spark#lire-un-conflit>."
+          - term: Quelle bibliothèque Figma ?
+            definition: "<dsds:figma-libraries> dit lesquelles prendre et lesquelles éviter."
       - kind: definitions
         for: all
         title: Les sources et leur état
         items:
           - term: Storybook de Spark web
-            definition: "La source de vérité du code, lue avec docs-list et docs-show : les tokens (Styling/Design Tokens), Button, Card, Chip et Tag en direct, les autres composants par leur doc."
+            definition: "La source de vérité du code, lue avec docs-list et docs-show : les tokens (Styling/Design Tokens), Button, Card, Chip et Tag en direct, les autres composants par leur doc. La version de ce document (18.3.1) est celle du paquet @spark-ui/components (packages/components/package.json)."
           - term: zeroheight, styleguide Spark (100904)
-            definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
+            definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark). Relu le 2026-12-18 onglet par onglet : chaque onglet a son adresse (spark.adevinta.com/1186e1705/p/<id>-<nom>/b/<onglet>), et une règle reprise d’un onglet cite cette adresse."
           - term: Specs du designer Spark
-            definition: "Cinquante-neuf fichiers Markdown (49 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Les fichiers Markdown du designer, tirés de zeroheight (statut zh-draft), ont été repris dans les entrées, puis supprimés. Il reste dans specs/ les arbres de décision du web, d’iOS et d’Android. Une règle qui vient d’un spec le dit dans son evidence (« règle reprise du spec du designer (zh-draft) »). Le commit 7459d25 de main (2026-12-17, la fusion de la pull request 2) contient tous les specs, tels qu’ils étaient quand ils ont été supprimés : git show 7459d25:specs/components/<nom>.md, ou specs/foundations/<nom>.md. Les conflits ci-dessous qui citent « le spec du designer » parlent de ces fichiers supprimés. Ni les arbres ni les anciens specs ne remplacent Storybook ni le code des apps ; en cas de désaccord, le code l’emporte."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
+          - term: spark-tokens (GitHub)
+            definition: "Les valeurs des tokens, lues dans leboncoin/spark-tokens, branche main, au commit 04b0ad6 du 2026-12-18 (la fusion de la PR #163, qui génère les tokens depuis des fichiers DTCG tirés de Figma). `npm run dtcg:figma` génère les valeurs dans build/dtcg/spark à partir de tokens/spark/figma, et build.mjs ne lit que ces fichiers générés (avec tokens/spark/asset) : foundation.tokens.json (radius, spacing, borderWidth, opacity, font, typography, shadow, grid), palette.tokens.json, components.tokens.json et six thèmes, part-light, part-dark, pro-light, pro-dark, a11y-light et a11y-dark (<dsds:lbc-light>). tokens/spark/opacity/dim.json5 reste sur main, mais seul `npm run dtcg` (helpers/dtcg/colorTokens.js) le lit : il a un overlay à 0,75 que le build ne lit pas, et l’opacité de build/dtcg/spark n’a que dim1 à dim5. Avant cette fusion, les valeurs étaient dans tokens/spark/size/*.json5 : aucun conflit ci-dessous ne s’appuie plus sur ces fichiers. spark-tokens est du code, donc du premier rang de <dsds:spark#source-order>."
           - term: Figma
             definition: "La bibliothèque Spark Design System (recherche de composants) et la couverture du fichier Spark Component Specs ; les pages de zeroheight donnent le lien de chaque page de specs. Figma est un état observé, jamais la valeur de référence."
       - kind: definitions
         for: all
         title: Les conflits entre les sources
         items:
-          - term: size="sm" de Button et d’IconButton
-            definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark iOS déprécie la taille small de ButtonSize, qui sert aussi aux IconButton (ButtonSize.swift). Spark Android a retiré la petite taille de Button (UPGRADING.md) et garde IconButtonSize.Small (32 dp, zone tactile de 44 dp). Règle retenue : éviter sm sur iOS et Android."
+          - id: button-icon-button-size-sm
+            term: size="sm" de Button et d’IconButton
+            definition: "Figma et zeroheight (Button, TextLink) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. L’onglet Design Guidelines de la page zeroheight IconButton garde la taille Small (32 px) et demande, sur mobile, une zone tactile d’au moins 44 px. Le spec du designer citait une décision SPARK-IB-001 du propriétaire du DS, qu’aucun onglet de zeroheight ne nomme. Spark iOS déprécie la taille small de ButtonSize, qui sert aussi aux IconButton (ButtonSize.swift). Spark Android a retiré la petite taille de Button (UPGRADING.md) et garde IconButtonSize.Small (32 dp, zone tactile de 44 dp). Règle retenue : éviter sm sur iOS et Android."
+          - id: icon-button-spec-code
+            term: Le spec d’IconButton et le code
+            definition: "Le spec du designer (zh-draft) dit que la forme est toujours ronde (rounded-full), note lui-même une divergence non résolue avec un pilote qui la disait configurable, dit que aria-disabled garde la navigation au clavier, que contentDescription est obligatoire sur Android et qu’Android a cinq composables. Le code du web (IconButton.tsx) a une prop shape, pill par défaut ; dans Button.tsx, disabled pose l’attribut natif et seul ariaDisabled garde le focus. Spark Android (IconButtonFilled.kt) n’a pas de paramètre shape, a un contentDescription facultatif (null par défaut) et le dossier iconbuttons compte d’autres composables (IconButtonAi, IconButtonBoost, IconButtonPrimary) et un dossier toggle. Le code l’emporte."
           - id: specs-absent-code-present
             term: Les specs du designer Spark et le code des apps
             definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP »), que le Divider d’iOS est en cours et que FileUpload n’existe pas sur iOS. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl, Divider et FileUpload, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
@@ -100,29 +134,170 @@ entries:
           - id: dialog-ios
             term: Dialog sur iOS
             definition: "Le spec du designer marque le Dialog comme disponible sur iOS, avec le bouton de fermeture à droite. Le Package.swift de Spark iOS n’a pas de Dialog : le code l’emporte, une BottomSheet sur iOS."
+          - id: dialog-critical-information
+            term: Le Dialog et l’information critique, zeroheight
+            definition: "La page zeroheight Overlays dit d’utiliser Modal/Dialog pour donner une information critique ou demander une décision, sur le web et Android. La page zeroheight Modal / Dialog dit la même chose dans son introduction, mais sa liste « When to not use » renvoie les messages urgents et les erreurs vers l’Alert Dialog, qu’elle décrit comme le composant des messages urgents ou critiques. Non tranché entre les deux pages ; la règle retenue renvoie les messages urgents et les erreurs à l’AlertDialog, comme la page Modal / Dialog, qui est la page propre au composant."
           - id: menu-native
             term: Menu sur iOS et Android
             definition: "Figma dit « iOS / Android = Natif », c’est-à-dire hors de Spark. Spark Android a un DropdownMenu qui enveloppe celui de Material 3, et Spark iOS un SparkButton qui ouvre le Menu de SwiftUI : le code l’emporte, le menu des apps est un composant Spark qui garde le comportement natif."
-          - term: Intent basic de Button
+          - id: button-intent-basic
+            term: Intent basic de Button
             definition: Le spec du designer liste basic parmi les intents de Button ; Storybook ne le liste pas et basic est déprécié au profit de support. Storybook l’emporte.
-          - term: Graisses de police
-            definition: "zeroheight (Typography) : seulement Regular et Bold. Storybook a font-regular, font-medium, font-semi-bold, font-bold, et les apps utilisent Medium et SemiBold. Non tranché : Storybook décrit ce qui existe, zeroheight ce qui est recommandé."
-          - term: Nombre de segments d’un SegmentedControl
-            definition: "zeroheight, Overview : au-delà de 8 options, un Select ; zeroheight, Design Guidelines : au-delà de 4 segments, un autre composant (la hiérarchie dit 4 en haut, 3 en bas). Non tranché ; la règle de 4 est la plus stricte."
-          - term: ai-container-hovered et on-accent-container
+          - id: badge-intent-basic
+            term: Intent basic de Badge
+            definition: L’onglet Design Guidelines de la page zeroheight Badge et le spec du designer listent basic parmi les intents de Badge, marqué déprécié au profit de support ; le code de Spark web, iOS et Android ne le liste pas. Le code l’emporte.
+          - id: dots-indicator-spec-code
+            term: Le spec de DotsIndicator et le code
+            definition: "Le spec du designer (zh-draft) liste les intents basic et support, demande 2 à 7 points avec une autre navigation au-delà, dit que le toucher existe à la taille Large et donne une animation ease-in-out de 250 ms. Le code a les intents support et surface (CarouselPageIndicator.tsx, DotsIndicatorIntent.swift, DotsIndicatorIntent.kt). Spark Android et le web fenêtrent les points au-delà de maxVisibleDots ou maxDots (5 par défaut), et Spark iOS dessine un point par page : aucun n’a de limite de 7. Le toucher est propre à iOS, à la taille Large ; l’indicateur d’Android n’affiche que la position, et celui du web est un bouton par page. L’animation du web et celle d’Android ont une durée et une courbe propres. La page zeroheight de DotsIndicator, qui passe avant le spec, dit plutôt « idéalement 2 à 5 » éléments et déconseille plus de 6 ou 7 : c’est une consigne d’usage, que le code ne contrôle pas. Le code l’emporte."
+          - id: font-weights
+            term: Graisses de police
+            definition: "zeroheight (Typography) : seulement Regular et Bold. Storybook a font-regular, font-medium, font-semi-bold, font-bold, et les apps utilisent Medium et SemiBold. spark-tokens (font.weight de foundation.tokens.json) n’a que regular (400) et bold (700), et chacun de ses styles de texte prend l’une des deux. Non tranché : Storybook décrit ce qui existe, zeroheight ce qui est recommandé."
+          - id: segmented-control-count
+            term: Nombre de segments d’un SegmentedControl
+            definition: "zeroheight, Overview : au-delà de 8 options, un Select ; zeroheight, Design Guidelines : au-delà de 4 segments, un autre composant (la hiérarchie dit 4 en haut, 3 en bas). Non tranché entre les deux pages. Spark Android (SegmentedControl.kt) lève une exception hors de 2 à 5 segments pour Horizontal et de 4 à 8 pour Vertical (require). Le commentaire de documentation de Spark iOS (SparkSegmentedControl.swift) annonce 2 à 8 segments, sans contrôle lu. Le code du web n’a pas de limite : son 2 à 8 vient de la seule page zeroheight. La doc Storybook du web (SegmentedControl.doc.mdx), qui passe avant zeroheight dans l’ordre de <dsds:spark#source-order>, dit de n’utiliser le SegmentedControl comme saisie de formulaire que pour 2 à 4 options courtes, et de préférer RadioGroup au-delà ; elle le décrit d’abord comme un contrôle de navigation. Storybook l’emporte pour la saisie de formulaire : 4 options au plus. Pour les autres usages, la limite de 8 est retenue, avec 5 au plus pour un Horizontal sur Android, et l’entrée conseille de répartir les segments sur plusieurs lignes au-delà de 4 par ligne."
+          - id: on-accent-container-ai-hovered
+            term: ai-container-hovered et on-accent-container
             definition: Le thème leboncoin et Figma diffèrent. on-accent-container est gelé par le propriétaire du DS (le thème l’emporte) ; ai-container-hovered n’est pas tranché, la famille ai migre.
-          - term: Taille minimale d’une zone cliquable
-            definition: "zeroheight, Principles : au moins 40 × 40 px ; IconButton et Chip (zeroheight) : 44 px sur mobile ; une zone de fermeture de chip : 24 px ; WCAG 2.5.8 : 24 px. Non tranché : retenir 44 px pour un élément principal, jamais moins de 24 px."
-          - term: Chip sélectionnée
+          - id: target-size
+            term: Taille minimale d’une zone cliquable
+            definition: "zeroheight, Principles : au moins 40 × 40 px ; IconButton et Chip (zeroheight) : 44 px sur mobile ; une zone de fermeture de chip : 24 px ; WCAG 2.5.8 : 24 px. Non tranché : la règle <dsds:a11y-principles#target-size> retient 44 px sur mobile pour un élément principal, cite les 40 × 40 px de la page Principles comme recommandation, et n’admet jamais moins de 24 px."
+          - id: scrolling-list-defaults
+            term: Les valeurs par défaut de ScrollingList, le spec du designer, Storybook et le code
+            definition: "Le spec du designer (zh-draft) dit que les flèches sont des IconButton Medium par défaut. La doc Storybook dit que le snapType par défaut est mandatory et que les contrôles ne s’affichent qu’au survol par défaut ; elle se contredit sur les contrôles, car sa section Controls visibility demande de régler visibility sur hover pour les cacher. Le code du web (ScrollingList.tsx, ScrollingListNextButton.tsx) a snapType none, visibility always et des flèches en size sm. Le code l’emporte."
+          - id: pagination-spec-code
+            term: Le spec de Pagination et le code
+            definition: "Le spec du designer (zh-draft) dit que les flèches ← et → déplacent le focus entre les liens, que les boutons sont de design ghost et que le visiblePageItems recommandé est impair. La doc Storybook ne liste que Entrée, Tab et Maj+Tab, et dit que visiblePageItems doit être impair. Le code du web (PaginationItem.tsx, PaginationPrevTrigger.tsx) n’a pas de gestion des flèches, et donne le design contrast aux pages et aux déclencheurs, filled à la page active. Le code l’emporte : l’impair est obligatoire, les flèches et le design ghost sont écartés."
+          - id: avatar-spec-code
+            term: Les tailles et les ajouts d’Avatar, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne sept tailles, de 3xl à xs, un bouton modifier ou ajouter seulement à partir de 2xl (la page zeroheight, onglet Design guidelines, dit la même chose), et pas de badge de présence à la taille xs. Spark web (Avatar.tsx) a six tailles, de xs à 2xl, sans 3xl ; la doc Storybook dit « 5 sizes » et conseille Avatar.Action à partir de lg ; Avatar.OnlineBadge s’affiche aussi à la taille xs. Spark Android a une taille XXXL (128 dp) et ne dessine rien à la taille XS (AvatarAddonScope.kt). Le code l’emporte : la règle retient lg pour le bouton, et la présence à la taille xs n’est pas tranchée entre le web et Android."
+          - id: spinner-spec-code
+            term: Le spec de Spinner et le code
+            definition: "Le spec du designer (zh-draft) dit qu’Android a un type déterminé, que le bouton en état loading est propre au web, que la taille par défaut est Medium et l’intent par défaut Support, et que aria-label est obligatoire. Le code de Spark Android (Spinner.kt, Spinner.md) n’a pas de progression : le Spinner y est indéterminé, comme sur iOS (SparkSpinner.swift) et sur le web, et le déterminé est un autre composant, CircularProgressIndicator. Le Button d’iOS (SparkButton.swift) et celui d’Android (ButtonFilled.kt) ont aussi un état de chargement. Le code du web (Spinner.tsx, Spinner.styles.tsx) a size et intent à current par défaut et un label facultatif, rendu en texte masqué. Le code l’emporte."
+          - id: chip-selected
+            term: Chip sélectionnée
             definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
-          - term: Textarea sur iOS
+          - id: rating-spec-code
+            term: Le spec du Rating et le code
+            definition: "Le spec du designer (zh-draft) dit que chaque étoile du Rating a le focus, que Début et Fin vont au minimum et au maximum, qu’Entrée et Espace confirment, qu’un retour haptique suit chaque choix, que l’animation ne touche que l’étoile choisie et que la saisie est un radiogroup. Le code du web (Rating.tsx) met une seule étoile dans l’ordre de tabulation, gère les flèches et Espace, et n’a ni Début, ni Fin, ni Entrée ; son animation suit le survol et le focus de chaque étoile. Le radiogroup est propre au web : Spark Android a un curseur et Spark iOS un bouton ajustable (<dsds:rating-input>). Spark Android ne donne un retour haptique qu’au glissé, pas au toucher. Le spec dit aussi qu’un RatingDisplay n’a pas le focus ; avec asChild sur un lien, il l’a. La doc Storybook de Rating dit que Haut augmente et Bas diminue, le code fait l’inverse. Le code l’emporte."
+          - id: breadcrumb-current-page
+            term: La page courante du Breadcrumb, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) dit que la page courante est focusable et cliquable, « sans action ». Le code du web (BreadcrumbCurrentPage.tsx) en fait un span avec role=link, aria-disabled et aria-current=page, sans tabindex : elle n’a pas le focus, et la doc Storybook l’appelle un lien non interactif. Le code l’emporte."
+          - id: textarea-ios
+            term: Textarea sur iOS
             definition: "Figma (Text-view area) : non disponible sur iOS. Le Package.swift de Spark iOS a TextInput, qui contient TextField et TextEditor : le code l’emporte."
+          - id: form-field-implicit
+            term: FormField implicite, zeroheight et le code
+            definition: "La page zeroheight Form field dit que tous les champs de saisie de Spark utilisent FormField en coulisses, sans qu’il faille l’écrire, et que FormField sert à un champ personnalisé ou à un contrôle plus fin de l’état. Le code du web ne le fait pas : Input (Input.tsx) lit seulement le contexte de FormField avec useFormFieldControl (FormFieldControl.tsx), qui rend un objet vide hors d’un FormField. Sans FormField, rien ne donne à l’Input un label, une description ni un état invalide. Le code l’emporte : l’Input n’a pas de FormField implicite, et le label est à fournir quand le champ n’est pas dans un FormField."
+          - id: label-required-indicator-color
+            term: La couleur de l’indicateur de Label, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) et la page zeroheight de Label donnent à l’astérisque de Label la couleur On Surface Dim 3. Le code du web (LabelRequiredIndicator.tsx) la fixe à on-surface/dim-1. Le code l’emporte."
+          - id: breakpoints-grid
+            term: Points de rupture et grille, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) décrit une grille commune au web, à Android et à iOS : une gouttière lg en compact, 12 colonnes seulement sur le web desktop (Android « N/A »), 6 ou 8 colonnes en paysage compact, des largeurs de colonne en px, et place les valeurs du web « probablement » dans defaultTheme.ts. Spark web déclare ses points de rupture dans base.css (--breakpoint-sm à xl, de 640 à 1280 px ; aucun defaultTheme.ts) et n’a ni token ni composant de grille. Spark Android a Layout, qui choisit 4, 8 ou 12 colonnes, la marge et la gouttière selon la seule largeur de la classe de taille de fenêtre, avec une gouttière compacte plus petite que lg et 12 colonnes en largeur expanded. Spark iOS n’a ni point de rupture ni grille dans son code. Le dépôt spark-tokens (build/dtcg/spark/foundation.tokens.json, depuis la fusion du 2026-12-18) a en revanche un groupe grid, avec pour le web (desktop, tablet, mobileLandscape, mobilePortrait), Android et iOS (mobilePortrait, mobileLandscape, tabletPortrait) le nombre de colonnes, la gouttière et la largeur de colonne : ces valeurs sont celles du spec, avec 12 colonnes et une gouttière xl seulement sur web.desktop, une gouttière lg ailleurs, et 6 colonnes en paysage sur le web et Android, 8 sur iOS. Il n’a ni point de rupture ni taille d’écran. La grille d’Android de spark-tokens (4, 6 ou 8 colonnes, jamais 12) diffère de Layout. Le code l’emporte : les colonnes, les gouttières et les largeurs de colonne du spec viennent de spark-tokens ; les tailles d’écran du spec n’ont pas de source dans le code et sont écartées ; l’écart entre Layout et la grille d’Android de spark-tokens n’est pas tranché."
+          - id: progress-tracker-variant
+            term: Les variantes de ProgressTracker, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne les variantes Tinted et Outlined sans les limiter à une plateforme, et plafonne le nombre d’étapes à 6. Spark web (ProgressTracker.tsx) n’a pas de prop variant, seulement size, intent, orientation, stepIndex, onStepClick et readOnly, et ne limite pas le nombre d’étapes. Spark Android a un paramètre style (Tinted ou Outlined) et Spark iOS un paramètre variant. Spark Android (ProgressTracker.kt) exige de 2 à 6 étapes (require(items.size in 2..6)). Le code l’emporte : tinted et outlined n’existent que sur les apps ; le plafond de 6 étapes vaut sur Android, où le code l’impose, et n’est pas retenu sur le web, qui ne limite pas les étapes ; aucune limite n’a été lue sur iOS."
+          - id: progress-spec-code
+            term: Progress, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne la forme carrée (Rounded-none) par défaut, sans la limiter à une plateforme, et dit que aria-valuenow, aria-valuemin et aria-valuemax sont obligatoires. Spark web a la forme square par défaut (Progress.tsx), mais Spark Android (isRounded = true) et Spark iOS (ProgressBarShape.default) ont la forme arrondie par défaut. La doc Storybook dit que ces trois attributs sont à fournir (SHOULD). Elle présente aussi getValueLabel, que le code du web déprécie au profit de getAriaValueText. Le code l’emporte. Le spec nomme aussi un indicateur d’arrêt, propre à Android, que Progressbar.kt n’expose pas : il est écarté."
+          - id: popover-spec-code
+            term: Le spec de Popover et le code
+            definition: "Le spec du designer (zh-draft) dit que tous les intents autres que surface et info sont dépréciés, que la largeur va de 100 à 320 dp avec une hauteur minimale de 44 dp, et que Popover est en cours (« WIP ») sur iOS. Seul Spark iOS (PopoverIntent.swift) déprécie ces intents ; Spark web (PopoverContext.tsx) et Spark Android (PopoverIntent.kt) en ont neuf, sans dépréciation. Spark Android (PopoverDefaults.kt) a une largeur minimale de 40 dp et une hauteur minimale de 24 dp, et un maximum de 320 dp. Spark iOS a un module Popover dans Package.swift. Le code l’emporte : surface et info sont recommandés, pas imposés, et les valeurs du spec sont écartées."
+          - id: skeleton-spec-code
+            term: Skeleton, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) demande un aria-label sur le conteneur et un fondu de 500 ms quand le contenu apparaît, sur le web comme sur Android. Spark web (Skeleton.tsx) n’a pas d’aria-label : le conteneur a role=presentation, les éléments aria-hidden, et la prop label ajoute un texte visuellement caché. Son animation (Skeleton.styles.ts) est un masque qui se déplace, coupé par prefers-reduced-motion, sans fondu d’apparition. Spark Android a un fondu enchaîné entre le contenu et l’espace réservé (Placeholder.kt). Le code l’emporte. Le spec donne aussi des valeurs (largeurs de ligne, rayons, espacements, durées) que le code tient dans des tokens : elles sont écartées."
+          - id: switch-spec-code
+            term: Le spec de Switch et le code
+            definition: "Le spec du designer (zh-draft) dit que le Switch a des icônes par défaut, et que son libellé est obligatoire et toujours à droite. Spark web (Switch.tsx, SwitchInput.tsx) a des icônes Check et Close par défaut, un libellé facultatif (sans libellé, un aria-label) et une prop reverse qui place le libellé à gauche. Spark Android (Switch.kt) n’a pas d’icônes par défaut (icons vaut null) et SwitchLabelled place le contenu avant l’interrupteur. Spark iOS (SparkToggle.swift) suit le réglage d’accessibilité isOnOffSwitchLabelsEnabled. Le code l’emporte."
+          - id: tag-spec-code
+            term: Le spec de Tag et le code
+            definition: "Le spec du designer (zh-draft) donne au Tag du web une largeur maximale de 240 px, modifiable, et nomme Error l’intent d’erreur. Spark web (Tag.styles.tsx) ne fixe aucune largeur maximale (whitespace-nowrap, pas de max-w) et nomme cet intent danger, comme Spark Android et Spark iOS. Le code l’emporte : la largeur maximale est écartée. Le spec réserve aussi l’intent surface aux images ; la doc de Spark Android le dit conçu pour des images ou des surfaces chargées, et la règle retient les deux."
+          - id: accordion-spec-code
+            term: Le spec d’Accordion et le code
+            definition: "Le spec du designer (zh-draft) dit que l’Accordion suit le Disclosure (Show/Hide) Pattern, limite le texte de l’en-tête à 2 lignes avec une troncature par points de suspension, met un padding md à l’horizontale et lg à la verticale dans l’en-tête, anime le contenu en 250 ms, et désactive l’animation avec prefers-reduced-motion. Spark web dit que l’Accordion suit l’Accordion Pattern (Accordion.doc.mdx), ne tronque pas le texte de l’en-tête (AccordionItemTrigger.tsx n’a ni line-clamp ni truncate), met px-lg et py-md, anime le contenu en duration-200 et la flèche en duration-100, et n’applique motion-reduce qu’à la flèche (AccordionItemContent.tsx n’en a pas). Le code l’emporte : l’entrée ne reprend aucun de ces points du spec."
+          - id: combobox-spec-code
+            term: Le spec de Combobox et le code
+            definition: "Le spec du designer (zh-draft) dit que le Combobox est disponible sur iOS, qu’il a un placeholder par défaut « Choose » et un message « No results » quand rien ne correspond. Spark iOS n’a aucun composant Combobox (Package.swift). Spark web (Combobox.tsx, ComboboxInput.tsx, ComboboxEmpty.tsx) n’a aucun texte par défaut : le placeholder est facultatif et Combobox.Empty affiche le texte donné en enfant. Spark Android (ComboBox.kt) a un placeholder facultatif, à null par défaut. Le code l’emporte : le Combobox est absent sur iOS et les deux textes sont écartés. Le spec nomme aussi « Dropdown + filter » et « Input + suggestions » deux modes que le code n’a pas : le web ne connaît que allowCustomValue, qui autorise la saisie libre."
+          - id: drawer-spec-code
+            term: Le spec de Drawer et le code
+            definition: "Le spec du designer (zh-draft) demande un « rôle WAI-ARIA Drawer » et classe le Drawer comme web seulement. Spark web (Drawer.doc.mdx, DrawerContent.tsx) suit le patron WAI-ARIA Dialog, avec role=\"dialog\" : ARIA n’a pas de rôle Drawer. Spark Android a des panneaux de navigation latéraux (ModalNavigationDrawer, DismissibleNavigationDrawer, PermanentNavigationDrawer), absents du catalogue. Le code l’emporte : la règle d’accessibilité reprend le patron Dialog, et l’entrée cite le panneau Android comme équivalent d’un menu latéral."
+          - id: meter-spec-code
+            term: Le spec de Meter et le code
+            definition: "Le spec du designer (zh-draft) dit que le Meter existe sur le web et sur Android (Android : le dossier progress), et lui donne un texte d’aide ou les bornes min et max en option, des formes nommées Rounded-full (par défaut) et Rounded-none, et une durée d’animation de 600 à 900 ms. Spark web (Meter.tsx, MeterTrack.tsx) n’a ni texte d’aide ni affichage des bornes, nomme les formes rounded (par défaut) et square, et anime en 700 ms (MeterTrack.styles.ts). Spark Android n’a pas de Meter linéaire : son Meter (Meter.kt) est circulaire, l’équivalent de CircularMeter, et LinearProgressIndicator est l’équivalent de Progress. Spark iOS n’a pas de Meter, comme le dit le spec. Le code l’emporte : le Meter linéaire n’existe que sur le web, et le texte d’aide et les bornes sont écartés."
+          - id: segmented-gauge-spec-code
+            term: Le spec de SegmentedGauge et le code
+            definition: "Le spec du designer (zh-draft) donne de 3 à 5 segments à la jauge. Spark Android (GaugeSegments.kt) et Spark iOS (SegmentedGaugeSegments.swift) n’offrent que 3 ou 5 segments. Spark web (SegmentedGauge.tsx) ne fixe aucun nombre : il vaut max - min + 1. Le code l’emporte : la règle retient 3 ou 5 segments."
+          - id: toast-spec-code
+            term: Le spec de Toast et le code
+            definition: "Le spec du designer (zh-draft) donne au toast web une entrée en ease-decelerate-back et une sortie en ease-standard, de 400 ms chacune, et trois durées d’affichage : courte (environ 4 s), longue (environ 10 s) et indéfinie. Spark web (Toast.styles.ts) applique ease-standard aux deux sens, dure 400 ms à l’entrée et 250 ms à la sortie, et n’a pas ces trois durées : timeout est un nombre de millisecondes. Spark Android (SnackbarDuration) et Spark iOS (SnackbarAutoDismissDelay) nomment les durées. Le code l’emporte : les règles ne reprennent aucune valeur d’animation ni de durée."
+          - id: button-spec-code
+            term: Le spec de Button et le code
+            definition: "Le spec du designer (zh-draft) dit que l’état Loading de Button n’est pas disponible sur iOS. Spark iOS (SparkButton.swift, ButtonIsLoadingEnvironmentValues.swift) a un état de chargement : le modificateur sparkButtonIsLoading affiche un SparkSpinner dans le bouton. Spark web (Button.tsx, isLoading) et Spark Android (Button.kt, isLoading) l’ont aussi. Le code l’emporte : le chargement existe sur les trois plateformes, et l’entrée ne dit plus qu’il manque sur iOS."
+          - id: card-spec-code
+            term: Le spec de Card et le code
+            definition: "Le spec du designer (zh-draft) liste les intents Surface, Main, Support, Accent, Neutral, Info, Error, Alert, Success et AI, donne à la Card une forme Rounded-Highlight (en ticket, coin bas gauche à 0) et une animation pulse du Backdrop sur le web, et dit que la bannière est une étiquette de catégorie. Spark web (Card.styles.tsx, Type.tsx) a neuf intents : main, support, accent, success, alert, danger, info, neutral et surface, sans intent AI et avec danger pour l’erreur. Son index.ts n’exporte pas le Backdrop : l’animation pulse n’est pas accessible. Spark Android (Card.kt) donne aux cartes Highlight la forme SparkTheme.shapes.medium ; CardHighlightShape, la forme en ticket, n’est utilisée que dans sa propre prévisualisation. La documentation Storybook (Card.doc.mdx) dit que la bannière indique le type, la catégorie ou le statut. L’onglet Guidelines Design de la page zeroheight Card réserve la bannière aux étiquettes de catégorie, ni statut ni action, et renvoie à Badge pour un statut. Le code l’emporte : les règles ne reprennent ni l’intent AI, ni la forme en ticket, ni l’animation pulse, et la bannière peut dire un statut, jamais une action."
+          - id: checkbox-spec-code
+            term: Le spec de Checkbox et le code
+            definition: "Le spec du designer (zh-draft) dit que la Checkbox n’a que l’intent support, et que sa carte de sélection a un titre obligatoire avec une description facultative, ou un contenu libre. Spark web (CheckboxInput.styles.ts) a huit intents (main, support, accent, success, alert, error, info, neutral), support par défaut, et n’a aucune carte de sélection (index.ts n’exporte que Checkbox et CheckboxGroup). Spark Android (CheckBox.kt) et Spark iOS (SelectionControlsIntent.swift) n’ont que support et l’erreur. Spark Android n’a pour la carte (Checkbox.Card) que le contenu libre, sans titre ni description ; Spark iOS (SparkCheckboxCard.swift) a le titre, la description, l’addon et le contenu libre. Le code l’emporte : la règle de couleur nomme les intents de chaque plateforme, et la règle de la carte nomme ce qui existe sur chacune."
+          - id: chip-spec-code
+            term: Le spec de Chip et le code
+            definition: "Le spec du designer (zh-draft) donne deux tailles à la Chip, Medium (32 px) et Large (44 px), sur les trois plateformes, quatre intents (Support, Main, Surface, Neutral), et dit que l’état sélectionné s’expose par aria-selected ou aria-pressed. Il réserve aussi le Tag aux étiquettes sans interaction. Spark web (Chip.styles.tsx) n’a qu’une hauteur, h-sz-32, et Spark Android (ChipDefaults.kt) qu’une hauteur minimale de 32 dp. Seul Spark iOS (ChipSize.swift, ChipToken+Size.swift) a medium et large. Le web (Chip.styles.tsx) et Android (ChipIntent.kt) ont neuf intents, sans dépréciation : support, accent, main, success, alert, danger, info, neutral et surface. Spark iOS (ChipIntent.swift) a les mêmes neuf cas, mais déprécie accent, danger, alert, info, main et success, et son allCases ne renvoie que neutral, support et surface. Spark web n’utilise que aria-pressed (useChipElement.tsx), et Spark Android donne le rôle Checkbox à une ChipSelectable (Chip.kt). La doc Storybook de Chip dit qu’une Chip peut aussi afficher une donnée, et le web rend une div quand elle n’a ni onClick ni pressed. Le code l’emporte : la règle de taille vaut pour iOS seulement, aucune règle ne reprend la liste des intents, et aucune règle ne réserve le Tag aux étiquettes sans interaction : la Chip peut aussi montrer un statut ou une catégorie courte."
+          - id: circular-meter-spec-code
+            term: Le spec de CircularMeter et le code
+            definition: "Le spec du designer (zh-draft) donne au CircularMeter un intent par défaut selon la valeur : erreur de 0 à 40 %, avertissement de 40 à 70 %, succès de 70 à 100 %, modifiable. Spark web (CircularMeter.tsx, CircularMeterTrack.tsx) n’a pas cette logique : l’intent est une prop, support par défaut, indépendante de la valeur, et il nomme danger l’intent d’erreur. Spark Android (MeterDefaults.kt) a aussi l’intent Support par défaut. Le code l’emporte : l’entrée ne reprend aucun seuil ni aucun intent par plage."
+          - id: dialog-spec-code
+            term: Le spec de Dialog et le code
+            definition: "Le spec du designer (zh-draft) dit que withFade est un flou (« blur »), propre au web, et que sur Android le Dialog n’a pas de rayon de bordure par défaut et a son bouton de fermeture à gauche. Spark web (Dialog.doc.mdx, DialogBody.tsx) fait de withFade un fondu par masque alpha, qui signale le contenu qui dépasse, sans flou. Spark Android (ModalScaffold.kt) n’a pas de rayon sur téléphone, où le composant est plein écran, mais prend SparkTheme.shapes.large sur tablette et pliable, où le bouton de fermeture n’existe que sans bouton d’action. Le code l’emporte : l’entrée retient le fondu, et le bouton de fermeture à gauche avec cette réserve ; le rayon est écarté."
+          - id: input-otp-spec-code
+            term: Le spec d’InputOTP et le code
+            definition: "Le spec du designer (zh-draft) dit que chaque case est nommée « Digit X of N », que le composant annonce « Code complete » quand toutes les cases sont remplies, que les flèches gauche et droite passent à la case suivante ou précédente, que Retour arrière efface la case remplie et reste dessus, ou recule et efface depuis une case vide, que le composant compte de 4 à 8 cases, qu’il sert un code numérique, que la valeur est en Display 2 et que le retour haptique n’arrive qu’à la saisie complète du code. Spark web (InputOTP.tsx, InputOTPSlot.tsx, useInputOTP.ts) rend les cases en div sans nom, nomme le groupe (role=\"group\" avec aria-labelledby ou aria-label) et n’annonce rien à la saisie complète. Il garde un seul input réel : les flèches sont bloquées et le focus reste sur la dernière case vide, et Retour arrière supprime le dernier caractère. Il ne limite pas le nombre de cases (maxLength vient du nombre de InputOTP.Slot, 4 sans case), accepte les types text, number, password et tel, et met la valeur en text-display-3 (InputOTP.styles.ts). Spark iOS (SparkInputOTP.swift) offre 4, 6 ou 8 chiffres, un code numérique, lettres ou alphanumérique, et un retour haptique à chaque changement de valeur et à chaque erreur. Le code l’emporte : les règles ne reprennent aucun de ces points du spec."
+          - id: menu-spec-code
+            term: Le spec de Menu et le code
+            definition: "Le spec du designer (zh-draft) dit que le focus reste piégé dans le menu, que Tab sur le déclencheur puis Entrée ou Espace ouvre le menu, qu’un menu destructif utilise la couleur Error, que « sélections multiples » renvoie vers dropdown alors que sa propre liste de types met un menu à sélection simple ou multiple, et il donne des tailles : items de 48 px, conteneur de 112 à 280 px. La documentation Storybook de Spark web (Menu.doc.mdx) dit que Tab ferme le menu et envoie le focus à l’élément suivant, et que Menu.CheckboxItem et Menu.RadioItem font les sélections multiple et simple dans le menu. Le style web (MenuItemStyles.tsx) donne la même couleur de texte à tous les intents, danger compris : aucune couleur d’erreur. Il fixe une hauteur minimale de sz-44 et une largeur minimale de sz-192 (MenuPopup.tsx) ; les valeurs du spec sont celles de Spark Android (DropdownMenu.kt : 48 dp, 112 à 280 dp). Le code l’emporte : le focus n’est pas piégé, la couleur Error et les tailles sont écartées, et Menu.CheckboxItem et Menu.RadioItem existent sur le web. La préférence du designer pour dropdown quand le choix est multiple reste une règle."
+          - id: radio-group-spec-code
+            term: Le spec de RadioGroup et le code
+            definition: "Le spec du designer (zh-draft) dit que le RadioGroup n’a que l’intent support, que son libellé est toujours à droite du radio et qu’il y a toujours une option présélectionnée. Spark web (RadioInput.styles.ts) a huit intents (main, support, accent, neutral, info, success, alert, error), support par défaut, et RadioGroup.tsx a une prop reverse qui place le libellé à gauche ; value et defaultValue y sont facultatifs, et la doc Storybook dit que Tab va à l’option cochée ou, à défaut, à la première. Spark iOS a sparkRadioButtonIntent (SparkRadioButton.swift) et une sélection facultative (SparkRadioGroup.swift, Binding<ID?>). Spark Android (RadioButton.kt) passe de l’intent support à l’intent danger avec le paramètre error. Le code l’emporte : l’entrée ne limite aucun intent, garde reverse en option, et la présélection est un conseil (should)."
+          - id: rating-reduced-motion
+            term: L’animation du Rating et prefers-reduced-motion, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) dit que l’animation d’agrandissement de l’étoile du Rating est coupée avec prefers-reduced-motion. Le code du web (RatingStar.styles.ts) agrandit l’étoile au survol et au focus avec transition-all duration-200 hover:scale-150 focus-visible:scale-150, sans variante motion-reduce, alors que Collapsible, Meter, Skeleton et Accordion en posent une. Le code l’emporte : l’entrée ne reprend pas cette règle."
+          - id: segmented-control-spec-code
+            term: Le spec de SegmentedControl et le code
+            definition: "Le spec du designer (zh-draft) dit que le clavier a aussi Début et Fin (premier et dernier segment), que le mode par défaut compte 2 à 4 segments et le mode multiligne 4 à 8, que la hauteur est de 44 px et que le composant garde toujours le rôle radio. Spark web (useSegmentedControlNavigation.ts) n’a ni Début ni Fin : les flèches gauche et droite, et aussi haut et bas, passent au segment suivant ou précédent, bouclent aux extrémités, sautent les segments désactivés et sélectionnent le segment qui prend le focus. Spark web (SegmentedControl.tsx) ne limite pas le nombre de segments : rowLength les répartit sur plusieurs lignes. Spark Android (SegmentedControl.kt) lève une exception hors de 2 à 5 segments pour Horizontal et de 4 à 8 pour Vertical, a une hauteur minimale de 52 dp (SegmentedControlTokens.kt) et un paramètre role qui accepte Role.Tab. Spark iOS (SparkSegmentedControl.swift) annonce 2 à 8 segments dans son commentaire de documentation, avec 4 segments par ligne par défaut. Le code l’emporte : les règles ne reprennent ni Début et Fin, ni les hauteurs, et le nombre de segments suit Android, qui impose 2 à 5 en Horizontal et 4 à 8 en Vertical ; la limite de 8 du web et d’iOS n’est lue que dans la documentation, et la doc Storybook limite à 4 les options d’une saisie de formulaire (voir <dsds:spark#segmented-control-count>)."
+          - id: table-spec-code
+            term: Le spec de Table et le code
+            definition: "Le spec du designer (zh-draft) demande de nommer le tableau avec un <caption> ou un aria-labelledby, des <th scope=\"col\"> et <th scope=\"row\"> pour les en-têtes, un aria-sort sur les en-têtes triables, et un ordre de tabulation qui va de la barre d’outils aux en-têtes triables, aux actions globales puis aux actions de chaque ligne. Spark web (Table.doc.mdx, TableColumnHeader.tsx) s’appuie sur React Aria : le tableau a role=\"grid\", les en-têtes ont role=\"columnheader\", sans <caption> ni scope, et le nom vient de aria-label ou aria-labelledby sur Table.Grid. En mode grille, les flèches passent de cellule en cellule et les éléments focalisables des cellules du corps sortent de l’ordre de tabulation ; Entrée ou F2 donne le focus à l’intérieur d’une cellule, Échap ou F2 le rend. Le code l’emporte : la règle d’accessibilité retient aria-label ou aria-labelledby et isRowHeader, et l’entrée ne reprend ni le <caption>, ni les <th scope>, ni l’ordre de tabulation du spec."
+          - id: border-spec-code
+            term: Le spec de Border et le code
+            definition: "Le spec du designer (zh-draft) dit que Spark définit quatre épaisseurs de bordure (none, sm, md, lg) dans tokens/definitions/border.json de spark-tokens, déclarées « cross-theme, cross-platform ». Ce fichier n’existe pas dans spark-tokens : les épaisseurs sont dans build/dtcg/spark/foundation.tokens.json (groupe borderWidth), qui a cinq niveaux, none (0), sm (1 px), md (2 px), lg (4 px) et xl (8 px). Spark web (base.css) a quatre épaisseurs de mêmes valeurs, --border-width-0, -sm, -md et -lg, sans xl. Spark iOS (BorderWidth.swift) a trois épaisseurs, none, small et medium. Spark Android (SparkTheme.kt) n’a aucune échelle d’épaisseurs : chaque composant fixe la sienne. Le code l’emporte : lg existe sur le web et dans spark-tokens mais pas sur iOS, xl n’existe que dans spark-tokens, et Android n’a pas d’échelle."
+          - id: spacing-spec-code
+            term: Le spec d’espacement et le code
+            definition: "Le spec du designer (zh-draft) dit que Spark a 14 tokens d’espacement, de none à 10xl, dont 4xl stable et 5xl à 10xl expérimentaux, que les propriétés CSS ne sont pas définies (classes utilitaires seulement sur le web), et cite tokens/definitions/spacing.json comme source. Spark web (base.css) définit les variables --spacing-0 à --spacing-3xl, et la doc Storybook (Styling/Design Tokens) les affiche avec leur variable CSS. Spark iOS (LayoutSpacing.swift) a sept valeurs, de none à xxxLarge, et le dépôt spark-tokens (build/dtcg/spark/foundation.tokens.json, groupe spacing) en a sept, de none à 3xl (de 0 à 40 px, comme le web), sans fichier spacing.json. Aucune source lue n’a de 4xl ni de 5xl à 10xl. Spark Android n’a pas d’échelle d’espacement. Le code l’emporte : l’entrée ne retient que l’échelle de 0 à 3xl, et écarte le statut expérimental et la mise en garde sur 5xl à 10xl."
+          - id: z-index-spec-code
+            term: Le spec de z-index et le code
+            definition: "Le spec du designer (zh-draft) met le Menu au niveau dropdown, nomme la tooltip comme composant du niveau tooltip, donne l’élévation de Material Design (Elevation.kt) comme équivalent d’Android et place les valeurs dans defaultTheme.ts. Spark web (MenuPopup.tsx) donne au Menu le niveau z-popover ; seuls ComboboxPopover.tsx et PopoverContent.styles.ts (elevation=\"dropdown\") posent z-dropdown. Aucun composant du web n’utilise z-tooltip ni z-skip-link, et il n’y a pas de composant Tooltip dans packages/components/src. Les niveaux sont dans base.css (--z-index-*), pas dans defaultTheme.ts. Spark Android (Surface.kt) dit que l’élévation ne change pas le z-index d’une Surface, et ElevationTokens règle l’ombre. Le code l’emporte : la règle de rôle ne nomme pas le Menu, et l’entrée ne donne pas l’élévation comme équivalent."
+          - id: motion-spec-code
+            term: Le spec de Motion et le code
+            definition: "Le spec du designer (zh-draft) dit que Spark a 14 tokens de mouvement, sept durées (motion.duration.*) et sept courbes, lus dans tokens/definitions/motion.json de leboncoin/spark-tokens, et que iOS n’a aucun token de durée nommé, alors que les durées d’Android ne sont pas vérifiées. Le code dit autre chose. Le dépôt leboncoin/spark-tokens n’a aucun token de mouvement : tokens/spark ne contient que color, figma et opacity, et les fichiers foundation, palette et components de build/dtcg/spark (radius, spacing, borderWidth, opacity, font, typography, shadow, grid) n’ont ni durée ni courbe. Spark web (keyframes.css) a une seule durée nommée, --spark-animation-duration, et sept courbes --ease-* ; les autres durées sont des conseils de la page Storybook Styling/Animations, et animation-duration-* accepte tout entier. Spark iOS (Theme.swift) n’a ni durée ni courbe nommée. Spark Android n’expose aucun token de mouvement : tokens/Elevation.kt (spark-core) garde, en private, une courbe (OutgoingSpecEasing) et des TweenSpec de 120 et 150 ms pour l’élévation. Le spec fait passer l’opacité de l’animation Pulse de 0 à 1 ; le code (ping, keyframes.css) la fait passer de 1 à 0. Sa section Accessibilité dit aussi qu’aucune règle de prefers-reduced-motion n’est vérifiée, alors que sa section sur l’accessibilité du mouvement en demande une : Storybook (Animations.mdx) donne motion-safe, et Spark iOS ne joue pas l’animation quand Réduire les animations est actif ; Spark Android n’a pas de code qui lit cette préférence. Le code l’emporte : l’entrée ne reprend ni les 14 tokens ni les valeurs, et pointe vers le code."
+          - id: radius-spec-code
+            term: Le spec de radius et le code
+            definition: "Le spec du designer (zh-draft) cite tokens/definitions/radius.json de spark-tokens, avec dix tokens DTCG (radius.none à radius.full et quatre alias radius-component.*), et dit que l’écart de radius.xl entre le web et iOS (24 px) et Android (28 dp) est voulu, d’après $extensions.spark.platform_values. Ce fichier n’existe pas dans spark-tokens, et aucun $extensions.spark.platform_values non plus : les rayons sont dans build/dtcg/spark/foundation.tokens.json (groupe radius), qui a six niveaux, none (0), sm (4 px), md (8 px), lg (16 px), xl (24 px) et full (99999 px), et dans components.tokens.json un seul alias, component.button.radius, qui vaut radius.lg. Spark web (base.css) a bien six niveaux, --radius-0 à --radius-full, de mêmes valeurs (full y est à 9999 px), et les quatre alias --radius-button (full, pas lg), --radius-chip, --radius-input et --radius-tag. Spark iOS (SparkBorder.swift) a xLarge à 24 et Spark Android (Shape.kt) a extraLarge à 28 dp : spark-tokens suit le web et iOS, et aucune source lue ne dit que l’écart d’Android est voulu. Le spec nomme aussi des classes rounded-highlight-sm à rounded-highlight-xl, vues dans zeroheight : ni base.css ni la doc Storybook (Styling/Design Tokens) n’en ont, et Spark Android n’a qu’une extension expérimentale, CornerBasedShape.highlight. Le code l’emporte : l’entrée garde les niveaux et les alias du web, dit que xl change selon la plateforme sans dire que l’écart est voulu, et écarte les variantes highlight."
+          - id: shadow-spec-code
+            term: Le spec des ombres et le code
+            definition: "Le spec du designer (zh-draft) dit que zeroheight nomme les ombres drop-shadow-sm, drop-shadow, drop-shadow-md, drop-shadow-lg et drop-shadow-xl (correspondance « inférée »), donne la couleur sombre rgba(0 0 0 / 0.50) et cite tokens/definitions/shadow.json comme source. Spark web (base.css) définit --shadow-xs à --shadow-xl, --shadow-none et --inset-shadow-xs à --inset-shadow-xl, sans variable --drop-shadow-*, et la doc Storybook (Styling/Design Tokens) ne montre que les classes shadow-* et inset-shadow-*. Le dépôt spark-tokens n’a pas de fichier shadow.json : build/dtcg/spark/foundation.tokens.json a un groupe shadow de sept tokens, sm (0 1 2 px), default (0 4 8), md (0 6 12), lg (0 8 16), xl (0 12 24), 2xl (0 25 25) et focusRing, sans variante inset. Cinq de ces ombres ont les valeurs d’une ombre du web : md, lg et xl portent le même nom et la même valeur que --shadow-md, --shadow-lg et --shadow-xl, sm de spark-tokens vaut --shadow-xs et default vaut --shadow-sm ; 2xl n’a pas d’équivalent dans base.css. Le code l’emporte : la règle impose shadow-* et interdit drop-shadow-*, et l’entrée ne copie aucune valeur. Ce relevé n’a pas relu la page zeroheight Elevation (4253222) du spec."
+          - id: typography-spec-code
+            term: Le spec de typography et le code
+            definition: "Le spec du designer (zh-draft) cite tokens/definitions/typography.json de spark-tokens, avec 16 tokens DTCG (6 title, 8 content, 2 action), des titres tous en Bold, des -highlight en Bold sauf small-highlight en Medium, une police Part SF Pro sur iOS et une police Pro Plus Jakarta Sans. Ce fichier n’existe pas dans spark-tokens : build/dtcg/spark/foundation.tokens.json (groupe typography) a 27 styles, soit six title, six variantes Expanded, huit content et sept action (callout et les styles de lien compris), avec une seule police, Nunito Sans (font.family.base), et deux graisses, regular (400) et bold (700) : small-highlight y est en Bold, comme tous les -highlight. Spark web (utilities.css) a quinze classes text-*, sans variante Expanded ni style de lien, et tous ses -highlight, small-highlight compris, en Bold. Spark Android (Type.kt) a onze styles et un highlightWeight en Bold par défaut. Spark iOS (SparkTypography.swift) a seize styles, bigTitle compris, des -highlight en Medium, des headline et subhead en SemiBold, ce qui diffère de spark-tokens, et la police LBC Denim INK. Aucune source lue ne cite SF Pro ni Plus Jakarta Sans. Le code l’emporte : l’exception de small-highlight, le compte de seize tokens, les polices SF Pro et Plus Jakarta Sans et les valeurs des styles de lien sont écartés. La dépréciation des styles Expanded vient du spec et de spark-tokens, qui les garde avec $deprecated (« Marked deprecated in Figma ») ; le web et Android n’en ont pas."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas
         items:
           - term: Pages de zeroheight non lues
-            definition: "Le contenu (UX writing, ton de voix, Content Pattern), les fondations Iconography et Breakpoints, qui n’ont pas d’entrée, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : les entrées de ces composants viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
+            definition: |-
+              Le 2026-12-18, chaque règle d’une entrée qui cite une page de zeroheight a été relue dans l’onglet qu’elle cite, ou dans tous les onglets de la page. Une règle qu’aucun onglet ni le code ne dit a été retirée. Aucune entrée ne garde donc de règle reprise d’une page non relue.
+
+              Des onglets sont vides ou ne renvoient qu’à Figma : l’onglet A11Y de <dsds:typography>, l’onglet Design de la page Dim / Opacity (<dsds:opacity>), les onglets Content, A11Y et Animation de <dsds:accordion>, et l’onglet Guidelines LBC Custom de <dsds:segmented-gauge>.
+
+              Les pages de contenu (UX writing, ton de voix, Content Pattern), la fondation Iconography, qui n’a pas d’entrée, la charte IA, la page « Tooltip » et les pages cachées de zeroheight n’ont pas été lues.
           - term: Fichier Figma Spark Component Specs
             definition: "Lié page par page (les nodeId sont dans $extensions), mais pas lu : seule sa page de couverture a été lue, les autres pages demandent des ids de nœuds."
           - term: Onglet Code des pages lues
@@ -132,9 +307,9 @@ entries:
         title: À propos
         freeform:
           - title: Les plateformes
-            body: Spark existe pour le web (React et Tailwind, @spark-ui/components), Android (Jetpack Compose, spark-android) et iOS (SwiftUI, spark-ios). Les apps iOS et Android partagent les tokens ; le web ajoute l’échelle sz, les z-index et les durées nommées.
+            body: Spark existe pour le web (React et Tailwind, @spark-ui/components), Android (Jetpack Compose, spark-android) et iOS (SwiftUI, spark-ios). Les apps iOS et Android partagent les tokens ; le web ajoute l’échelle sz, les z-index et une durée nommée, --spark-animation-duration.
           - title: Les documents
-            body: "Huit dossiers à côté de ce fichier : components/, une entrée par composant et par partie de composant ; decisions/, les arbres de décision (actions, superpositions, chargement, saisies, et l’arbre complet de chaque plateforme) ; accessibility/, les principes, les formulaires, les couleurs et les contenus ; governance/, les règles du design system lui-même (flexibilité, source de vérité, ce qui est hors de Spark, structure de la documentation) ; foundations/, une entrée par famille de tokens ; tokens/, quelques tokens à règle propre ; themes/, le thème leboncoin ; ecosystem/, les bibliothèques Figma. Ce fichier tient aussi shared, à la fin : deux ensembles de règles écrites une fois, <dsds:shared-a11y> et <dsds:shared-platform>, qu’une entrée reprend avec un lien same-as."
+            body: "Huit dossiers à côté de ce fichier : components/, une entrée par composant et par partie de composant ; decisions/, les arbres de décision (actions, superpositions, chargement, saisies, et l’arbre complet de chaque plateforme) ; accessibility/, les principes, les formulaires, les couleurs et les contenus ; governance/, les règles du design system lui-même (flexibilité, source de vérité, ce qui est hors de Spark, structure de la documentation) ; foundations/, une entrée par famille de tokens ; tokens/, quelques tokens à règle propre ; themes/, le thème Part clair ; ecosystem/, les bibliothèques Figma. Ce fichier tient aussi shared, à la fin : deux ensembles de règles écrites une fois, <dsds:shared-a11y> et <dsds:shared-platform>, qu’une entrée reprend avec un lien same-as."
     $extensions:
       com.figma:
         context: "Les fichiers Figma de Spark : la bibliothèque de composants et les specs."
@@ -162,8 +337,12 @@ shared:
               - kind: manual
           - id: visible-label
             level: must
-            statement: "Un champ de saisie a un label visible : le placeholder n’en tient pas lieu."
+            statement: "Un champ de saisie a un label visible : le placeholder n’en tient pas lieu. Exception sur le web : un champ de recherche peut cacher son label à l’écran, à condition qu’il reste dans un FormField.Label, enveloppé dans VisuallyHidden, pour que les lecteurs d’écran le lisent."
             evidence:
+              - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L166-L170
+                role: Spark web, documentation Storybook d’Input, section Hidden label (« such as when using an input as a searcher »)
+              - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.stories.tsx#L119-L129
+                role: Spark web, story FieldHiddenLabel, un FormField.Label qui enveloppe VisuallyHidden
               - href: https://spark.adevinta.com/1186e1705/p/85c535
                 role: Spark, page zeroheight, onglet Design Guidelines
               - href: https://spark.adevinta.com/1186e1705/p/760e2b
@@ -249,6 +428,15 @@ refs:
   - href: ./components/tabs.dsds.yaml
     rel: file
     role: Composant tabs
+  - href: ./components/top-app-bar.dsds.yaml
+    rel: file
+    role: Composant top-app-bar
+  - href: ./components/bottom-app-bar.dsds.yaml
+    rel: file
+    role: Composant bottom-app-bar
+  - href: ./components/navigation-bar.dsds.yaml
+    rel: file
+    role: Composant navigation-bar
   - href: ./components/divider.dsds.yaml
     rel: file
     role: Composant divider
@@ -261,6 +449,9 @@ refs:
   - href: ./components/rating-display.dsds.yaml
     rel: file
     role: Composant rating-display
+  - href: ./components/rating-input.dsds.yaml
+    rel: file
+    role: Composant rating-input
   - href: ./components/pagination.dsds.yaml
     rel: file
     role: Composant pagination
@@ -393,6 +584,9 @@ refs:
   - href: ./foundations/spacing.dsds.yaml
     rel: file
     role: Fondation spacing
+  - href: ./foundations/breakpoints.dsds.yaml
+    rel: file
+    role: Fondation breakpoints
   - href: ./foundations/radius.dsds.yaml
     rel: file
     role: Fondation radius
@@ -426,51 +620,60 @@ refs:
   - href: ./tokens/color.on-accent-container.dsds.yaml
     rel: file
     role: Token color.on-accent-container
+  - href: ./tokens/color.ai.dsds.yaml
+    rel: file
+    role: Token color.ai
+  - href: ./tokens/color.focus.dsds.yaml
+    rel: file
+    role: Token color.focus
+  - href: ./tokens/color.overlay.dsds.yaml
+    rel: file
+    role: Token color.overlay
   - href: ./tokens/opacity.dim-3.dsds.yaml
     rel: file
     role: Token opacity.dim-3
   - href: ./themes/lbc-light.dsds.yaml
     rel: file
-    role: Thème leboncoin clair
+    role: Thème Part clair (id lbc-light), avec les noms des thèmes selon la source
   - href: ./ecosystem/figma-libraries.dsds.yaml
     rel: file
     role: Bibliothèques Figma
   - href: ./decisions/decision-tree.dsds.yaml
     rel: file
-    role: decision-tree
+    role: "Décision : arbres de décision complets du web, d’iOS et d’Android"
   - href: ./decisions/decision-actions.dsds.yaml
     rel: file
-    role: decision-actions
+    role: "Décision : choisir un composant d’action"
   - href: ./decisions/decision-overlays.dsds.yaml
     rel: file
-    role: decision-overlays
+    role: "Décision : choisir une superposition"
   - href: ./decisions/decision-loading.dsds.yaml
     rel: file
-    role: decision-loading
+    role: "Décision : choisir un composant de chargement"
   - href: ./decisions/decision-data-inputs.dsds.yaml
     rel: file
-    role: decision-data-inputs
+    role: "Décision : choisir une saisie"
   - href: ./accessibility/a11y-principles.dsds.yaml
     rel: file
-    role: a11y-principles
+    role: "Accessibilité : les principes"
   - href: ./accessibility/a11y-forms.dsds.yaml
     rel: file
-    role: a11y-forms
+    role: "Accessibilité : les formulaires"
   - href: ./accessibility/a11y-colors.dsds.yaml
     rel: file
-    role: a11y-colors
+    role: "Accessibilité : les couleurs et le contraste"
   - href: ./accessibility/a11y-content.dsds.yaml
     rel: file
-    role: a11y-content
+    role: "Accessibilité : le contenu"
   - href: ./governance/spark-flexibility.dsds.yaml
     rel: file
-    role: spark-flexibility
+    role: "Gouvernance : la flexibilité, quand Spark ne couvre pas un besoin"
   - href: ./governance/spark-source-of-truth.dsds.yaml
     rel: file
-    role: spark-source-of-truth
+    role: "Gouvernance : la source de vérité entre Figma et le code"
   - href: ./governance/spark-outside.dsds.yaml
     rel: file
-    role: spark-outside
+    role: "Gouvernance : ce qui est hors de Spark"
   - href: ./governance/spark-doc-structure.dsds.yaml
     rel: file
-    role: spark-doc-structure
+    role: "Gouvernance : les specs Spark, la guideline Visual et le contrôle des maquettes"

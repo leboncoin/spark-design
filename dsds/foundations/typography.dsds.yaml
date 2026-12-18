@@ -4,7 +4,7 @@ name: Typographie
 description: "Les styles de texte de Spark : des tokens composites (taille, interligne, graisse) en classes text-*."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -13,41 +13,55 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Écrire un style de texte Spark : text-display-1 à 3, text-headline-1, text-headline-2, text-subhead (tous en gras), text-body-1, text-body-2, text-caption, text-small, text-callout (le libellé d’une action)."
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1
-            role: tailwind-theme
-            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
-      - level: must
-        statement: Un niveau de titre par niveau de section, sans sauter de niveau.
-        checks:
-          - kind: manual
-      - level: must
         statement: "Headline 1 ne sert qu’une fois par page : le H1 est unique, pour la hiérarchie sémantique, l’accessibilité et le référencement. Le style peut varier, mais le titre garde sa balise (H1, H2, H3) selon l’organisation du contenu."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/831208
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/10d1ad
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
       - level: must
         statement: Le texte courant fait 14 px au moins (Body). Le texte secondaire donne une information en plus, dont l’absence ne nuit pas à la compréhension.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/831208
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/10d1ad
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
       - level: should
-        statement: Le gras d’un contenu est la variante -highlight (text-body-2-highlight), pas font-bold.
+        statement: "Le gras d’un contenu est la variante -highlight du style, pas un gras posé à la main (text-body-2-highlight et non font-bold sur le web)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L42-L76
+            role: Spark web, utilities.css, text-body-1-highlight à text-small-highlight
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Type.kt#L267
+            role: Spark Android, TextStyle.highlight, qui applique highlightWeight
       - level: should
-        statement: La police est Nunito Sans, avec les graisses Regular et Bold seulement d’après zeroheight (voir le conflit avec les tokens font-medium et font-semi-bold dans spark.dsds.yaml).
+        statement: "La police du web et d’Android est Nunito Sans, celle d’iOS LBC Denim INK. Les graisses de référence sont Regular et Bold, d’après zeroheight et spark-tokens. Le thème web définit aussi font-medium et font-semi-bold, et les styles d’iOS emploient Medium et SemiBold : voir le conflit sur les graisses de police dans spark.dsds.yaml."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/831208
-            role: Spark, page zeroheight, onglet Overview
+            role: Spark, page zeroheight Typography (relue le 2026-12-18), section Principles ; Nunito Sans, seulement Regular et Bold
+          - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L138-L154
+            role: spark-tokens, font, la famille Nunito Sans et les graisses regular et bold
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L27-L36
+            role: Spark web, --font-sans et les quatre --font-weight-*
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Font.kt#L78-L80
+            role: Spark Android, nunitoFontFamily, la famille par défaut
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkTypography.swift#L131-L134
+            role: Spark iOS, SparkTypography, les polices LBCDenimINK
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkTypography.swift#L40-L101
+            role: Spark iOS, SparkTypography, les graisses semibold et medium de certains styles
       - level: should
         statement: "Espacer les textes : Headline 1 → Headline 1 en 3xl, Headline 2 → Headline 2 en 2xl, Headline 2 → Subhead en lg, Headline 2 → texte en md, Body 1 → Body 1 en md, Caption → Caption en sm."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L163-L168
+            role: Spark web, thème Tailwind, --spacing-sm à --spacing-3xl (les niveaux nommés existent)
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/10d1ad
+            role: Spark, page zeroheight, onglet Design Guidelines, section Vertical margin
       - level: must-not
-        statement: "Ne pas utiliser les styles Expanded (display-1-expanded…) : ils sont dépréciés."
+        statement: "Ne pas utiliser les styles Expanded (display-1-expanded…) : spark-tokens les marque dépréciés, et le web n’en a aucun."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1-L81
+            role: Spark web, utilities.css ; aucune classe Expanded
+          - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L480-L581
+            role: spark-tokens, typography.title, les six styles Expanded portent $deprecated, « Marked deprecated in Figma »
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1
@@ -56,24 +70,99 @@ sections:
       - level: must-not
         statement: "Ne pas utiliser les styles Display pour des titres : ils sont décoratifs, pour attirer l’attention ; on structure avec Headline. Les titres Display sont pour le web et la tablette, pas pour un portrait mobile."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/831208
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/10d1ad
             role: Spark, page zeroheight, onglet Design Guidelines
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/45b90c
+            role: Spark, page zeroheight, onglet Overview, section Title ; les styles Display sont pour le web et la tablette
         checks:
           - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, écrire un style de texte Spark : text-display-1 à 3, text-headline-1, text-headline-2, text-subhead (tous en gras), text-body-1, text-body-2, text-caption, text-small, text-callout (le libellé d’une action)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1-L81
+            role: Spark web, utilities.css, @utility text-display-1 à text-callout
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1359
+            role: Storybook, Styling/Design Tokens, Typography Tokens
+          - href: https://spark.adevinta.com/1186e1705/p/831208-typography/b/45b90c
+            role: Spark, page zeroheight Typography (relue le 2026-12-18), onglet Overview, sections Principles et Title ; Display 1 à 3, Headline 1 et 2 et Subhead en graisse 700
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: should
+        statement: "Ne pas recopier la taille, l’interligne ni la graisse d’un style : les lire dans le code de la plateforme (classes text-* sur le web, SparkTheme.typography sur Android, le Typography du thème sur iOS). Les graisses des -highlight, des titres et de callout ne sont pas les mêmes sur les trois plateformes."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1-L81
+            role: Spark web, utilities.css
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Type.kt#L42-L119
+            role: Spark Android, les TextStyle de display1Type à calloutType
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkTypography.swift#L16-L103
+            role: Spark iOS, SparkTypography, de bigTitle à callout
+      - level: should-not
+        statement: "Sur le web, ne pas chercher de variable CSS --text-* : le thème n’en définit aucune. Appliquer le style par sa classe text-*."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L14
+            role: "Spark web, thème Tailwind, --text-*: initial, sans variable --text-* ensuite"
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L1-L81
+            role: Spark web, utilities.css, les styles sont des @utility
+      - level: should-not
+        statement: "Sur le web, ne pas supposer la graisse de text-callout : le style ne fixe que la taille et l’interligne, et la graisse vient de l’élément ou du composant. Android et iOS fixent chacun une graisse pour callout."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L77-L81
+            role: Spark web, text-callout, sans font-weight
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Type.kt#L114-L119
+            role: Spark Android, calloutType
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkTypography.swift#L99-L103
+            role: Spark iOS, callout
   - kind: definitions
     for: all
     title: Les graisses et les familles
     items:
       - term: font-regular, font-medium, font-semi-bold, font-bold
-        definition: Les quatre graisses. small-highlight est en Medium 500, les autres -highlight en Bold 700.
+        definition: Les quatre graisses du thème web (--font-weight-*, valeurs dans base.css). Les styles -highlight du web posent --font-weight-bold, small-highlight compris.
       - term: font-sans, font-mono
         definition: "Les familles. Part : Nunito Sans sur le web, LBC Denim INK sur iOS, Nunito Sans sur Android."
       - term: Les styles de lien
-        definition: Body 1 Link, Body 2 Link, Caption link, chacun avec une variante Highlight en Bold 700.
+        definition: "Body 1 Link, Body 2 Link, Caption link, chacun avec une variante Highlight, sont des tokens du groupe typography.action de leboncoin/spark-tokens. Le web n’a pas de classe text-*-link : TextLink prend la taille et la graisse du texte qui l’entoure, et sa prop bold le met en valeur."
+  - kind: definitions
+    for: all
+    title: Où se trouvent les valeurs
+    items:
+      - term: Web
+        definition: "Les styles sont des @utility text-* dans utilities.css (taille, interligne, graisse), calculés avec --spacing-factor. Les graisses et les familles sont dans base.css."
+      - term: Android
+        definition: "SparkTypography (Type.kt) : un TextStyle par style, et highlightWeight pour la variante -highlight, appliquée par TextStyle.highlight."
+      - term: iOS
+        definition: "Le protocole Typography du thème, et SparkTypography.swift pour les valeurs de Spark."
+      - term: leboncoin/spark-tokens
+        definition: "Les tokens de fondation de spark-tokens sont générés dans build/dtcg/spark/foundation.tokens.json : radius, spacing, borderWidth, opacity, font, typography, shadow et grid. typography a les groupes title, content et action, chacun avec la taille, l’interligne et la graisse, et font.weight n’a que regular et bold. Le dépôt n’a pas de fichier tokens/definitions/typography.json."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#typography-spec-code
+            rel: same-as
+      - refs:
+          - to: spark#font-weights
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1359
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L155-L631
+    rel: relates-to
+    role: leboncoin/spark-tokens, typography, les styles de texte
   - href: https://spark.adevinta.com/1186e1705/p/831208
     rel: relates-to
     role: Page zeroheight Typography
+  - to: spacing
+    rel: relates-to
+    role: Les niveaux d’espacement entre les textes

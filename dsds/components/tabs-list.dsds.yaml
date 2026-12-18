@@ -4,7 +4,7 @@ name: Tabs.List
 description: La rangée d’onglets de Tabs ; loop fait revenir du dernier au premier, activateOnFocus active l’onglet qui prend le focus.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
   group: component.navigation
@@ -15,11 +15,39 @@ sections:
     items:
       - level: should
         statement: "Utiliser Tabs.List dans <dsds:tabs> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L22-L35
+            role: Spark web, documentation Storybook de Tabs, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/index.ts#L9-L17
+            role: Spark web, Tabs, List exposé comme partie de Tabs
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: Sur le web, les flèches de défilement n’apparaissent que pour une liste horizontale dont les onglets débordent ; elles sont désactivées au début et à la fin du défilement, sauf avec loop.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L68-L73
+            role: Spark web, Tabs.List, flèches visibles seulement en horizontal et en cas de débordement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L82-L90
+            role: Spark web, Tabs.List, flèches désactivées aux extrémités du défilement, sans loop
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
+            role: Spark web, documentation Storybook de Tabs, section Overflow
+        checks:
+          - kind: manual
+      - level: may
+        statement: Régler loop sur la liste pour revenir du dernier onglet au premier, et inversement, au clavier et avec les flèches de défilement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L23-L27
+            role: Spark web, Tabs.List, prop loop
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
+            role: Spark web, documentation Storybook de Tabs, section Overflow
       - level: must-not
         statement: "Ne pas utiliser Tabs.List hors de Tabs : il n’a rien à faire basculer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L50
+            role: Spark web, Tabs.List, orientation lue dans le contexte de Tabs
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.tsx#L49-L66
+            role: Spark web, Tabs, contexte et racine Base UI qui enveloppent la liste
         checks:
           - kind: manual
 uses:

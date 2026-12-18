@@ -1,0 +1,27 @@
+kind: token
+id: color.ai
+name: ai
+description: La famille d’intent des contenus et des fonctions d’IA.
+metadata:
+  updated:
+    date: 2026-12-18
+  status:
+    status: stable
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Réserver la famille ai à ce qui vient de l’IA ou la met en œuvre (un contenu généré, un assistant, une fonction).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L462-L464
+            role: Storybook, Styling/Design Tokens, AI Colors ; ils servent à repérer les contenus générés, les assistants et les fonctions d’apprentissage automatique
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L803
+            role: Spark Android, SparkColors, ai, la couleur qui repère un contenu ou une fonction d’IA
+refs:
+  - to: color
+    rel: relates-to
+    role: Les familles de couleurs et leurs rôles
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L66-L71
+tokenType: color

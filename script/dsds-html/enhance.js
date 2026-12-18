@@ -1,6 +1,10 @@
 // Small touches, none of them needed to read a page: the theme switch, the navigation drawer of a narrow window, the section on screen
 // marked in the tabs and the list "Sur cette page", the current entry centred in the sidebar, a copy button on code blocks,
-// and a copy of the link of a rule.
+// and a copy of the link of a rule. It reads no index.
+// Markup, written by build-dsds-html.ts: the app bar header.top, the link a.menu-link, the sidebar nav.side with a.current, its
+// .drawer-close link and the a.scrim after it, the links of .tabs and .toc, every pre and every .rule[id]. The script adds
+// button.copy, button.theme-toggle, a.permalink and the classes done, copied, scrolled and nav-open, which style.css styles
+// (except theme-toggle). The theme pick is kept in localStorage under dsds-theme, which the page reads before it paints.
 (() => {
   const flash = (button, text, back) => {
     button.textContent = text

@@ -4,7 +4,7 @@ name: Principes d’accessibilité
 description: "Les règles principales d’accessibilité de Spark : l’accessibilité fait partie à 100 % du design system."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - accessibility
   group: accessibility
@@ -12,36 +12,25 @@ sections:
   - kind: guidelines
     for: all
     items:
-      - level: must
+      - id: focusable
+        level: must
         statement: Chaque élément interactif est focusable, répond à l’interaction, et le focus ne reste pas piégé.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-      - level: must
+      - id: focus-order
+        level: must
         statement: L’ordre du focus suit l’ordre visuel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-      - level: must
+      - id: focus-visible
+        level: must
         statement: "Le focus est visible : un affichage standard, comme une bordure bleue, le distingue."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08809d
-            role: Spark, page zeroheight « Principles »
-        checks:
-          - kind: manual
-      - level: must
-        statement: Une page a un H1 ; la structure des titres est logique et ne saute pas de niveau (pas de H1 puis H3).
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08809d
-            role: Spark, page zeroheight « Principles »
-        checks:
-          - kind: manual
-      - level: must
-        statement: Le contenu, les styles et les scripts sont séparés, pour que le contenu reste accessible si l’un échoue.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
@@ -76,20 +65,6 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: Une zone cliquable fait au moins 40 × 40 px (recommandation de la page Principles ; voir le conflit avec les 44 px d’IconButton).
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08809d
-            role: Spark, page zeroheight « Principles »
-        checks:
-          - kind: manual
-      - level: must
-        statement: Chaque contenu différent a sa propre page et sa propre URL, pour que le bouton retour revienne à la page précédente.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08809d
-            role: Spark, page zeroheight « Principles »
-        checks:
-          - kind: manual
-      - level: must
         statement: Les champs, les cases, les radios et les autres contrôles ont un label qui explique leur sens.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
@@ -97,20 +72,21 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: Une erreur dit sa source et comment la résoudre ; l’aide se place avant le champ, pour que le lecteur d’écran la lise avant le champ.
+        statement: Une erreur dit sa source et comment la résoudre.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
       - level: must
-        statement: Le contenu peut grossir (zoom du navigateur ou par geste) sans casser la structure ni les proportions.
+        statement: Une page a un H1 ou un titre principal ; la structure des titres est logique et ne saute pas de niveau (pas de H1 puis H3).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
             role: Spark, page zeroheight « Principles »
         checks:
           - kind: manual
-      - level: must
+      - id: contrast
+        level: must
         statement: "Le contraste suffit : au moins les règles WCAG AA."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
@@ -118,6 +94,60 @@ sections:
         checks:
           - kind: manual
             note: "Revue de design : mesurer le contraste sur la maquette."
+      - id: target-size
+        level: should
+        statement: "Une zone cliquable fait au moins 40 × 40 px. Les sources ne s’accordent pas sur la taille minimale : voir <dsds:spark#target-size>."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles », point 10
+  - kind: guidelines
+    for: all
+    title: Règles propres à une plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, le contenu, les styles et les scripts sont séparés, pour que le contenu reste accessible si l’un échoue.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles »
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur le web, chaque contenu différent a sa propre page et sa propre URL, pour que le bouton retour revienne à la page précédente.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles »
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur le web, le contenu peut grossir avec le zoom du navigateur, sans casser la structure ni les proportions.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles »
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur iOS et Android, le contenu peut grossir par un geste de zoom, sans casser la structure ni les proportions.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles »
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur Android, la mise en page d’un IconButton réserve une zone tactile de 44 dp au moins, même pour la taille Small.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButton.kt#L214
+            role: Spark Android, IconButton, la zone tactile fait 44 dp au moins
+      - level: should
+        statement: Sur le web, une aide que le lecteur d’écran doit lire avant le champ se place avant le champ, avec FormField.Description (avant FormField.Control dans l’anatomie). FormField.HelperMessage et les messages d’erreur, de succès et d’alerte s’affichent sous le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L84-L92
+            role: Spark web, documentation Storybook de FormField, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L119-L137
+            role: Spark web, documentation Storybook de FormField, les messages d’aide, de succès, d’alerte et d’erreur sous le champ
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles », l’aide avant le champ
   - kind: guidelines
     for: all
     title: Gestes des lecteurs d’écran
@@ -141,6 +171,13 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88b0fb
             role: Spark, page zeroheight « Gestures »
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#target-size
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/08809d
     rel: relates-to

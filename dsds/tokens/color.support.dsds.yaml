@@ -4,7 +4,7 @@ name: support
 description: La famille d’intent des actions secondaires, qui remplace basic.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   status:
     status: stable
   group: color
@@ -12,7 +12,16 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        refs:
+          - to: color#on-pair
+            rel: same-as
       - level: should
-        statement: bg-support avec text-on-support ; bg-support-container avec text-on-support-container.
+        statement: "Sur le web, écrire bg-support avec text-on-support, ou bg-support-container avec text-on-support-container."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L304
+            role: Storybook, Styling/Design Tokens, bg-support text-on-support
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L321
+            role: Storybook, Styling/Design Tokens, bg-support-container text-on-support-container
 source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L21
 tokenType: color

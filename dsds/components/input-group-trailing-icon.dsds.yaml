@@ -4,7 +4,7 @@ name: InputGroup.TrailingIcon
 description: Une icône après le champ ; l’indicateur d’état la remplace quand le champ est en erreur, en alerte ou en succès.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
   group: component.data-inputs
@@ -14,14 +14,27 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser InputGroup.TrailingIcon dans <dsds:input-group> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser InputGroup.TrailingIcon dans <dsds:input-group> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.tsx#L79-L83
+            role: Spark web, InputGroup, repère ses parties dans ses enfants par leur id
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
+            role: Storybook, components-input, section API Reference, InputGroup
   - kind: guidelines
     for: all
+    title: Sur le web
+    tags:
+      - platform
     items:
-      - level: must-not
-        statement: "Ne pas y mettre un texte : il tombe sous la valeur ; utiliser un addon."
-        checks:
-          - kind: manual
+      - level: should-not
+        statement: "Sur le web, éviter d’y mettre un texte : TrailingIcon est une icône décorative qui rend un Icon ; un texte brut va dans un addon."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputIcon.tsx#L8-L15
+            role: Spark web, InputIcon, rend un Icon
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L74
+            role: Storybook, components-input, section API Reference, TrailingIcon
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
+            role: Spark web, story Addons, texte brut dans un addon
 uses:
   - to: input-group
 source:

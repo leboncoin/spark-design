@@ -4,9 +4,14 @@ name: ProgressTracker
 description: "Les étapes d’un parcours, avec leur état : faite, en cours, à venir."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/progress-tracker.webp
+    alt: "Aperçu de ProgressTracker : trois étapes reliées par un trait, « Step 1 », « Step 2 » et « Step 3 », sur un fond en dégradé violet et bleu. L’étape 2 est active, les étapes 1 et 3 sont estompées."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
@@ -19,27 +24,81 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/549af2
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
+        statement: Éviter ProgressTracker pour un parcours très court, de une ou deux étapes, où il ajoute de la complexité et du bruit visuel.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/549af2
+            role: Spark, page zeroheight, section Use cases
+      - level: should-not
         statement: "Éviter ProgressTracker sans progression logique (navigation de contenu, résultats de recherche) et sur mobile quand il prend la place du contenu : préférer un titre de page ou un compteur d’étapes."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/549af2
             role: Spark, page zeroheight, onglet Overview
-      - level: should-not
-        statement: Éviter ProgressTracker pour un processus d’une ou deux étapes ; au-delà de six étapes, une autre représentation.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/549af2
-            role: Spec du designer Spark, progress-tracker.md, section When NOT to use (zh-draft)
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Au moins 3 étapes ; en vertical sur mobile, 3 à 4 étapes au plus ; la version outlined évite un manque de contraste sur un fond coloré.
+        statement: "Prévoir au moins 3 étapes selon la page de design, que le code n’impose pas : Android accepte de 2 à 6 étapes (règle Android plus bas, <dsds:spark#progress-tracker-variant>). Prévoir 3 ou 4 étapes au plus en vertical sur mobile ; préférer la version outlined sur un fond coloré, qui évite un manque de contraste."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/549af2
+          - href: https://spark.adevinta.com/1186e1705/p/549af2-progress-tracker/b/791871
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
       - level: should
         statement: Un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L119
+            role: Spark web, documentation Storybook de ProgressTracker, section Accessibility
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur Android, passer de 2 à 6 étapes à ProgressTrackerRow et à ProgressTrackerColumn : hors de cette plage, ils lèvent une exception."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L212-L220
+            role: Spark Android, ProgressTracker, require sur le nombre d’étapes
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L212-L220
+      - level: must
+        statement: "Sur Android, donner un libellé non vide à chaque étape de ProgressTrackerColumn : sinon il lève une exception."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L180-L184
+            role: Spark Android, ProgressTrackerColumn, require sur les libellés
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L180-L184
+      - level: should
+        statement: "Sur le web, garder les touches du composant : Tab déplace le focus vers l’étape suivante selon l’orientation, Espace et Entrée activent l’étape."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L121-L125
+            role: Spark web, documentation Storybook de ProgressTracker, section Keyboard Interactions
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: ProgressTracker
+        definition: "La liste des étapes. Sur le web, une navigation, ou un div avec readOnly ; sur Android, ProgressTrackerRow (horizontal) ou ProgressTrackerColumn (vertical) ; sur iOS, ProgressTrackerView."
+      - id: part-2
+        term: ProgressTracker.Step
+        definition: "Une étape, avec son état : faite, en cours ou à venir. Sur le web, un bouton dans un élément de liste, et l’étape en cours porte aria-current=\"step\"."
+      - id: part-3
+        term: ProgressTracker.StepIndicator
+        definition: "Le repère de l’étape : son numéro par défaut, ou une coche quand l’étape est faite ; complete et incomplete changent son contenu."
+      - id: part-4
+        term: ProgressTracker.StepLabel
+        definition: Le libellé qui décrit l’étape.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#progress-tracker-variant
+            rel: same-as
 alternatives:
   - to: progress
 refs:

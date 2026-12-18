@@ -42,15 +42,41 @@
    "component": "RadioCard",
    "elseLabel": "Not cards",
    "nodeLabel": "RadioButton"
+  },
+  {
+   "at": "c-Dropdown",
+   "id": "action-menu",
+   "question": "Does it list actions to trigger (not a value to select)?",
+   "component": "Menu",
+   "elseLabel": "Not an action menu",
+   "nodeLabel": "Contextual menu",
+   "label": "SparkButton with a menu"
+  },
+  {
+   "at": "SegmentedGauge",
+   "id": "star-rating-display",
+   "question": "Is it a read-only star rating?",
+   "component": "RatingDisplay",
+   "elseLabel": "Not a star rating",
+   "nodeLabel": "Linear or segmented"
   }
  ],
  "android": [
   {
-   "at": "selection",
-   "id": "selection-card",
+   "at": "Checkbox",
+   "id": "checkbox-card",
    "question": "Are options shown as large selectable cards?",
-   "component": "SelectionCard",
-   "elseLabel": "Not cards"
+   "component": "Checkbox.Card",
+   "elseLabel": "Not cards",
+   "nodeLabel": "Checkbox"
+  },
+  {
+   "at": "RadioButton",
+   "id": "radio-card",
+   "question": "Are options shown as large selectable cards?",
+   "component": "RadioButton.Card",
+   "elseLabel": "Not cards",
+   "nodeLabel": "RadioButton"
   },
   {
    "at": "IconButton",
@@ -62,58 +88,41 @@
   },
   {
    "at": "Card",
-   "id": "top-app-bar",
-   "question": "Is it the top bar of a screen (title, navigation, actions)?",
+   "id": "app-bar",
+   "question": "Is it a bar at the top or bottom edge of a screen?",
    "component": "TopAppBar",
-   "elseLabel": "Not a top bar",
-   "nodeLabel": "Layout structure"
-  },
-  {
-   "at": "Tab",
-   "id": "navigation-bar",
-   "question": "Is it the main app navigation shown as a bottom bar?",
-   "component": "NavigationBar",
-   "elseLabel": "Not a bottom bar",
-   "nodeLabel": "Primary navigation"
-  },
-  {
-   "at": "NavigationBar",
-   "id": "navigation-rail",
-   "question": "Is it shown as a vertical side bar (large screens)?",
-   "component": "NavigationRail",
-   "elseLabel": "Bottom bar",
-   "nodeLabel": "Main app navigation"
-  },
-  {
-   "at": "NavigationRail",
-   "id": "navigation-drawer",
-   "question": "Is it a side menu that slides in from the screen edge?",
-   "component": "NavigationDrawer",
-   "elseLabel": "Always visible rail",
-   "nodeLabel": "Vertical side bar"
+   "label": "Screen bar",
+   "elseLabel": "Not a screen bar"
   },
   {
    "at": "TopAppBar",
    "id": "bottom-app-bar",
-   "question": "Is it at the bottom of the screen (actions, FAB)?",
+   "question": "Is it at the bottom of the screen?",
    "component": "BottomAppBar",
    "elseLabel": "Top of the screen",
    "nodeLabel": "Screen bar"
   },
   {
-   "at": "top-app-bar",
-   "id": "scaffold",
-   "question": "Is it the whole screen layout (bars, content, FAB, snackbar slots)?",
-   "component": "Scaffold",
-   "elseLabel": "A part of the screen"
+   "at": "cross-page-nav",
+   "id": "navigation-bar",
+   "question": "Is it the main app navigation shown as a bottom bar?",
+   "component": "NavigationBar",
+   "elseLabel": "Not a bottom bar"
   },
   {
-   "at": "Card",
-   "id": "list-item",
-   "question": "Is it a row of a list (text, icon, trailing action)?",
-   "component": "ListItem",
-   "elseLabel": "Not a list row",
-   "nodeLabel": "Content container"
+   "at": "navigation-bar",
+   "id": "navigation-drawer",
+   "question": "Is it a side menu that slides in from the screen edge?",
+   "component": "ModalNavigationDrawer",
+   "elseLabel": "Not a side menu"
+  },
+  {
+   "at": "SegmentedGauge",
+   "id": "star-rating-display",
+   "question": "Is it a read-only star rating?",
+   "component": "RatingDisplay",
+   "elseLabel": "Not a star rating",
+   "nodeLabel": "Linear or segmented"
   }
  ]
 }

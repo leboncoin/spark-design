@@ -4,7 +4,7 @@ name: danger (pas un token CSS)
 description: 'Un nom de prop de composant (intent="danger"), pas une couleur CSS : l’alias danger n’existe pas.'
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   status:
     status: deprecated
     deprecationNotice: "danger n’est pas un token CSS : la couleur s’appelle error."
@@ -14,7 +14,12 @@ sections:
     for: all
     items:
       - level: must-not
-        statement: "Ne pas écrire text-danger ni bg-danger-container : écrire error."
+        statement: "Sur le web, ne pas écrire text-danger ni bg-danger-container : écrire error."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: Spark web, thème Tailwind ; danger n’est pas un token du thème
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.stories.tsx#L22
+            role: 'Spark web, story du contrast check, Tag avec intent="danger" ; une prop de composant'
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7

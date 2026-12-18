@@ -1,5 +1,5 @@
 // The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations,
-// pages, search, succession, loops, layout, images and the command line.
+// pages, search, succession, loops, layout, images, the command line and the list of problem types.
 import assert from 'node:assert/strict'
 import { before as beforeAll, describe, test } from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -8,7 +8,20 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { Window } from 'happy-dom'
-import { addressesOf, buildSite, loadProject, renderMarkdown, renderSite, slugify, successionOf, type Project } from './build-dsds-html.ts'
+import {
+  addressesOf,
+  buildSite,
+  CONFLICT_SECTION,
+  isNodeSupported,
+  loadProject,
+  MIN_NODE,
+  renderMarkdown,
+  renderSite,
+  RULES_WITHOUT_EVIDENCE,
+  slugify,
+  successionOf,
+  type Project,
+} from './build-dsds-html.ts'
 
 const ROOT = resolve(import.meta.dirname, '..', '..')
 
@@ -715,7 +728,13 @@ entries:
             statement: Voir <dsds:c#nope>.
 `)
     const at = renderSite(project).problems.map((p) => `${p.type}@${p.at}`).sort()
-    expect(at).toEqual(['level-mismatch@c#wrong', 'unresolved-entry@c#gone', 'unresolved-item@c#link'])
+    expect(at).toEqual([
+      'level-mismatch@c#wrong',
+      'rule-without-evidence@c#gone',
+      'rule-without-evidence@c#ok',
+      'unresolved-entry@c#gone',
+      'unresolved-item@c#link',
+    ])
   })
 
   test('follows replaced-by to the last successor, and says when a reader must choose', () => {
@@ -968,6 +987,169 @@ describe('the command line', () => {
       expect(result.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
       expect(result.stderr).not.toContain('    at ')
     }
+  })
+
+  test('isNodeSupported accepts Node 24.2 and later only', () => {
+    for (const version of ['24.0.0', '24.1.9', 'v24.1.9', '22.18.0']) expect(isNodeSupported(version)).toBe(false)
+    for (const version of ['24.2.0', 'v24.2.0', '24.22.3', '25.0.0']) expect(isNodeSupported(version)).toBe(true)
+  })
+
+  test('exits with 2 and names both versions when Node is too old, before it builds anything', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    // The running Node is new enough, so a preload makes it report an older version.
+    const fake = "data:text/javascript,Object.defineProperty(process.versions,'node',{value:'24.1.0'})"
+    const result = spawnSync(process.execPath, ['--import', fake, SCRIPT], { cwd, encoding: 'utf8' })
+    expect(result.status).toBe(2)
+    expect(result.stderr).toContain(`Node ${MIN_NODE} ou plus récent`)
+    expect(result.stderr).toContain('Node 24.1.0')
+    expect(existsSync(join(cwd, 'dist'))).toBe(false)
+  })
+})
+
+describe('checks of this repository', () => {
+  const problemsOf = (yaml: string, type: string) => renderSite(singleProject(yaml)).problems.filter((p) => p.type === type)
+  const conflicts = (links: string) => `
+entries:
+  - kind: system
+    id: spark
+    name: Spark
+    sections:
+      - kind: definitions
+        title: Les conflits entre les sources
+        items:
+          - {id: by-same-as, term: A, definition: A.}
+          - {id: by-text, term: B, definition: B.}
+          - {id: by-self, term: C, definition: "C, voir <dsds:spark#by-self>."}
+          - {term: Sans id, definition: D.}
+  - kind: component
+    id: c
+    name: C
+    description: ${links}
+    sections:
+      - kind: definitions
+        title: Conflit entre les sources
+        items:
+          - refs: [{to: 'spark#by-same-as', rel: same-as}]
+`
+
+  test('reports a conflict that no other entry links, and a conflict without an id', () => {
+    const found = problemsOf(conflicts('Rien.'), 'conflict-not-linked')
+    expect(found.map((p) => p.at).sort()).toEqual(['spark#by-self', 'spark#by-text', 'spark#sans-id'])
+    expect(found.find((p) => p.at === 'spark#by-text')?.message).toBe('Le conflit by-text n’est relié depuis aucune entrée')
+    expect(found.find((p) => p.at === 'spark#sans-id')?.message).toContain('n’a pas d’id')
+  })
+
+  test('accepts a conflict linked by same-as, or by a dsds: link in a description or a reference definition of another entry', () => {
+    const links = '"Voir <dsds:spark#by-text> et [C][c].\\n\\n[c]: dsds:spark#by-self"'
+    const found = problemsOf(conflicts(links), 'conflict-not-linked')
+    expect(found.map((p) => p.at)).toEqual(['spark#sans-id'])
+  })
+
+  test('accepts a conflict linked by a to of another relation or by the evidence of a rule of another entry', () => {
+    const yaml = conflicts('Rien.').replace(
+      '          - refs: [{to: \'spark#by-same-as\', rel: same-as}]\n',
+      "          - refs: [{to: 'spark#by-same-as', rel: same-as}, {to: 'spark#by-text', rel: relates-to}]\n" +
+        '      - kind: guidelines\n        items:\n' +
+        "          - {level: should, statement: S., evidence: [{to: 'spark#by-self', role: Conflit}]}\n",
+    )
+    expect(problemsOf(yaml, 'conflict-not-linked').map((p) => p.at)).toEqual(['spark#sans-id'])
+  })
+
+  test('credits a dsds: link to the entry that owns the text, not to an entry that reuses it with same-as', () => {
+    const yaml = `
+entries:
+  - kind: system
+    id: spark
+    name: Spark
+    sections:
+      - kind: definitions
+        title: ${CONFLICT_SECTION}
+        items:
+          - {id: a, term: A, definition: "A, voir <dsds:spark#b>."}
+          - {id: b, term: B, definition: B.}
+  - kind: component
+    id: c
+    name: C
+    sections:
+      - kind: definitions
+        items:
+          - refs: [{to: 'spark#a', rel: same-as}]
+`
+    expect(problemsOf(yaml, 'conflict-not-linked').map((p) => p.at)).toEqual(['spark#b'])
+  })
+
+  test('the real base document has the conflict section that the check reads, with items', () => {
+    const base = loadProject(join(ROOT, 'dsds', 'spark.dsds.yaml'))
+    const holders = base.entries.filter((e) => e.file === base.baseFile)
+    const sections = holders.flatMap((e) => (e.data.sections ?? []).filter((s: { title?: string }) => s.title === CONFLICT_SECTION))
+    expect(sections.length).toBe(1)
+    expect(sections[0].items.length).toBeGreaterThanOrEqual(1)
+  })
+
+  test('skips a must or should rule listed in RULES_WITHOUT_EVIDENCE', () => {
+    const yaml = 'entries:\n  - kind: component\n    id: c\n    name: C\n    sections:\n      - kind: guidelines\n        items:\n' +
+      '          - {id: listed, level: must, statement: Listed.}\n'
+    expect(problemsOf(yaml, 'rule-without-evidence').length).toBe(1)
+    RULES_WITHOUT_EVIDENCE.add('c#listed')
+    try {
+      expect(problemsOf(yaml, 'rule-without-evidence').length).toBe(0)
+    } finally {
+      RULES_WITHOUT_EVIDENCE.delete('c#listed')
+    }
+  })
+
+  test('reports a must or should rule without evidence, and accepts evidence, same-as, may, should-not and must-not', () => {
+    const found = problemsOf(`
+entries:
+  - kind: component
+    id: c
+    name: C
+    sections:
+      - kind: guidelines
+        items:
+          - {id: bare, level: must, statement: Bare.}
+          - {level: should, statement: Une règle sans id ni source dont le texte est long.}
+          - {id: cited, level: must, statement: Cited., evidence: [{href: 'https://example.com', role: Source}]}
+          - {id: reused, level: must, refs: [{to: 'c#cited', rel: same-as}]}
+          - {id: weak, level: may, statement: Weak.}
+          - {id: never, level: must-not, statement: Never.}
+          - {id: rather-not, level: should-not, statement: Rather not.}
+`, 'rule-without-evidence')
+    expect(found.map((p) => p.message)).toEqual([
+      'La règle bare de c est must mais n’a ni evidence ni same-as',
+      'La règle « Une règle sans id ni source dont le… » de c est should mais n’a ni evidence ni same-as',
+    ])
+  })
+
+  test('a conflict-not-linked problem fails --strict, like every other problem', () => {
+    const root = writeTree('dsds-checks-', { 'doc.dsds.yaml': conflicts('Rien.') })
+    const result = spawnSync(process.execPath, [join(import.meta.dirname, 'build-dsds-html.ts'), '--base', 'doc.dsds.yaml', '--strict'], {
+      cwd: root,
+      encoding: 'utf8',
+    })
+    expect(result.status).toBe(1)
+    expect(result.stderr).toContain('conflict-not-linked: Le conflit by-text')
+  })
+})
+
+describe('the problem types', () => {
+  // Every type that the generator reports must be in the table of the code header and in the last table of dsds/README.md, and the
+  // reverse, so that a type added or removed on one side only fails here.
+  const types = (rows: string, cell: RegExp) => [...rows.matchAll(cell)].map((m) => m[1]).sort()
+  const source = readFileSync(join(import.meta.dirname, 'build-dsds-html.ts'), 'utf8')
+  const reported = [...new Set(types(source, /\breport\([\w.]+, '([a-z-]+)'/g))].sort()
+
+  test('the code header lists every reported type', () => {
+    const header = source.slice(source.indexOf('* The problem types.'), source.indexOf('const PROBLEM_LABEL'))
+    expect(types(header, /^ \* \| `([a-z-]+)`/gm)).toEqual(reported)
+  })
+
+  test('the problem table of dsds/README.md lists every reported type', () => {
+    const readme = readFileSync(join(ROOT, 'dsds', 'README.md'), 'utf8')
+    const tables = readme.split(/\n\s*\n/).filter((block) => block.startsWith('| '))
+    const last = tables.at(-1) ?? ''
+    expect(last.startsWith('| Type |')).toBe(true)
+    expect(types(last, /^\| `([a-z-]+)` \|/gm)).toEqual(reported)
   })
 })
 

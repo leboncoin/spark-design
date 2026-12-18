@@ -4,9 +4,14 @@ name: DotsIndicator
 description: Des points qui indiquent la position dans un carrousel ou un diaporama.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/dots-indicator.webp
+    alt: "Aperçu de DotsIndicator : sept points alignés sur un fond en dégradé violet et bleu, le premier point, actif, est une pastille allongée et les six autres sont des points ronds."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
@@ -14,20 +19,84 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Indiquer la position dans un carousel ou slideshow.
+        statement: "Utiliser DotsIndicator pour indiquer la position dans une séquence de pages : slides d’un carrousel, parcours d’accueil (onboarding), galerie d’images."
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L7-L9
+            role: Spark Android, documentation de DotsIndicator, section When to Use
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L11
+            role: Spark iOS, documentation de SparkDotsIndicator
           - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spec du designer Spark, dots-indicator.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Use cases
       - level: should
-        statement: "Nombre de points : 2 à 7."
+        statement: "Ajouter un libellé numérique, par exemple « 3 / 12 », quand la personne a besoin de la position exacte dans une longue séquence."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spec du designer Spark, dots-indicator.md, section When to use (zh-draft)
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L12
+            role: Spark Android, documentation de DotsIndicator, section When to Use
       - level: should-not
-        statement: Plus de 7 éléments → envisager une autre navigation.
+        statement: Éviter un DotsIndicator pour plus de 6 ou 7 pages, où les points deviennent illisibles ou perdent leur sens (idéalement, 2 à 5 pages), et pour des pages de types différents ou d’importance inégale.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spec du designer Spark, dots-indicator.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, section Use cases
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Passer un nombre impair de points visibles (maxVisibleDots sur Android, maxDots sur le web), pour que le point actif ait une place centrale.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicatorWindow.kt#L32-L35
+            role: Spark Android, validation de maxVisibleDots
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L192-L194
+            role: Spark web, documentation Storybook de Carousel, section Maximum number of page indicators
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicatorWindow.kt#L32-L35
+      - level: must
+        statement: Avec un changement automatique de page (Auto sur Android, interval sur iOS), afficher une commande visible qui met en pause et reprend, et passer son état à paused (Android) ou isPaused (iOS).
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L272
+            role: Spark Android, documentation de DotsIndicator, section Automatic changes (WCAG 2.2.2)
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L128
+            role: Spark iOS, documentation de SparkDotsIndicator (WCAG 2.2.2)
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur Android, donner la position aux pages que l’indicateur désigne, par exemple « Photo 3 sur 5 » : l’indicateur est masqué aux lecteurs d’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L257
+            role: Spark Android, documentation de DotsIndicator, section Accessibility
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.kt#L79-L81
+            role: Spark Android, DotsIndicator.Default
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur iOS, donner un accessibilityLabel à l’indicateur : il se lit comme un seul élément, avec la valeur « Page 1 sur 5 »."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L130-L134
+            role: Spark iOS, documentation de SparkDotsIndicator, section Accessibility
+      - level: should
+        statement: "Choisir l’intent Surface sur un fond sombre ou coloré, par exemple une image, et l’intent Support sur un fond clair."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L132
+            role: Spark web, documentation Storybook de Carousel, intents de Carousel.PageIndicator
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/Enum/DotsIndicatorIntent.swift#L12-L15
+            role: Spark iOS, DotsIndicatorIntent
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L87-L93
+            role: Spark Android, documentation de DotsIndicator, section Intents
+      - level: should
+        statement: Sur une image, garder un contraste suffisant entre les points et le fond, par exemple avec un dégradé ou une ombre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L134-L140
+            role: Spark web, documentation Storybook de Carousel, avertissement a11y
+      - level: should
+        statement: Sur iOS, réserver l’interaction au toucher à la taille Large ; la taille Small reste un repère visuel.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/Enum/DotsIndicatorSize.swift#L13-L18
+            role: Spark iOS, DotsIndicatorSize
+      - level: should
+        statement: Sur Android, ne pas attendre de toucher de l’indicateur, qui n’affiche que la position ; changer la page avec un pager ou d’autres commandes.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.kt#L71-L73
+            role: Spark Android, DotsIndicator.Default
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -35,12 +104,15 @@ sections:
       - refs:
           - to: spark#specs-absent-code-present
             rel: same-as
+      - refs:
+          - to: spark#dots-indicator-spec-code
+            rel: same-as
 alternatives:
   - to: carousel
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/481e53
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, section Use cases
 source:
   - platform: web
     href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L18
@@ -51,3 +123,10 @@ source:
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.kt#L57
     role: DotsIndicator (exact)
+imports:
+  - platform: web
+    code: import { Carousel } from '@spark-ui/components/carousel'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L6
+    role: "Les types TypeScript du composant : props et valeurs permises (Carousel.PageIndicator, qui n’existe pas hors de Carousel)"

@@ -4,9 +4,14 @@ name: Accordion
 description: Des sections empilées qu’on déplie et replie pour montrer ou cacher du contenu.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
+  preview:
+    kind: image
+    url: assets/accordion.webp
+    alt: "Aperçu de Accordion : un panneau déplié, avec un titre et une flèche vers le haut dans l’en-tête, quelques lignes de texte dessous et un curseur de souris près de la flèche, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.layout
 sections:
   - kind: guidelines
@@ -14,50 +19,50 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: FAQ, sections de configuration, guides thématiques.
+        statement: "Utiliser un Accordion avec parcimonie : il augmente le coût d’interaction."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Introduction
       - level: should
-        statement: Contenu groupable sous des titres clairs.
+        statement: Utiliser un Accordion pour une FAQ, des sections de configuration, un long formulaire découpé en sections, une liste d’options de tableau de bord ou un guide thématique.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When to Use It)
       - level: should
-        statement: Quand la personne n’a besoin que d’une partie du contenu.
+        statement: Utiliser un Accordion pour un contenu qu’on peut grouper sous des titres clairs.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When to Use It)
+      - level: should
+        statement: Utiliser un Accordion quand la personne peut vouloir masquer les sections qu’elle consulte peu.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98b03d
+            role: Spark, page zeroheight, section Usages (When to Use It)
       - level: should-not
-        statement: Contenu critique visible immédiatement requis.
+        statement: Éviter un Accordion pour un contenu critique ou urgent, que la personne doit voir tout de suite.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Processus linéaire ou séquentiel.
+        statement: Éviter un Accordion pour un processus linéaire ou séquentiel, comme une inscription ou un tutoriel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Navigation principale.
+        statement: Éviter un Accordion pour la navigation principale.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Petite quantité d’information affichable directement.
+        statement: Éviter un Accordion pour une petite quantité d’information qu’on peut afficher directement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Plus de 8 sections → envisager une alternative.
+        statement: Envisager une alternative au-delà de 8 sections.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Formulaires où la personne doit fournir des informations.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+          - href: https://spark.adevinta.com/1186e1705/p/98b03d-accordion/b/32df4d
+            role: Spark, page zeroheight, onglet Guidelines Design, section Dos & Don’ts
   - kind: guidelines
     for: all
     items:
@@ -68,6 +73,11 @@ sections:
             role: Storybook, components-accordion, Accessibility
         checks:
           - kind: manual
+      - level: should
+        statement: "Mettre dans l’en-tête des composants atomiques liés au titre seulement : tout le contenu textuel de l’Accordion.ItemTrigger devient son nom accessible."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L124-L125
+            role: Storybook, components-accordion, Custom header content
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -82,10 +92,56 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - term: Accordion
+        definition: "Contient toutes les parties : design (filled ou outlined, outlined par défaut), intent (surface ou support, surface par défaut), multiple pour ouvrir plusieurs panneaux à la fois, disabled."
+      - term: Accordion.Item
+        definition: Un panneau qui se déplie, identifié par value. disabled le désactive seul.
+      - term: Accordion.ItemHeader
+        definition: Le titre qui enveloppe le déclencheur ; un h3 par défaut, et asChild change le niveau.
+      - term: Accordion.ItemTrigger
+        definition: Le bouton qui déplie ou replie le panneau. Son contenu textuel est son nom accessible.
+      - term: Accordion.ItemContent
+        definition: Le contenu du panneau.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#accordion-spec-code
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Deux panneaux, le premier ouvert
+        description: |-
+          Le panneau ouvert au départ vient de defaultValue ; multiple permet d’en ouvrir plusieurs.
+
+          ```tsx
+          <Accordion defaultValue={['watercraft']}>
+            <Accordion.Item value="watercraft">
+              <Accordion.ItemHeader>
+                <Accordion.ItemTrigger>Watercraft</Accordion.ItemTrigger>
+              </Accordion.ItemHeader>
+              <Accordion.ItemContent>…</Accordion.ItemContent>
+            </Accordion.Item>
+            <Accordion.Item value="automobiles">
+              <Accordion.ItemHeader>
+                <Accordion.ItemTrigger>Automobiles</Accordion.ItemTrigger>
+              </Accordion.ItemHeader>
+              <Accordion.ItemContent>…</Accordion.ItemContent>
+            </Accordion.Item>
+          </Accordion>
+          ```
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/98b03d
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglets Overview et Guidelines Design
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29820-39097
     rel: design
     role: Composant du fichier Figma Spark Design System
