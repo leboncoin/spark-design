@@ -564,7 +564,21 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#0d1707" media="(prefers-color-scheme: dark)">')
+  })
+
+  test('has a skip link to the main content, the Spark mark inline and a footer, and loads no outside resource', () => {
+    expect(button).toContain('<a class="skip" href="#main">Aller au contenu</a>')
+    expect(button).toContain('<main id="main" tabindex="-1">')
+    expect(button).toContain('class="brand-tile"')
+    expect(button).toContain('<footer class="foot">')
+    expect(button.indexOf('class="skip"')).toBeLessThan(button.indexOf('<header class="top">'))
+    const css = files.get('style.css') ?? ''
+    expect(/@import|url\(\s*["']?https?:/.test(css)).toBe(false)
+    expect(css).toContain('prefers-reduced-motion: reduce')
+    expect(css).toContain('prefers-color-scheme: dark')
+    expect(css).toContain(':focus-visible')
+    expect(/<(link|script|img)[^>]+(?:href|src)="https?:/.test(button)).toBe(false)
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -920,6 +934,20 @@ describe('the command line', () => {
     expect(result.stdout).toContain('1 fichier, 1 page')
     expect(result.stdout).toContain('0 problème →')
     expect(result.stderr).toBe('')
+  })
+
+  test('--palette lbc writes the Part palette to dist/dsds-lbc and leaves the default site as it is', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    const lbc = run(cwd, '--palette', 'lbc')
+    expect(lbc.status).toBe(0)
+    const css = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')
+    expect(css).toContain('--color-main: #ec5a13;')
+    expect(css).toContain('--color-on-main-variant: #ffffff;')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')).toContain('<meta name="theme-color" content="#202730" media="(prefers-color-scheme: dark)">')
+    expect(existsSync(join(cwd, 'dist', 'dsds'))).toBe(false)
+    expect(run(cwd).status).toBe(0)
+    expect(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8')).not.toContain('--color-main')
+    expect(run(cwd, '--palette', 'nope').status).toBe(2)
   })
 
   test('prints each problem on stderr, and exits with 1 only under --strict', () => {
