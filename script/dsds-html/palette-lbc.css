@@ -1,0 +1,173 @@
+/*
+ * The leboncoin Part palette for the Spark DSDS site (`npm run dsds:html -- --palette lbc`).
+ * The generator appends this file to style.css. It changes colour only: layout, type, shapes, spacing and motion stay as in style.css.
+ *
+ * SOURCE. The values come from the local Spark token build (work in progress, so recheck them when the tokens change):
+ *   spark-tokens/DTCG/build/dtcg/spark/themes/part-light.tokens.json   (Part Light, used for light mode)
+ *   spark-tokens/DTCG/build/dtcg/spark/themes/part-dark.tokens.json    (Part Dark, used for dark mode)
+ *   spark-tokens/DTCG/build/dtcg/spark/palette.tokens.json             (resolves each alias to a value)
+ * Each role below names its token alias, as `role = palette.part.<hue>.<step>`. The first value is Part Light, the second Part Dark.
+ * Cross-check: `main` in Part Light is #ec5a13 (clementine.500), the value of specs/foundations/color.md. `on-main` there is #ffffff.
+ * The Spark theme CSS (spark-web, packages/utils/theme/src/light-theme.css and dark-theme.css) gives the same values for every role
+ * used here, except `ai`, which is not the same family in the two sources: this file follows the token build (blueberry).
+ *
+ * Roles used: main, main-container, main-variant, on-main-container, on-main-variant, accent, accent-container, on-accent-container,
+ * ai, alert, error, on-error, error-container, on-error-container, success-container, on-success-container, neutral, neutral-container,
+ * neutral-hovered, neutral-container-hovered, main-container-hovered, background, background-variant, on-background, surface,
+ * surface-inverse, surface-dark, on-surface-dark, outline, outline-high, focus, shadow. Nothing else is read from the tokens.
+ *
+ * PAIRINGS. A role is used with its own `on-` role, or with a text role of the same theme that measures 4.5 : 1 or more (3 : 1 for text of
+ * 24 px and more), as dsds/accessibility/a11y-colors.dsds.yaml asks. The orange `main` (#ec5a13) with white text measures 3.5 : 1, so the
+ * site uses it for large marks and dots only. Links and small text on a solid fill use `main-variant` with `on-main-variant` (5.2 : 1).
+ * The roles are written as variables of the same name as the Spark theme (`--color-main`). The site variables of style.css map to them.
+ */
+
+/* ------------------------------------------------------------------ Part Light: the roles */
+:root {
+  --color-main: #ec5a13; /* main = palette.part.clementine.500 */
+  --color-main-container: #ffe9de; /* mainContainer = palette.part.clementine.100 */
+  --color-main-container-hovered: #fff2eb; /* hover.mainContainer = palette.part.clementine.50 */
+  --color-main-variant: #b84a14; /* mainVariant = palette.part.clementine.600 */
+  --color-on-main-container: #89380f; /* onMainContainer = palette.part.clementine.700 */
+  --color-on-main-variant: #ffffff; /* onMainVariant = palette.extra.white */
+  --color-accent: #8526d9; /* accent = palette.part.plum.500 */
+  --color-accent-container: #e9d6fa; /* accentContainer = palette.part.plum.100 */
+  --color-on-accent-container: #360f57; /* onAccentContainer = palette.part.plum.800 */
+  --color-ai: #0c5291; /* ai = palette.part.blueberry.700 */
+  --color-alert: #ffaa00; /* alert = palette.part.banana.500 */
+  --color-error: #ad291f; /* error = palette.part.cherry.600 */
+  --color-on-error: #ffffff; /* onError = palette.extra.white */
+  --color-error-container: #f7d7d4; /* errorContainer = palette.part.cherry.100 */
+  --color-on-error-container: #822017; /* onErrorContainer = palette.part.cherry.700 */
+  --color-success-container: #e0f2e9; /* successContainer = palette.part.avocado.100 */
+  --color-on-success-container: #1d6340; /* onSuccessContainer = palette.part.avocado.700 */
+  --color-neutral: #3a4757; /* neutral = palette.part.nightshade.700 */
+  --color-neutral-hovered: #4f6076; /* hover.neutral = palette.part.nightshade.600 */
+  --color-neutral-container: #f0f2f5; /* neutralContainer = palette.part.nightshade.100 */
+  --color-neutral-container-hovered: #f6f8f9; /* hover.neutralContainer = palette.part.nightshade.50 */
+  --color-background: #ffffff; /* background = palette.extra.white */
+  --color-background-variant: #f4f9fe; /* backgroundVariant = palette.part.blueberry.50 */
+  --color-on-background: #152233; /* onBackground = palette.part.blueberry.900 */
+  --color-surface: #ffffff; /* surface = palette.extra.white */
+  --color-surface-inverse: #2b3441; /* surfaceInverse = palette.part.nightshade.800 */
+  --color-surface-dark: #2b3441; /* surfaceDark = palette.part.nightshade.800 */
+  --color-on-surface-dark: #ffffff; /* onSurfaceDark = palette.extra.white */
+  --color-outline: #acb8c7; /* outline = palette.part.nightshade.400 */
+  --color-outline-high: #202730; /* outlineHigh = palette.part.nightshade.900 */
+  --color-focus: #0000ff; /* focus.ring2 = literal #0000ff (the focus ring) */
+  --color-shadow: rgb(108 129 157 / 0.5); /* shadow = literal #6c819d at 0.5 */
+
+  /* The site variables of style.css, one Spark role each. */
+  --bg: var(--color-background); /* page = background */
+  --raised: var(--color-surface); /* inputs, wells and pop-overs = surface */
+  --card: var(--color-neutral-container); /* cards and rule rows = neutral-container */
+  --code-bg: color-mix(in srgb, var(--color-on-background) 7%, transparent); /* inline code = on-background, 7 % */
+  --ink: var(--color-on-background); /* text = on-background */
+  --ink-2: var(--color-neutral); /* second text = neutral */
+  --muted: var(--color-neutral-hovered); /* quiet text = neutral-hovered, 5 : 1 or more on page and card */
+  --line: var(--color-neutral-container); /* dividers = neutral-container */
+  --line-2: var(--color-outline); /* soft borders = outline */
+  --control-line: var(--color-outline-high); /* borders of controls = outline-high, 3 : 1 or more */
+  --forest: var(--color-main-variant);
+  --accent: var(--color-main); /* marks, dots and rules = main (not for text) */
+  --accent-wash: var(--color-main-container); /* hover wash = main-container */
+  --accent-ink: var(--color-main-variant); /* links = main-variant, 5 : 1 or more on page and card */
+  --focus: var(--color-focus); /* focus ring = focus */
+  --display: var(--color-on-main-variant); /* page titles = on-main-variant on main-variant */
+  --pill-bg: var(--color-main-variant); /* pills = main-variant */
+  --pill-ink: var(--color-on-main-variant); /* pill text = on-main-variant */
+  --hero-bg: var(--color-main-variant); /* page header = main-variant, the strong brand orange that holds small white text (5.2 : 1) */
+  --hero-ink: var(--color-on-main-variant); /* page header text = on-main-variant */
+  --hero-chip: color-mix(in srgb, var(--color-on-main-container) 30%, transparent); /* a darker orange chip, white text 5.9 : 1 */
+  --hero-chip-line: color-mix(in srgb, var(--color-on-main-variant) 70%, transparent);
+  --hero-pill-bg: var(--color-on-main-variant); /* pills in the header are inverted: on-main-variant fill ... */
+  --hero-pill-ink: var(--color-main-variant); /* ... with main-variant text */
+  --hero-focus: var(--color-on-main-variant); /* focus ring in the header: the blue ring does not show on the orange */
+  --tile-bg: var(--color-neutral-container); /* logo tile = neutral-container */
+  --foot-bg: var(--color-surface-dark); /* footer = surface-dark */
+  --foot-ink: var(--color-on-surface-dark); /* footer text = on-surface-dark */
+  --danger: var(--color-error); /* error = error */
+  --danger-wash: var(--color-error-container); /* error wash = error-container */
+  --on-danger: var(--color-on-error); /* text on an error fill = on-error */
+  --on-danger-wash: var(--color-on-error-container); /* text on the error wash = on-error-container */
+  --ok: var(--color-on-success-container); /* success text = on-success-container */
+  --ok-wash: var(--color-success-container); /* success wash = success-container */
+  --agent: var(--color-on-accent-container); /* agent text = on-accent-container */
+  --agent-wash: var(--color-accent-container); /* agent wash = accent-container */
+  --hover-bg: var(--color-main-container); /* hover fill of a link pill = main-container */
+  --hover-ink: var(--color-on-main-container); /* hover text = on-main-container */
+  --shadow: 0 16px 40px var(--color-shadow), 0 2px 8px var(--color-shadow);
+  --shadow-lift: 0 8px 20px var(--color-shadow);
+  /* The dot of each kind: the family colour of the role, decorative (the kind is also written). */
+  --kind-system: var(--color-ai);
+  --kind-component: var(--color-main);
+  --kind-token: var(--color-alert);
+  --kind-theme: var(--color-accent);
+  --kind-entry: var(--color-neutral);
+}
+
+/* ------------------------------------------------------------------ Part Dark: the roles */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-main: #f07b42; /* main = palette.part.clementine.400 */
+    --color-main-container: #89380f; /* mainContainer = palette.part.clementine.700 */
+    --color-main-container-hovered: #5c250a; /* hover.mainContainer = palette.part.clementine.800 */
+    --color-main-variant: #f49d71; /* mainVariant = palette.part.clementine.300 */
+    --color-on-main-container: #fff2eb; /* onMainContainer = palette.part.clementine.50 */
+    --color-on-main-variant: #2f1305; /* onMainVariant = palette.part.clementine.900 */
+    --color-accent: #cfa3f5; /* accent = palette.part.plum.200 */
+    --color-accent-container: #501782; /* accentContainer = palette.part.plum.700 */
+    --color-on-accent-container: #f5edfd; /* onAccentContainer = palette.part.plum.50 */
+    --color-ai: #9fcef7; /* ai = palette.part.blueberry.300 */
+    --color-alert: #ffcc66; /* alert = palette.part.banana.300 */
+    --color-error: #e8867d; /* error = palette.part.cherry.300 */
+    --color-on-error: #2b0b08; /* onError = palette.part.cherry.900 */
+    --color-error-container: #822017; /* errorContainer = palette.part.cherry.700 */
+    --color-on-error-container: #fbeceb; /* onErrorContainer = palette.part.cherry.50 */
+    --color-success-container: #1d6340; /* successContainer = palette.part.avocado.700 */
+    --color-on-success-container: #f5fbf8; /* onSuccessContainer = palette.part.avocado.50 */
+    --color-neutral: #d0d7df; /* neutral = palette.part.nightshade.300 */
+    --color-neutral-hovered: #acb8c7; /* hover.neutral = palette.part.nightshade.400 */
+    --color-neutral-container: #3a4757; /* neutralContainer = palette.part.nightshade.700 */
+    --color-neutral-container-hovered: #2b3441; /* hover.neutralContainer = palette.part.nightshade.800 */
+    --color-background: #202730; /* background = palette.part.nightshade.900 */
+    --color-background-variant: #13171d; /* backgroundVariant = palette.part.nightshade.1000 */
+    --color-on-background: #f6f8f9; /* onBackground = palette.part.nightshade.50 */
+    --color-surface: #202730; /* surface = palette.part.nightshade.900 */
+    --color-surface-inverse: #f6f8f9; /* surfaceInverse = palette.part.nightshade.50 */
+    --color-surface-dark: #2b3441; /* surfaceDark = palette.part.nightshade.800 */
+    --color-on-surface-dark: #ffffff; /* onSurfaceDark = palette.extra.white */
+    --color-outline: #6c819d; /* outline = palette.part.nightshade.500 */
+    --color-outline-high: #f0f2f5; /* outlineHigh = palette.part.nightshade.100 */
+    --color-focus: #d1d1ff; /* focus.ring2 = literal #d1d1ff (the focus ring) */
+    --color-shadow: rgb(0 0 0 / 0.5); /* shadow = literal #000000 at 0.5 */
+
+    /* Where Part Dark needs another step than Part Light, for the 4.5 : 1 of links and quiet text. */
+    --raised: var(--color-background-variant); /* wells and pop-overs sit below the card: background-variant */
+    --card: var(--color-neutral-container-hovered); /* the darker container step: links keep 4.5 : 1 on it */
+    --accent-wash: var(--color-main-container-hovered); /* the darker hover wash: quiet text keeps 4.5 : 1 on it */
+    --display: var(--color-main-variant); /* page titles = main-variant on main-container, 3.8 : 1 for 40 px and more */
+    --hero-bg: var(--color-main-container); /* page header = main-container */
+    --hero-ink: var(--color-on-main-container); /* page header text = on-main-container */
+    --hero-chip: color-mix(in srgb, var(--color-on-main-container) 10%, transparent);
+    --hero-chip-line: color-mix(in srgb, var(--color-on-main-container) 65%, transparent);
+    --hero-pill-bg: var(--color-main-variant); /* pills in the header keep the pill colours */
+    --hero-pill-ink: var(--color-on-main-variant);
+    --hero-focus: var(--color-focus);
+    --tile-bg: var(--color-surface-inverse); /* the logo tile is light, so that the mark shows */
+  }
+}
+
+/* ------------------------------------------------------------------ rules of style.css that write a colour of their own */
+.entry-head { --pill-bg: var(--hero-pill-bg); --pill-ink: var(--hero-pill-ink); --focus: var(--hero-focus); }
+::selection { background: var(--hover-bg); color: var(--hover-ink); }
+#results a:hover, #results a:focus { background: var(--hover-bg); color: var(--hover-ink); }
+#results a:hover .result-kind, #results a:focus .result-kind { color: var(--hover-ink); }
+.toc a:hover { background: var(--hover-bg); color: var(--hover-ink); }
+.pager a:hover { background: var(--hover-bg); color: var(--hover-ink); }
+.pager a:hover .pager-label { color: var(--hover-ink); }
+.foot a:hover { background: var(--hover-bg); color: var(--hover-ink); }
+.status-deprecated { color: var(--on-danger); }
+.level-must-not { color: var(--on-danger); }
+.problems-link { color: var(--on-danger-wash); }
+.figma a:hover, .type-nav a:hover { box-shadow: var(--shadow-lift); }

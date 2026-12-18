@@ -33,7 +33,11 @@ export type Project = {
   assets: Map<string, string>
   /** Images must live under this folder (the parent of the base document's folder, the repository root). */
   assetRoot: string
+  /** The colour palette: unset for the default look, `lbc` for the leboncoin Part palette (`palette-lbc.css`). */
+  palette?: Palette
 }
+export type Palette = 'lbc'
+export const PALETTES: readonly Palette[] = ['lbc']
 export type Strength = 'id' | 'text' | 'reused'
 export type Addr = { address: string; source: Strength; ambiguous: boolean; node: Obj; sectionKind: string }
 export type InlineLink = {
@@ -1094,7 +1098,7 @@ function page(project: Project, title: string, main: string, current?: Entry, to
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1707" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${project.palette === 'lbc' ? '#202730' : '#0d1707'}" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="${ICON}">
@@ -1228,6 +1232,8 @@ const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
+/** The Part palette: appended to the style sheet only when the site is built with `--palette lbc`. */
+const PALETTE_LBC = readFileSync(join(ASSETS, 'palette-lbc.css'), 'utf8')
 
 export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
@@ -1244,7 +1250,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
     files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc))
   }
   files.set('index.html', indexPage(project))
-  files.set('style.css', STYLE)
+  files.set('style.css', project.palette === 'lbc' ? `${STYLE}\n${PALETTE_LBC}` : STYLE)
   const index = project.entries.map((e) => {
     const texts: string[] = [e.name]
     for (const { node } of itemsOf(e)) {
@@ -1264,8 +1270,9 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  * Writes the site into `outDir`. `pages` is the number of entry pages (index.html is not counted), `files` the number of DSDS documents read,
  * and `bytes` the size of everything written, the copied images included. `problems` holds every problem, also those the site leaves out.
  */
-export function buildSite(baseFile: string, outDir: string) {
+export function buildSite(baseFile: string, outDir: string, palette?: Palette) {
   const project = loadProject(baseFile)
+  project.palette = palette
   const { files, assets, problems } = renderSite(project)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
@@ -1281,7 +1288,7 @@ export function buildSite(baseFile: string, outDir: string) {
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1289,12 +1296,13 @@ function usageError(message: string): never {
 }
 
 if (import.meta.main) {
-  let flags: { base: string; out: string; strict: boolean }
+  let flags: { base: string; out?: string; palette?: string; strict: boolean }
   try {
     flags = parseArgs({
       options: {
         base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
-        out: { type: 'string', default: 'dist/dsds' },
+        out: { type: 'string' },
+        palette: { type: 'string' },
         strict: { type: 'boolean', default: false },
       },
     }).values
@@ -1302,8 +1310,12 @@ if (import.meta.main) {
     usageError((error as Error).message)
   }
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
+  if (flags.palette !== undefined && !PALETTES.includes(flags.palette as Palette)) usageError(`La palette « ${flags.palette} » n’existe pas (${PALETTES.join(', ')}).`)
+  const palette = flags.palette as Palette | undefined
+  // The default site stays in dist/dsds. A palette gets its own folder, so that the two sites do not overwrite each other.
+  const out = flags.out ?? (palette ? `dist/dsds-${palette}` : 'dist/dsds')
   const started = performance.now()
-  const result = buildSite(resolve(flags.base), resolve(flags.out))
+  const result = buildSite(resolve(flags.base), resolve(out), palette)
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
   const counts = `${plural(result.files, 'fichier')}, ${plural(result.pages, 'page')}, ${size}, ${ms} ms, ${plural(result.problems.length, 'problème')}`
