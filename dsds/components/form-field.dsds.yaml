@@ -4,9 +4,14 @@ name: FormField
 description: Réunit le label, l’aide, le message d’erreur ou d’alerte et l’état d’un champ de formulaire.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/form-field.png
+    alt: "Aperçu de FormField : un label au-dessus d’un champ et un texte d’aide en dessous."
+    note: Aperçu du composant FormField.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -28,10 +33,18 @@ sections:
     items:
       - level: must
         statement: Un formulaire qui a des champs obligatoires le dit en toutes lettres en tête de page, et marque chaque champ par isRequired.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L178-L181
+            role: Storybook, components-formfield, section Required
         checks:
           - kind: manual
       - level: must
         statement: FormField.CharactersCount demande description et liveAnnouncement, pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldCharactersCount.tsx#L7-L14
+            role: Spark web, FormFieldCharactersCount, props description et liveAnnouncement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L161-L170
+            role: Storybook, components-formfield, section Characters count
         checks:
           - kind: manual
       - level: must
@@ -60,6 +73,9 @@ sections:
             rel: same-as
       - level: should
         statement: Dire pourquoi un champ est en erreur par FormField.ErrorMessage, et aider par FormField.HelperMessage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L117-L137
+            role: Storybook, components-formfield, sections HelperMessage et ErrorMessage
       - level: should
         statement: Dans un FormField, utiliser le bouton d’effacement du champ, pas celui du FormField (sauf pour un <dsds:textarea> sur iOS).
         evidence:
@@ -71,8 +87,10 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/423a01
             role: Spark, page zeroheight, onglet Design guideline
       - level: should
-        statement: L’astérisque d’un champ obligatoire suit le label, à 4 px (sm).
+        statement: L’astérisque d’un champ obligatoire suit le label, séparé par l’espacement sm.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldRequiredIndicator.tsx#L16
+            role: Spark web, FormFieldRequiredIndicator
           - href: https://spark.adevinta.com/1186e1705/p/423a01
             role: Spark, page zeroheight, onglet Design guideline
       - level: should
@@ -82,6 +100,9 @@ sections:
             role: Spark, page zeroheight « Help completion »
       - level: may
         statement: Poser state (alert, success, error) sur FormField plutôt que sur le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L193-L195
+            role: Storybook, components-formfield, section State
       - level: must-not
         statement: Ne pas répéter la même information dans le label, le placeholder et l’aide.
         evidence:

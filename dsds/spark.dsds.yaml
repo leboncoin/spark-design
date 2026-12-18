@@ -80,7 +80,7 @@ entries:
           - term: zeroheight, styleguide Spark (100904)
             definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Cinquante-neuf fichiers Markdown (49 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Cinquante-quatre fichiers Markdown (44 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
@@ -105,6 +105,8 @@ entries:
             definition: "Figma dit « iOS / Android = Natif », c’est-à-dire hors de Spark. Spark Android a un DropdownMenu qui enveloppe celui de Material 3, et Spark iOS un SparkButton qui ouvre le Menu de SwiftUI : le code l’emporte, le menu des apps est un composant Spark qui garde le comportement natif."
           - term: Intent basic de Button
             definition: Le spec du designer liste basic parmi les intents de Button ; Storybook ne le liste pas et basic est déprécié au profit de support. Storybook l’emporte.
+          - term: Intent basic de Badge
+            definition: Le spec du designer liste basic parmi les intents de Badge, marqué déprécié au profit de support ; le code de Spark web, iOS et Android ne le liste pas. Le code l’emporte.
           - term: Graisses de police
             definition: "zeroheight (Typography) : seulement Regular et Bold. Storybook a font-regular, font-medium, font-semi-bold, font-bold, et les apps utilisent Medium et SemiBold. Non tranché : Storybook décrit ce qui existe, zeroheight ce qui est recommandé."
           - term: Nombre de segments d’un SegmentedControl
@@ -113,6 +115,9 @@ entries:
             definition: Le thème leboncoin et Figma diffèrent. on-accent-container est gelé par le propriétaire du DS (le thème l’emporte) ; ai-container-hovered n’est pas tranché, la famille ai migre.
           - term: Taille minimale d’une zone cliquable
             definition: "zeroheight, Principles : au moins 40 × 40 px ; IconButton et Chip (zeroheight) : 44 px sur mobile ; une zone de fermeture de chip : 24 px ; WCAG 2.5.8 : 24 px. Non tranché : retenir 44 px pour un élément principal, jamais moins de 24 px."
+          - id: scrolling-list-defaults
+            term: Les valeurs par défaut de ScrollingList, le spec du designer, Storybook et le code
+            definition: "Le spec du designer (zh-draft) dit que les flèches sont des IconButton Medium par défaut. La doc Storybook dit que le snapType par défaut est mandatory et que les contrôles ne s’affichent qu’au survol par défaut. Le code du web (ScrollingList.tsx, ScrollingListNextButton.tsx) a snapType none, visibility always et des flèches en size sm. Le code l’emporte."
           - term: Chip sélectionnée
             definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
           - id: rating-spec-code
@@ -123,6 +128,9 @@ entries:
           - id: breakpoints-grid
             term: Points de rupture et grille, le spec du designer et le code
             definition: "Le spec du designer (zh-draft) décrit une grille commune au web, à Android et à iOS : une gouttière lg en compact, 12 colonnes seulement sur le web desktop (Android « N/A »), 6 ou 8 colonnes en paysage compact, des largeurs de colonne en px, et place les valeurs du web « probablement » dans defaultTheme.ts. Spark web les déclare dans base.css (aucun defaultTheme.ts) et n’a ni token ni composant de grille. Spark Android a Layout, qui choisit 4, 8 ou 12 colonnes, la marge et la gouttière selon la seule largeur de la classe de taille de fenêtre, avec une gouttière compacte plus petite que lg et 12 colonnes en largeur expanded. Spark iOS n’a ni point de rupture ni grille ; le dépôt spark-tokens non plus. Le code l’emporte : les largeurs de colonne, les colonnes d’iOS et les tailles d’écran du spec n’ont pas de source dans le code et sont écartées."
+          - id: progress-tracker-variant
+            term: Les variantes de ProgressTracker, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne les variantes Tinted et Outlined sans les limiter à une plateforme, et plafonne le nombre d’étapes à 6. Spark web (ProgressTracker.tsx) n’a pas de prop variant, seulement size, intent, orientation, stepIndex et readOnly, et ne limite pas le nombre d’étapes. Spark Android a un paramètre style (Tinted ou Outlined) et Spark iOS un paramètre variant. Le code l’emporte : tinted et outlined n’existent que sur les apps ; le plafond de 6 étapes n’a pas de source lue et est écarté."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas

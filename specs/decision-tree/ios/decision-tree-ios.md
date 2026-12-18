@@ -26,7 +26,7 @@ Start here, then go to the family section.
 
 - A text input field
   - *Can it hold multiple lines?*
-    - → [TextEditor](../../components/text-area.md)
+    - → [TextEditor](../../../dsds/components/textarea.dsds.yaml)
     - Single-line only
       - *Is it for a one-time password / code?*
         - → [InputOTP](../../components/input-otp.md)
@@ -88,7 +88,7 @@ Start here, then go to the family section.
                 - → [SegmentedControl](../../components/segmented-control.md)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
-                - → [ProgressTracker](../../components/progress-tracker.md)
+                - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
                 - → [DotsIndicator](../../components/dots-indicator.md)
         - Cross-page
           - *Is it an inline text hyperlink?*
@@ -114,7 +114,7 @@ Start here, then go to the family section.
 - → [Snackbar](../../components/toast-snackbar.md)
 - Not a notification
   - *Is it a small label attached to another element?*
-    - → [Badge](../../components/badge.md)
+    - → [Badge](../../../dsds/components/badge.dsds.yaml)
     - Progress or gauge
       - *Is it showing a loading / indeterminate state?*
         - Loading state
@@ -138,7 +138,7 @@ Start here, then go to the family section.
 - Content structure
   - *Is it a content card?*
     - → [Card](../../components/card.md)
-    - Form or label structure → [FormField](../../components/form-field.md)
+    - Form or label structure → [FormField](../../../dsds/components/form-field.dsds.yaml)
 - Visual element or utility
   - *Is it an icon or a user image?*
     - Icon or image

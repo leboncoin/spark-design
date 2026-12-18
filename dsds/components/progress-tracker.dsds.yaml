@@ -4,9 +4,13 @@ name: ProgressTracker
 description: "Les étapes d’un parcours, avec leur état : faite, en cours, à venir."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/progress-tracker.png
+    alt: "Un ProgressTracker horizontal à trois étapes sur fond dégradé : l’étape 2 est active, les étapes 1 et 3 sont estompées."
   group: component.indicators
 sections:
   - kind: guidelines
@@ -23,11 +27,6 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/549af2
             role: Spark, page zeroheight, onglet Overview
-      - level: should-not
-        statement: Éviter ProgressTracker pour un processus d’une ou deux étapes ; au-delà de six étapes, une autre représentation.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/549af2
-            role: Spec du designer Spark, progress-tracker.md, section When NOT to use (zh-draft)
   - kind: guidelines
     for: all
     items:
@@ -40,6 +39,9 @@ sections:
           - kind: manual
       - level: should
         statement: Un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx
+            role: Spark web, documentation Storybook de ProgressTracker, section Accessibility
 alternatives:
   - to: progress
 refs:

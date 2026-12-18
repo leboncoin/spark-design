@@ -4,9 +4,14 @@ name: Textarea
 description: Un champ de saisie de texte long ; TextareaGroup lui ajoute des icônes.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/textarea.png
+    alt: "Aperçu de Textarea : un champ de saisie à contour arrondi, avec deux lignes de texte."
+    note: Aperçu du composant, issu de la page zeroheight.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -28,8 +33,14 @@ sections:
     items:
       - level: should
         statement: Utiliser FormField.CharactersCount pour afficher le nombre de caractères restants.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L128
+            role: Storybook de Spark web, Textarea, section Characters count
       - level: should
         statement: Poser disabled sur TextareaGroup, pas sur Textarea, quand le champ est dans un groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L94
+            role: Storybook de Spark web, Textarea, section Disabled
       - level: should
         statement: Largeur minimale 280 ; hauteur minimale 44, ou 56 avec le label selon la plateforme.
         evidence:
@@ -40,6 +51,39 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/365c2e
             role: Spark, page zeroheight, onglet Web
+      - level: may
+        statement: Sur le web, laisser le champ redimensionnable (isResizable, vrai par défaut) ou le fixer avec isResizable à false. Android n’a pas de poignée de redimensionnement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L9
+            role: Spark web, Textarea, prop isResizable
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L104
+            role: Storybook de Spark web, Textarea, section Resizable
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Label
+        definition: Facultatif. Sur le web, il vient de FormField.Label.
+      - id: part-2
+        term: Marqueur obligatoire
+        definition: "Facultatif : un astérisque après le label, lu « label obligatoire » (required sur Android)."
+      - id: part-3
+        term: Conteneur
+        definition: La zone de saisie (Textarea sur le web, MultilineTextField sur Android).
+      - id: part-4
+        term: Icône de tête
+        definition: Facultatif (TextareaGroup.LeadingIcon sur le web).
+      - id: part-5
+        term: Icône de fin ou bouton d’effacement
+        definition: Facultatif (TextareaGroup.TrailingIcon ou TextareaGroup.ClearButton sur le web).
+      - id: part-6
+        term: Texte d’aide
+        definition: Facultatif (FormField.HelperMessage sur le web, helper sur Android).
+      - id: part-7
+        term: Compteur de caractères
+        definition: Facultatif (FormField.CharactersCount sur le web, counter sur Android).
 uses:
   - to: form-field
 alternatives:

@@ -26,7 +26,7 @@ Start here, then go to the family section.
 
 - A text input field
   - *Can it hold multiple lines?*
-    - → [Textarea](../../components/text-area.md)
+    - → [Textarea](../../../dsds/components/textarea.dsds.yaml)
     - Single-line only
       - *Is it for a one-time password / code?*
         - → [InputOTP](../../components/input-otp.md)
@@ -88,7 +88,7 @@ Start here, then go to the family section.
                 - → [SegmentedControl](../../components/segmented-control.md)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
-                - → [ProgressTracker](../../components/progress-tracker.md)
+                - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
                 - → [Pagination](../../components/pagination.md)
         - Cross-page
           - *Is it an inline text hyperlink?*
@@ -126,7 +126,7 @@ Start here, then go to the family section.
 - → [Toast](../../components/toast-snackbar.md)
 - Not a notification
   - *Is it a small label attached to another element?*
-    - → [Badge](../../components/badge.md)
+    - → [Badge](../../../dsds/components/badge.dsds.yaml)
     - Progress or gauge
       - *Is it showing a loading / indeterminate state?*
         - Loading state
@@ -167,7 +167,7 @@ Start here, then go to the family section.
         - Scrollable
           - *Is it a horizontal media gallery (slides)?*
             - → [Carousel](../../components/carousel.md)
-            - → [ScrollingList](../../components/scrolling-list.md)
+            - → [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
         - Static container
           - *Is it a data grid (rows and columns)?*
             - → [Table](../../components/table.md)
@@ -176,7 +176,7 @@ Start here, then go to the family section.
                 - → [Card](../../components/card.md)
                 - Form or label structure
                   - *Does it wrap an input with validation and helper text?*
-                    - → [FormField](../../components/form-field.md)
+                    - → [FormField](../../../dsds/components/form-field.dsds.yaml)
                     - → [Label](../../components/label.md)
 - Visual element or utility
   - *Is it a visual / decorative element?*
