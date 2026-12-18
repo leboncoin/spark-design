@@ -13,7 +13,7 @@ spec_version: v2.2
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Content:** zh-draft. 39 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
+> **Content:** zh-draft. 34 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
 > **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
@@ -79,16 +79,13 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Button | [ZH 34b742](https://zeroheight.com/1186e1705/p/34b742-button) | `components-button` | `buttons/` DIRECTORY_ONLY | `Button/` DIRECTORY_ONLY | [button.md](button.md) |
 | Chip | [ZH 05c91a](https://zeroheight.com/1186e1705/p/05c91a-chip) | `components-chip` | `chips/` DIRECTORY_ONLY | `Chip/` DIRECTORY_ONLY | [chip.md](chip.md) |
 | Icon button | [ZH 2352e9](https://zeroheight.com/1186e1705/p/2352e9-icon-button) | `components-iconbutton` | `iconbuttons/` DIRECTORY_ONLY | NOT_SEARCHED ¹ | [icon-button.md](icon-button.md) ⚠️ partial + ZH enriched |
-| TextLink | [ZH 75ed11](https://zeroheight.com/1186e1705/p/75ed11-textlink) | `components-textlink` | NOT_SEARCHED | `TextLink/` DIRECTORY_ONLY | [textlink.md](textlink.md) |
 
 ### INDICATORS
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
 | Circular meter | [ZH 35093b](https://zeroheight.com/1186e1705/p/35093b-circular-meter) | `components-circularmeter` | NOT_SEARCHED | `CircularMeter/` DIRECTORY_ONLY | [circular-meter.md](circular-meter.md) |
-| Dots indicator | [ZH 481e53](https://zeroheight.com/1186e1705/p/481e53-dots-indicator) | NOT_SEARCHED ² | NOT_SEARCHED | NOT_SEARCHED | [dots-indicator.md](dots-indicator.md) |
 | Meter | [ZH 57e756](https://zeroheight.com/1186e1705/p/57e756-meter) | `components-meter` | `meter/` DIRECTORY_ONLY | NOT_SEARCHED | [meter.md](meter.md) |
-| Progress bar | [ZH 89544a](https://zeroheight.com/1186e1705/p/89544a-progress-bar) | `components-progress` | `progressbar/` DIRECTORY_ONLY | `ProgressBar/` DIRECTORY_ONLY | [progress-bar.md](progress-bar.md) |
 | Segmented Gauge | [ZH 71a76b](https://zeroheight.com/1186e1705/p/71a76b-segmented-gauge) | `components-segmentedgauge` | `gauge/` DIRECTORY_ONLY ⁴ | `SegmentedGauge/` DIRECTORY_ONLY | [segmented-gauge.md](segmented-gauge.md) |
 | Skeleton | [ZH 43dea8](https://zeroheight.com/1186e1705/p/43dea8-skeleton) | `components-skeleton` | `placeholder/` DIRECTORY_ONLY ⁵ | NOT_SEARCHED | [skeleton.md](skeleton.md) |
 | Spinner | [ZH 7651da](https://zeroheight.com/1186e1705/p/7651da-spinner) | `components-spinner` | NOT_SEARCHED | `Spinner/` DIRECTORY_ONLY | [spinner.md](spinner.md) |
@@ -136,8 +133,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Checkbox | [ZH 76f5a8](https://zeroheight.com/1186e1705/p/76f5a8-checkbox) | `components-checkbox` | `toggles/` DIRECTORY_ONLY ~ | `Checkbox/` DIRECTORY_ONLY | [checkbox.md](checkbox.md) |
 | Combobox | [ZH 3564d6](https://zeroheight.com/1186e1705/p/3564d6-combobox) | `components-combobox` | NOT_SEARCHED | NOT_SEARCHED | [combobox.md](combobox.md) |
 | Dropdown | [ZH 323b83](https://zeroheight.com/1186e1705/p/323b83-dropdown) | `components-dropdown` | `menu/` DIRECTORY_ONLY ~ | NOT_SEARCHED | [dropdown.md](dropdown.md) |
-| FileUpload | [ZH 737568](https://zeroheight.com/1186e1705/p/737568-fileupload) | `components-fileupload` | `fileupload/` DIRECTORY_ONLY | `FileUpload/` DIRECTORY_ONLY | [file-upload.md](file-upload.md) |
-| Input / Text-field | [ZH 773c60](https://zeroheight.com/1186e1705/p/773c60-input-text-field) | `components-input` | `textfields/` DIRECTORY_ONLY ~ | `TextInput/` DIRECTORY_ONLY | [input.md](input.md) |
 | Input OTP | [ZH 843453](https://zeroheight.com/1186e1705/p/843453-input-otp) | `components-inputotp` | NOT_SEARCHED | `InputOTP/` DIRECTORY_ONLY | [input-otp.md](input-otp.md) |
 | Radio Button | [ZH 98058f](https://zeroheight.com/1186e1705/p/98058f-radio-button) | `components-radiogroup` | `toggles/` DIRECTORY_ONLY ~ | `RadioButton/` DIRECTORY_ONLY | [radio-button.md](radio-button.md) |
 | Rating | [ZH 63e136](https://zeroheight.com/1186e1705/p/63e136-rating) | `components-rating` | `rating/` DIRECTORY_ONLY | `Rating/` DIRECTORY_ONLY | [rating.md](rating.md) |
@@ -181,8 +176,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 ### Footnotes
 
 ¹ iOS: no `IconButton` directory in `Modules/Components/` — implemented via `SparkButton` icon-only mode (documented in `icon-button.md`).
-² Storybook: `IconCheck` listed under `components-icons` — no `Dots indicator` entry in the web catalog.
-³ Android `progress/` — ProgressTracker or circular/indeterminate progress? Role not verified.
 ⁴ Android `gauge/` — probably SegmentedGauge — ambiguous directory name.
 ⁵ Android `placeholder/` — code name for Skeleton.
 ⁶ Storybook has no `Image` component in the web catalog.

@@ -4,9 +4,14 @@ name: Progress
 description: La progression d’un événement qui a un début et une fin.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/progress.png
+    alt: "Aperçu de Progress : une barre fine remplie à peu près à moitié, sur un fond en dégradé du violet au bleu."
+    note: Aperçu du composant Progress.
   group: component.indicators
 sections:
   - kind: guidelines
@@ -18,16 +23,28 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/89544a
             role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: Utiliser Progress pour un téléversement, un téléchargement ou l’envoi d’un formulaire en plusieurs étapes, dont la personne attend la fin.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Éviter Progress pour une tâche très courte, quand la durée est imprévisible, ou quand l’information est déjà affichée ailleurs ; l’arbre « Choosing loading components » départage Progress, <dsds:spinner> et Skeleton.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/89544a
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: "Éviter Progress quand le chargement est instantané (moins de 300 ms), et pour un niveau ou un score statique : un Meter."
+        statement: Éviter Progress quand le chargement est instantané (moins de 300 ms).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/89544a
-            role: Spec du designer Spark, progress-bar.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: "Éviter Progress pour un niveau ou un score statique : un Meter."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L21
+            role: Spark web, documentation Storybook de Progress, avertissement sur le Meter
+          - href: https://spark.adevinta.com/1186e1705/p/89544a
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
@@ -38,14 +55,36 @@ sections:
             role: Spark, page zeroheight, onglet Web
         checks:
           - kind: manual
+      - level: must
+        statement: Donner à Progress un nom accessible qui dit le but de la barre, par un aria-label ou un Progress.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L108
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L51
+            role: Spark iOS, SparkProgressBar, accessibilityLabel obligatoire
+        checks:
+          - kind: manual
       - level: should
-        statement: value={null} représente une durée inconnue ; getValueLabel donne un libellé lisible de la valeur.
+        statement: Fournir aria-valuenow, aria-valuemin et aria-valuemax, sauf aria-valuenow quand la valeur est indéterminée, et les mettre à jour avec la barre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L110-L112
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+      - level: should
+        statement: value={null} représente une durée inconnue ; getAriaValueText donne un libellé lisible de la valeur (getValueLabel est déprécié).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L87
+            role: Spark web, documentation Storybook de Progress, section Indeterminate
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L19-L22
+            role: Spark web, Progress, getValueLabel déprécié au profit de getAriaValueText
       - level: should
         refs:
           - to: decision-loading#progress-bar
             rel: same-as
       - level: must-not
         statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, ProgressTracker."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L19
+            role: Spark web, documentation Storybook de Progress, avertissement
         checks:
           - kind: manual
   - kind: definitions
@@ -56,6 +95,9 @@ sections:
       - id: part-1
         term: Progress.Label, Progress.Track, Progress.Value
         definition: Le libellé, la piste et la valeur de la barre.
+      - id: part-2
+        term: Indicator
+        definition: La partie active de la piste, qui suit la progression ; elle boucle quand la valeur est nulle.
 alternatives:
   - to: progress-tracker
   - to: meter

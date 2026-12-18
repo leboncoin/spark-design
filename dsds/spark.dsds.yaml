@@ -80,7 +80,7 @@ entries:
           - term: zeroheight, styleguide Spark (100904)
             definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Quarante-neuf fichiers Markdown (39 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Quarante-quatre fichiers Markdown (34 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
@@ -107,6 +107,9 @@ entries:
             definition: Le spec du designer liste basic parmi les intents de Button ; Storybook ne le liste pas et basic est déprécié au profit de support. Storybook l’emporte.
           - term: Intent basic de Badge
             definition: Le spec du designer liste basic parmi les intents de Badge, marqué déprécié au profit de support ; le code de Spark web, iOS et Android ne le liste pas. Le code l’emporte.
+          - id: dots-indicator-spec-code
+            term: Le spec de DotsIndicator et le code
+            definition: "Le spec du designer (zh-draft) liste les intents basic et support, demande 2 à 7 points avec une autre navigation au-delà, dit que le toucher existe à la taille Large et donne une animation ease-in-out de 250 ms. Le code a les intents support et surface (CarouselPageIndicator.tsx, DotsIndicatorIntent.swift, DotsIndicatorIntent.kt). Spark Android et le web fenêtrent les points au-delà de maxVisibleDots ou maxDots (5 par défaut), et Spark iOS dessine un point par page : aucun n’a de limite de 7. Le toucher est propre à iOS, à la taille Large ; l’indicateur d’Android n’affiche que la position, et celui du web est un bouton par page. L’animation du web et celle d’Android ont une durée et une courbe propres. Le code l’emporte."
           - term: Graisses de police
             definition: "zeroheight (Typography) : seulement Regular et Bold. Storybook a font-regular, font-medium, font-semi-bold, font-bold, et les apps utilisent Medium et SemiBold. Non tranché : Storybook décrit ce qui existe, zeroheight ce qui est recommandé."
           - term: Nombre de segments d’un SegmentedControl
@@ -140,6 +143,9 @@ entries:
           - id: progress-tracker-variant
             term: Les variantes de ProgressTracker, le spec du designer et le code
             definition: "Le spec du designer (zh-draft) donne les variantes Tinted et Outlined sans les limiter à une plateforme, et plafonne le nombre d’étapes à 6. Spark web (ProgressTracker.tsx) n’a pas de prop variant, seulement size, intent, orientation, stepIndex et readOnly, et ne limite pas le nombre d’étapes. Spark Android a un paramètre style (Tinted ou Outlined) et Spark iOS un paramètre variant. Le code l’emporte : tinted et outlined n’existent que sur les apps ; le plafond de 6 étapes n’a pas de source lue et est écarté."
+          - id: progress-spec-code
+            term: Progress, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne la forme carrée (Rounded-none) par défaut, sans la limiter à une plateforme, et dit que aria-valuenow, aria-valuemin et aria-valuemax sont obligatoires. Spark web a la forme square par défaut (Progress.tsx), mais Spark Android (isRounded = true) et Spark iOS (ProgressBarShape.default) ont la forme arrondie par défaut. La doc Storybook dit que ces trois attributs sont à fournir (SHOULD). Elle présente aussi getValueLabel, que le code du web déprécie au profit de getAriaValueText. Le code l’emporte. Le spec nomme aussi un indicateur d’arrêt, propre à Android, que Progressbar.kt n’expose pas : il est écarté."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas

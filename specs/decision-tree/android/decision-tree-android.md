@@ -27,7 +27,7 @@ Start here, then go to the family section.
 - A text input field
   - *Can it hold multiple lines?*
     - → [MultilineTextField](../../../dsds/components/textarea.dsds.yaml)
-    - Single-line only → [TextField](../../components/input.md)
+    - Single-line only → [TextField](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
     - → [Switch](../../components/switch.md)
@@ -57,7 +57,7 @@ Start here, then go to the family section.
                 - → [Stepper](../../components/stepper.md)
                 - Not a stepper
                   - *Is it for uploading files?*
-                    - → [FileUpload](../../components/file-upload.md)
+                    - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
                     - → [Rating](../../components/rating.md)
 
 ## Actions & navigation
@@ -101,10 +101,10 @@ Start here, then go to the family section.
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
-                - → [DotsIndicator](../../components/dots-indicator.md)
+                - → [DotsIndicator](../../../dsds/components/dots-indicator.dsds.yaml)
         - Cross-page
           - *Is it an inline text hyperlink?*
-            - → [TextLink](../../components/textlink.md)
+            - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
             - Not a text link → [Button](../../components/button.md)
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
@@ -141,7 +141,7 @@ Start here, then go to the family section.
             - Not a skeleton
               - *Is it a spinning / animated indicator?*
                 - → [Spinner](../../components/spinner.md)
-                - → [Progressbar](../../components/progress-bar.md)
+                - → [Progressbar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../components/circular-meter.md)

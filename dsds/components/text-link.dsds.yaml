@@ -4,9 +4,14 @@ name: TextLink
 description: Un lien (balise a) dans une page ou dans un texte.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
+  preview:
+    kind: image
+    url: assets/text-link.png
+    alt: "Aperçu de TextLink : le mot « Textlink » souligné, avec un curseur de souris sur la fin du mot, sur un fond en dégradé."
+    note: Aperçu du composant TextLink.
   group: component.actions
 sections:
   - kind: guidelines
@@ -16,18 +21,34 @@ sections:
       - level: must
         statement: "Un TextLink est toujours dans un paragraphe, de la couleur et de la taille de son parent : un lien isolé n’existe pas, il se traite comme un Button."
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L14
+            role: Spark web, documentation Storybook de TextLink, un lien en ligne
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L52
+            role: Spark web, documentation Storybook de TextLink, section Intents, couleur héritée
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L62
+            role: Spark web, documentation Storybook de TextLink, section Sizes, taille héritée
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
             role: Spark, page zeroheight, onglet Overview
         checks:
           - kind: manual
+      - level: should
+        statement: Utiliser un TextLink pour mener à une autre page ou à une autre section.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L50
+            role: Spark web, TextLink, commentaire du composant
+      - level: should-not
+        statement: "Éviter un TextLink pour une action principale : utiliser un Button."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Un TextLink de type Isolated est sémantiquement un bouton, pas un lien ; quatre mots au plus.
+        statement: Un TextLink de type Isolated, pour une action secondaire dans un paragraphe qui ne mène pas à une autre page, est sémantiquement un bouton, pas un lien.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
-            role: Spec du designer Spark, textlink.md, section Usage (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: must
@@ -38,7 +59,15 @@ sections:
         checks:
           - kind: manual
       - level: should
+        statement: Garder le texte court, quatre mots au plus ; un texte long est difficile à parcourir.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
         statement: bold met un lien en valeur dans un paragraphe ; intent règle sa couleur (current par défaut).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L42-L56
+            role: Spark web, documentation Storybook de TextLink, sections Bold et Intents
       - level: should
         statement: Sur mobile et sur les apps, éviter plusieurs liens dans un même paragraphe, pour l’accessibilité.
         evidence:
@@ -47,15 +76,31 @@ sections:
       - level: should
         statement: Garder le soulignement et le gras par défaut ; ne les retirer que dans des cas précis.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L23-L26
+            role: Spark web, TextLink, commentaire de la prop underline
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: may
         statement: Un <dsds:icon> de Spark peut se placer dans un TextLink ; le soulignement (underline) est vrai par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L70-L80
+            role: Spark web, documentation Storybook de TextLink, sections Icons et Underline
       - level: may
         statement: zeroheight dit que la taille Small n’existe que sur le web et que, sur iOS et Android, la zone tactile fait 44 px de haut (même réserve que pour <dsds:button>).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
             role: Spark, page zeroheight, onglet Overview
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Link text
+        definition: Le texte du lien.
+      - id: part-2
+        term: Icon
+        definition: Facultative, avant ou après le texte.
 alternatives:
   - to: button
 refs:

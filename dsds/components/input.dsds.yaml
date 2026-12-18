@@ -4,9 +4,14 @@ name: Input
 description: Un champ de saisie de texte court ; InputGroup lui ajoute des addons, des icônes et le bouton d’effacement.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/input.png
+    alt: "Aperçu de Input : un champ de saisie vide, arrondi, sur un fond en dégradé violet et bleu."
+    note: Aperçu du composant Input.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -27,7 +32,7 @@ sections:
         statement: Pour une valeur numérique à incrémenter, utiliser un <dsds:stepper> plutôt qu’un Input.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/773c60
-            role: Spec du designer Spark, input.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
@@ -52,11 +57,27 @@ sections:
       - level: should
         statement: Utiliser <dsds:input-group> dès que le champ a une icône ou un addon.
       - level: should
+        statement: Placer chaque Input dans un <dsds:form-field>, qui lui transmet son identifiant, son caractère obligatoire, son état invalide et sa description, pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L82-L84
+            role: Spark web, Input, props required, aria-describedby et aria-invalid issues du FormField
+          - href: https://spark.adevinta.com/1186e1705/p/773c60
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
         statement: Préférer les addons solid, qui donnent une plus grande zone cliquable quand l’addon est interactif.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L108
+            role: Storybook, components-input, section Addons
       - level: should
         statement: Le bouton d’effacement (onClear, InputGroup.ClearButton) ne sert que dans un champ de recherche.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L80
+            role: Storybook, components-input, section API Reference, ClearButton
       - level: should
         statement: Poser disabled sur <dsds:input-group>, pas sur Input, quand le champ est dans un groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L120
+            role: Storybook, components-input, section Disabled
       - level: should
         statement: Un champ n’est pas plus large que la saisie attendue (un code PIN est étroit).
         evidence:
@@ -64,6 +85,9 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: may
         statement: state (alert, success, error) change le contour ; TrailingIcon est alors remplacé par l’indicateur d’état.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L114
+            role: Storybook, components-input, section Icons
       - level: must-not
         statement: Ne pas régler à la main le remplissage ni le rayon du champ ; l’espace entre champs empilés vient des tokens de FormField.
         evidence:

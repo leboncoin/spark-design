@@ -30,7 +30,7 @@ Start here, then go to the family section.
     - Single-line only
       - *Is it for a one-time password / code?*
         - → [InputOTP](../../components/input-otp.md)
-        - → [TextField](../../components/input.md)
+        - → [TextField](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
     - → [Toggle](../../components/switch.md)
@@ -60,7 +60,7 @@ Start here, then go to the family section.
                 - → [Stepper](../../components/stepper.md)
                 - Not a stepper
                   - *Is it for uploading files?*
-                    - → [FileUpload](../../components/file-upload.md)
+                    - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
                     - → [Rating](../../components/rating.md)
 
 ## Actions & navigation
@@ -89,10 +89,10 @@ Start here, then go to the family section.
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
-                - → [DotsIndicator](../../components/dots-indicator.md)
+                - → [DotsIndicator](../../../dsds/components/dots-indicator.dsds.yaml)
         - Cross-page
           - *Is it an inline text hyperlink?*
-            - → [TextLink](../../components/textlink.md)
+            - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
             - Not a text link → [Button](../../components/button.md)
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
@@ -120,7 +120,7 @@ Start here, then go to the family section.
         - Loading state
           - *Is it a spinning / animated indicator?*
             - → [Spinner](../../components/spinner.md)
-            - → [ProgressBar](../../components/progress-bar.md)
+            - → [ProgressBar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../components/circular-meter.md)

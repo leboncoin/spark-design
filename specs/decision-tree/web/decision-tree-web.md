@@ -30,7 +30,7 @@ Start here, then go to the family section.
     - Single-line only
       - *Is it for a one-time password / code?*
         - → [InputOTP](../../components/input-otp.md)
-        - → [Input](../../components/input.md)
+        - → [Input](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
     - → [Switch](../../components/switch.md)
@@ -60,7 +60,7 @@ Start here, then go to the family section.
                 - → [Stepper](../../components/stepper.md)
                 - Not a stepper
                   - *Is it for uploading files?*
-                    - → [FileUpload](../../components/file-upload.md)
+                    - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
                     - → [Rating](../../components/rating.md)
 
 ## Actions & navigation
@@ -92,7 +92,7 @@ Start here, then go to the family section.
                 - → [Pagination](../../../dsds/components/pagination.dsds.yaml)
         - Cross-page
           - *Is it an inline text hyperlink?*
-            - → [TextLink](../../components/textlink.md)
+            - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
             - Not a text link
               - *Is it a breadcrumb trail?*
                 - → [Breadcrumb](../../../dsds/components/breadcrumb.dsds.yaml)
@@ -135,7 +135,7 @@ Start here, then go to the family section.
             - Not a skeleton
               - *Is it a spinning / animated indicator?*
                 - → [Spinner](../../components/spinner.md)
-                - → [Progress](../../components/progress-bar.md)
+                - → [Progress](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../components/circular-meter.md)
