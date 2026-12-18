@@ -30,7 +30,7 @@ Start here, then go to the family section.
     - Single-line only → [TextField](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
-    - → [Switch](../../components/switch.md)
+    - → [Switch](../../../dsds/components/switch.dsds.yaml)
     - Not a toggle
       - *Is it a selection control (choose from options)?*
         - A selection control
@@ -51,10 +51,10 @@ Start here, then go to the family section.
                         - → [Dropdown](../../components/dropdown.md)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
-            - → [Slider](../../components/slider.md)
+            - → [Slider](../../../dsds/components/slider.dsds.yaml)
             - Not a slider
               - *Does it increment / decrement a value step by step?*
-                - → [Stepper](../../components/stepper.md)
+                - → [Stepper](../../../dsds/components/stepper.dsds.yaml)
                 - Not a stepper
                   - *Is it for uploading files?*
                     - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
@@ -73,8 +73,8 @@ Start here, then go to the family section.
   - *Does it show only an icon (no text label)?*
     - Icon only
       - *Does it toggle between on and off states?*
-        - → [IconToggleButton](../../components/icon-button.md)
-        - Not a toggle → [IconButton](../../components/icon-button.md)
+        - → [IconToggleButton](../../../dsds/components/icon-button.dsds.yaml)
+        - Not a toggle → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
     - Has a text label
       - *Is it a floating main action of the screen?*
         - → [FloatingActionButton](../../components/button.md)
@@ -118,7 +118,7 @@ Start here, then go to the family section.
         - Floating / anchored
           - *Does it open a contextual action menu?*
             - → [DropdownMenu](../../components/menu.md)
-            - → [Popover](../../components/popover.md)
+            - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
 
@@ -137,10 +137,10 @@ Start here, then go to the family section.
       - *Is it showing a loading / indeterminate state?*
         - Loading state
           - *Is it a content placeholder skeleton?*
-            - → [Placeholder](../../components/skeleton.md)
+            - → [Placeholder](../../../dsds/components/skeleton.dsds.yaml)
             - Not a skeleton
               - *Is it a spinning / animated indicator?*
-                - → [Spinner](../../components/spinner.md)
+                - → [Spinner](../../../dsds/components/spinner.dsds.yaml)
                 - → [Progressbar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
@@ -176,15 +176,15 @@ Start here, then go to the family section.
   - *Is it an icon or a user image?*
     - Icon or image
       - *Is it a user profile picture?*
-        - → [Avatar](../../components/avatar.md)
+        - → [Avatar](../../../dsds/components/avatar.dsds.yaml)
         - Not a profile picture
           - *Is it a picture or an illustration?*
             - → [Image](../../components/image.md)
             - → [Icon](../../../dsds/components/icon.dsds.yaml)
     - Text or separator
       - *Is it a separator line between sections?*
-        - → [Divider](../../components/divider.md)
-        - → [Tag](../../components/tag.md)
+        - → [Divider](../../../dsds/components/divider.dsds.yaml)
+        - → [Tag](../../../dsds/components/tag.dsds.yaml)
 
 ## Full tree
 

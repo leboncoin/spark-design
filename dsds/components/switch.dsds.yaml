@@ -4,9 +4,14 @@ name: Switch
 description: Basculer entre deux états, activé ou non.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/switch.png
+    alt: "Aperçu de Switch : deux interrupteurs côte à côte, l’un activé avec une coche et le curseur de la souris dessus, l’autre désactivé avec une croix, sur un fond en dégradé."
+    note: Aperçu du composant Switch.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -27,14 +32,71 @@ sections:
     for: all
     items:
       - level: should
+        statement: Donner un libellé au Switch, par ses enfants ou par <dsds:form-field> ; sans libellé, ajouter un aria-label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L95-L96
+            role: Spark web, documentation Storybook de Switch, section Accessibility
+      - level: should
+        statement: Appliquer la nouvelle valeur tout de suite, sans confirmation.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L215-L218
+            role: Spark Android, documentation de SwitchLabelled
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
         statement: Décrire le réglage par FormField.HelperMessage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L75-L77
+            role: Spark web, documentation Storybook de Switch, section Helper message
       - level: should
         statement: "Sur iOS, les icônes du Switch ne servent qu’à l’accessibilité : elles ne sont pas décoratives ; l’aide dit l’effet du réglage, pas une règle de sélection."
         evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Toggle/View/SwiftUI/SparkToggle.swift#L332-L337
+            role: Spark iOS, SparkToggle, réglage d’accessibilité isOnOffSwitchLabelsEnabled transmis au ToggleViewModel
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6
             role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: "Garder la couleur support du Switch : aucune plateforme n’expose d’intent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/SwitchInput.styles.ts#L13
+            role: Spark web, styles de SwitchInput, couleur support
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L220
+            role: Spark Android, SwitchLabelled, SparkSwitch interne pour changer la couleur
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: may
         statement: reverse place le libellé à gauche ; checkedIcon et uncheckedIcon changent les icônes par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L55-L65
+            role: Spark web, documentation Storybook de Switch, sections Reverse et Icons
+  - kind: guidelines
+    for: all
+    title: Carte de sélection
+    items:
+      - level: should
+        statement: Réserver la carte de sélection à un réglage indépendant des autres, qui s’active ou se désactive seul.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L172-L173
+            role: Spark Android, documentation de Switch.Card
+          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=69978-12749
+            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+      - level: should
+        statement: Afficher l’interrupteur par défaut, pour montrer le type d’interaction ; s’il est caché, une aide dit le comportement activé ou désactivé.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L183-L185
+            role: Spark Android, documentation de Switch.Card, paramètre toggle
+          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=69978-12749
+            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+      - level: should
+        statement: Reprendre les tokens de contour, d’intent et de désactivation de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
+        evidence:
+          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=69978-12749
+            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+      - level: should
+        statement: Écrire des libellés courts et des descriptions concises, avec des cartes de même taille dans un groupe.
+        evidence:
+          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=69978-12749
+            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -44,8 +106,10 @@ sections:
       - level: should
         statement: Le Switch n’a que la taille Medium sur iOS et Android ; Small n’existe que sur le web.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/SwitchInput.styles.ts#L23-L26
+            role: Spark web, styles de SwitchInput, tailles sm et md
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6
-            role: Spec du designer Spark, switch.md, section Platforms (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82

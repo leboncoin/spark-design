@@ -4,9 +4,14 @@ name: Stepper
 description: Un champ numérique avec des boutons pour augmenter ou diminuer la valeur.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/stepper.png
+    alt: "Aperçu de Stepper : un bouton moins, la valeur 3 et un bouton plus dans un champ arrondi, sur un fond en dégradé violet et bleu."
+    note: Aperçu du composant Stepper.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -16,45 +21,117 @@ sections:
       - level: should
         statement: "Valeur numérique avec plage définie (ex. quantité de voyageurs, âge)."
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.md#L3-L4
+            role: Spark Android, documentation du paquet stepper
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Petits ajustements incrémentaux nécessitant peu de clics.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Contourner les limitations clavier sur mobile.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Plage infinie.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Valeur fractionnaire.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Valeur hors plage ou arbitraire → utiliser Input.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
-      - level: should
-        statement: Sur iOS, le Stepper n’a pas de saisie éditable et sa valeur n’est jamais vide (0 par défaut) ; un appui long fait avancer plus vite.
+      - level: must
+        statement: "Dire la plage et l’unité dans le texte d’aide (ex. « Saisir entre 1 et 12 »)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spec du designer Spark, stepper.md, section Platforms (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
+          - kind: manual
+      - level: should
+        statement: Écrire le label comme une unité (« Voyageurs » plutôt que « Nombre de voyageurs »).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Sur le web, placer le Stepper dans un FormField pour lui donner un label, un message d’aide et un message d’erreur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.doc.mdx#L130-L132
+            role: Spark web, documentation Storybook de Stepper, section Form field
+      - level: should
+        statement: Les boutons moins et plus se désactivent quand la valeur atteint le minimum ou le maximum.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.doc.mdx#L104-L108
+            role: Spark web, documentation Storybook de Stepper, section Minimum and maximum values
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.md#L60
+            role: Spark Android, Stepper.Nudger, paramètre range
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Sur iOS, le Stepper n’a ni saisie éditable ni état de retour (erreur, alerte, succès) et sa valeur n’est jamais vide ; un appui long fait avancer plus vite.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L296
+            role: SparkStepper, la valeur est un Text sans champ de saisie
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L115-L119
+            role: SparkStepper, init sans paramètre d’état et avec une valeur non optionnelle
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L334-L339
+            role: SparkStepper, geste d’appui long sur chaque bouton
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/UseCase/StepperGetAcceleratedIntervalUseCase.swift#L24-L26
+            role: SparkStepper, l’intervalle de répétition diminue
+          - href: https://spark.adevinta.com/1186e1705/p/95f37c
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Stepper.DecrementButton
+        definition: Le bouton moins, un IconButton, qui diminue la valeur.
+      - id: part-2
+        term: Stepper.Input
+        definition: La valeur numérique, dans un champ.
+      - id: part-3
+        term: Stepper.IncrementButton
+        definition: Le bouton plus, un IconButton, qui augmente la valeur.
+  - kind: definitions
+    for: all
+    title: Variantes
+    items:
+      - term: Readonly (web)
+        definition: La prop readOnly rend le Stepper non interactif ; il n’affiche que la valeur.
+      - term: Valeur formatée (web)
+        definition: formatOptions adapte l’affichage de la valeur, par exemple en pourcentage, en unité ou en montant.
+      - term: Implémentation personnalisée (web)
+        definition: Des boutons plus et moins avec leurs propres styles et icônes.
+      - term: Stepper.Nudger (Android)
+        definition: La valeur est en lecture seule et ne change que par les boutons ; un appui long répète l’action en accélérant.
+      - term: Stepper.Input (Android)
+        definition: Un champ éditable entre les boutons ; la valeur se saisit ou se change par les boutons, et un appui long répète l’action en accélérant.
+  - kind: definitions
+    for: all
+    title: Clavier
+    items:
+      - term: Motif ARIA (web)
+        definition: Le Stepper suit le motif spinbutton de WAI-ARIA.
+      - term: Haut, Bas (web)
+        definition: Haut augmente la valeur, Bas la diminue.
+      - term: Début, Fin (web)
+        definition: Vont à la valeur minimale puis à la maximale, quand elles sont définies.
+      - term: Maj avec Haut ou Bas (Android)
+        definition: Augmente ou diminue la valeur du Stepper.Nudger qui porte Modifier.stepperSemantics.
 uses:
   - to: form-field
 alternatives:

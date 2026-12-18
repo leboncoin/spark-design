@@ -4,15 +4,25 @@ name: IconButton
 description: Un bouton qui n’a qu’une icône, sans libellé visible.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
+  preview:
+    kind: image
+    url: assets/icon-button.png
+    alt: "Aperçu d’IconButton : deux boutons carrés aux angles arrondis, l’un avec une flèche vers la gauche, l’autre avec une croix, sur un fond en dégradé violet et bleu."
+    note: Aperçu du composant IconButton.
   group: component.actions
 sections:
   - kind: guidelines
     for: all
     framing: when-to-use
     items:
+      - level: should
+        statement: Utiliser un IconButton pour une action que l’icône seule rend évidente, quand la place manque pour un libellé, par exemple une action secondaire d’une barre d’outils.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Éviter un IconButton pour une action peu connue ou abstraite qui demande un libellé, et pour les nouvelles personnes ou un parcours d’accueil, où les conventions d’icônes ne sont pas acquises.
         evidence:
@@ -28,6 +38,8 @@ sections:
       - level: must
         statement: Un IconButton à bascule expose aria-pressed.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.doc.mdx#L87-L89
+            role: Spark web, documentation Storybook d’IconButton, section Toggle
           - href: https://spark.adevinta.com/1186e1705/p/2352e9
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
@@ -54,7 +66,10 @@ sections:
           - kind: manual
             to: icon-button#step-touch-target
       - level: should
-        statement: "Mêmes props que <dsds:button> : design, intent, shape, size, isLoading avec loadingLabel."
+        statement: "Sur le web, un IconButton prend les props de <dsds:button> (design, intent, shape, size, isLoading avec loadingLabel), sauf loadingText."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.tsx#L6-L9
+            role: Spark web, IconButtonProps, ButtonProps sans loadingText
       - level: must-not
         statement: "Ne pas mélanger les styles (filled, outlined, ghost) dans une même zone fonctionnelle : cela casse la hiérarchie visuelle."
         evidence:
@@ -73,10 +88,10 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2352e9
             role: zeroheight, IconButton, Design Guidelines
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9
+            role: Spark, page zeroheight ; identifiant de la décision SPARK-IB-001 repris du spec du designer (zh-draft), page non relue
           - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30064-1950
             role: "Figma, composant Icon button : « The small size is not available on the App »"
-          - href: https://spark.adevinta.com/1186e1705/p/2352e9
-            role: "Spec du designer Spark, icon-button.md : décision DS Owner SPARK-IB-001-small-size"
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtonSize.kt#L28-L56

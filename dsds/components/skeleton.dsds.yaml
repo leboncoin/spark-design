@@ -4,9 +4,14 @@ name: Skeleton
 description: Un espace réservé qui montre un chargement par une animation.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/skeleton.png
+    alt: "Aperçu de Skeleton : trois lignes grises arrondies, deux longues et une plus courte, qui simulent du texte, sur un fond en dégradé violet et bleu."
+    note: Aperçu du composant Skeleton.
   group: component.indicators
 sections:
   - kind: guidelines
@@ -17,50 +22,65 @@ sections:
         statement: Plusieurs éléments de contenu chargent en parallèle.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Quand un spinner seul n’est pas suffisamment visible.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Avatars, cartes, tableaux, listes, graphiques.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Contenu qui apparaît instantanément.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Actions inline ou feedback immédiat → utiliser <dsds:spinner>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Chargement en arrière-plan → utiliser <dsds:spinner>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Si un <dsds:spinner> est déjà utilisé comme indicateur principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spec du designer Spark, skeleton.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
       - level: should
         statement: Donner un label au Skeleton pour les lecteurs d’écran ; il n’est pas dans l’arbre d’accessibilité et il n’est pas focusable.
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.doc.mdx#L95
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.doc.mdx#L99-L103
             role: Storybook, components-skeleton, Accessibility
       - level: should
         statement: Un Skeleton pour un grand espace ou plusieurs sections ; un <dsds:spinner> quand la mise en page du contenu est imprévisible.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
+      - level: should
+        statement: Donner au Skeleton les dimensions du contenu attendu.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Si le chargement échoue, remplacer le Skeleton par un message d’erreur accessible.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Sur Android, cacher le Skeleton aux lecteurs d’écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/43dea8
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -71,6 +91,20 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Line
+        definition: Une ligne, pour du texte ou un titre.
+      - id: part-2
+        term: Circle
+        definition: Un cercle, pour un avatar ou une image circulaire.
+      - id: part-3
+        term: Rectangle
+        definition: Un rectangle, pour une image, une vidéo ou une carte.
 alternatives:
   - to: spinner
   - to: progress

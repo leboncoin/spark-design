@@ -4,9 +4,14 @@ name: Avatar
 description: "La représentation d’une personne ou d’un compte : image, initiales ou icône."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - visual-assets
+  preview:
+    kind: image
+    url: assets/avatar.png
+    alt: "Aperçu d’Avatar : la lettre G dans un cercle hachuré, avec une petite pastille en bas à droite, dans un cadre de sélection, sur un fond en dégradé violet et bleu."
+    note: Aperçu du composant Avatar.
   group: component.visual-assets
 sections:
   - kind: guidelines
@@ -14,15 +19,19 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Utiliser un Avatar pour représenter une identité.
+        statement: "Utiliser un Avatar pour représenter une identité : une personne, un vendeur, un compte professionnel ou une conversation."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
             role: Spark, page zeroheight, onglet Overview
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
-        statement: "Ne pas utiliser un Avatar pour représenter un contenu : une image, une vignette, un logo ou une icône dédiée."
+        statement: "Ne pas utiliser un Avatar pour représenter un contenu (une catégorie, une marque, un visuel éditorial) : utiliser une image, une vignette, un logo ou une icône dédiée."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
             role: Spark, page zeroheight, onglet Overview
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
   - kind: guidelines
@@ -36,8 +45,12 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: Les ajouts (présence, modifier, ajouter) restent en bas à droite ; le bouton modifier ou ajouter n’existe qu’en 96 (2xl).
+        statement: Les ajouts (présence, modifier, ajouter) restent en bas à droite.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarOnlineBadge.tsx#L13
+            role: Spark web, Avatar.OnlineBadge, angle de 135 degrés par défaut
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarUser.kt#L103-L104
+            role: Spark Android, Avatar.User, addon sur le bord du cercle en bas à droite
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
@@ -53,15 +66,98 @@ sections:
         statement: "Soit l’avatar entier est interactif, soit le bouton en surimpression porte l’action : jamais les deux."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spec du designer Spark, avatar.md, section Behavior (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
+      - level: must
+        statement: "Donner un username à chaque Avatar : il devient le nom accessible de l’image."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarUser.tsx#L17-L22
+            role: Spark web, Avatar.User, role img et aria-label tirés du username
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/types.ts#L20
+      - level: must
+        statement: Donner à Avatar.Action un ariaLabel qui dit l’action, par exemple « Modifier la photo de profil ».
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
+            role: Spark web, Avatar.Action, prop ariaLabel obligatoire
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
+      - level: should
+        statement: Réserver Avatar.Action aux grandes tailles, à partir de lg.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L88
+            role: Spark web, documentation Storybook d’Avatar, section Action
       - level: should
         statement: Prendre Avatar.User pour une personne ; sur Android, un compte pro est Avatar.Company.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarUser.kt#L84-L85
+            role: Spark Android, Avatar.User, cercle qui identifie une personne
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarCompany.kt#L84-L85
+            role: Spark Android, Avatar.Company, carré arrondi qui identifie une entreprise
+      - level: should
+        statement: Garder la forme ronde pour une personne ; réserver la forme carrée (shape="square") à un compte professionnel, quand une règle produit le justifie.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/Avatar.tsx#L27
+            role: Spark web, Avatar, forme circle par défaut
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L124-L126
+            role: Spark web, documentation Storybook d’Avatar, section Shapes
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Une bordure se pose avec les tokens de bordure, en couleur surface ou outline.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L98-L100
+            role: Spark web, documentation Storybook d’Avatar, section Custom border
+      - level: should
+        statement: "Passer onlineText avec isOnline : sans lui, le badge de présence n’a pas de nom accessible."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L112
+            role: Spark web, documentation Storybook d’Avatar, section Online Status
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarOnlineBadge.tsx#L30-L35
+            role: Spark web, Avatar.OnlineBadge, aria-label tiré de onlineText
+      - level: should
+        statement: N’afficher la présence que si elle est utile, fiable et comprise par les personnes.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Quand le nom est déjà visible à côté de l’Avatar, traiter l’Avatar comme décoratif pour ne pas annoncer deux fois la même identité.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Un Avatar interactif annonce son action ; utiliser un lien pour naviguer et un bouton pour agir.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L92-L94
+            role: Spark web, documentation Storybook d’Avatar, section As a link
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Utiliser l’icône crayon pour modifier une photo de profil, l’icône plus pour en ajouter une.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L64-L68
+            role: Spark web, Avatar.Action, icône crayon par défaut
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarAddonScope.kt#L86
+            role: Spark Android, iconButton, icône plus par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: may
-        statement: isOnline affiche un badge de présence ; Avatar.Placeholder couvre l’absence d’image.
+        statement: isOnline affiche un badge de présence.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L106
+            role: Spark web, documentation Storybook d’Avatar, section Online Status
+      - level: may
+        statement: "Avatar.Placeholder couvre l’absence d’image : l’initiale du nom par défaut, ou une icône passée en children."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L116-L120
+            role: Spark web, documentation Storybook d’Avatar, section Placeholder
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarPlaceholder.tsx#L35
+            role: Spark web, Avatar.Placeholder, children ou première lettre
   - kind: definitions
     for: all
     title: Anatomie
@@ -75,7 +171,7 @@ sections:
         definition: La pastille de présence, en bas à droite.
       - id: part-3
         term: Avatar.Action
-        definition: Le bouton modifier ou ajouter, en bas à droite, à partir de la taille 2xl.
+        definition: Le bouton modifier ou ajouter, en bas à droite, conseillé à partir de la taille lg.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/8342f3
     rel: relates-to

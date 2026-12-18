@@ -4,9 +4,14 @@ name: Popover
 description: Un conteneur flottant qui affiche un contenu en plus, lié à un déclencheur.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - overlays
+  preview:
+    kind: image
+    url: assets/popover.png
+    alt: "Aperçu de Popover : une bulle sombre avec une flèche vers le haut, un titre, une croix de fermeture et deux lignes de texte, sur un fond en dégradé."
+    note: Aperçu du composant Popover.
   group: component.overlays
 sections:
   - kind: guidelines
@@ -17,32 +22,56 @@ sections:
         statement: Afficher du contenu contextuel supplémentaire lié à un élément précis.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spec du designer Spark, popover.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Infobulles riches, actions secondaires contextuelles.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spec du designer Spark, popover.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Contenu primaire ou navigation → utiliser <dsds:drawer> ou Modal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spec du designer Spark, popover.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Notifications → utiliser Toast/Snackbar.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spec du designer Spark, popover.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: "L’intent d’un Popover est surface (par défaut) ou info : tous les autres intents sont dépréciés."
+        statement: Donner un aria-label à Popover.CloseButton.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spec du designer Spark, popover.md, section Types & Variants (zh-draft)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverCloseButton.tsx#L9-L12
+            role: Spark web, Popover.CloseButton, prop aria-label obligatoire
         checks:
-          - kind: manual
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverCloseButton.tsx#L9-L12
+      - level: should
+        statement: Utiliser l’intent surface (par défaut) ou info. Sur iOS, tous les autres intents sont dépréciés ; Spark web et Android les acceptent encore.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/Enum/PopoverIntent.swift#L13-L29
+            role: Spark iOS, PopoverIntent, tous les intents dépréciés sauf info et surface
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
+            role: Spark web, Popover, intent surface par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Donner un nom accessible au Popover avec Popover.Header, ou avec aria-labelledby sur Popover.Content.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L87-L89
+            role: Spark web, documentation Storybook de Popover, partie Header
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverContent.tsx#L42
+            role: Spark web, Popover.Content, aria-labelledby
+      - level: may
+        statement: Ajouter la flèche (Popover.Arrow) pour relier visuellement le Popover à son déclencheur ; elle est facultative.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L101-L103
+            role: Spark web, documentation Storybook de Popover, partie Arrow
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: may
         statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
         evidence:

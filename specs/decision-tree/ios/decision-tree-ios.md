@@ -33,7 +33,7 @@ Start here, then go to the family section.
         - → [TextField](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
-    - → [Toggle](../../components/switch.md)
+    - → [Toggle](../../../dsds/components/switch.dsds.yaml)
     - Not a toggle
       - *Is it a selection control (choose from options)?*
         - A selection control
@@ -54,10 +54,10 @@ Start here, then go to the family section.
                 - In a dropdown → [BottomSheet](../../components/bottom-sheet.md)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
-            - → [Slider](../../components/slider.md)
+            - → [Slider](../../../dsds/components/slider.dsds.yaml)
             - Not a slider
               - *Does it increment / decrement a value step by step?*
-                - → [Stepper](../../components/stepper.md)
+                - → [Stepper](../../../dsds/components/stepper.dsds.yaml)
                 - Not a stepper
                   - *Is it for uploading files?*
                     - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
@@ -74,7 +74,7 @@ Start here, then go to the family section.
 
 - A button
   - *Does it show only an icon (no text label)?*
-    - → [IconButton](../../components/icon-button.md)
+    - → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
     - → [Button](../../components/button.md)
 - Navigation or overlay
   - *Does it navigate to a different page or in-page section?*
@@ -100,7 +100,7 @@ Start here, then go to the family section.
         - Floating / anchored
           - *Does it open a contextual action menu?*
             - → [BottomSheet](../../components/bottom-sheet.md)
-            - → [Popover](../../components/popover.md)
+            - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
 
@@ -119,7 +119,7 @@ Start here, then go to the family section.
       - *Is it showing a loading / indeterminate state?*
         - Loading state
           - *Is it a spinning / animated indicator?*
-            - → [Spinner](../../components/spinner.md)
+            - → [Spinner](../../../dsds/components/spinner.dsds.yaml)
             - → [ProgressBar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
@@ -143,12 +143,12 @@ Start here, then go to the family section.
   - *Is it an icon or a user image?*
     - Icon or image
       - *Is it a user profile picture?*
-        - → [Avatar](../../components/avatar.md)
+        - → [Avatar](../../../dsds/components/avatar.dsds.yaml)
         - → [Icon](../../../dsds/components/icon.dsds.yaml)
     - Text or separator
       - *Is it a separator line between sections?*
-        - → [Divider](../../components/divider.md)
-        - → [Tag](../../components/tag.md)
+        - → [Divider](../../../dsds/components/divider.dsds.yaml)
+        - → [Tag](../../../dsds/components/tag.dsds.yaml)
 
 ## Full tree
 

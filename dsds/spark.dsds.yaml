@@ -80,7 +80,7 @@ entries:
           - term: zeroheight, styleguide Spark (100904)
             definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Quarante-quatre fichiers Markdown (34 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Trente-quatre fichiers Markdown (24 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
@@ -91,6 +91,9 @@ entries:
         items:
           - term: size="sm" de Button et d’IconButton
             definition: "Figma, zeroheight (Button, IconButton, TextLink) et la décision SPARK-IB-001 du propriétaire du DS (IconButton) : la taille Small n’existe que sur le web, et la zone tactile des apps fait 44 px. Spark iOS déprécie la taille small de ButtonSize, qui sert aussi aux IconButton (ButtonSize.swift). Spark Android a retiré la petite taille de Button (UPGRADING.md) et garde IconButtonSize.Small (32 dp, zone tactile de 44 dp). Règle retenue : éviter sm sur iOS et Android."
+          - id: icon-button-spec-code
+            term: Le spec d’IconButton et le code
+            definition: "Le spec du designer (zh-draft) dit que la forme est toujours ronde (rounded-full), note lui-même une divergence non résolue avec un pilote qui la disait configurable, dit que aria-disabled garde la navigation au clavier, que contentDescription est obligatoire sur Android et qu’Android a cinq composables. Le code du web (IconButton.tsx) a une prop shape, pill par défaut ; dans Button.tsx, disabled pose l’attribut natif et seul ariaDisabled garde le focus. Spark Android (IconButtonFilled.kt) n’a pas de paramètre shape, a un contentDescription facultatif (null par défaut) et le dossier iconbuttons compte d’autres composables (IconButtonAi, IconButtonBoost, IconButtonPrimary) et un dossier toggle. Le code l’emporte."
           - id: specs-absent-code-present
             term: Les specs du designer Spark et le code des apps
             definition: "Le spec du designer (zh-draft) dit que CircularMeter et DotsIndicator n’existent ni sur iOS ni sur Android, que le SegmentedControl d’iOS est en cours (« WIP »), que le Divider d’iOS est en cours et que FileUpload n’existe pas sur iOS. Spark iOS (Package.swift) a CircularMeter, DotsIndicator, SegmentedControl, Divider et FileUpload, et Spark Android a Meter.Circular et DotsIndicator : le code l’emporte."
@@ -124,6 +127,12 @@ entries:
           - id: pagination-spec-code
             term: Le spec de Pagination et le code
             definition: "Le spec du designer (zh-draft) dit que les flèches ← et → déplacent le focus entre les liens, que les boutons sont de design ghost et que le visiblePageItems recommandé est impair. La doc Storybook ne liste que Entrée, Tab et Maj+Tab, et dit que visiblePageItems doit être impair. Le code du web (PaginationItem.tsx, PaginationPrevTrigger.tsx) n’a pas de gestion des flèches, et donne le design contrast aux pages et aux déclencheurs, filled à la page active. Le code l’emporte : l’impair est obligatoire, les flèches et le design ghost sont écartés."
+          - id: avatar-spec-code
+            term: Les tailles et les ajouts d’Avatar, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne sept tailles, de 3xl à xs, un bouton modifier ou ajouter seulement à partir de 2xl (la page zeroheight, onglet Design guidelines, dit la même chose), et pas de badge de présence à la taille xs. Spark web (Avatar.tsx) a six tailles, de xs à 2xl, sans 3xl ; la doc Storybook dit « 5 sizes » et conseille Avatar.Action à partir de lg ; Avatar.OnlineBadge s’affiche aussi à la taille xs. Spark Android a une taille XXXL (128 dp) et ne dessine rien à la taille XS (AvatarAddonScope.kt). Le code l’emporte : la règle retient lg pour le bouton, et la présence à la taille xs n’est pas tranchée entre le web et Android."
+          - id: spinner-spec-code
+            term: Le spec de Spinner et le code
+            definition: "Le spec du designer (zh-draft) dit qu’Android a un type déterminé, que le bouton en état loading est propre au web, que la taille par défaut est Medium et l’intent par défaut Support, et que aria-label est obligatoire. Le code de Spark Android (Spinner.kt, Spinner.md) n’a pas de progression : le Spinner y est indéterminé, comme sur iOS (SparkSpinner.swift) et sur le web, et le déterminé est un autre composant, CircularProgressIndicator. Le Button d’iOS (SparkButton.swift) et celui d’Android (ButtonFilled.kt) ont aussi un état de chargement. Le code du web (Spinner.tsx, Spinner.styles.tsx) a size et intent à current par défaut et un label facultatif, rendu en texte masqué. Le code l’emporte."
           - term: Chip sélectionnée
             definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
           - id: rating-spec-code
@@ -146,6 +155,18 @@ entries:
           - id: progress-spec-code
             term: Progress, le spec du designer et le code
             definition: "Le spec du designer (zh-draft) donne la forme carrée (Rounded-none) par défaut, sans la limiter à une plateforme, et dit que aria-valuenow, aria-valuemin et aria-valuemax sont obligatoires. Spark web a la forme square par défaut (Progress.tsx), mais Spark Android (isRounded = true) et Spark iOS (ProgressBarShape.default) ont la forme arrondie par défaut. La doc Storybook dit que ces trois attributs sont à fournir (SHOULD). Elle présente aussi getValueLabel, que le code du web déprécie au profit de getAriaValueText. Le code l’emporte. Le spec nomme aussi un indicateur d’arrêt, propre à Android, que Progressbar.kt n’expose pas : il est écarté."
+          - id: popover-spec-code
+            term: Le spec de Popover et le code
+            definition: "Le spec du designer (zh-draft) dit que tous les intents autres que surface et info sont dépréciés, que la largeur va de 100 à 320 dp avec une hauteur minimale de 44 dp, et que Popover est en cours (« WIP ») sur iOS. Seul Spark iOS (PopoverIntent.swift) déprécie ces intents ; Spark web (PopoverContext.tsx) et Spark Android (PopoverIntent.kt) en ont neuf, sans dépréciation. Spark Android (PopoverDefaults.kt) a une largeur minimale de 40 dp et une hauteur minimale de 24 dp, et un maximum de 320 dp. Spark iOS a un module Popover dans Package.swift. Le code l’emporte : surface et info sont recommandés, pas imposés, et les valeurs du spec sont écartées."
+          - id: skeleton-spec-code
+            term: Skeleton, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) demande un aria-label sur le conteneur et un fondu de 500 ms quand le contenu apparaît, sur le web comme sur Android. Spark web (Skeleton.tsx) n’a pas d’aria-label : le conteneur a role=presentation, les éléments aria-hidden, et la prop label ajoute un texte visuellement caché. Son animation (Skeleton.styles.ts) est un masque qui se déplace, coupé par prefers-reduced-motion, sans fondu d’apparition. Spark Android a un fondu enchaîné entre le contenu et l’espace réservé (Placeholder.kt). Le code l’emporte. Le spec donne aussi des valeurs (largeurs de ligne, rayons, espacements, durées) que le code tient dans des tokens : elles sont écartées."
+          - id: switch-spec-code
+            term: Le spec de Switch et le code
+            definition: "Le spec du designer (zh-draft) dit que le Switch a des icônes par défaut, et que son libellé est obligatoire et toujours à droite. Spark web (Switch.tsx, SwitchInput.tsx) a des icônes Check et Close par défaut, un libellé facultatif (sans libellé, un aria-label) et une prop reverse qui place le libellé à gauche. Spark Android (Switch.kt) n’a pas d’icônes par défaut (icons vaut null) et SwitchLabelled place le contenu avant l’interrupteur. Spark iOS (SparkToggle.swift) suit le réglage d’accessibilité isOnOffSwitchLabelsEnabled. Le code l’emporte."
+          - id: tag-spec-code
+            term: Le spec de Tag et le code
+            definition: "Le spec du designer (zh-draft) donne au Tag du web une largeur maximale de 240 px, modifiable, et nomme Error l’intent d’erreur. Spark web (Tag.styles.tsx) ne fixe aucune largeur maximale (whitespace-nowrap, pas de max-w) et nomme cet intent danger, comme Spark Android et Spark iOS. Le code l’emporte : la largeur maximale est écartée. Le spec réserve aussi l’intent surface aux images ; la doc de Spark Android le dit conçu pour des images ou des surfaces chargées, et la règle retient les deux."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas
