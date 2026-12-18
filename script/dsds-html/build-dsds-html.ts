@@ -7,7 +7,7 @@
 // 2 on a usage error (an unknown flag, an extra argument, or a base document that does not exist).
 // Any other failure ends with Node’s error and a non-zero code.
 // Output: stdout has one summary line, stderr has one line per problem, `type: message (at)`. The problem types are listed above PROBLEM_LABEL.
-// The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, and assets/ for the images.
+// The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, theme.js, logo.svg, and assets/ for the images.
 // The page of an entry is `<id>.html`: a character that a file name cannot hold is written `~` and its hex code, and the id `index` is `~index`.
 // It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
 // a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5),
@@ -1064,7 +1064,10 @@ function navHtml(project: Project, current?: Entry): string {
   return `<nav class="side" id="menu" aria-label="Entrées">${home}${blocks.join('')}</nav>`
 }
 
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
+/** The Spark logo of the repository (`.art/logo-icon.svg`), written next to the pages as logo.svg for the top bar and the tab icon. */
+const LOGO = readFileSync(join(import.meta.dirname, '..', '..', '.art', 'logo-icon.svg'), 'utf8')
+
+const THEME_ICON = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11a5.5 5.5 0 0 0 0-11Z" fill="currentColor" stroke="none"/></svg>`
 
 function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
   const problems = shownProblems(project).length
@@ -1072,33 +1075,40 @@ function page(project: Project, title: string, main: string, current?: Entry, to
     ? `<aside class="toc"><nav aria-label="Sur cette page"><p>Sur cette page</p><ul>` +
       `${toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav></aside>`
     : ''
+  const kinds = entriesByKind(project).map(({ kind }) => kind)
+  const topNav = `<nav class="top-nav" aria-label="Sections"><a href="index.html">Accueil</a>` +
+    `${kinds.map((k) => `<a href="index.html#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a>`).join('')}</nav>`
   return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="${ICON}">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<script src="theme.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-<a class="brand" href="index.html"><span class="brand-dot"></span>Spark <span class="brand-sub">DSDS</span></a>
+<a class="menu-link" href="#menu">Menu</a>
+<a class="brand" href="index.html"><span class="brand-logo" aria-hidden="true"></span><span class="brand-text">Spark <span class="brand-sub">DSDS</span></span></a>
+${topNav}
 <form class="search" role="search" onsubmit="return false">
-<input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off">
-<kbd class="search-key">/</kbd>
+<input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off" aria-keyshortcuts="/">
+<kbd class="search-key" aria-hidden="true">/</kbd>
 <ul id="results" hidden></ul>
 </form>
-<a class="menu-link" href="#menu">Menu</a>
+<button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Changer de thème, clair ou sombre" hidden>${THEME_ICON}</button>
 ${problems > 0 ? `<a class="problems-link" href="index.html#problems">${problems} problème${problems > 1 ? 's' : ''}</a>` : ''}
 <noscript><span class="note">La recherche demande JavaScript.</span></noscript>
 </header>
 <div class="shell">
 ${navHtml(project, current)}
-<main>${main}</main>
+<main id="main" tabindex="-1">${main}</main>
 ${tocHtml}
 </div>
 <script src="search.js" defer></script>
@@ -1201,13 +1211,15 @@ function indexPage(project: Project): string {
     `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
     `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
     `${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
-  return page(project, 'Accueil', main)
+  const toc = [...byKind.map(({ kind }) => ({ id: `type-${kind}`, label: KIND_PLURAL[kind] ?? kind })), { id: 'problems', label: 'Problèmes de lecture' }]
+  return page(project, 'Accueil', main, undefined, toc)
 }
 
 const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
+const THEME_JS = readFileSync(join(ASSETS, 'theme.js'), 'utf8')
 
 export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
@@ -1237,6 +1249,8 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   files.set('search-index.js', `window.DSDS_INDEX = ${JSON.stringify(index)}\n`)
   files.set('search.js', SEARCH_JS)
   files.set('enhance.js', ENHANCE_JS)
+  files.set('theme.js', THEME_JS)
+  files.set('logo.svg', LOGO)
   return { files, assets: project.assets, problems: project.problems }
 }
 

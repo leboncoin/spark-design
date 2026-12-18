@@ -564,7 +564,7 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">')
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -616,6 +616,28 @@ describe('the site', () => {
 
   test('warns without JavaScript that the search needs it', () => {
     expect(button).toContain('<noscript>')
+  })
+
+  test('has a skip link to the content, a landmark that takes focus, and the sections of the site in the top bar', () => {
+    expect(button).toContain('<a class="skip" href="#main">')
+    expect(button).toContain('<main id="main" tabindex="-1">')
+    expect(button).toContain('<nav class="top-nav" aria-label="Sections"><a href="index.html">Accueil</a><a href="index.html#type-system">')
+  })
+
+  test('ships the Spark logo and a theme script that runs before the page paints, and the theme button needs the other script', () => {
+    expect(files.get('logo.svg')).toContain('#F51592')
+    expect(button.indexOf('<script src="theme.js"></script>')).toBeLessThan(button.indexOf('</head>'))
+    expect(files.get('theme.js')).toContain("localStorage.getItem('dsds-theme')")
+    expect(button).toContain('id="theme-toggle"')
+    expect(/<button[^>]*id="theme-toggle"[^>]*hidden>/.test(button)).toBe(true)
+    expect(files.get('enhance.js')).toContain("getElementById('theme-toggle')")
+  })
+
+  test('the home page has a table of contents of its kinds and of the problems', () => {
+    const index = files.get('index.html') ?? ''
+    expect(index).toContain('<aside class="toc">')
+    expect(index).toContain('<a href="#type-component">Composants</a>')
+    expect(index).toContain('<a href="#problems">Problèmes de lecture</a>')
   })
 })
 
@@ -878,7 +900,7 @@ entries:
 
   test('has an icon, so that a browser does not ask for a missing file', () => {
     const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html')
-    expect(html).toContain('<link rel="icon" href="data:image/svg+xml')
+    expect(html).toContain('<link rel="icon" type="image/svg+xml" href="logo.svg">')
   })
 })
 
