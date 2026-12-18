@@ -170,11 +170,13 @@ A green run ends with a line such as `DSDS : 96 fichiers, 98 pages, 7558 Ko, 248
 
 Open `dist/dsds/index.html` in a browser. It works from disk, search included. To serve the folder, run `npx serve dist/dsds`. The first run needs the network, to download `serve`.
 
-No hosted copy of the site exists. The GitHub Actions workflow `DSDS` builds the site, checks it and discards it. It runs on every push to `main`, and on a pull request that changes one of these paths:
+The site of `main` is at [leboncoin.github.io/spark-design](https://leboncoin.github.io/spark-design/). A pull request has no hosted copy. Download its `dsds-site` artefact (kept 7 days), unzip it and open `index.html`.
+
+The workflow `DSDS` builds and checks the site. It runs on every push to `main`, and on a pull request that changes one of these paths:
 
 - `dsds/**` and `script/dsds-html/**`
 - `specs/decision-tree/**`, `script/decision-tree-build.sh` and `.claude/skills/spark-decision-tree-update/**`
-- `package.json`, `package-lock.json` and the workflow file
+- `package.json`, `package-lock.json`, `.nvmrc` and the two workflow files (`dsds.yml` and `dsds-pages.yml`)
 
 The decision-tree paths are there because the entry `decision-tree` shows images from `specs/decision-tree`. The workflow also rebuilds the trees without rendering and fails when the committed files differ from their sources.
 
@@ -184,7 +186,9 @@ The generator is in [`script/dsds-html`](../script/dsds-html). It follows the pr
 
 - **Search.** Press <kbd>/</kbd> to move to the search box. The search reads the name, the id, the group, the first 220 characters of the description and the first 3000 characters of the text of the items. Every word of the query must match, and accents count. The list holds 10 results at most. <kbd>Enter</kbd> opens the first result, <kbd>↓</kbd> and <kbd>↑</kbd> move in the list and <kbd>Esc</kbd> clears the box.
 - **Sidebar.** It lists every entry by kind and group. The kind of the current page is open, and the list scrolls to the current entry.
-- **Table of contents.** "Sur cette page" lists the sections of the entry, its technical sheet and its relations. A page shows it when it has two items or more.
+- **Narrow window.** The sidebar becomes a drawer. The "Menu" button opens it, and the close button or <kbd>Esc</kbd> closes it. Without JavaScript, the "Menu" link opens it.
+- **Table of contents.** "Sur cette page" lists the sections of the entry, its technical sheet and its relations. A row of tabs links to the same sections. A page shows both when it has two items or more, and the section on screen is marked in both.
+- **Theme.** A button in the bar at the top switches between the light and dark themes. The theme follows the system until the reader picks one, and the browser keeps the pick.
 - **Previous and next.** Two links at the end of a page go to the neighbouring entries of the same group, in alphabetical order. A group of one entry has none.
 - **Mentionné dans.** In the relations of a page, this list names the entries whose text links to the page with a `dsds:` link.
 - **Copy buttons.** Each code block has a "Copier" button. Each rule has a link to itself that copies its address.
