@@ -4,7 +4,7 @@ name: Bordures
 description: Les épaisseurs de bordure de Spark.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -13,7 +13,7 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Une épaisseur nommée : border-0, border-sm, border-md, border-lg."
+        statement: "Sur le web, une épaisseur nommée : border-0, border-sm, border-md, border-lg."
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17
@@ -21,10 +21,34 @@ sections:
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: should
         statement: "La couleur vient d’un token : border-outline, border-outline-high, ou une famille (border-main)."
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Ne pas chercher d’épaisseur lg sur iOS ni sur Android : Spark iOS et spark-tokens s’arrêtent à medium, et Spark Android n’a aucune échelle d’épaisseurs, chaque composant fixe la sienne."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/size/border.json5#L4
+            role: inventory
+            note: Les épaisseurs de spark-tokens, de none à md.
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Border/Width/BorderWidth.swift#L13
+            role: inventory
+            note: Les épaisseurs du thème de Spark iOS, de none à medium.
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/SparkTheme.kt#L170
+            role: inventory
+            note: Les tokens du thème de Spark Android, sans épaisseur de bordure.
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1626
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/size/border.json5#L4
+    rel: relates-to
+    role: spark-tokens, size.border.width
   - href: https://spark.adevinta.com/1186e1705/p/006929
     rel: relates-to
     role: Page zeroheight Borders

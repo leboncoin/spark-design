@@ -30,7 +30,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L22-L25
             role: Spark web, thème Tailwind ; le thème n’a que quatre points de rupture
           - href: https://spark.adevinta.com/1186e1705/p/593dc9
-            role: Spec du designer Spark, breakpoints.md, section Usage (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

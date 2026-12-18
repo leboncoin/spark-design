@@ -27,14 +27,9 @@ Overview of the foundations documented in `specs/foundations/`.
 |---|---|---|---|
 | Color | [`color.md`](color.md) | ⚠️ partial | Part Light verified; hovered absent from Figma (pilot families); Pro not DTCG; bindings on 1 Button variant |
 | Typography | [typography.md](typography.md) | ⚠️ partial | 16 DTCG tokens (content.small and small-highlight PRESENT — correction); action.callout web = undefined; Figma text styles not verified |
-| Spacing | [spacing.md](spacing.md) | ⚠️ partial | 14 tokens: 8 stable DTCG, 6 experimental; CSS custom properties absent; Figma 7 vars (count READ_VERIFIED — correspondence not established) |
 | Border Radius | [radius.md](radius.md) | ⚠️ partial | 6 tokens + 4 web CSS aliases; radius.xl delta 24px/28dp intentional (DTCG); Figma ⚪ Radius 6 vars + ⬜️ Corner Radius 4 vars — counts only |
-| Border Width | [border.md](border.md) | ⚠️ partial | 4 DTCG tokens; Figma 5 variables — correspondence not established |
 | Shadow | [shadow.md](shadow.md) | ⚠️ partial | 10 tokens (5 + 5 inset); {color.shadow} Part Light verified; Figma effect styles not verified |
 | Motion | [motion.md](motion.md) | ⚠️ partial | 14 DTCG tokens (7 duration + 7 easing); web confirmed; iOS no named token (DTCG); Android UNVERIFIED (DTCG); no dedicated Motion/Duration/Easing collection observed among the 8 Variables collections inspected (2026-10-29) |
-| Dim / Opacity | [`dim.md`](dim.md) | ⚠️ partial | 6 tokens dim-1→dim-full; Figma collection 🫥 Dim READ_VERIFIED (count); DTCG not located (to be verified in color.json) |
-| Breakpoints | [`breakpoints.md`](breakpoints.md) | ⚠️ partial | 4 breakpoints (sm=640px…xl=1280px) + cross-platform 3-category grid; no DTCG identified |
-| Z-index | [`z-index.md`](z-index.md) | ⚠️ partial | 11 levels (hide=-1 → tooltip=1800); web only; no DTCG identified |
 | Accessibility | to be created | 🔴 blocked | No dedicated DTCG — general rules only |
 | Iconography | to be created | ⚠️ governance updated | Icons managed by UI Team + Tech Guilds. Spark only provides the [Icon component](https://adevinta.zeroheight.com/styleguide/s/100904/p/11373f). LBC library: [Figma LBC Iconography](https://www.figma.com/design/Bb9KfyAxvpbSprnUDmWUnt/LBC-Iconography) |
 

@@ -25,16 +25,11 @@ No component spec is left. Each one moved into its entry in [`dsds/components/`]
 
 | Spec | DSDS id | State | Date |
 | --- | --- | --- | --- |
-| [`border`](foundations/border.md) | [`border`](../dsds/foundations/border.dsds.yaml) | Covered | 2026-12-17 |
-| [`breakpoints`](foundations/breakpoints.md) | [`breakpoints`](../dsds/foundations/breakpoints.dsds.yaml) | Covered | 2026-12-18 |
 | [`color`](foundations/color.md) | [`color`](../dsds/foundations/color.dsds.yaml) | Covered | 2026-12-17 |
-| [`dim`](foundations/dim.md) | [`opacity`](../dsds/foundations/opacity.dsds.yaml), [`tokens/opacity.dim-3`](../dsds/tokens/opacity.dim-3.dsds.yaml) | Covered | 2026-12-17 |
 | [`motion`](foundations/motion.md) | [`motion`](../dsds/foundations/motion.dsds.yaml) | Covered | 2026-12-17 |
 | [`radius`](foundations/radius.md) | [`radius`](../dsds/foundations/radius.dsds.yaml) | Covered | 2026-12-17 |
 | [`shadow`](foundations/shadow.md) | [`shadow`](../dsds/foundations/shadow.dsds.yaml) | Covered | 2026-12-17 |
-| [`spacing`](foundations/spacing.md) | [`spacing`](../dsds/foundations/spacing.dsds.yaml) | Covered | 2026-12-17 |
 | [`typography`](foundations/typography.md) | [`typography`](../dsds/foundations/typography.dsds.yaml) | Covered | 2026-12-17 |
-| [`z-index`](foundations/z-index.md) | [`z-index`](../dsds/foundations/z-index.dsds.yaml) | Covered | 2026-12-17 |
 
 ## Other folders
 
