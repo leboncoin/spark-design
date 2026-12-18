@@ -25,7 +25,7 @@ jobs:
     permissions:
       security-events: write # Upload the report to code scanning.
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
