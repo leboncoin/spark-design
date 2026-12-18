@@ -25,11 +25,6 @@ Overview of the foundations documented in `specs/foundations/`.
 
 | Foundation | File | Status | Notes |
 |---|---|---|---|
-| Color | [`color.md`](color.md) | ⚠️ partial | Part Light verified; hovered absent from Figma (pilot families); Pro not DTCG; bindings on 1 Button variant |
-| Typography | [typography.md](typography.md) | ⚠️ partial | 16 DTCG tokens (content.small and small-highlight PRESENT — correction); action.callout web = undefined; Figma text styles not verified |
-| Border Radius | [radius.md](radius.md) | ⚠️ partial | 6 tokens + 4 web CSS aliases; radius.xl delta 24px/28dp intentional (DTCG); Figma ⚪ Radius 6 vars + ⬜️ Corner Radius 4 vars — counts only |
-| Shadow | [shadow.md](shadow.md) | ⚠️ partial | 10 tokens (5 + 5 inset); {color.shadow} Part Light verified; Figma effect styles not verified |
-| Motion | [motion.md](motion.md) | ⚠️ partial | 14 DTCG tokens (7 duration + 7 easing); web confirmed; iOS no named token (DTCG); Android UNVERIFIED (DTCG); no dedicated Motion/Duration/Easing collection observed among the 8 Variables collections inspected (2026-10-29) |
 | Accessibility | to be created | 🔴 blocked | No dedicated DTCG — general rules only |
 | Iconography | to be created | ⚠️ governance updated | Icons managed by UI Team + Tech Guilds. Spark only provides the [Icon component](https://adevinta.zeroheight.com/styleguide/s/100904/p/11373f). LBC library: [Figma LBC Iconography](https://www.figma.com/design/Bb9KfyAxvpbSprnUDmWUnt/LBC-Iconography) |
 
@@ -69,7 +64,7 @@ The READ-ONLY pilot of 2026-10-29 was conducted via `use_figma` (Plugin API).
 The `🎨 Colors` collection contains 201 variables with 6 modes — these are not distinct collections:
 `🟠 [PART] LightMode ☀️` · `🟠 [PART] DarkMode 🌚` · `🔵 [PRO] LightMode ☀️` · `🔵 [PRO] DarkMode 🌚` · `🔲 [A11Y] Contrast ☀️` · `🔲 [A11Y] Contrast 🌚`
 
-**Bindings confirmed on 1 Button variant** (node `1:54`, Primary/Main/Filled/Large) — 6 properties inspected (color, spacing, radius). Details in `specs/foundations/color.md`.
+**Bindings confirmed on 1 Button variant** (node `1:54`, Primary/Main/Filled/Large) — 6 properties inspected (color, spacing, radius). The spec that held the details (`color.md`) is deleted. Git history keeps it.
 
 **Known limitations:**
 - `mcp__figma__get_figma_data` (REST): blocked — OAuth token expired

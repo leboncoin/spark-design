@@ -23,13 +23,7 @@ No component spec is left. Each one moved into its entry in [`dsds/components/`]
 
 ### Foundations
 
-| Spec | DSDS id | State | Date |
-| --- | --- | --- | --- |
-| [`color`](foundations/color.md) | [`color`](../dsds/foundations/color.dsds.yaml) | Covered | 2026-12-17 |
-| [`motion`](foundations/motion.md) | [`motion`](../dsds/foundations/motion.dsds.yaml) | Covered | 2026-12-17 |
-| [`radius`](foundations/radius.md) | [`radius`](../dsds/foundations/radius.dsds.yaml) | Covered | 2026-12-17 |
-| [`shadow`](foundations/shadow.md) | [`shadow`](../dsds/foundations/shadow.dsds.yaml) | Covered | 2026-12-17 |
-| [`typography`](foundations/typography.md) | [`typography`](../dsds/foundations/typography.dsds.yaml) | Covered | 2026-12-17 |
+No foundation spec is left. Each one moved into its entry in [`dsds/foundations/`](../dsds/foundations) and is deleted.
 
 ## Other folders
 

@@ -4,7 +4,7 @@ name: Ombres
 description: Les ombres de Spark, en classes shadow-*.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -14,13 +14,23 @@ sections:
     items:
       - level: must
         statement: "Une ombre nommée : shadow-none, shadow-xs, shadow-sm, shadow-md, shadow-lg, shadow-xl ; shadow-{famille} la colore. Jamais drop-shadow-*."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L146-L157
+            role: Spark web, thème Tailwind, --shadow-xs à --shadow-xl et --shadow-none
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1475
+            role: Storybook, Styling/Design Tokens, Shadow Tokens ; seules les classes shadow-* y figurent
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L973
+            role: Storybook, Styling/Design Tokens, shadow-md shadow-main
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L146
-            role: tailwind-theme
-            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+          - kind: manual
+            note: "Le thème Tailwind de Spark remet à zéro l’échelle --shadow-* (shadow-2xl ne dessine rien), mais pas --drop-shadow-* ni --inset-shadow-* : drop-shadow-md dessine encore. Le contrôle est une relecture."
       - level: should
-        statement: Les ombres internes ne servent qu’une fois confirmées pour le composant.
+        statement: Les ombres internes (inset-shadow-xs à inset-shadow-xl) ne servent qu’une fois confirmées pour le composant.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L152-L156
+            role: Spark web, thème Tailwind, --inset-shadow-xs à --inset-shadow-xl ; aucun composant du web ne les utilise
+          - href: https://spark.adevinta.com/1186e1705/p/39675a
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -30,6 +40,8 @@ sections:
       - level: should
         statement: Sur Android, les ombres sont dynamiques et suivent les propriétés d’élévation, pas ces tokens.
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/surface/Surface.kt#L95-L96
+            role: Spark Android, Surface ; elevation donne la taille de l’ombre
           - href: https://spark.adevinta.com/1186e1705/p/39675a
             role: Spark, page zeroheight, onglet Overview
         checks:
@@ -37,6 +49,13 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Elevation.kt#L42
             role: inventory
             note: Les tokens du thème de Spark Android.
+      - level: should
+        statement: Sur iOS, prendre l’ombre dans elevation.dropShadow du thème, pas dans ces tokens.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Elevation.swift#L10-L12
+            role: Spark iOS, protocole Elevation, dropShadow
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Shadow/Extension/View+ElevationShadow.swift#L12
+            role: Spark iOS, View.shadow(_:) qui applique une ElevationShadow
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1475
     rel: relates-to

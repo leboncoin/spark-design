@@ -4,7 +4,7 @@ name: Couleurs
 description: "Les tokens de couleur sémantiques de Spark : une famille d’intent, puis un rôle. Aucune palette primitive n’est exposée en CSS."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - foundation
   group: foundation
@@ -14,6 +14,13 @@ sections:
     items:
       - level: must
         statement: "Choisir un token sémantique par rôle : la famille d’intent d’abord, puis le rôle (on-, -container, -variant). Jamais un hex, jamais une primitive (Clementine.500 n’existe pas)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: "Spark web, thème Tailwind, --color-*: initial ; seuls les tokens du thème existent"
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L54
+            role: Storybook, Styling/Design Tokens, Color Tokens
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
@@ -21,6 +28,13 @@ sections:
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: must
         statement: "Un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L152
+            role: Storybook, Styling/Design Tokens, bg-main text-on-main
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L187
+            role: Storybook, Styling/Design Tokens, text-on-surface
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: must
@@ -32,12 +46,49 @@ sections:
           - kind: manual
       - level: must
         statement: "Un état ne se dit jamais par la couleur seule (une chip sélectionnée, une erreur). Contraste : texte 4,5:1 au moins, grand texte et icônes porteuses de sens 3:1."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/963981
+            role: Spark, page zeroheight « Texts »
+          - href: https://spark.adevinta.com/1186e1705/p/94b2b8
+            role: Spark, page zeroheight « Graphic elements »
+          - href: https://spark.adevinta.com/1186e1705/p/52abbf
+            role: Spark, page zeroheight « Are not the only way to display informations »
         checks:
           - kind: manual
       - level: should
-        statement: "Les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
+        statement: "Sur le web, les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L14
+            role: Spark web, thème clair, --color-main-hovered
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L88
+            role: Storybook, Styling/Design Tokens, bg-main-hovered
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: "Mesurer le contraste d’une paire fond et on- avant d’y poser du texte : le thème ne le garantit pas pour chaque paire. La page Storybook des thèmes montre le score de chaque paire."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.doc.mdx
+            role: Storybook, Styling/Themes - Contrast check ; chaque paire est testée, le score peut être Failed
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: "Réserver la couleur focus à l’anneau de focus (u-outline, u-outline-inset)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
+            role: Spark web, u-outline et u-outline-inset, outline-color focus
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L807
+            role: Spark Android, SparkColors, doc de focus
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: 'Ne pas utiliser les tokens dépréciés : basic devient support ; danger n’est pas un token CSS (la couleur est error ; intent="danger" reste la prop des composants).'
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: Spark web, thème Tailwind ; ni basic ni danger ne sont des tokens du thème
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.stories.tsx#L22
+            role: 'Spark web, story du contrast check, Tag avec intent="danger" ; une prop de composant, pas un token'
+          - href: https://spark.adevinta.com/1186e1705/p/0879a9
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
