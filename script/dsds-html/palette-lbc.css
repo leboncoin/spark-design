@@ -1,0 +1,94 @@
+/*
+ * The Part palette: the colours of the leboncoin consumer brand, Part Light for light mode and Part Dark for dark mode.
+ * `npm run dsds:html -- --palette lbc` adds this file after style.css. Without that option the site keeps the colours of style.css.
+ * This file changes colour only. Layout, type, shape, spacing and motion stay as they are in style.css.
+ *
+ * Source: the local build of the Spark tokens, read-only (a work in progress, so check the values again when the tokens change):
+ *   spark-tokens/DTCG/build/dtcg/spark/themes/part-light.tokens.json  (the role and its alias, for light mode)
+ *   spark-tokens/DTCG/build/dtcg/spark/themes/part-dark.tokens.json   (the role and its alias, for dark mode)
+ *   spark-tokens/DTCG/build/dtcg/spark/palette.tokens.json            (the colour value of each alias)
+ * Cross-check: main is #EC5A13 with on-main #FFFFFF in light mode, as in specs/foundations/color.md.
+ * Rules of use: dsds/foundations/color.dsds.yaml and dsds/accessibility/a11y-colors.dsds.yaml. A background takes its on- text,
+ * a state keeps its own role, text has 4.5:1 and a control boundary has 3:1.
+ * Each line names the Spark role, then the alias of the light value and the alias of the dark value.
+ */
+
+/* 1. The Spark roles that the site uses. Nothing else in this file holds a colour value. */
+:root {
+  --part-background: light-dark(#ffffff, #202730); /* background = palette.extra.white | palette.part.nightshade.900 (color.background) */
+  --part-on-background: light-dark(#152233, #f6f8f9); /* on-background = palette.part.blueberry.900 | palette.part.nightshade.50 (color.onBackground) */
+  --part-background-variant: light-dark(#f4f9fe, #13171d); /* background-variant = palette.part.blueberry.50 | palette.part.nightshade.1000 (color.backgroundVariant) */
+  --part-on-background-variant: light-dark(#152233, #f6f8f9); /* on-background-variant = palette.part.blueberry.900 | palette.part.nightshade.50 (color.onBackgroundVariant) */
+  --part-surface: light-dark(#ffffff, #202730); /* surface = palette.extra.white | palette.part.nightshade.900 (color.surface) */
+  --part-on-surface: light-dark(#152233, #f6f8f9); /* on-surface = palette.part.blueberry.900 | palette.part.nightshade.50 (color.onSurface) */
+  --part-neutral: light-dark(#3a4757, #d0d7df); /* neutral = palette.part.nightshade.700 | palette.part.nightshade.300 (color.neutral) */
+  --part-neutral-container: light-dark(#f0f2f5, #3a4757); /* neutral-container = palette.part.nightshade.100 | palette.part.nightshade.700 (color.neutralContainer) */
+  --part-on-neutral-container: light-dark(#3a4757, #f6f8f9); /* on-neutral-container = palette.part.nightshade.700 | palette.part.nightshade.50 (color.onNeutralContainer) */
+  --part-outline: light-dark(#acb8c7, #6c819d); /* outline = palette.part.nightshade.400 | palette.part.nightshade.500 (color.outline) */
+  --part-main: light-dark(#ec5a13, #f07b42); /* main = palette.part.clementine.500 | palette.part.clementine.400 (color.main) */
+  --part-main-variant: light-dark(#b84a14, #f49d71); /* main-variant = palette.part.clementine.600 | palette.part.clementine.300 (color.mainVariant) */
+  --part-on-main-variant: light-dark(#ffffff, #2f1305); /* on-main-variant = palette.extra.white | palette.part.clementine.900 (color.onMainVariant) */
+  --part-main-container: light-dark(#ffe9de, #89380f); /* main-container = palette.part.clementine.100 | palette.part.clementine.700 (color.mainContainer) */
+  --part-on-main-container: light-dark(#89380f, #fff2eb); /* on-main-container = palette.part.clementine.700 | palette.part.clementine.50 (color.onMainContainer) */
+  --part-success: light-dark(#1d6340, #8ecdae); /* success = palette.part.avocado.700 | palette.part.avocado.300 (color.success) */
+  --part-success-container: light-dark(#e0f2e9, #1d6340); /* success-container = palette.part.avocado.100 | palette.part.avocado.700 (color.successContainer) */
+  --part-on-success-container: light-dark(#1d6340, #f5fbf8); /* on-success-container = palette.part.avocado.700 | palette.part.avocado.50 (color.onSuccessContainer) */
+  --part-error: light-dark(#ad291f, #e8867d); /* error = palette.part.cherry.600 | palette.part.cherry.300 (color.error) */
+  --part-on-error: light-dark(#ffffff, #2b0b08); /* on-error = palette.extra.white | palette.part.cherry.900 (color.onError) */
+  --part-ai: light-dark(#0c5291, #9fcef7); /* ai = palette.part.blueberry.700 | palette.part.blueberry.300 (color.ai) */
+  --part-ai-container: light-dark(#c2e0fa, #0c5291); /* ai-container = palette.part.blueberry.200 | palette.part.blueberry.700 (color.aiContainer) */
+  --part-on-ai-container: light-dark(#152233, #f4f9fe); /* on-ai-container = palette.part.blueberry.900 | palette.part.blueberry.50 (color.onAiContainer) */
+  --part-accent: light-dark(#8526d9, #cfa3f5); /* accent = palette.part.plum.500 | palette.part.plum.200 (color.accent) */
+  --part-support: light-dark(#094171, #c2e0fa); /* support = palette.part.blueberry.800 | palette.part.blueberry.200 (color.support) */
+  --part-focus: light-dark(#0000ff, #d1d1ff); /* focus = raw #0000ff | raw #d1d1ff (color.focus.ring2) */
+  /* overlay = raw #202730 | raw #3a4757 (color.overlay), here at dim-3, which is 0.4 in dim.surface.3 */
+  --part-scrim: light-dark(rgb(32 39 48 / 0.4), rgb(58 71 87 / 0.4));
+  /* shadow = raw #6c819d | raw #000000 (color.shadow), here at dim-4 (0.16) and dim-5 (0.08) of dim.outline.4 and dim.outline.5 */
+  --part-shadow-1: light-dark(rgb(108 129 157 / 0.16), rgb(0 0 0 / 0.16));
+  --part-shadow-2: light-dark(rgb(108 129 157 / 0.08), rgb(0 0 0 / 0.08));
+  /* The boundary of a control needs 3:1. Light mode takes neutral, which outline (2.1:1) cannot reach. Dark mode takes outline. */
+  --part-control-border: light-dark(var(--part-neutral), var(--part-outline));
+}
+
+/* 2. The roles of the reference design, mapped to Spark roles. */
+:root {
+  --bg: var(--part-background);
+  --fg: var(--part-on-background);
+  --fg-2: var(--part-on-surface);
+  --muted: var(--part-background-variant);
+  --muted-fg: var(--part-neutral);
+  --card: var(--part-surface);
+  --border: var(--part-outline);
+  --border-strong: var(--part-outline);
+  --accent: var(--part-neutral-container);
+  --ring: var(--part-focus);
+  --danger: var(--part-error);
+  --danger-fg: var(--part-on-error);
+  --ok: var(--part-success);
+  --ok-wash: var(--part-success-container);
+  --agent: var(--part-ai);
+  --agent-wash: var(--part-ai-container);
+  --kind-system: var(--part-main);
+  --kind-component: var(--part-support);
+  --kind-token: var(--part-success);
+  --kind-theme: var(--part-accent);
+  --kind-entry: var(--part-neutral);
+}
+
+/* 3. The places where the brand colour shows: the current page, the active section, the strongest rule level, the skip link.
+ * The text on main (#FFFFFF on #EC5A13) has 3.5:1 in light mode, so small text takes main-variant and its on- role (5.2:1). */
+.skip { color: var(--part-on-main-variant); background: var(--part-main-variant); }
+.side a.current { background: var(--part-main-container); color: var(--part-on-main-container); }
+.toc a:hover, .toc a.active { color: var(--part-main-variant); }
+.level-must { background: var(--part-main-variant); border-color: var(--part-main-variant); color: var(--part-on-main-variant); }
+
+/* 4. Text on a tinted surface takes the on- role of that surface. */
+.for-human, .check-programmatic .check-kind { color: var(--part-on-success-container); }
+.for-agent { color: var(--part-on-ai-container); }
+
+/* 5. Controls have a boundary of 3:1 (a11y-colors), the veil and the shadows use the overlay and shadow roles. */
+.search input, .icon-button, .figma a, .type-nav a, .pager a, .copy { border-color: var(--part-control-border); }
+.search input:hover { border-color: var(--part-control-border); }
+.search input:focus-visible { border-color: var(--part-control-border); }
+#results { box-shadow: 0 12px 32px var(--part-shadow-1), 0 2px 6px var(--part-shadow-2); }
+@media (max-width: 900px) { .js .scrim { background: var(--part-scrim); } }

@@ -944,6 +944,21 @@ describe('the command line', () => {
     expect(result.stderr).toBe('')
   })
 
+  test('--palette lbc writes the Part palette to dist/dsds-lbc, and the default site keeps its colours', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    const result = run(cwd, '--palette', 'lbc')
+    expect(result.status).toBe(0)
+    const css = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')
+    expect(css).toContain('--part-main: light-dark(#ec5a13, #f07b42)')
+    expect(css).toContain('--bg: var(--part-background)')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')).toContain('<meta name="theme-color" content="#202730" media="(prefers-color-scheme: dark)">')
+    expect(existsSync(join(cwd, 'dist', 'dsds'))).toBe(false)
+    expect(run(cwd, '--palette', 'nope').status).toBe(2)
+    const plain = renderSite(singleProject(clean)).files
+    expect(plain.get('style.css')).not.toContain('--part-')
+    expect(plain.get('a.html')).toContain('<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">')
+  })
+
   test('prints each problem on stderr, and exits with 1 only under --strict', () => {
     const cwd = writeTree('dsds-cli-', { 'docs/base.dsds.yaml': broken })
     const loose = run(cwd, '--base', 'docs/base.dsds.yaml', '--out', 'site')
