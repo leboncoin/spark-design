@@ -1,6 +1,6 @@
 // Own generator: the DSDS documents of dsds/ to a static HTML site. It follows the Design System Doc Spec version that package.json pins
 // as design-system-documentation-schema.
-// Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
+// Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]
 //   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds. Both resolve from the current folder.
 //   --strict  exit with code 1 when there is any problem, including those that the site leaves out (see shownProblems).
 // Exit codes: 0 when the site is written (with or without problems, without --strict), 1 under --strict when there is a problem,
@@ -1013,7 +1013,7 @@ function statusHtml(ctx: Ctx): string {
     `${refList(ctx, OUT_LABEL['replaced-by'] ?? '', status.replacedBy)}${successorsHtml(ctx, status)}</div>`
 }
 
-function entryBody(project: Project, entry: Entry): { html: string; toc: { id: string; label: string }[] } {
+function entryBody(project: Project, entry: Entry): string {
   const ctx: Ctx = { project, entry, reused: reusedBy(project) }
   const sections = arr(entry.data.sections).map((s, i) => ({ s, i })).sort((a, b) => sectionOrder(a.s) - sectionOrder(b.s) || a.i - b.i)
   const sheet = componentHtml(ctx)
@@ -1025,8 +1025,18 @@ function entryBody(project: Project, entry: Entry): { html: string; toc: { id: s
   ]
   const lead = str(entry.data.description) ? `<div class="lead md">${renderMarkdown(entry.data.description, project, entry).html}</div>` : ''
   const head = `<header class="entry-head"><h1>${esc(entry.name)}</h1>${lead}${metaHtml(entry)}${figmaLinks(entry)}</header>`
-  const body = `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
-  return { html: `${body}${pagerHtml(project, entry)}`, toc }
+  const body = `${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
+  return `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${tabsHtml(toc, 'Sections de la page', true)}<div class="panels">${body}</div>${pagerHtml(project, entry)}`
+}
+
+/**
+ * A bar of tabs. Each tab is a link to a section, so that the page reads without JavaScript. With `data-switch`, `enhance.js` turns the
+ * bar into real tabs that show one section at a time.
+ */
+function tabsHtml(items: { id: string; label: string }[], label: string, switching: boolean): string {
+  if (items.length < 2) return ''
+  return `<nav class="tabs"${switching ? ' data-switch' : ''} aria-label="${esc(label)}"><ul>` +
+    `${items.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav>`
 }
 
 /** The previous and the next entry of the same group, to read a family in order. */
@@ -1061,45 +1071,46 @@ function navHtml(project: Project, current?: Entry): string {
     return `<details class="nav-kind" data-kind="${esc(kind)}"${open}><summary>${esc(KIND_PLURAL[kind] ?? kind)} ${count}</summary>${inner}</details>`
   })
   const home = `<a class="side-home${current ? '' : ' current'}" href="index.html">Accueil</a>`
-  return `<nav class="side" id="menu" aria-label="Entrées">${home}${blocks.join('')}</nav>`
+  const close = '<a class="side-close" href="#main">Fermer le menu</a>'
+  return `<nav class="side" id="menu" aria-label="Entrées">${close}${home}${blocks.join('')}</nav>`
 }
 
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
+const ART = join(import.meta.dirname, '..', '..', '.art')
+const LOGO_ICON = readFileSync(join(ART, 'logo-icon.svg'), 'utf8')
+/** The icon of Spark as a data URL, so that a browser does not ask for a file. */
+const ICON = `data:image/svg+xml,${encodeURIComponent(LOGO_ICON.replace(/\s+/g, ' ').trim())}`
 
-function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
+function page(project: Project, title: string, main: string, current?: Entry, themeColor: ThemeColor = PALETTES.default.themeColor): string {
   const problems = shownProblems(project).length
-  const tocHtml = toc.length > 1
-    ? `<aside class="toc"><nav aria-label="Sur cette page"><p>Sur cette page</p><ul>` +
-      `${toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav></aside>`
-    : ''
   return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${themeColor.light}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${themeColor.dark}" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="${ICON}">
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-<a class="brand" href="index.html"><span class="brand-dot"></span>Spark <span class="brand-sub">DSDS</span></a>
+<a class="menu-link" href="#menu"><span class="menu-icon" aria-hidden="true"></span>Menu</a>
+<a class="brand" href="index.html"><span class="brand-logo" aria-hidden="true"></span>Spark <span class="brand-sub">DSDS</span></a>
 <form class="search" role="search" onsubmit="return false">
 <input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off">
 <kbd class="search-key">/</kbd>
 <ul id="results" hidden></ul>
 </form>
-<a class="menu-link" href="#menu">Menu</a>
 ${problems > 0 ? `<a class="problems-link" href="index.html#problems">${problems} problème${problems > 1 ? 's' : ''}</a>` : ''}
 <noscript><span class="note">La recherche demande JavaScript.</span></noscript>
 </header>
 <div class="shell">
 ${navHtml(project, current)}
-<main>${main}</main>
-${tocHtml}
+<a class="scrim" href="#main" tabindex="-1" aria-hidden="true"></a>
+<main id="main" tabindex="-1">${main}</main>
 </div>
 <script src="search.js" defer></script>
 <script src="enhance.js" defer></script>
@@ -1172,7 +1183,7 @@ function problemPlace(project: Project, problem: Problem): string {
   return ` <a class="note" href="${esc(pageFile(entry.id))}${esc(anchor)}">${esc(problem.at)}</a>`
 }
 
-function indexPage(project: Project): string {
+function indexPage(project: Project, themeColor: ThemeColor): string {
   const li = (e: Entry) => `<li><a href="${esc(pageFile(e.id))}">${esc(e.name)}</a>` +
     `${str(e.data.description) ? `<span class="entry-desc">${esc(plainText(e.data.description).slice(0, 130))}</span>` : ''}</li>`
   const byKind = entriesByKind(project)
@@ -1189,7 +1200,7 @@ function indexPage(project: Project): string {
     return `<section class="section" id="type-${esc(kind)}" data-kind="${esc(kind)}"><div class="section-head"><h2>${title}</h2></div>${inner}</section>`
   })
   const system = project.entries.find((e) => e.kind === 'system')
-  const kindNav = `<ul class="type-nav">${byKind.map(({ kind: k }) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
+  const kindNav = tabsHtml(byKind.map(({ kind: k }) => ({ id: `type-${k}`, label: KIND_PLURAL[k] ?? k })), 'Types d’entrées', false)
   const problems = shownProblems(project)
   const problemsHtml = problems.length > 0
     ? `<p class="note">Ces points viennent de la lecture des documents : le site s’affiche quand même.</p><ul class="problems">${problems
@@ -1199,9 +1210,9 @@ function indexPage(project: Project): string {
   const main = `<header class="entry-head"><h1>${system ? esc(system.name) : 'Documentation DSDS'}</h1>` +
     `${system ? `<div class="lead md">${renderMarkdown(system.data.description ?? '', project, system).html}</div>` : ''}` +
     `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
-    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
-    `${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
-  return page(project, 'Accueil', main)
+    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul></header>${kindNav}` +
+    `<div class="panels">${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section></div>`
+  return page(project, 'Accueil', main, undefined, themeColor)
 }
 
 const ASSETS = import.meta.dirname
@@ -1209,7 +1220,18 @@ const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
 
-export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
+type ThemeColor = { light: string; dark: string }
+/**
+ * The colour of the site. `default` is the look of the Carbon design language. `lbc` adds palette-lbc.css, the Part palette of leboncoin, and
+ * its two browser bar colours: surface in light (palette.extra.white) and in dark (palette.part.nightshade.900), as the header uses --head-bg = surface.
+ */
+const PALETTES = {
+  default: { css: '', themeColor: { light: '#ffffff', dark: '#161616' } },
+  lbc: { css: `\n${readFileSync(join(ASSETS, 'palette-lbc.css'), 'utf8')}`, themeColor: { light: '#ffffff', dark: '#202730' } },
+}
+export type Palette = keyof typeof PALETTES
+
+export function renderSite(project: Project, palette: Palette = 'default'): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
   // First pass: render every body to collect the inline links, because a "mentioned in" list needs all of them. The second pass keeps the output.
   for (const entry of project.entries) {
@@ -1220,11 +1242,11 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   }
   reportLoops(project)
   for (const entry of project.entries) {
-    const { html, toc } = entryBody(project, entry)
-    files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc))
+    files.set(pageFile(entry.id), page(project, entry.name, entryBody(project, entry), entry, PALETTES[palette].themeColor))
   }
-  files.set('index.html', indexPage(project))
-  files.set('style.css', STYLE)
+  files.set('index.html', indexPage(project, PALETTES[palette].themeColor))
+  files.set('style.css', STYLE + PALETTES[palette].css)
+  files.set('spark-icon.svg', LOGO_ICON)
   const index = project.entries.map((e) => {
     const texts: string[] = [e.name]
     for (const { node } of itemsOf(e)) {
@@ -1244,9 +1266,9 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  * Writes the site into `outDir`. `pages` is the number of entry pages (index.html is not counted), `files` the number of DSDS documents read,
  * and `bytes` the size of everything written, the copied images included. `problems` holds every problem, also those the site leaves out.
  */
-export function buildSite(baseFile: string, outDir: string) {
+export function buildSite(baseFile: string, outDir: string, palette: Palette = 'default') {
   const project = loadProject(baseFile)
-  const { files, assets, problems } = renderSite(project)
+  const { files, assets, problems } = renderSite(project, palette)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
   for (const [name, content] of files) {
@@ -1261,7 +1283,7 @@ export function buildSite(baseFile: string, outDir: string) {
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1269,12 +1291,13 @@ function usageError(message: string): never {
 }
 
 if (import.meta.main) {
-  let flags: { base: string; out: string; strict: boolean }
+  let flags: { base: string; out?: string; palette?: string; strict: boolean }
   try {
     flags = parseArgs({
       options: {
         base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
-        out: { type: 'string', default: 'dist/dsds' },
+        out: { type: 'string' },
+        palette: { type: 'string' },
         strict: { type: 'boolean', default: false },
       },
     }).values
@@ -1282,8 +1305,11 @@ if (import.meta.main) {
     usageError((error as Error).message)
   }
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
+  if (flags.palette !== undefined && flags.palette !== 'lbc') usageError(`La palette « ${flags.palette} » n’existe pas : seule « lbc » existe.`)
+  const palette: Palette = flags.palette === 'lbc' ? 'lbc' : 'default'
+  const out = flags.out ?? (palette === 'lbc' ? 'dist/dsds-lbc' : 'dist/dsds')
   const started = performance.now()
-  const result = buildSite(resolve(flags.base), resolve(flags.out))
+  const result = buildSite(resolve(flags.base), resolve(out), palette)
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
   const counts = `${plural(result.files, 'fichier')}, ${plural(result.pages, 'page')}, ${size}, ${ms} ms, ${plural(result.problems.length, 'problème')}`

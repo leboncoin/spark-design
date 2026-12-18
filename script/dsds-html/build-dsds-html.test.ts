@@ -564,7 +564,7 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">')
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -600,11 +600,12 @@ describe('the site', () => {
     expect(files.get('search.js')).toContain("script.src = 'search-index.js'")
   })
 
-  test('every page has the navigation of all entries, with the current one marked, and a table of contents', () => {
+  test('every page has the navigation of all entries, with the current one marked, and a bar of tabs for its sections', () => {
     expect(button).toContain('<nav class="side"')
     expect(button).toContain('<a href="button.html" class="current" aria-current="page">')
     expect(button).toContain('<a href="link.html">Lien</a>')
-    expect(button).toContain('<aside class="toc">')
+    expect(button).toContain('<nav class="tabs" data-switch aria-label="Sections de la page">')
+    expect(button).not.toContain('<aside')
     expect(button).toContain('href="#component"')
     expect(files.get('index.html')).toContain('class="side-home current"')
   })
@@ -612,6 +613,19 @@ describe('the site', () => {
   test('puts the guidance first and the technical sheet after the rules', () => {
     expect(button.indexOf('Quand l’utiliser')).toBeLessThan(button.indexOf('Fiche technique'))
     expect(button.indexOf('id="section-')).toBeLessThan(button.indexOf('id="component"'))
+  })
+
+  test('has a skip link, a target for it, and the Spark logo in the header', () => {
+    expect(button).toContain('<a class="skip" href="#main">')
+    expect(button).toContain('<main id="main"')
+    expect(button).toContain('<span class="brand-logo" aria-hidden="true"></span>Spark <span class="brand-sub">DSDS</span>')
+    expect(files.get('spark-icon.svg')).toContain('<svg')
+    expect(files.get('style.css')).toContain('url("spark-icon.svg")')
+  })
+
+  test('shows the kinds of the home page as links, and switches the sections of an entry only with the script', () => {
+    expect(files.get('index.html')).toContain('<nav class="tabs" aria-label="Types d’entrées">')
+    expect(files.get('enhance.js')).toContain("'.tabs[data-switch]'")
   })
 
   test('warns without JavaScript that the search needs it', () => {
@@ -929,6 +943,19 @@ describe('the command line', () => {
     expect(loose.stderr).toContain('unresolved-entry: Cible introuvable : nowhere (a)')
     expect(existsSync(join(cwd, 'site', 'a.html'))).toBe(true)
     expect(run(cwd, '--base', 'docs/base.dsds.yaml', '--out', 'site', '--strict').status).toBe(1)
+  })
+
+  test('--palette lbc writes dist/dsds-lbc with the Part palette, and the default site keeps its own colours', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    expect(run(cwd, '--palette', 'lbc').status).toBe(0)
+    const css = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')
+    expect(css).toContain('--lbc-main: #ec5a13;')
+    expect(css).toContain('--link: var(--lbc-main-variant);')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')).toContain('<meta name="theme-color" content="#202730"')
+    expect(existsSync(join(cwd, 'dist', 'dsds'))).toBe(false)
+    expect(run(cwd).status).toBe(0)
+    expect(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8')).not.toContain('--lbc-')
+    expect(run(cwd, '--palette', 'nope').status).toBe(2)
   })
 
   test('exits with 2 and a short message on an unknown flag or a missing base document', () => {
