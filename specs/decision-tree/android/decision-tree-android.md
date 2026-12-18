@@ -180,7 +180,7 @@ Start here, then go to the family section.
         - Not a profile picture
           - *Is it a picture or an illustration?*
             - → [Image](../../components/image.md)
-            - → [Icon](../../components/icon.md)
+            - → [Icon](../../../dsds/components/icon.dsds.yaml)
     - Text or separator
       - *Is it a separator line between sections?*
         - → [Divider](../../components/divider.md)

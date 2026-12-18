@@ -51,7 +51,7 @@ Start here, then go to the family section.
                 - In a dropdown
                   - *Is it searchable / filterable?*
                     - → [Combobox](../../components/combobox.md)
-                    - → [Select](../../components/select.md)
+                    - → [Select](../../../dsds/components/select.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
             - → [Slider](../../components/slider.md)
@@ -89,13 +89,13 @@ Start here, then go to the family section.
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
-                - → [Pagination](../../components/pagination.md)
+                - → [Pagination](../../../dsds/components/pagination.dsds.yaml)
         - Cross-page
           - *Is it an inline text hyperlink?*
             - → [TextLink](../../components/textlink.md)
             - Not a text link
               - *Is it a breadcrumb trail?*
-                - → [Breadcrumb](../../components/breadcrumb.md)
+                - → [Breadcrumb](../../../dsds/components/breadcrumb.dsds.yaml)
                 - → **LinkBox**
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
@@ -177,7 +177,7 @@ Start here, then go to the family section.
                 - Form or label structure
                   - *Does it wrap an input with validation and helper text?*
                     - → [FormField](../../../dsds/components/form-field.dsds.yaml)
-                    - → [Label](../../components/label.md)
+                    - → [Label](../../../dsds/components/label.dsds.yaml)
 - Visual element or utility
   - *Is it a visual / decorative element?*
     - Visual / decorative
@@ -185,7 +185,7 @@ Start here, then go to the family section.
         - Icon or image
           - *Is it a user profile picture?*
             - → [Avatar](../../components/avatar.md)
-            - → [Icon](../../components/icon.md)
+            - → [Icon](../../../dsds/components/icon.dsds.yaml)
         - Text or separator
           - *Is it a keyboard shortcut display?*
             - → **Kbd**

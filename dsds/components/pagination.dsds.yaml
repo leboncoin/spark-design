@@ -4,9 +4,14 @@ name: Pagination
 description: Naviguer entre des pages de résultats.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
+  preview:
+    kind: image
+    url: assets/pagination.png
+    alt: "Aperçu de Pagination : les pages 1, 2 et 3 entre une flèche précédente et une flèche suivante, la page 1 étant active, sur un fond en dégradé."
+    note: Aperçu du composant Pagination.
   group: component.navigation
 sections:
   - kind: guidelines
@@ -15,21 +20,78 @@ sections:
     items:
       - level: should
         statement: "Utiliser Pagination pour indiquer une série de contenus répartis sur plusieurs pages : la découpe évite de submerger la personne et donne une idée de la taille des données."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L13
+            role: Spark web, documentation Storybook de Pagination
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Utiliser Pagination quand l’API pagine déjà les données.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Éviter Pagination pour des listes courtes ou à défilement infini.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spec du designer Spark, pagination.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: visiblePageItems est un nombre impair, pour garder la page active au centre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L105
+            role: Spark web, documentation Storybook de Pagination, section Visible page items
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: must
+        statement: Donner un aria-label à chaque page et à chaque déclencheur (précédent, suivant, première, dernière).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
+            role: Spark web, Pagination.Item, prop aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
       - level: should
-        statement: visiblePageItems est un nombre impair, pour garder la page active au centre ; noEllipsis retire les points de suspension.
+        statement: "Écrire des labels descriptifs : dire l’objectif (« Aller à la première page »), la page courante (« page X sur Y ») et la première ou la dernière page (« Première page, page 1 sur 10 »)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L208-L214
+            role: Spark web, documentation Storybook de Pagination, section Accessibility
       - level: should
-        statement: Avec une seule page, Précédent et Suivant sont désactivés ; au-delà de la limite d’affichage, des points de suspension tronquent ; jusqu’à 7 éléments, la version sans troncature peut ajouter « première » et « dernière » page.
+        statement: Donner à la navigation un nom unique quand une page en porte plusieurs.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Précédent est désactivé sur la première page, Suivant sur la dernière, et les deux avec une seule page.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.test.tsx#L137-L172
+            role: Spark web, test de Pagination, pages de début et de fin
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.test.tsx#L337-L340
+            role: Spark web, test de Pagination, page unique
+      - level: should
+        statement: Au-delà de la limite d’affichage, des points de suspension tronquent ; jusqu’à 7 éléments, la version sans troncature peut ajouter « première » et « dernière » page.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/311949
             role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: Sur mobile, afficher 7 éléments au plus, pour éviter le retour à la ligne.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: Passer noEllipsis quand la place manque, par exemple sur un petit écran, pour afficher plus de pages numérotées que de points de suspension.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L113
+            role: Spark web, documentation Storybook de Pagination, section No Ellipsis
+      - level: should-not
+        statement: Ne pas mélanger les versions avec et sans troncature.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -51,13 +113,16 @@ sections:
     items:
       - id: part-1
         term: Previous trigger, Next trigger
-        definition: Précédent et suivant, des IconButton ghost de taille moyenne.
+        definition: Précédent et suivant, des IconButton.
       - id: part-2
         term: Page item
-        definition: Un numéro de page, un bouton ghost ou filled de taille moyenne.
+        definition: Un numéro de page, un Button, lien ou bouton ; la page active se distingue des autres.
       - id: part-3
         term: First trigger, Last trigger
         definition: "Facultatifs, sans troncature : première et dernière page."
+      - id: part-4
+        term: Ellipsis
+        definition: Marque un saut entre les pages visibles.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/311949
     rel: relates-to

@@ -4,9 +4,14 @@ name: Icon
 description: Enveloppe un glyphe SVG avec une taille et une couleur cohérentes.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - visual-assets
+  preview:
+    kind: image
+    url: assets/icon.png
+    alt: "Aperçu d’Icon : une icône de bulle de discussion avec une coche, sur un fond dégradé violet et bleu."
+    note: Aperçu du composant Icon.
   group: component.visual-assets
 sections:
   - kind: guidelines
@@ -15,25 +20,58 @@ sections:
     items:
       - level: should
         statement: Utiliser Icon pour dessiner un glyphe avec une taille et une couleur cohérentes avec le texte.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L18-L20
+            role: Spark web, Icon, commentaire du composant
+      - level: should
+        statement: Accompagner un texte avec l’icône pour en renforcer le sens.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: Éviter une icône qui ne vient pas de la bibliothèque Spark Iconography.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
       - level: must
         statement: Une icône décorative (un label visible la double) est ignorée du lecteur d’écran ; une icône informative est lue.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L36-L41
+            role: Spark web, Icon, aria-hidden sur le SVG et label masqué à l’écran
           - href: https://spark.adevinta.com/1186e1705/p/6462bb
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
           - kind: manual
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
       - level: should
-        statement: Donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce.
-      - level: should
-        statement: Régler la taille par size (current, sm, md, lg, xl) et la couleur par intent (current reprend la couleur du texte).
-      - level: should
-        statement: Sur le web, la couleur de l’icône est par défaut celle du texte (current) ; au-delà des 9 intents, elle hérite de son parent par currentColor.
+        statement: Donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce ; la même croix peut vouloir dire fermer ou supprimer.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L12-L15
+            role: Spark web, Icon, prop label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L48-L50
+            role: Storybook, components-icon, section Label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L65
+            role: Storybook, components-icon, section Accessibility
+      - level: should
+        statement: Régler la taille par size et la couleur par intent ; avec current, l’icône suit la taille et la couleur du texte.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L4-L33
+            role: Spark web, Icon, variantes size et intent
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L42-L56
+            role: Storybook, components-icon, sections Intent et Sizes
+      - level: should
+        statement: Pour une couleur que intent ne propose pas, poser la couleur sur un parent ; avec intent current, l’icône la reprend par currentColor.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L13
+            role: Spark web, Icon, intent current
           - href: https://spark.adevinta.com/1186e1705/p/11373f
-            role: Spark, page zeroheight, onglet Overview
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/11373f
     rel: relates-to

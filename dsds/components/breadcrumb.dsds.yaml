@@ -4,9 +4,14 @@ name: Breadcrumb
 description: Le chemin de la page courante dans la hiérarchie du site.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
+  preview:
+    kind: image
+    url: assets/breadcrumb.png
+    alt: "Aperçu de Breadcrumb : un lien souligné « Accueil », un séparateur en chevron, puis la page courante en gras, sur un fond dégradé."
+    note: Aperçu du composant Breadcrumb.
   group: component.navigation
 sections:
   - kind: guidelines
@@ -15,28 +20,60 @@ sections:
     items:
       - level: should
         statement: Utiliser un Breadcrumb pour montrer où se trouve la page courante dans la hiérarchie du site.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L13
+            role: Storybook, components-breadcrumb, introduction
+          - href: https://spark.adevinta.com/1186e1705/p/7412aa
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: Éviter le Breadcrumb sur une page sans hiérarchie ni niveau parent.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/7412aa
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Le fil d’Ariane est toujours en haut de la page, avant la balise main ; la page courante est focusable et cliquable.
+        statement: Le fil d’Ariane est toujours en haut de la page, avant la balise main.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7412aa
             role: Spark, page zeroheight, onglet Overview
         checks:
           - kind: manual
+      - level: must
+        statement: Donner un aria-label au Breadcrumb, qui est une région de navigation.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.tsx#L4-L8
+            role: Spark web, BreadcrumbProps, aria-label obligatoire
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L101
+            role: Storybook, components-breadcrumb, section WAI-ARIA Roles, States, and Properties
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.tsx#L4-L8
       - level: should
         statement: Le lien de la page courante porte aria-current="page" ; Breadcrumb.CurrentPage le fait.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/BreadcrumbCurrentPage.tsx#L60-L62
+            role: Spark web, Breadcrumb.CurrentPage
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L102
+            role: Storybook, components-breadcrumb, section WAI-ARIA Roles, States, and Properties
       - level: should
         statement: Les liens sont courts et explicites, en intent neutral par défaut pour ne pas trop monter dans la hiérarchie de l’information ; si le fil dépasse son conteneur, il passe à la ligne.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.tsx#L21-L23
+            role: Spark web, Breadcrumb, couleur neutral et retour à la ligne
           - href: https://spark.adevinta.com/1186e1705/p/7412aa
             role: Spark, page zeroheight, onglet Overview
+      - level: may
+        statement: Tronquer le texte d’un lien trop long en limitant la largeur de son élément.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L80-L84
+            role: Storybook, components-breadcrumb, section Truncate
       - level: may
         statement: Sur mobile, le fil d’Ariane peut être masqué quand la place manque.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7412aa
-            role: Spec du designer Spark, breadcrumb.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

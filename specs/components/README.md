@@ -13,7 +13,7 @@ spec_version: v2.2
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Content:** zh-draft. 44 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
+> **Content:** zh-draft. 39 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
 > **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
@@ -87,7 +87,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 |---|---|---|---|---|---|
 | Circular meter | [ZH 35093b](https://zeroheight.com/1186e1705/p/35093b-circular-meter) | `components-circularmeter` | NOT_SEARCHED | `CircularMeter/` DIRECTORY_ONLY | [circular-meter.md](circular-meter.md) |
 | Dots indicator | [ZH 481e53](https://zeroheight.com/1186e1705/p/481e53-dots-indicator) | NOT_SEARCHED ² | NOT_SEARCHED | NOT_SEARCHED | [dots-indicator.md](dots-indicator.md) |
-| Label (web only) | [ZH 59f539](https://zeroheight.com/1186e1705/p/59f539-label) | `components-label` | N/A | N/A | [label.md](label.md) |
 | Meter | [ZH 57e756](https://zeroheight.com/1186e1705/p/57e756-meter) | `components-meter` | `meter/` DIRECTORY_ONLY | NOT_SEARCHED | [meter.md](meter.md) |
 | Progress bar | [ZH 89544a](https://zeroheight.com/1186e1705/p/89544a-progress-bar) | `components-progress` | `progressbar/` DIRECTORY_ONLY | `ProgressBar/` DIRECTORY_ONLY | [progress-bar.md](progress-bar.md) |
 | Segmented Gauge | [ZH 71a76b](https://zeroheight.com/1186e1705/p/71a76b-segmented-gauge) | `components-segmentedgauge` | `gauge/` DIRECTORY_ONLY ⁴ | `SegmentedGauge/` DIRECTORY_ONLY | [segmented-gauge.md](segmented-gauge.md) |
@@ -110,16 +109,13 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
 | Avatar | [ZH 8342f3](https://zeroheight.com/1186e1705/p/8342f3-avatar) | `components-avatar` | NOT_SEARCHED | `Avatar/` DIRECTORY_ONLY | [avatar.md](avatar.md) |
-| Icon | [ZH 11373f](https://zeroheight.com/1186e1705/p/11373f-icon) | `components-icon` | `icons/` DIRECTORY_ONLY | `Icon/` DIRECTORY_ONLY | [icon.md](icon.md) |
 | Image | [ZH 096e9f](https://zeroheight.com/1186e1705/p/096e9f-image) | NOT_SEARCHED ⁶ | `image/` DIRECTORY_ONLY | NOT_SEARCHED | [image.md](image.md) |
 
 ### NAVIGATION
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Breadcrumb | [ZH 7412aa](https://zeroheight.com/1186e1705/p/7412aa-breadcrumb) | `components-breadcrumb` | NOT_SEARCHED | NOT_SEARCHED | [breadcrumb.md](breadcrumb.md) |
 | Menu | [ZH 799d00](https://zeroheight.com/1186e1705/p/799d00-menu) | `components-menu` | `menu/` DIRECTORY_ONLY ⁷ | NOT_SEARCHED | [menu.md](menu.md) |
-| Pagination | [ZH 311949](https://zeroheight.com/1186e1705/p/311949-pagination) | `components-pagination` | NOT_SEARCHED | NOT_SEARCHED | [pagination.md](pagination.md) |
 | Tab | [ZH 7461a4](https://zeroheight.com/1186e1705/p/7461a4-tab) | `components-tabs` | `tab/` DIRECTORY_ONLY | `Tab/` DIRECTORY_ONLY | [tab.md](tab.md) |
 
 ### OVERLAYS
@@ -146,7 +142,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Radio Button | [ZH 98058f](https://zeroheight.com/1186e1705/p/98058f-radio-button) | `components-radiogroup` | `toggles/` DIRECTORY_ONLY ~ | `RadioButton/` DIRECTORY_ONLY | [radio-button.md](radio-button.md) |
 | Rating | [ZH 63e136](https://zeroheight.com/1186e1705/p/63e136-rating) | `components-rating` | `rating/` DIRECTORY_ONLY | `Rating/` DIRECTORY_ONLY | [rating.md](rating.md) |
 | Segmented Control | [ZH 049d6e](https://zeroheight.com/1186e1705/p/049d6e-segmented-control) | `components-segmentedcontrol` | `segmentedcontrol/` DIRECTORY_ONLY | `SegmentedControl/` DIRECTORY_ONLY | [segmented-control.md](segmented-control.md) |
-| Select (web only) | [ZH 85c535](https://zeroheight.com/1186e1705/p/85c535-select) | `components-select` | NOT_SEARCHED | NOT_SEARCHED | [select.md](select.md) |
 | Slider | [ZH 25cceb](https://zeroheight.com/1186e1705/p/25cceb-slider) | `components-slider` | `slider/` DIRECTORY_ONLY | `Slider/` DIRECTORY_ONLY | [slider.md](slider.md) |
 | Stepper | [ZH 95f37c](https://zeroheight.com/1186e1705/p/95f37c-stepper) | `components-stepper` | `stepper/` DIRECTORY_ONLY ⁹ | `Stepper/` DIRECTORY_ONLY | [stepper.md](stepper.md) |
 | Switch / Toggle | [ZH 58a2c6](https://zeroheight.com/1186e1705/p/58a2c6-switch-toggle) | `components-switch` | `toggles/` DIRECTORY_ONLY ~ | `Switch/` DIRECTORY_ONLY | [switch.md](switch.md) |

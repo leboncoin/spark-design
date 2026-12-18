@@ -80,7 +80,7 @@ entries:
           - term: zeroheight, styleguide Spark (100904)
             definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Cinquante-quatre fichiers Markdown (44 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Quarante-neuf fichiers Markdown (39 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
@@ -118,13 +118,22 @@ entries:
           - id: scrolling-list-defaults
             term: Les valeurs par défaut de ScrollingList, le spec du designer, Storybook et le code
             definition: "Le spec du designer (zh-draft) dit que les flèches sont des IconButton Medium par défaut. La doc Storybook dit que le snapType par défaut est mandatory et que les contrôles ne s’affichent qu’au survol par défaut. Le code du web (ScrollingList.tsx, ScrollingListNextButton.tsx) a snapType none, visibility always et des flèches en size sm. Le code l’emporte."
+          - id: pagination-spec-code
+            term: Le spec de Pagination et le code
+            definition: "Le spec du designer (zh-draft) dit que les flèches ← et → déplacent le focus entre les liens, que les boutons sont de design ghost et que le visiblePageItems recommandé est impair. La doc Storybook ne liste que Entrée, Tab et Maj+Tab, et dit que visiblePageItems doit être impair. Le code du web (PaginationItem.tsx, PaginationPrevTrigger.tsx) n’a pas de gestion des flèches, et donne le design contrast aux pages et aux déclencheurs, filled à la page active. Le code l’emporte : l’impair est obligatoire, les flèches et le design ghost sont écartés."
           - term: Chip sélectionnée
             definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
           - id: rating-spec-code
             term: Le spec du Rating et le code
             definition: "Le spec du designer (zh-draft) dit que chaque étoile du Rating a le focus, que Début et Fin vont au minimum et au maximum, qu’Entrée et Espace confirment, qu’un retour haptique suit chaque choix, que l’animation ne touche que l’étoile choisie et que la saisie est un radiogroup. Le code du web (Rating.tsx) met une seule étoile dans l’ordre de tabulation, gère les flèches et Espace, et n’a ni Début, ni Fin, ni Entrée ; son animation suit le survol et le focus de chaque étoile. Le radiogroup est propre au web : Spark Android a un curseur et Spark iOS un bouton ajustable (<dsds:rating-input>). Spark Android ne donne un retour haptique qu’au glissé, pas au toucher. Le spec dit aussi qu’un RatingDisplay n’a pas le focus ; avec asChild sur un lien, il l’a. La doc Storybook de Rating dit que Haut augmente et Bas diminue, le code fait l’inverse. Le code l’emporte."
+          - id: breadcrumb-current-page
+            term: La page courante du Breadcrumb, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) dit que la page courante est focusable et cliquable, « sans action ». Le code du web (BreadcrumbCurrentPage.tsx) en fait un span avec role=link, aria-disabled et aria-current=page, sans tabindex : elle n’a pas le focus, et la doc Storybook l’appelle un lien non interactif. Le code l’emporte."
           - term: Textarea sur iOS
             definition: "Figma (Text-view area) : non disponible sur iOS. Le Package.swift de Spark iOS a TextInput, qui contient TextField et TextEditor : le code l’emporte."
+          - id: label-required-indicator-color
+            term: La couleur de l’indicateur de Label, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) donne à l’astérisque de Label la couleur On Surface Dim 3. Le code du web (LabelRequiredIndicator.tsx) la fixe à on-surface/dim-1. Le code l’emporte."
           - id: breakpoints-grid
             term: Points de rupture et grille, le spec du designer et le code
             definition: "Le spec du designer (zh-draft) décrit une grille commune au web, à Android et à iOS : une gouttière lg en compact, 12 colonnes seulement sur le web desktop (Android « N/A »), 6 ou 8 colonnes en paysage compact, des largeurs de colonne en px, et place les valeurs du web « probablement » dans defaultTheme.ts. Spark web les déclare dans base.css (aucun defaultTheme.ts) et n’a ni token ni composant de grille. Spark Android a Layout, qui choisit 4, 8 ou 12 colonnes, la marge et la gouttière selon la seule largeur de la classe de taille de fenêtre, avec une gouttière compacte plus petite que lg et 12 colonnes en largeur expanded. Spark iOS n’a ni point de rupture ni grille ; le dépôt spark-tokens non plus. Le code l’emporte : les largeurs de colonne, les colonnes d’iOS et les tailles d’écran du spec n’ont pas de source dans le code et sont écartées."

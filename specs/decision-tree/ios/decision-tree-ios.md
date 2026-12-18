@@ -144,7 +144,7 @@ Start here, then go to the family section.
     - Icon or image
       - *Is it a user profile picture?*
         - → [Avatar](../../components/avatar.md)
-        - → [Icon](../../components/icon.md)
+        - → [Icon](../../../dsds/components/icon.dsds.yaml)
     - Text or separator
       - *Is it a separator line between sections?*
         - → [Divider](../../components/divider.md)

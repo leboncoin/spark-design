@@ -4,9 +4,14 @@ name: Select
 description: Choisir une valeur dans une liste connue.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/select.png
+    alt: "Aperçu générique de Select : un champ arrondi avec une ligne de texte grisée et un chevron vers le bas, sur un fond dégradé violet et bleu."
+    note: Aperçu du composant Select.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -28,6 +33,9 @@ sections:
     items:
       - level: must
         statement: Chaque Select.Group a un Select.Label, qui lui donne son nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L128-L134
+            role: Storybook, components-select, section Groups
         checks:
           - kind: manual
       - level: must
@@ -37,6 +45,8 @@ sections:
       - level: should
         statement: L’icône du déclencheur est décorative et ne remplace pas le label.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L72-L74
+            role: Storybook, components-select, section Select.LeadingIcon
           - href: https://spark.adevinta.com/1186e1705/p/85c535
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
@@ -46,6 +56,9 @@ sections:
             role: Spark, page zeroheight « Data inputs »
       - level: may
         statement: state (alert, success, error) change le contour ; ou le poser sur le FormField.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L142-L146
+            role: Storybook, components-select, section Status
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -55,8 +68,10 @@ sections:
       - level: should
         statement: Sur iOS, un choix dans une liste passe par un champ de texte et une bottom sheet native, sans composant Select ; sur Android, par le Dropdown.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/85c535
-            role: Spec du designer Spark, select.md, section Platforms (zh-draft)
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/Dropdown.kt#L473
+            role: Spark Android, SingleChoiceDropdown
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs »
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
@@ -77,11 +92,14 @@ sections:
         term: Select.Trigger
         definition: Le déclencheur, avec la valeur choisie (Select.Value) ou un Select.Placeholder.
       - id: part-2
-        term: Select.Items, Select.Item
-        definition: La liste des options ; value obligatoire sur chaque option.
+        term: Select.LeadingIcon
+        definition: Une icône décorative et facultative, à gauche dans le déclencheur.
       - id: part-3
+        term: Select.Items, Select.Item
+        definition: La liste des options ; value obligatoire sur chaque option, disabled possible sur une option.
+      - id: part-4
         term: Select.Group, Select.Label
-        definition: Un groupe d’options et son nom accessible.
+        definition: Un groupe d’options et son nom accessible ; les flèches du clavier ne s’arrêtent pas sur le Select.Label.
 uses:
   - to: form-field
 alternatives:
