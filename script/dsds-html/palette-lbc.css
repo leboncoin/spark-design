@@ -1,0 +1,141 @@
+/*
+ * The Part palette of leboncoin, for `npm run dsds:html -- --palette lbc`. The generator adds this file after style.css. Only colour
+ * lives here: layout, type, shapes, spacing and motion stay in style.css.
+ *
+ * SOURCE (work in progress, read from a local token build, to recheck when the tokens change):
+ *   light  spark-tokens/DTCG/build/dtcg/spark/themes/part-light.tokens.json
+ *   dark   spark-tokens/DTCG/build/dtcg/spark/themes/part-dark.tokens.json
+ *   hex    spark-tokens/DTCG/build/dtcg/spark/palette.tokens.json  (each alias is resolved here)
+ *   opacity spark-tokens/DTCG/build/dtcg/spark/foundation.tokens.json  (opacity.dim3 = 0.4)
+ * The same values are in the theme CSS of spark-web (packages/utils/theme/src/light-theme.css and dark-theme.css).
+ * Cross-check: color.main = palette.part.clementine.500 = #ec5a13 and color.onMain = white, as in specs/foundations/color.md.
+ *
+ * Each value has a comment with its role and its alias. A role that starts with `hover.` is color.hover.<role> in the theme file.
+ * Roles used: accent, accentContainer, background, backgroundVariant, error, errorContainer, focus.ring2, hover.neutral, hover.surface,
+ * main, mainContainer, mainVariant, neutral, neutralContainer, onAccentContainer, onBackground, onError, onErrorContainer,
+ * onMain (checked, see NOTES), onMainContainer, onMainVariant, onNeutralContainer, onSuccessContainer, onSupportContainer, outline,
+ * outlineHigh, overlay, shadow, success, successContainer, supportContainer, surface.
+ */
+:root {
+  /* Part Light */
+  --lbc-background: #ffffff; /* background = palette.extra.white */
+  --lbc-background-variant: #f4f9fe; /* backgroundVariant = palette.part.blueberry.50 */
+  --lbc-on-background: #152233; /* onBackground = palette.part.blueberry.900 */
+  --lbc-surface: #ffffff; /* surface = palette.extra.white */
+  --lbc-surface-hovered: #f6f8f9; /* hover.surface = palette.part.nightshade.50 */
+  --lbc-neutral: #3a4757; /* neutral = palette.part.nightshade.700 */
+  --lbc-neutral-hovered: #4f6076; /* hover.neutral = palette.part.nightshade.600 */
+  --lbc-neutral-container: #f0f2f5; /* neutralContainer = palette.part.nightshade.100 */
+  --lbc-on-neutral-container: #3a4757; /* onNeutralContainer = palette.part.nightshade.700 */
+  --lbc-outline: #acb8c7; /* outline = palette.part.nightshade.400 */
+  --lbc-outline-high: #202730; /* outlineHigh = palette.part.nightshade.900 */
+  --lbc-focus: #0000ff; /* focus.ring2 = #0000ff (literal in the theme) */
+  --lbc-overlay: rgb(32 39 48 / 0.72); /* overlay = palette.part.nightshade.900 at opacity.dim1 (0.72) */
+  --lbc-shadow: rgb(108 129 157 / 0.5); /* shadow = #6c819d at 0.5 (literal in the theme) */
+  --lbc-main: #ec5a13; /* main = palette.part.clementine.500 */
+  --lbc-on-main: #ffffff; /* onMain = palette.extra.white */
+  --lbc-main-container: #ffe9de; /* mainContainer = palette.part.clementine.100 */
+  --lbc-on-main-container: #89380f; /* onMainContainer = palette.part.clementine.700 */
+  --lbc-main-variant: #b84a14; /* mainVariant = palette.part.clementine.600 */
+  --lbc-on-main-variant: #ffffff; /* onMainVariant = palette.extra.white */
+  --lbc-support-container: #e6f2fd; /* supportContainer = palette.part.blueberry.100 */
+  --lbc-on-support-container: #152233; /* onSupportContainer = palette.part.blueberry.900 */
+  --lbc-accent-container: #e9d6fa; /* accentContainer = palette.part.plum.100 */
+  --lbc-on-accent-container: #360f57; /* onAccentContainer = palette.part.plum.800 */
+  --lbc-success: #1d6340; /* success = palette.part.avocado.700 */
+  --lbc-success-container: #e0f2e9; /* successContainer = palette.part.avocado.100 */
+  --lbc-on-success-container: #1d6340; /* onSuccessContainer = palette.part.avocado.700 */
+  --lbc-error: #ad291f; /* error = palette.part.cherry.600 */
+  --lbc-on-error: #ffffff; /* onError = palette.extra.white */
+  --lbc-error-container: #f7d7d4; /* errorContainer = palette.part.cherry.100 */
+  --lbc-on-error-container: #822017; /* onErrorContainer = palette.part.cherry.700 */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Part Dark */
+    --lbc-background: #202730; /* background = palette.part.nightshade.900 */
+    --lbc-background-variant: #13171d; /* backgroundVariant = palette.part.nightshade.1000 */
+    --lbc-on-background: #f6f8f9; /* onBackground = palette.part.nightshade.50 */
+    --lbc-surface: #202730; /* surface = palette.part.nightshade.900 */
+    --lbc-surface-hovered: #2b3441; /* hover.surface = palette.part.nightshade.800 */
+    --lbc-neutral: #d0d7df; /* neutral = palette.part.nightshade.300 */
+    --lbc-neutral-hovered: #acb8c7; /* hover.neutral = palette.part.nightshade.400 */
+    --lbc-neutral-container: #3a4757; /* neutralContainer = palette.part.nightshade.700 */
+    --lbc-on-neutral-container: #f6f8f9; /* onNeutralContainer = palette.part.nightshade.50 */
+    --lbc-outline: #6c819d; /* outline = palette.part.nightshade.500 */
+    --lbc-outline-high: #f0f2f5; /* outlineHigh = palette.part.nightshade.100 */
+    --lbc-focus: #d1d1ff; /* focus.ring2 = #d1d1ff (literal in the theme) */
+    --lbc-overlay: rgb(58 71 87 / 0.72); /* overlay = palette.part.nightshade.700 at opacity.dim1 (0.72) */
+    --lbc-shadow: rgb(0 0 0 / 0.5); /* shadow = palette.extra.black at 0.5 */
+    --lbc-main: #f07b42; /* main = palette.part.clementine.400 */
+    --lbc-on-main: #2f1305; /* onMain = palette.part.clementine.900 */
+    --lbc-main-container: #89380f; /* mainContainer = palette.part.clementine.700 */
+    --lbc-on-main-container: #fff2eb; /* onMainContainer = palette.part.clementine.50 */
+    --lbc-main-variant: #f49d71; /* mainVariant = palette.part.clementine.300 */
+    --lbc-on-main-variant: #2f1305; /* onMainVariant = palette.part.clementine.900 */
+    --lbc-support-container: #094171; /* supportContainer = palette.part.blueberry.800 */
+    --lbc-on-support-container: #f4f9fe; /* onSupportContainer = palette.part.blueberry.50 */
+    --lbc-accent-container: #501782; /* accentContainer = palette.part.plum.700 */
+    --lbc-on-accent-container: #f5edfd; /* onAccentContainer = palette.part.plum.50 */
+    --lbc-success: #8ecdae; /* success = palette.part.avocado.300 */
+    --lbc-success-container: #1d6340; /* successContainer = palette.part.avocado.700 */
+    --lbc-on-success-container: #f5fbf8; /* onSuccessContainer = palette.part.avocado.50 */
+    --lbc-error: #e8867d; /* error = palette.part.cherry.300 */
+    --lbc-on-error: #2b0b08; /* onError = palette.part.cherry.900 */
+    --lbc-error-container: #822017; /* errorContainer = palette.part.cherry.700 */
+    --lbc-on-error-container: #fbeceb; /* onErrorContainer = palette.part.cherry.50 */
+  }
+}
+
+/*
+ * The role of each colour variable of style.css. The reference site had a grey ramp and one blue: here the greys come from
+ * the background, surface, neutral and outline roles, and the blue comes from the main role (the orange of leboncoin).
+ */
+:root {
+  --bg: var(--lbc-background-variant); /* the page */
+  --layer: var(--lbc-surface); /* a panel on the page */
+  --layer-2: var(--lbc-background-variant); /* a field or a code block inside a panel */
+  --hover: var(--lbc-surface-hovered);
+  --selected: var(--lbc-neutral-container); /* the current entry, the header of a table */
+  --head-bg: var(--lbc-surface);
+  --line: color-mix(in srgb, var(--lbc-outline) 40%, transparent); /* outline at opacity.dim3 (0.4), for rules between rows */
+  --line-strong: var(--lbc-outline-high); /* the edge of a field: 3:1 at least (outline alone is 2:1 in light) */
+  --ink: var(--lbc-on-background);
+  --ink-2: var(--lbc-neutral);
+  --muted: var(--lbc-neutral-hovered); /* the lightest text that keeps 4.5:1 */
+  --on-color: var(--lbc-on-main-variant);
+  --blue: var(--lbc-main); /* the marks of the interface (underline, bar, border): 3:1 against the surfaces */
+  --link: var(--lbc-main-variant); /* text in main (clementine 500) is 3.5:1 on white, so links use mainVariant (5.2:1) */
+  --link-hover: var(--lbc-on-main-container);
+  --focus: var(--lbc-focus);
+  --btn-hover: var(--lbc-main-variant);
+  --btn-hover-ink: var(--lbc-on-main-variant);
+  --blue-wash: var(--lbc-main-container); /* the flash of a link target */
+  --danger: var(--lbc-error);
+  --danger-ink: var(--lbc-error);
+  --danger-wash: var(--lbc-error-container);
+  --ok-ink: var(--lbc-on-success-container);
+  --ok-wash: var(--lbc-success-container);
+  --agent-ink: var(--lbc-on-accent-container);
+  --agent-wash: var(--lbc-accent-container);
+  --code-bg: color-mix(in srgb, var(--lbc-outline) 40%, transparent);
+  --tag-blue: var(--lbc-support-container); /* component */
+  --tag-blue-ink: var(--lbc-on-support-container);
+  --tag-teal: var(--lbc-success-container); /* token */
+  --tag-teal-ink: var(--lbc-on-success-container);
+  --tag-purple: var(--lbc-accent-container); /* theme */
+  --tag-purple-ink: var(--lbc-on-accent-container);
+  --tag-gray: var(--lbc-neutral-container); /* entry, platform, tag */
+  --tag-gray-ink: var(--lbc-on-neutral-container); /* the text of a tag, and the fill of the system tag */
+  --scrim: var(--lbc-overlay);
+}
+
+/* The colours that style.css writes as values and not as variables. */
+::selection { background: var(--lbc-main-variant); color: var(--lbc-on-main-variant); }
+.skip { background: var(--lbc-main-variant); color: var(--lbc-on-main-variant); }
+.status-deprecated, .level-must-not { background: var(--lbc-error); border-color: var(--lbc-error); color: var(--lbc-on-error); }
+.deprecated a { color: var(--lbc-on-error-container); }
+#results { box-shadow: 0 2px 6px var(--lbc-shadow); }
+@media (max-width: 65.99rem) {
+  .side { box-shadow: 0 2px 6px var(--lbc-shadow); }
+}

@@ -945,6 +945,19 @@ describe('the command line', () => {
     expect(run(cwd, '--base', 'docs/base.dsds.yaml', '--out', 'site', '--strict').status).toBe(1)
   })
 
+  test('--palette lbc writes dist/dsds-lbc with the Part palette, and the default site keeps its own colours', () => {
+    const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
+    expect(run(cwd, '--palette', 'lbc').status).toBe(0)
+    const css = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')
+    expect(css).toContain('--lbc-main: #ec5a13;')
+    expect(css).toContain('--link: var(--lbc-main-variant);')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')).toContain('<meta name="theme-color" content="#202730"')
+    expect(existsSync(join(cwd, 'dist', 'dsds'))).toBe(false)
+    expect(run(cwd).status).toBe(0)
+    expect(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8')).not.toContain('--lbc-')
+    expect(run(cwd, '--palette', 'nope').status).toBe(2)
+  })
+
   test('exits with 2 and a short message on an unknown flag or a missing base document', () => {
     const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
     for (const args of [['--nope'], ['--base', 'missing.dsds.yaml']]) {
