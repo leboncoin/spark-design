@@ -1,12 +1,17 @@
 kind: component
 id: input-otp
 name: InputOTP
-description: Un champ de saisie d’un code à usage unique, un chiffre par case.
+description: Un champ de saisie d’un code à usage unique, un caractère par case.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/input-otp.png
+    alt: "Aperçu de InputOTP : six cases, avec les chiffres 3, 4 et 3, un séparateur, le chiffre 7, la case active et son curseur, puis une case vide, sur un fond en dégradé violet et bleu."
+    note: Illustration du spec du designer Spark (zh-draft).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -17,22 +22,37 @@ sections:
         statement: Vérification 2FA/MFA avec code numérique court (4–6 chiffres).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Codes envoyés par SMS, e-mail ou app d’authentification.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spec du designer Spark, input-otp.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Mots de passe ou codes longs → utiliser <dsds:input> standard.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spec du designer Spark, input-otp.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Quand une alternative plus robuste est disponible (biométrie, passkeys).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spec du designer Spark, input-otp.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Donner un nom accessible au code, avec un FormField.Label dans un <dsds:form-field> ou, sans FormField, un aria-label sur InputOTP.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L250-L267
+            role: Spark web, InputOTP, aria-labelledby du FormField ou aria-label sur le groupe
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L207-L208
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+      - level: should
+        statement: Pour un code numérique, mettre type="number", qui écarte les caractères non numériques, et inputMode, qui choisit le clavier adapté sur mobile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L209-L210
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

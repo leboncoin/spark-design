@@ -29,7 +29,7 @@ Start here, then go to the family section.
     - → [TextEditor](../../../dsds/components/textarea.dsds.yaml)
     - Single-line only
       - *Is it for a one-time password / code?*
-        - → [InputOTP](../../components/input-otp.md)
+        - → [InputOTP](../../../dsds/components/input-otp.dsds.yaml)
         - → [TextField](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
@@ -40,18 +40,18 @@ Start here, then go to the family section.
           - *Can the user select multiple items?*
             - Multiple items selectable
               - *Are choices shown as dismissible chips / pills?*
-                - → [Chip](../../components/chip.md)
+                - → [Chip](../../../dsds/components/chip.dsds.yaml)
                 - Checkbox
                   - *Are options shown as large selectable cards?*
-                    - → [CheckboxCard](../../components/checkbox.md)
-                    - Not cards → [Checkbox](../../components/checkbox.md)
+                    - → [CheckboxCard](../../../dsds/components/checkbox.dsds.yaml)
+                    - Not cards → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
             - Single item only
               - *Are options always visible (not in a dropdown)?*
                 - RadioButton
                   - *Are options shown as large selectable cards?*
-                    - → [RadioCard](../../components/radio-button.md)
-                    - Not cards → [RadioButton](../../components/radio-button.md)
-                - In a dropdown → [BottomSheet](../../components/bottom-sheet.md)
+                    - → [RadioCard](../../../dsds/components/radio-group.dsds.yaml)
+                    - Not cards → [RadioButton](../../../dsds/components/radio-group.dsds.yaml)
+                - In a dropdown → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
             - → [Slider](../../../dsds/components/slider.dsds.yaml)
@@ -75,7 +75,7 @@ Start here, then go to the family section.
 - A button
   - *Does it show only an icon (no text label)?*
     - → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
-    - → [Button](../../components/button.md)
+    - → [Button](../../../dsds/components/button.dsds.yaml)
 - Navigation or overlay
   - *Does it navigate to a different page or in-page section?*
     - Navigation
@@ -93,13 +93,13 @@ Start here, then go to the family section.
         - Cross-page
           - *Is it an inline text hyperlink?*
             - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
-            - Not a text link → [Button](../../components/button.md)
+            - Not a text link → [Button](../../../dsds/components/button.dsds.yaml)
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
-        - Full-screen modal → [BottomSheet](../../components/bottom-sheet.md)
+        - Full-screen modal → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
         - Floating / anchored
           - *Does it open a contextual action menu?*
-            - → [BottomSheet](../../components/bottom-sheet.md)
+            - → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
             - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
@@ -123,7 +123,7 @@ Start here, then go to the family section.
             - → [ProgressBar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
-            - → [CircularMeter](../../components/circular-meter.md)
+            - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
             - Linear or segmented → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
 
 ## Structure & utility
@@ -137,7 +137,7 @@ Start here, then go to the family section.
 
 - Content structure
   - *Is it a content card?*
-    - → [Card](../../components/card.md)
+    - → [Card](../../../dsds/components/card.dsds.yaml)
     - Form or label structure → [FormField](../../../dsds/components/form-field.dsds.yaml)
 - Visual element or utility
   - *Is it an icon or a user image?*

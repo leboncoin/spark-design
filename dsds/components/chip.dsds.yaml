@@ -4,9 +4,14 @@ name: Chip
 description: Un élément compact et interactif pour filtrer, saisir, suggérer ou lancer une action contextuelle.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
+  preview:
+    kind: image
+    url: assets/chip.webp
+    alt: "Aperçu de Chip : trois chips à contour avec un libellé schématique, celle du milieu mise en avant par un curseur de souris, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.actions
 sections:
   - kind: guidelines
@@ -20,13 +25,24 @@ sections:
             role: Spark, page zeroheight, onglet Overview
       - level: should
         statement: "Des chips vont en groupe : elles offrent des chemins différents selon le contenu, là où un bouton est une étape fixe d’un parcours."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L24
+            role: Spark web, documentation Storybook de Chip
       - level: should-not
         statement: Éviter une Chip pour une action (<dsds:button> ou <dsds:icon-button>), pour une confirmation brève (Toast) ou pour une confirmation qui bloque (<dsds:dialog>).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/17568d
             role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter une Chip pour une étiquette sans interaction (<dsds:tag>).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: "Ne jamais utiliser une chip comme case à cocher ou comme radio dans un formulaire : elle lance une action, elle ne stocke pas de valeur."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L35
+            role: Spark web, documentation Storybook de Chip
         checks:
           - kind: manual
   - kind: guidelines
@@ -40,13 +56,35 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
+      - level: must
+        statement: "Exposer l’état sélectionné d’une chip aux lecteurs d’écran : sur le web, la prop pressed ajoute aria-pressed."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L134
+            role: Spark web, useChipElement
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.test.tsx#L82
       - level: should
         statement: Un filtre sélectionné prend pressed et une icône Check en tête ; sans sélection, tous les résultats s’affichent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L173
+            role: Spark web, documentation Storybook de Chip
       - level: should
         statement: Chip.ClearButton (label obligatoire) remplace Chip.TrailingIcon.
-      - level: should
-        statement: Utiliser la taille Large (44 px) pour tout nouvel écran ; Medium (32 px) pour un tableau ou un espace très contraint.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L114
+            role: Spark web, useChipElement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L141
+            role: Spark web, documentation Storybook de Chip
+      - level: should
+        statement: "Sur iOS, utiliser la taille large pour tout nouvel écran et la taille medium pour un tableau ou un espace très contraint : la taille large convient aux cibles tactiles mobiles. Le web et Android n’ont qu’une taille."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/Enum/ChipSize.swift#L12
+            role: Spark iOS, ChipSize
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.styles.tsx#L8
+            role: Spark web, Chip.styles, hauteur unique
           - href: https://spark.adevinta.com/1186e1705/p/17568d
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
@@ -106,6 +144,7 @@ sections:
           ```
 alternatives:
   - to: button
+  - to: tag
   - to: checkbox
   - to: radio-group
 refs:

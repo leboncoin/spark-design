@@ -4,7 +4,7 @@ name: Chip.ClearButton
 description: Le bouton d’effacement d’une Chip, dans un span ; label obligatoire.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
   group: component.actions
@@ -22,6 +22,13 @@ sections:
         refs:
           - to: chip#single-close-indicator
             rel: same-as
+      - level: should
+        statement: Utiliser Chip.ClearButton pour une chip de saisie, qui représente une valeur entrée par la personne et qu’elle peut retirer.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L204
+            role: Spark web, documentation Storybook de Chip
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
 uses:
   - to: chip
 source:

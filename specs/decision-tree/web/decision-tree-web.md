@@ -29,7 +29,7 @@ Start here, then go to the family section.
     - → [Textarea](../../../dsds/components/textarea.dsds.yaml)
     - Single-line only
       - *Is it for a one-time password / code?*
-        - → [InputOTP](../../components/input-otp.md)
+        - → [InputOTP](../../../dsds/components/input-otp.dsds.yaml)
         - → [Input](../../../dsds/components/input.dsds.yaml)
 - Not a text field
   - *Is it a binary on/off toggle?*
@@ -40,14 +40,14 @@ Start here, then go to the family section.
           - *Can the user select multiple items?*
             - Multiple items selectable
               - *Are choices shown as dismissible chips / pills?*
-                - → [Chip](../../components/chip.md)
+                - → [Chip](../../../dsds/components/chip.dsds.yaml)
                 - Not chips
                   - *Are choices shown as a group of toggle buttons?*
                     - → **ToggleGroup**
-                    - Not toggle buttons → [Checkbox](../../components/checkbox.md)
+                    - Not toggle buttons → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
             - Single item only
               - *Are options always visible (not in a dropdown)?*
-                - → [RadioGroup](../../components/radio-button.md)
+                - → [RadioGroup](../../../dsds/components/radio-group.dsds.yaml)
                 - In a dropdown
                   - *Is it searchable / filterable?*
                     - → [Combobox](../../../dsds/components/combobox.dsds.yaml)
@@ -75,7 +75,7 @@ Start here, then go to the family section.
 - A button
   - *Does it show only an icon (no text label)?*
     - → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
-    - → [Button](../../components/button.md)
+    - → [Button](../../../dsds/components/button.dsds.yaml)
 - Navigation or overlay
   - *Does it navigate to a different page or in-page section?*
     - Navigation
@@ -105,12 +105,12 @@ Start here, then go to the family section.
             - General-purpose modal
               - *Does it slide in from the side?*
                 - → [Drawer](../../../dsds/components/drawer.dsds.yaml)
-                - → [Dialog](../../components/modal-dialog.md)
+                - → [Dialog](../../../dsds/components/dialog.dsds.yaml)
         - Floating / anchored
           - *Does it open a contextual action menu?*
             - Contextual menu
               - *Does it list actions to trigger (not a value to select)?*
-                - → [Menu](../../components/menu.md)
+                - → [Menu](../../../dsds/components/menu.dsds.yaml)
                 - Not an action menu → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
             - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
@@ -138,7 +138,7 @@ Start here, then go to the family section.
                 - → [Progress](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
-            - → [CircularMeter](../../components/circular-meter.md)
+            - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
             - Linear or segmented
               - *Is it divided into discrete segments?*
                 - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
@@ -173,7 +173,7 @@ Start here, then go to the family section.
             - → [Table](../../components/table.md)
             - Not a data grid
               - *Is it a content card?*
-                - → [Card](../../components/card.md)
+                - → [Card](../../../dsds/components/card.dsds.yaml)
                 - Form or label structure
                   - *Does it wrap an input with validation and helper text?*
                     - → [FormField](../../../dsds/components/form-field.dsds.yaml)

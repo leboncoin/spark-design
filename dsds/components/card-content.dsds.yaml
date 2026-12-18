@@ -4,7 +4,7 @@ name: Card.Content
 description: Le contenu d’une Card ; inset retire son remplissage par défaut.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
   group: component.layout
@@ -20,6 +20,14 @@ sections:
     items:
       - level: should
         statement: Le titre de la carte est un titre h2 ou h3 dans Card.Content, et aria-labelledby le désigne.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L147
+            role: Spark web, documentation Storybook de Card, section Heading Hierarchy
+      - level: may
+        statement: Card.Content prend inset pour retirer son remplissage par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L87
+            role: Spark web, documentation Storybook de Card, section Inset Content
 uses:
   - to: card
 source:

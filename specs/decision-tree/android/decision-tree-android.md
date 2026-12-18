@@ -40,11 +40,11 @@ Start here, then go to the family section.
               - *Can the user select multiple items?*
                 - Multiple items selectable
                   - *Are choices shown as dismissible chips / pills?*
-                    - → [Chip](../../components/chip.md)
-                    - → [Checkbox](../../components/checkbox.md)
+                    - → [Chip](../../../dsds/components/chip.dsds.yaml)
+                    - → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
                 - Single item only
                   - *Are options always visible (not in a dropdown)?*
-                    - → [RadioButton](../../components/radio-button.md)
+                    - → [RadioButton](../../../dsds/components/radio-group.dsds.yaml)
                     - In a dropdown
                       - *Is it searchable / filterable?*
                         - → [ComboBox](../../../dsds/components/combobox.dsds.yaml)
@@ -77,8 +77,8 @@ Start here, then go to the family section.
         - Not a toggle → [IconButton](../../../dsds/components/icon-button.dsds.yaml)
     - Has a text label
       - *Is it a floating main action of the screen?*
-        - → [FloatingActionButton](../../components/button.md)
-        - → [Button](../../components/button.md)
+        - → [FloatingActionButton](../../../dsds/components/button.dsds.yaml)
+        - → [Button](../../../dsds/components/button.dsds.yaml)
 - Navigation or overlay
   - *Does it navigate to a different page or in-page section?*
     - Navigation
@@ -105,7 +105,7 @@ Start here, then go to the family section.
         - Cross-page
           - *Is it an inline text hyperlink?*
             - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
-            - Not a text link → [Button](../../components/button.md)
+            - Not a text link → [Button](../../../dsds/components/button.dsds.yaml)
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
         - Full-screen modal
@@ -113,11 +113,11 @@ Start here, then go to the family section.
             - → [AlertDialog](../../../dsds/components/alert-dialog.dsds.yaml)
             - General-purpose modal
               - *Does it slide in from the side?*
-                - → [BottomSheet](../../components/bottom-sheet.md)
-                - → [ModalScaffold](../../components/modal-dialog.md)
+                - → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
+                - → [ModalScaffold](../../../dsds/components/dialog.dsds.yaml)
         - Floating / anchored
           - *Does it open a contextual action menu?*
-            - → [DropdownMenu](../../components/menu.md)
+            - → [DropdownMenu](../../../dsds/components/menu.dsds.yaml)
             - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
@@ -144,7 +144,7 @@ Start here, then go to the family section.
                 - → [Progressbar](../../../dsds/components/progress.dsds.yaml)
         - Fixed-value gauge
           - *Is it circular?*
-            - → [CircularMeter](../../components/circular-meter.md)
+            - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
             - Linear or segmented
               - *Is it divided into discrete segments?*
                 - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
@@ -171,7 +171,7 @@ Start here, then go to the family section.
         - Content container
           - *Is it a row of a list (text, icon, trailing action)?*
             - → **ListItem**
-            - Not a list row → [Card](../../components/card.md)
+            - Not a list row → [Card](../../../dsds/components/card.dsds.yaml)
 - Visual element or utility
   - *Is it an icon or a user image?*
     - Icon or image

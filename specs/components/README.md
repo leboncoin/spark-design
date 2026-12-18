@@ -13,7 +13,7 @@ spec_version: v2.2
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Content:** zh-draft. 14 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
+> **Content:** zh-draft. 4 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
 > **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
@@ -72,47 +72,22 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 >
 > **Levels:** CONFIRMED = verified · DIRECTORY_ONLY = directory, content not inspected · CANDIDATE = partial inventory · NOT_SEARCHED = not searched · ZH = Zeroheight page (content read via MCP Zeroheight)
 
-### ACTIONS
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Button | [ZH 34b742](https://zeroheight.com/1186e1705/p/34b742-button) | `components-button` | `buttons/` DIRECTORY_ONLY | `Button/` DIRECTORY_ONLY | [button.md](button.md) |
-| Chip | [ZH 05c91a](https://zeroheight.com/1186e1705/p/05c91a-chip) | `components-chip` | `chips/` DIRECTORY_ONLY | `Chip/` DIRECTORY_ONLY | [chip.md](chip.md) |
-
-### INDICATORS
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Circular meter | [ZH 35093b](https://zeroheight.com/1186e1705/p/35093b-circular-meter) | `components-circularmeter` | NOT_SEARCHED | `CircularMeter/` DIRECTORY_ONLY | [circular-meter.md](circular-meter.md) |
-
 ### LAYOUT
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Card | [ZH 51f428](https://zeroheight.com/1186e1705/p/51f428-card) | `components-card` | `card/` DIRECTORY_ONLY | `Card/` DIRECTORY_ONLY | [card.md](card.md) |
 | Table | [ZH 350b57](https://zeroheight.com/1186e1705/p/350b57-table) | `components-table` | NOT_SEARCHED | NOT_SEARCHED | [table.md](table.md) |
 
 ### NAVIGATION
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Menu | [ZH 799d00](https://zeroheight.com/1186e1705/p/799d00-menu) | `components-menu` | `menu/` DIRECTORY_ONLY ⁷ | NOT_SEARCHED | [menu.md](menu.md) |
 | Tab | [ZH 7461a4](https://zeroheight.com/1186e1705/p/7461a4-tab) | `components-tabs` | `tab/` DIRECTORY_ONLY | `Tab/` DIRECTORY_ONLY | [tab.md](tab.md) |
-
-### OVERLAYS
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Bottom-sheet | [ZH 67d41e](https://zeroheight.com/1186e1705/p/67d41e-bottom-sheet) | NOT_SEARCHED ⁸ | `bottomsheet/` DIRECTORY_ONLY | `BottomSheet/` DIRECTORY_ONLY | [bottom-sheet.md](bottom-sheet.md) |
-| Modal / Dialog | [ZH 2427e1](https://zeroheight.com/1186e1705/p/2427e1-modal-dialog) | `components-dialog` | `dialog/` DIRECTORY_ONLY ~ | NOT_SEARCHED | [modal-dialog.md](modal-dialog.md) |
 
 ### DATA INPUTS
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Checkbox | [ZH 76f5a8](https://zeroheight.com/1186e1705/p/76f5a8-checkbox) | `components-checkbox` | `toggles/` DIRECTORY_ONLY ~ | `Checkbox/` DIRECTORY_ONLY | [checkbox.md](checkbox.md) |
-| Input OTP | [ZH 843453](https://zeroheight.com/1186e1705/p/843453-input-otp) | `components-inputotp` | NOT_SEARCHED | `InputOTP/` DIRECTORY_ONLY | [input-otp.md](input-otp.md) |
-| Radio Button | [ZH 98058f](https://zeroheight.com/1186e1705/p/98058f-radio-button) | `components-radiogroup` | `toggles/` DIRECTORY_ONLY ~ | `RadioButton/` DIRECTORY_ONLY | [radio-button.md](radio-button.md) |
 | Rating | [ZH 63e136](https://zeroheight.com/1186e1705/p/63e136-rating) | `components-rating` | `rating/` DIRECTORY_ONLY | `Rating/` DIRECTORY_ONLY | [rating.md](rating.md) |
 | Segmented Control | [ZH 049d6e](https://zeroheight.com/1186e1705/p/049d6e-segmented-control) | `components-segmentedcontrol` | `segmentedcontrol/` DIRECTORY_ONLY | `SegmentedControl/` DIRECTORY_ONLY | [segmented-control.md](segmented-control.md) |
 
@@ -150,8 +125,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 
 ### Footnotes
 
-⁷ Android `menu/` — may contain Menu and Dropdown.
-⁸ Storybook: `Drawer` may cover bottom sheets on web. Distinct components in Zeroheight and Figma DS.
 ~ = same directory for several components.
 
 > Zeroheight URLs built from UIDs extracted from the navigation HTML (`window.STYLEGUIDE` — 2026-10-30).

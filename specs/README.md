@@ -21,16 +21,6 @@ The date is the day that the mapping was checked against `dsds/`.
 
 | Spec | DSDS id | State | Date |
 | --- | --- | --- | --- |
-| [`bottom-sheet`](components/bottom-sheet.md) | [`bottom-sheet`](../dsds/components/bottom-sheet.dsds.yaml) | Covered | 2026-12-17 |
-| [`button`](components/button.md) | [`button`](../dsds/components/button.dsds.yaml) | Covered | 2026-12-17 |
-| [`card`](components/card.md) | [`card`](../dsds/components/card.dsds.yaml) | Covered | 2026-12-17 |
-| [`checkbox`](components/checkbox.md) | [`checkbox`](../dsds/components/checkbox.dsds.yaml) | Covered | 2026-12-17 |
-| [`chip`](components/chip.md) | [`chip`](../dsds/components/chip.dsds.yaml) | Covered | 2026-12-17 |
-| [`circular-meter`](components/circular-meter.md) | [`circular-meter`](../dsds/components/circular-meter.dsds.yaml) | Covered | 2026-12-17 |
-| [`input-otp`](components/input-otp.md) | [`input-otp`](../dsds/components/input-otp.dsds.yaml) | Covered | 2026-12-17 |
-| [`menu`](components/menu.md) | [`menu`](../dsds/components/menu.dsds.yaml) | Covered | 2026-12-17 |
-| [`modal-dialog`](components/modal-dialog.md) | [`dialog`](../dsds/components/dialog.dsds.yaml) | Covered | 2026-12-17 |
-| [`radio-button`](components/radio-button.md) | [`radio-group`](../dsds/components/radio-group.dsds.yaml) | Covered | 2026-12-17 |
 | [`rating`](components/rating.md) | [`rating-display`](../dsds/components/rating-display.dsds.yaml), [`rating-input`](../dsds/components/rating-input.dsds.yaml) | Covered | 2026-12-18 |
 | [`segmented-control`](components/segmented-control.md) | [`segmented-control`](../dsds/components/segmented-control.dsds.yaml) | Covered | 2026-12-17 |
 | [`tab`](components/tab.md) | [`tabs`](../dsds/components/tabs.dsds.yaml), [`tabs-list`](../dsds/components/tabs-list.dsds.yaml), [`tabs-trigger`](../dsds/components/tabs-trigger.dsds.yaml) | Covered | 2026-12-17 |
