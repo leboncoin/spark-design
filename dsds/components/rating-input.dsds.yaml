@@ -1,0 +1,82 @@
+kind: component
+id: rating-input
+name: Rating
+description: "Une note de 0 à 5 en étoiles que la personne choisit. Pour montrer une note existante, voir RatingDisplay."
+metadata:
+  updated:
+    date: 2026-12-18
+  tags:
+    - data-inputs
+  group: component.data-inputs
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser Rating pour que la personne saisisse une note de 0 à 5 en étoiles.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L126-L128
+            role: Spark web, description du composant Rating
+      - level: should-not
+        statement: "Ne pas l’utiliser pour montrer une note existante : c’est <dsds:rating-display>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.doc.mdx#L12
+            role: Spark web, doc de RatingDisplay, composant de présentation ; Rating sert à la saisie
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        refs:
+          - to: rating-display#label-and-default
+            rel: same-as
+      - level: must
+        statement: "Donner un nom accessible au Rating : un aria-label, ou le label d’un FormField. Un label masqué passe par VisuallyHidden."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.doc.mdx#L95
+            role: Spark web, doc de Rating, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Donner un name au Rating, ou le placer dans un <dsds:form-field> qui en a un : sans nom, aucune valeur ne part avec le formulaire."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L213-L215
+            role: Spark web, l’input caché n’existe que si le Rating a un name
+  - kind: definitions
+    for: all
+    title: Accessibilité par plateforme
+    items:
+      - term: Web
+        definition: "Un radiogroup de cinq radio. Seule l’étoile choisie, ou la première, est dans l’ordre de tabulation. Les flèches déplacent le focus et changent la note, Espace choisit l’étoile qui a le focus."
+      - term: Android
+        definition: "Un seul élément à curseur, de 0 à 5. Un lecteur d’écran ajuste la note, Maj et les flèches la changent au clavier, et un glissé horizontal la change avec un retour haptique."
+      - term: iOS
+        definition: "Un seul élément avec le trait bouton et une action d’ajustement (incrémenter, décrémenter). Un toucher ou un glissé change la note, avec un retour haptique à chaque changement."
+uses:
+  - to: form-field
+alternatives:
+  - to: rating-display
+refs:
+  - href: https://spark.adevinta.com/1186e1705/p/63e136
+    rel: relates-to
+    role: Page zeroheight du composant, non lue pour cette entrée (MCP indisponible)
+  - href: https://github.com/leboncoin/spark-web
+    rel: source
+    role: Code de Spark web, packages/components/src/rating
+source:
+  - platform: web
+    href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L129
+    role: Spark web, Rating
+  - platform: ios
+    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Rating/Sources/Core/Input/View/SparkRatingInput.swift#L55
+    role: SparkRatingInput (approx) ; pas de lecture seule, de champ obligatoire ni de lien avec un formulaire
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/rating/RatingInput.kt#L99
+    role: RatingInput (approx) ; pas de lecture seule, de champ obligatoire ni de lien avec un formulaire
+imports:
+  - platform: web
+    code: import { Rating } from '@spark-ui/components/rating'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L71
+    role: "Les types TypeScript du composant : props et valeurs permises"

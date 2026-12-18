@@ -23,7 +23,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 | `decisions/` | The four Spark decision pages: actions, overlays, loading, inputs (with the names per platform), and `decision-tree`, which points at the full trees in [`specs/decision-tree`](../specs/decision-tree) and shows their diagrams. |
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
 | `governance/` | Flexibility (do not style a component with a class name), the source of truth, what is outside Spark (themes, icons, native components), the "Specs Spark" and Visual guideline pages of zeroheight. |
-| `foundations/` | The token families: colours, typography, spacing and `sz` sizes, radius, borders, shadows, opacities, layering, motion. |
+| `foundations/` | The token families: colours, typography, spacing and `sz` sizes, breakpoints and grid, radius, borders, shadows, opacities, layering, motion. |
 | `tokens/` | The tokens that have their own rule: `basic` and `danger` (deprecated), `support`, `error`, `on-accent-container` (frozen), `dim-3`. |
 | `themes/lbc-light.dsds.yaml` | The leboncoin light theme and where it differs from Figma. |
 | `ecosystem/` | The Figma libraries of the Spark ecosystem, and the ones not to use. |
@@ -65,7 +65,7 @@ A new component gets a DSDS entry and no spec file.
    - `$extensions.com.figma`: `fileKey` and `nodeId` come from the Figma URL (`figma.com/design/<fileKey>/...?node-id=29605-21711`, written `29605:21711`). `componentSetKey` is the `key` of the component set in the Figma library. The same block holds the page in the Spark Component Specs file under `specs`.
 5. Run `npm run check`. In the last line, the numbers of files and pages must each be one higher than before.
 
-Omit `$extensions.com.figma` when the component, or the part of a component, has no component in the Spark Design System Figma file. Today 28 of the 63 component files omit it. Most are parts of Card, Chip, InputGroup and Tabs. The others, such as `combobox` and `pagination`, have no recorded Figma component. Never write a key that you did not read.
+Omit `$extensions.com.figma` when the component, or the part of a component, has no component in the Spark Design System Figma file. Today 29 of the 64 component files omit it. Most are parts of Card, Chip, InputGroup and Tabs. The others, such as `combobox` and `pagination`, have no recorded Figma component. Never write a key that you did not read.
 
 ## Write a rule
 

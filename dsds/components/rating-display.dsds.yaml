@@ -28,17 +28,31 @@ sections:
   - kind: guidelines
     for: all
     items:
-      - level: must
+      - id: label-and-default
+        level: must
         statement: "Le label et l’aide d’un Rating à saisir ne sont pas dans le composant : les écrire avec FormField. Un Rating à saisir part sans valeur présélectionnée, sauf besoin explicite."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63e136
             role: Spark, page zeroheight, onglet Content
         checks:
           - kind: manual
-      - level: should
-        statement: Pour une note que la personne saisit, utiliser Rating, pas RatingDisplay.
-      - level: should
-        statement: "Ajouter un aria-label qui dit la note et le nombre d’avis (« sur 128 avis ») : le composant n’en a pas."
+      - level: must
+        statement: "Donner à RatingDisplay un aria-label qui dit la note et le nombre d’avis (« sur 128 avis ») : la prop est obligatoire et le composant n’en génère pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L26-L29
+            role: Spark web, aria-label est une prop obligatoire de RatingDisplay
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.doc.mdx#L127
+            role: Spark web, doc de RatingDisplay, section Accessibility
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.tsx#L29
+            role: type-check
+            note: Le type refuse l’absence d’aria-label, mais pas un texte qui omet la note ou le nombre d’avis.
+      - level: may
+        statement: "Rendre la note cliquable en posant RatingDisplay sur un lien avec asChild : le composant n’est pas interactif par lui-même."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.doc.mdx#L117-L121
+            role: Spark web, doc de RatingDisplay, exemple « As a link »
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/63e136
     rel: relates-to

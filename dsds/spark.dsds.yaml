@@ -8,7 +8,7 @@ entries:
     description: "Le design system de leboncoin (Adevinta) : des composants et des tokens pour le web (React, Tailwind), Android (Jetpack Compose) et iOS (SwiftUI). Ce DSDS dit ce que Spark impose, avec la source de chaque règle."
     metadata:
       updated:
-        date: 2026-12-17
+        date: 2026-12-18
       tags:
         - spark
         - leboncoin
@@ -115,14 +115,20 @@ entries:
             definition: "zeroheight, Principles : au moins 40 × 40 px ; IconButton et Chip (zeroheight) : 44 px sur mobile ; une zone de fermeture de chip : 24 px ; WCAG 2.5.8 : 24 px. Non tranché : retenir 44 px pour un élément principal, jamais moins de 24 px."
           - term: Chip sélectionnée
             definition: Storybook a pressed ; Figma dit que l’état sélectionné n’existe que sur le web.
+          - id: rating-spec-code
+            term: Le spec du Rating et le code
+            definition: "Le spec du designer (zh-draft) dit que chaque étoile du Rating a le focus, que Début et Fin vont au minimum et au maximum, qu’Entrée et Espace confirment, qu’un retour haptique suit chaque choix, que l’animation ne touche que l’étoile choisie et que la saisie est un radiogroup. Le code du web (Rating.tsx) met une seule étoile dans l’ordre de tabulation, gère les flèches et Espace, et n’a ni Début, ni Fin, ni Entrée ; son animation suit le survol et le focus de chaque étoile. Le radiogroup est propre au web : Spark Android a un curseur et Spark iOS un bouton ajustable (<dsds:rating-input>). Spark Android ne donne un retour haptique qu’au glissé, pas au toucher. Le spec dit aussi qu’un RatingDisplay n’a pas le focus ; avec asChild sur un lien, il l’a. La doc Storybook de Rating dit que Haut augmente et Bas diminue, le code fait l’inverse. Le code l’emporte."
           - term: Textarea sur iOS
             definition: "Figma (Text-view area) : non disponible sur iOS. Le Package.swift de Spark iOS a TextInput, qui contient TextField et TextEditor : le code l’emporte."
+          - id: breakpoints-grid
+            term: Points de rupture et grille, le spec du designer et le code
+            definition: "Le spec du designer (zh-draft) décrit une grille commune au web, à Android et à iOS : une gouttière lg en compact, 12 colonnes seulement sur le web desktop (Android « N/A »), 6 ou 8 colonnes en paysage compact, des largeurs de colonne en px, et place les valeurs du web « probablement » dans defaultTheme.ts. Spark web les déclare dans base.css (aucun defaultTheme.ts) et n’a ni token ni composant de grille. Spark Android a Layout, qui choisit 4, 8 ou 12 colonnes, la marge et la gouttière selon la seule largeur de la classe de taille de fenêtre, avec une gouttière compacte plus petite que lg et 12 colonnes en largeur expanded. Spark iOS n’a ni point de rupture ni grille ; le dépôt spark-tokens non plus. Le code l’emporte : les largeurs de colonne, les colonnes d’iOS et les tailles d’écran du spec n’ont pas de source dans le code et sont écartées."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas
         items:
           - term: Pages de zeroheight non lues
-            definition: "Le contenu (UX writing, ton de voix, Content Pattern), les fondations Iconography et Breakpoints, qui n’ont pas d’entrée, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : les entrées de ces composants viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
+            definition: "Le contenu (UX writing, ton de voix, Content Pattern), la fondation Iconography, qui n’a pas d’entrée, et la page Breakpoints, dont l’entrée vient du code et du spec, la charte IA, et les pages des composants Dialog, AlertDialog, Drawer, Popover, Toast, Menu, Accordion… : les entrées de ces composants viennent des specs du designer, pas de la page. Les pages « Tooltip », « Modal » et les pages cachées de zeroheight n’ont pas été lues."
           - term: Fichier Figma Spark Component Specs
             definition: "Lié page par page (les nodeId sont dans $extensions), mais pas lu : seule sa page de couverture a été lue, les autres pages demandent des ids de nœuds."
           - term: Onglet Code des pages lues
@@ -261,6 +267,9 @@ refs:
   - href: ./components/rating-display.dsds.yaml
     rel: file
     role: Composant rating-display
+  - href: ./components/rating-input.dsds.yaml
+    rel: file
+    role: Composant rating-input
   - href: ./components/pagination.dsds.yaml
     rel: file
     role: Composant pagination
@@ -393,6 +402,9 @@ refs:
   - href: ./foundations/spacing.dsds.yaml
     rel: file
     role: Fondation spacing
+  - href: ./foundations/breakpoints.dsds.yaml
+    rel: file
+    role: Fondation breakpoints
   - href: ./foundations/radius.dsds.yaml
     rel: file
     role: Fondation radius

@@ -54,7 +54,7 @@ The date is the day that the mapping was checked against `dsds/`.
 | [`progress-bar`](components/progress-bar.md) | [`progress`](../dsds/components/progress.dsds.yaml) | Covered | 2026-12-17 |
 | [`progress-tracker`](components/progress-tracker.md) | [`progress-tracker`](../dsds/components/progress-tracker.dsds.yaml) | Covered | 2026-12-17 |
 | [`radio-button`](components/radio-button.md) | [`radio-group`](../dsds/components/radio-group.dsds.yaml) | Covered | 2026-12-17 |
-| [`rating`](components/rating.md) | [`rating-display`](../dsds/components/rating-display.dsds.yaml) | Partial | 2026-12-17 |
+| [`rating`](components/rating.md) | [`rating-display`](../dsds/components/rating-display.dsds.yaml), [`rating-input`](../dsds/components/rating-input.dsds.yaml) | Covered | 2026-12-18 |
 | [`scrolling-list`](components/scrolling-list.md) | [`scrolling-list`](../dsds/components/scrolling-list.dsds.yaml) | Covered | 2026-12-17 |
 | [`segmented-control`](components/segmented-control.md) | [`segmented-control`](../dsds/components/segmented-control.dsds.yaml) | Covered | 2026-12-17 |
 | [`segmented-gauge`](components/segmented-gauge.md) | [`segmented-gauge`](../dsds/components/segmented-gauge.dsds.yaml) | Covered | 2026-12-17 |
@@ -76,7 +76,7 @@ The date is the day that the mapping was checked against `dsds/`.
 | Spec | DSDS id | State | Date |
 | --- | --- | --- | --- |
 | [`border`](foundations/border.md) | [`border`](../dsds/foundations/border.dsds.yaml) | Covered | 2026-12-17 |
-| [`breakpoints`](foundations/breakpoints.md) | None | No entry | 2026-12-17 |
+| [`breakpoints`](foundations/breakpoints.md) | [`breakpoints`](../dsds/foundations/breakpoints.dsds.yaml) | Covered | 2026-12-18 |
 | [`color`](foundations/color.md) | [`color`](../dsds/foundations/color.dsds.yaml) | Covered | 2026-12-17 |
 | [`dim`](foundations/dim.md) | [`opacity`](../dsds/foundations/opacity.dsds.yaml), [`tokens/opacity.dim-3`](../dsds/tokens/opacity.dim-3.dsds.yaml) | Covered | 2026-12-17 |
 | [`motion`](foundations/motion.md) | [`motion`](../dsds/foundations/motion.dsds.yaml) | Covered | 2026-12-17 |
