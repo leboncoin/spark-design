@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/textarea.png
+    url: assets/textarea.webp
     alt: "Aperçu de Textarea : un champ de saisie à contour arrondi, avec deux lignes de texte."
-    note: Aperçu du composant, issu de la page zeroheight.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

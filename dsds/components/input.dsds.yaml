@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/input.png
-    alt: "Aperçu de Input : un champ de saisie vide, arrondi, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Input.
+    url: assets/input.webp
+    alt: "Aperçu de Input : un champ de saisie arrondi, avec une ligne de texte très pâle, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

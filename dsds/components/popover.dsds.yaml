@@ -9,9 +9,9 @@ metadata:
     - overlays
   preview:
     kind: image
-    url: assets/popover.png
+    url: assets/popover.webp
     alt: "Aperçu de Popover : une bulle sombre avec une flèche vers le haut, un titre, une croix de fermeture et deux lignes de texte, sur un fond en dégradé."
-    note: Aperçu du composant Popover.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.overlays
 sections:
   - kind: guidelines

@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/slider.png
+    url: assets/slider.webp
     alt: "Aperçu de Slider : une poignée ronde claire sur un rail fin, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Slider.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

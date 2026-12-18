@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/skeleton.png
+    url: assets/skeleton.webp
     alt: "Aperçu de Skeleton : trois lignes grises arrondies, deux longues et une plus courte, qui simulent du texte, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Skeleton.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

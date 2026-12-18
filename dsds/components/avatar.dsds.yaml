@@ -9,9 +9,9 @@ metadata:
     - visual-assets
   preview:
     kind: image
-    url: assets/avatar.png
+    url: assets/avatar.webp
     alt: "Aperçu d’Avatar : la lettre G dans un cercle hachuré, avec une petite pastille en bas à droite, dans un cadre de sélection, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Avatar.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.visual-assets
 sections:
   - kind: guidelines

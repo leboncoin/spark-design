@@ -4,14 +4,14 @@ name: Badge
 description: Un compteur ou un statut posé sur un autre élément.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
   preview:
     kind: image
-    url: assets/badge.png
+    url: assets/badge.webp
     alt: "Trois carrés hachurés de tailles différentes, centrés sur un fond dégradé violet et bleu."
-    note: Image de la page zeroheight du Badge.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

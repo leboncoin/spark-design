@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/tag.png
-    alt: "Aperçu de Tag : deux étiquettes côte à côte sur un fond en dégradé violet et bleu, l’une pleine claire avec une icône d’horloge, l’autre à contour clair, chacune avec un texte flouté."
-    note: Aperçu du composant Tag.
+    url: assets/tag.webp
+    alt: "Aperçu de Tag : deux étiquettes côte à côte sur un fond en dégradé violet et bleu, l’une pleine et hachurée avec une icône d’horloge, l’autre à contour clair, chacune avec un texte flouté."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

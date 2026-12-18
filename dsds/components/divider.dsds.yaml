@@ -9,9 +9,9 @@ metadata:
     - layout
   preview:
     kind: image
-    url: assets/divider.png
+    url: assets/divider.webp
     alt: "Aperçu de Divider : un trait fin horizontal entre deux blocs de contenu grisés, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Divider.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.layout
 sections:
   - kind: guidelines

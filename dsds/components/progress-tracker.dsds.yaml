@@ -9,8 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/progress-tracker.png
-    alt: "Un ProgressTracker horizontal à trois étapes sur fond dégradé : l’étape 2 est active, les étapes 1 et 3 sont estompées."
+    url: assets/progress-tracker.webp
+    alt: "Aperçu de ProgressTracker : trois étapes reliées par un trait, « Step 1 », « Step 2 » et « Step 3 », sur un fond en dégradé violet et bleu. L’étape 2 est active, les étapes 1 et 3 sont estompées."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

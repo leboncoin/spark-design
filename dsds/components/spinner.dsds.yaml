@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/spinner.png
-    alt: "Aperçu de Spinner : un cercle qui tourne, dont un arc est plein et le reste transparent, au centre d’un fond en dégradé violet et bleu."
-    note: Aperçu du composant Spinner.
+    url: assets/spinner.webp
+    alt: "Aperçu de Spinner : un cercle en tirets dans un cadre carré hachuré, au centre d’un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

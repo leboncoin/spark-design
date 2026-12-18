@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/label.png
+    url: assets/label.webp
     alt: "Vignette générique du composant Label : deux traits clairs, l’un long et l’autre court, sur un dégradé violet et bleu. Elle ne montre pas le composant."
-    note: Aperçu du composant Label, issu de la page zeroheight.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

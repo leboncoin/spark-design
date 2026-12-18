@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/stepper.png
+    url: assets/stepper.webp
     alt: "Aperçu de Stepper : un bouton moins, la valeur 3 et un bouton plus dans un champ arrondi, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant Stepper.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

@@ -9,9 +9,9 @@ metadata:
     - actions
   preview:
     kind: image
-    url: assets/icon-button.png
-    alt: "Aperçu d’IconButton : deux boutons carrés aux angles arrondis, l’un avec une flèche vers la gauche, l’autre avec une croix, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant IconButton.
+    url: assets/icon-button.webp
+    alt: "Aperçu d’IconButton : deux boutons ronds, l’un avec une flèche vers la gauche, l’autre avec une croix, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.actions
 sections:
   - kind: guidelines

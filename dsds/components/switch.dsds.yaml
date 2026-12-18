@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/switch.png
+    url: assets/switch.webp
     alt: "Aperçu de Switch : deux interrupteurs côte à côte, l’un activé avec une coche et le curseur de la souris dessus, l’autre désactivé avec une croix, sur un fond en dégradé."
-    note: Aperçu du composant Switch.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

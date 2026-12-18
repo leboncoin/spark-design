@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/dots-indicator.png
+    url: assets/dots-indicator.webp
     alt: "Aperçu de DotsIndicator : sept points alignés sur un fond en dégradé violet et bleu, le premier point, actif, est une pastille allongée et les six autres sont des points ronds."
-    note: Aperçu du composant DotsIndicator.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines

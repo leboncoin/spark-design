@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/form-field.png
+    url: assets/form-field.webp
     alt: "Aperçu de FormField : un label au-dessus d’un champ et un texte d’aide en dessous."
-    note: Aperçu du composant FormField.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

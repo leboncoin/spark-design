@@ -9,9 +9,9 @@ metadata:
     - navigation
   preview:
     kind: image
-    url: assets/pagination.png
+    url: assets/pagination.webp
     alt: "Aperçu de Pagination : les pages 1, 2 et 3 entre une flèche précédente et une flèche suivante, la page 1 étant active, sur un fond en dégradé."
-    note: Aperçu du composant Pagination.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.navigation
 sections:
   - kind: guidelines

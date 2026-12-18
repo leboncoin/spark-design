@@ -9,9 +9,9 @@ metadata:
     - other
   preview:
     kind: image
-    url: assets/file-upload.png
+    url: assets/file-upload.webp
     alt: "Aperçu de FileUpload : un bouton clair avec une icône d’envoi et un texte, un curseur de souris dessus, sur un fond en dégradé violet et bleu."
-    note: Aperçu du composant FileUpload.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.other
 sections:
   - kind: guidelines

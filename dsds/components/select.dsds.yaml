@@ -9,9 +9,9 @@ metadata:
     - data-inputs
   preview:
     kind: image
-    url: assets/select.png
+    url: assets/select.webp
     alt: "Aperçu générique de Select : un champ arrondi avec une ligne de texte grisée et un chevron vers le bas, sur un fond dégradé violet et bleu."
-    note: Aperçu du composant Select.
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines

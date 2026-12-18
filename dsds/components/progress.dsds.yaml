@@ -9,9 +9,9 @@ metadata:
     - indicators
   preview:
     kind: image
-    url: assets/progress.png
-    alt: "Aperçu de Progress : une barre fine remplie à peu près à moitié, sur un fond en dégradé du violet au bleu."
-    note: Aperçu du composant Progress.
+    url: assets/progress.webp
+    alt: "Aperçu de Progress : une barre fine hachurée, remplie à peu près à moitié, sur un fond en dégradé du violet au bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
