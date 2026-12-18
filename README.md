@@ -19,7 +19,6 @@ The Design System Doc Spec (DSDS) files in [`dsds/`](dsds) are the source of tru
 |---|---|---|
 | [`dsds`](dsds/README.md) | The Spark documentation as YAML documents in the [Design System Doc Spec](https://designsystemdocspec.org) format, with a generator for an HTML site | Rules in DSDS |
 | [`specs/foundations`](specs/foundations/README.md) | Design foundations (colour, typography, spacing, radius, …) | Specs pending migration |
-| [`specs/components`](specs/components/README.md) | Component specifications (anatomy, variants, states, behaviour, accessibility) | Specs pending migration |
 | [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)) | Stays in `specs/`, shown by the DSDS entry [`decision-tree`](dsds/decisions/decision-tree.dsds.yaml) |
 
 [`specs/README.md`](specs/README.md) lists each spec, its DSDS entry and its state.

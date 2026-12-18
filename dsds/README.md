@@ -115,8 +115,8 @@ A spec stays until its entry holds every rule worth keeping. [`specs/README.md`]
 6. Point instead of copy: tokens and platform equivalents in `source`, Figma in `$extensions`, shared rules with `same-as`.
 7. Move the image to `metadata.preview` of the entry, for example `dsds/components/assets/<id>.png`.
 8. Rewrite the citations that name the spec. Search `grep -rn "<name>.md" dsds`. Each match is a `role` that reads "Spec du designer Spark, `<name>.md`". Cite the zeroheight page, Storybook or the code instead, or a permalink to the last commit that holds the file.
-9. Delete the spec, its row in the inventory of [`specs/components/README.md`](../specs/components/README.md) and its row in `specs/README.md`.
-10. Rebuild the decision trees with `sh script/decision-tree-build.sh`, then commit the files that changed. A tree links a component to its spec while the spec exists, then to its entry.
+9. Delete the spec and update [`specs/README.md`](../specs/README.md).
+10. Rebuild the decision trees with `sh script/decision-tree-build.sh`, then commit the files that changed. A tree links a component to its entry.
 11. Run `npm run check`.
 
 ## Check the documents

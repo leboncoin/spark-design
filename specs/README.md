@@ -19,7 +19,7 @@ The date is the day that the mapping was checked against `dsds/`.
 
 ### Components
 
-No component spec is left. Each one moved into its entry in [`dsds/components/`](../dsds/components) and is deleted.
+No component spec is left. Each one moved into its entry in [`dsds/components/`](../dsds/components) and is deleted. The folder `specs/components` is deleted too.
 
 ### Foundations
 
