@@ -1025,7 +1025,10 @@ function entryBody(project: Project, entry: Entry): { html: string; toc: { id: s
   ]
   const lead = str(entry.data.description) ? `<div class="lead md">${renderMarkdown(entry.data.description, project, entry).html}</div>` : ''
   const head = `<header class="entry-head"><h1>${esc(entry.name)}</h1>${lead}${metaHtml(entry)}${figmaLinks(entry)}</header>`
-  const body = `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
+  const tabs = toc.length > 1
+    ? `<nav class="tabs" aria-label="Sections de la page">${toc.map((t) => `<a href="#${esc(t.id)}">${esc(t.label)}</a>`).join('')}</nav>`
+    : ''
+  const body = `${head}${tabs}${previewHtml(project, entry)}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
   return { html: `${body}${pagerHtml(project, entry)}`, toc }
 }
 
@@ -1061,10 +1064,18 @@ function navHtml(project: Project, current?: Entry): string {
     return `<details class="nav-kind" data-kind="${esc(kind)}"${open}><summary>${esc(KIND_PLURAL[kind] ?? kind)} ${count}</summary>${inner}</details>`
   })
   const home = `<a class="side-home${current ? '' : ' current'}" href="index.html">Accueil</a>`
-  return `<nav class="side" id="menu" aria-label="Entrées">${home}${blocks.join('')}</nav>`
+  const close = `<div class="drawer-close"><a class="icon-btn" href="#main" aria-label="Fermer le menu">${ICON_CLOSE}</a></div>`
+  return `<nav class="side" id="menu" aria-label="Entrées">${close}${home}${blocks.join('')}</nav><a class="scrim" href="#main" tabindex="-1" aria-hidden="true"></a>`
 }
 
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
+/** Line icons for the controls: one stroke, drawn for this site. The CSS sets the stroke from the colour of the control. */
+const svgIcon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`
+const ICON_MENU = svgIcon('<path d="M4 6h16M4 12h16M4 18h16"/>')
+const ICON_CLOSE = svgIcon('<path d="M6 6l12 12M18 6L6 18"/>')
+const ICON_SEARCH = '<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
+
+/** Runs before the first paint, so that a theme chosen on an earlier visit does not flash. The switch itself is in enhance.js. */
+const THEME_INIT = `try{var t=localStorage.getItem('dsds-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
 
 function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
   const problems = shownProblems(project).length
@@ -1078,27 +1089,30 @@ function page(project: Project, title: string, main: string, current?: Entry, to
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdf8ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="${ICON}">
+<link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+<script>${THEME_INIT}</script>
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-<a class="brand" href="index.html"><span class="brand-dot"></span>Spark <span class="brand-sub">DSDS</span></a>
+<a class="icon-btn menu-link" href="#menu" aria-label="Menu" aria-controls="menu" aria-expanded="false">${ICON_MENU}</a>
+<a class="brand" href="index.html"><img class="logo-light" src="spark-logo-light.svg" alt="Spark" width="85" height="40"><img class="logo-dark" src="spark-logo-dark.svg" alt="Spark" width="85" height="40"><span class="brand-sub">DSDS</span></a>
 <form class="search" role="search" onsubmit="return false">
+${ICON_SEARCH}
 <input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off">
 <kbd class="search-key">/</kbd>
-<ul id="results" hidden></ul>
+<ul id="results" aria-live="polite" hidden></ul>
 </form>
-<a class="menu-link" href="#menu">Menu</a>
 ${problems > 0 ? `<a class="problems-link" href="index.html#problems">${problems} problème${problems > 1 ? 's' : ''}</a>` : ''}
 <noscript><span class="note">La recherche demande JavaScript.</span></noscript>
 </header>
 <div class="shell">
 ${navHtml(project, current)}
-<main>${main}</main>
+<main id="main" tabindex="-1">${main}</main>
 ${tocHtml}
 </div>
 <script src="search.js" defer></script>
@@ -1208,6 +1222,9 @@ const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
+/** The Spark logos of the repository (`.art`), copied as they are: the header uses the one that suits the theme, the tab icon uses the mark. */
+const ART = join(ASSETS, '..', '..', '.art')
+const LOGOS = ['spark-logo-light.svg', 'spark-logo-dark.svg', 'logo-icon.svg']
 
 export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
@@ -1225,6 +1242,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   }
   files.set('index.html', indexPage(project))
   files.set('style.css', STYLE)
+  for (const logo of LOGOS) files.set(logo, readFileSync(join(ART, logo), 'utf8'))
   const index = project.entries.map((e) => {
     const texts: string[] = [e.name]
     for (const { node } of itemsOf(e)) {
