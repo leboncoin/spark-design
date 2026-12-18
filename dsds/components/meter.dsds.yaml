@@ -4,9 +4,14 @@ name: Meter
 description: Une barre horizontale qui montre une mesure dans une plage connue (un score, une complétude).
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/meter.webp
+    alt: "Aperçu de Meter : une barre horizontale remplie aux trois quarts, avec le libellé « Meter » à gauche et la valeur « 75% » à droite, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
@@ -16,33 +21,120 @@ sections:
       - level: should
         statement: Afficher un score ou taux à un instant donné (ex. score qualité d’annonce, complétude de profil).
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L14
+            role: Spark web, documentation Storybook de Meter, description
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Valeur proportionnelle unique, non comparative.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Comparer plusieurs valeurs → utiliser un autre composant.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Données précises ou analytiques.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Valeurs au-dessus de 100% ou processus multi-étapes.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Tâche en cours → utiliser <dsds:progress>.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L16-L21
+            role: Spark web, documentation Storybook de Meter, avertissement sur le Progress
           - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spec du designer Spark, meter.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Donner à chaque Meter un nom accessible, par un aria-label ou un Meter.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L108
+            role: Spark web, documentation Storybook de Meter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L7-L31
+            role: Spark web, test de Meter, nom accessible par aria-label ou par Meter.Label
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Laisser le texte suivre les réglages d’accessibilité du système (zoom) : à 200 %, la valeur et le libellé restent lisibles."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/57e756
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: should
+        statement: Fournir value, min et max, qui donnent aria-valuenow, aria-valuemin et aria-valuemax, et les mettre à jour quand la valeur change.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L110-L112
+            role: Spark web, documentation Storybook de Meter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L7-L20
+            role: Spark web, test de Meter, aria-valuemin, aria-valuemax et aria-valuenow
+      - level: should
+        statement: Écrire un libellé court et non redondant.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/57e756
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Écrire la valeur d’un ratio en pourcentage, arrondie à l’entier.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L33-L52
+            role: Spark web, test de Meter, valeur lue en pourcentage
+          - href: https://spark.adevinta.com/1186e1705/p/57e756
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: Animer l’entrée de l’indicateur, de 0 jusqu’à sa valeur ; la transition est coupée quand la personne demande moins de mouvement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/MeterTrack.tsx#L20-L37
+            role: Spark web, Meter.Track, animation à l’entrée dans la fenêtre
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/MeterTrack.styles.ts#L13
+            role: Spark web, styles de l’indicateur, transition et motion-reduce
+      - level: must-not
+        statement: Ne pas porter le niveau par la couleur seule.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/57e756
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Meter.Track
+        definition: La piste, qui représente la plage entière ; elle contient l’indicateur.
+      - id: part-2
+        term: Indicator
+        definition: La partie active de la piste, proportionnelle à la valeur.
+      - id: part-3
+        term: Meter.Label
+        definition: Le libellé, qui donne son nom accessible au Meter ; facultatif quand un aria-label le remplace.
+      - id: part-4
+        term: Meter.Value
+        definition: La valeur affichée, facultative ; une fonction en enfant change son format.
 alternatives:
   - to: progress
   - to: circular-meter
@@ -62,11 +154,11 @@ source:
     href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.tsx#L23
     role: Spark web, Meter
   - platform: ios
-    href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L57
-    role: SparkProgressBar (approx)
+    href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+    role: aucun composant Spark iOS
   - platform: android
-    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/LinearProgressIndicator.kt#L74
-    role: LinearProgressIndicator (approx)
+    href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+    role: aucun équivalent linéaire dans Spark Android ; son Meter est circulaire (Meter.Circular)
 imports:
   - platform: web
     code: import { Meter } from '@spark-ui/components/meter'

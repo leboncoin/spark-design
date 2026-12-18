@@ -4,9 +4,14 @@ name: Combobox
 description: Un champ de saisie avec une liste d’options filtrable, en choix simple ou multiple.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - other
+  preview:
+    kind: image
+    url: assets/combobox.webp
+    alt: "Aperçu de Combobox : un champ arrondi avec une icône à gauche, un texte flouté et une flèche vers le bas à droite, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.other
 sections:
   - kind: guidelines
@@ -16,28 +21,96 @@ sections:
       - level: should
         statement: Sélection dans une longue liste avec possibilité de filtrer.
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBoxs.md#L170-L171
+            role: Spark Android, documentation de ComboBox, section Usage
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
-            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Saisie libre avec suggestions contextuelles.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L188-L192
+            role: Spark web, documentation Storybook de Combobox, section Custom value entry
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
-            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Sélection multiple avec représentation visuelle (chips).
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L47-L51
+            role: Spark web, documentation Storybook de Combobox, section Dropdown, Select and Combobox
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
-            role: Spec du designer Spark, combobox.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Liste courte sans besoin de filtre → utiliser <dsds:select> ou Dropdown.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L28-L52
+            role: Spark web, documentation Storybook de Combobox, section Dropdown, Select and Combobox
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
-            role: Spec du designer Spark, combobox.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Saisie de texte sans liste → utiliser Input.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
-            role: Spec du designer Spark, combobox.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Donner à chaque Combobox.Group un Combobox.Label, qui lui donne son nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L216-L220
+            role: Spark web, documentation Storybook de Combobox, section Groups
+        checks:
+          - kind: manual
+      - level: must
+        statement: Mettre un Combobox.ItemText dans chaque Combobox.Item qui contient autre chose que du texte brut, pour lui donner son nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L303-L307
+            role: Spark web, documentation Storybook de Combobox, section Custom item
+        checks:
+          - kind: manual
+      - level: may
+        statement: Régler le filtrage avec filtering. auto (par défaut) filtre pendant la saisie, strict filtre aussi sans saisie, none laisse le filtrage à l’équipe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L206-L212
+            role: Spark web, documentation Storybook de Combobox, section Filtering
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    title: Sélection multiple
+    items:
+      - level: should
+        statement: Afficher les choix sélectionnés en chips de style Tinted et d’intent Neutral.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L317-L322
+            role: Spark Android, MultiChoiceComboBox, Chip en style Tinted et intent Neutral
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxSelectedItems.tsx#L38-L40
+            role: Spark web, Combobox.SelectedItems, chips en couleurs neutral-container
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Rendre visible la sélection, parce que le champ se vide après chaque choix et que la liste reste ouverte.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L267-L270
+            role: Spark web, documentation Storybook de Combobox, section Multiple selection
+      - level: should
+        statement: Sur Android, afficher les chips sous le champ ; un appui sur un chip appelle onSelectedClick avec l’id du choix.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBoxs.md#L48-L49
+            role: Spark Android, documentation de ComboBox, section Multi selection
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L308-L335
+            role: Spark Android, MultiChoiceComboBox, FlowRow de chips sous le champ
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: Sur le web, laisser le champ s’agrandir pour afficher tous les choix, ou le garder sur une seule ligne avec wrap à false (par exemple dans une barre de navigation collante).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L294-L297
+            role: Spark web, documentation Storybook de Combobox, section Single line
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxContext.tsx#L81-L85
+            role: Spark web, Combobox, prop wrap
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -69,7 +142,7 @@ source:
     role: aucun composant Spark iOS
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L113
-    role: SingleChoiceComboBox (approx)
+    role: SingleChoiceComboBox et MultiChoiceComboBox (approx)
 imports:
   - platform: web
     code: import { Combobox } from '@spark-ui/components/combobox'

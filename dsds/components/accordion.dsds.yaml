@@ -4,9 +4,14 @@ name: Accordion
 description: Des sections empilées qu’on déplie et replie pour montrer ou cacher du contenu.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
+  preview:
+    kind: image
+    url: assets/accordion.webp
+    alt: "Aperçu de Accordion : un panneau déplié, avec un titre et une flèche vers le haut dans l’en-tête, quelques lignes de texte dessous et un curseur de souris près de la flèche, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.layout
 sections:
   - kind: guidelines
@@ -14,50 +19,55 @@ sections:
     framing: when-to-use
     items:
       - level: should
+        statement: "Utiliser un Accordion avec parcimonie : il augmente le coût d’interaction."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98b03d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
         statement: FAQ, sections de configuration, guides thématiques.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Contenu groupable sous des titres clairs.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Quand la personne n’a besoin que d’une partie du contenu.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Contenu critique visible immédiatement requis.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Processus linéaire ou séquentiel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Navigation principale.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Petite quantité d’information affichable directement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Plus de 8 sections → envisager une alternative.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Formulaires où la personne doit fournir des informations.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98b03d
-            role: Spec du designer Spark, accordion.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
@@ -68,6 +78,18 @@ sections:
             role: Storybook, components-accordion, Accessibility
         checks:
           - kind: manual
+      - level: should
+        statement: "Mettre dans l’en-tête des composants atomiques liés au titre seulement : tout le contenu textuel de l’Accordion.ItemTrigger devient son nom accessible."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L124-L125
+            role: Storybook, components-accordion, Custom header content
+          - href: https://spark.adevinta.com/1186e1705/p/98b03d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: Imbriquer un Accordion dans un Accordion.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98b03d
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme

@@ -13,7 +13,7 @@ spec_version: v2.2
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Content:** zh-draft. 24 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
+> **Content:** zh-draft. 14 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
 > **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
@@ -84,23 +84,13 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
 | Circular meter | [ZH 35093b](https://zeroheight.com/1186e1705/p/35093b-circular-meter) | `components-circularmeter` | NOT_SEARCHED | `CircularMeter/` DIRECTORY_ONLY | [circular-meter.md](circular-meter.md) |
-| Meter | [ZH 57e756](https://zeroheight.com/1186e1705/p/57e756-meter) | `components-meter` | `meter/` DIRECTORY_ONLY | NOT_SEARCHED | [meter.md](meter.md) |
-| Segmented Gauge | [ZH 71a76b](https://zeroheight.com/1186e1705/p/71a76b-segmented-gauge) | `components-segmentedgauge` | `gauge/` DIRECTORY_ONLY ⁴ | `SegmentedGauge/` DIRECTORY_ONLY | [segmented-gauge.md](segmented-gauge.md) |
 
 ### LAYOUT
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Accordion | [ZH 98b03d](https://zeroheight.com/1186e1705/p/98b03d-accordion) | `components-accordion` | NOT_SEARCHED | NOT_SEARCHED | [accordion.md](accordion.md) |
 | Card | [ZH 51f428](https://zeroheight.com/1186e1705/p/51f428-card) | `components-card` | `card/` DIRECTORY_ONLY | `Card/` DIRECTORY_ONLY | [card.md](card.md) |
-| Carousel | [ZH 96fc6b](https://zeroheight.com/1186e1705/p/96fc6b-carousel) | `components-carousel` | NOT_SEARCHED | NOT_SEARCHED | [carousel.md](carousel.md) |
 | Table | [ZH 350b57](https://zeroheight.com/1186e1705/p/350b57-table) | `components-table` | NOT_SEARCHED | NOT_SEARCHED | [table.md](table.md) |
-
-### VISUAL ASSETS
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Image | [ZH 096e9f](https://zeroheight.com/1186e1705/p/096e9f-image) | NOT_SEARCHED ⁶ | `image/` DIRECTORY_ONLY | NOT_SEARCHED | [image.md](image.md) |
 
 ### NAVIGATION
 
@@ -113,19 +103,14 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
-| Alert Dialog | [ZH 991cc1](https://zeroheight.com/1186e1705/p/991cc1-alert-dialog) | `components-alertdialog` | `dialog/` DIRECTORY_ONLY ~ | NOT_SEARCHED | [alert-dialog.md](alert-dialog.md) |
 | Bottom-sheet | [ZH 67d41e](https://zeroheight.com/1186e1705/p/67d41e-bottom-sheet) | NOT_SEARCHED ⁸ | `bottomsheet/` DIRECTORY_ONLY | `BottomSheet/` DIRECTORY_ONLY | [bottom-sheet.md](bottom-sheet.md) |
-| Drawer (Web only) | [ZH 900abd](https://zeroheight.com/1186e1705/p/900abd-drawer) | `components-drawer` | `drawer/` DIRECTORY_ONLY | NOT_SEARCHED | [drawer.md](drawer.md) |
 | Modal / Dialog | [ZH 2427e1](https://zeroheight.com/1186e1705/p/2427e1-modal-dialog) | `components-dialog` | `dialog/` DIRECTORY_ONLY ~ | NOT_SEARCHED | [modal-dialog.md](modal-dialog.md) |
-| Toast / Snackbar | [ZH 36d4af](https://zeroheight.com/1186e1705/p/36d4af-toast-snackbar) | `components-toast` | `snackbars/` DIRECTORY_ONLY | `Snackbar/` DIRECTORY_ONLY | [toast-snackbar.md](toast-snackbar.md) |
 
 ### DATA INPUTS
 
 | Component | Zeroheight | Storybook | Android | iOS | Spec PS |
 |---|---|---|---|---|---|
 | Checkbox | [ZH 76f5a8](https://zeroheight.com/1186e1705/p/76f5a8-checkbox) | `components-checkbox` | `toggles/` DIRECTORY_ONLY ~ | `Checkbox/` DIRECTORY_ONLY | [checkbox.md](checkbox.md) |
-| Combobox | [ZH 3564d6](https://zeroheight.com/1186e1705/p/3564d6-combobox) | `components-combobox` | NOT_SEARCHED | NOT_SEARCHED | [combobox.md](combobox.md) |
-| Dropdown | [ZH 323b83](https://zeroheight.com/1186e1705/p/323b83-dropdown) | `components-dropdown` | `menu/` DIRECTORY_ONLY ~ | NOT_SEARCHED | [dropdown.md](dropdown.md) |
 | Input OTP | [ZH 843453](https://zeroheight.com/1186e1705/p/843453-input-otp) | `components-inputotp` | NOT_SEARCHED | `InputOTP/` DIRECTORY_ONLY | [input-otp.md](input-otp.md) |
 | Radio Button | [ZH 98058f](https://zeroheight.com/1186e1705/p/98058f-radio-button) | `components-radiogroup` | `toggles/` DIRECTORY_ONLY ~ | `RadioButton/` DIRECTORY_ONLY | [radio-button.md](radio-button.md) |
 | Rating | [ZH 63e136](https://zeroheight.com/1186e1705/p/63e136-rating) | `components-rating` | `rating/` DIRECTORY_ONLY | `Rating/` DIRECTORY_ONLY | [rating.md](rating.md) |
@@ -165,8 +150,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 
 ### Footnotes
 
-⁴ Android `gauge/` — probably SegmentedGauge — ambiguous directory name.
-⁶ Storybook has no `Image` component in the web catalog.
 ⁷ Android `menu/` — may contain Menu and Dropdown.
 ⁸ Storybook: `Drawer` may cover bottom sheets on web. Distinct components in Zeroheight and Figma DS.
 ~ = same directory for several components.

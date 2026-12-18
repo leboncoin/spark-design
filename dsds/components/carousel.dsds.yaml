@@ -4,9 +4,14 @@ name: Carousel
 description: Un diaporama de contenus visuels ou textuels, à défilement horizontal.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
+  preview:
+    kind: image
+    url: assets/carousel.webp
+    alt: "Aperçu de Carousel : une flèche précédente à gauche, une flèche suivante à droite, une image au centre et quatre points en dessous, le premier allongé, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.layout
 sections:
   - kind: guidelines
@@ -14,43 +19,118 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Présenter du contenu visuel (images, produits, catégories).
+        statement: Présenter du contenu visuel (images, produits, catégories), un élément ou un groupe d’éléments à la fois.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L13-L17
+            role: Spark web, documentation Storybook de Carousel
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Espace limité, navigation rapide.
+        statement: Utiliser un Carousel quand l’espace est limité et que la navigation doit rester rapide.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Afficher 1 à 5 éléments par vue.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When to use (zh-draft)
-      - level: should-not
-        statement: Contenu critique ou essentiel.
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Pour un défilement libre et continu, où un élément peut être coupé, utiliser une ScrollingList ; le Carousel s’arrête sur un élément ou une page entière.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
-        statement: Interactions trop complexes.
+        statement: Éviter pour un contenu critique ou essentiel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
-        statement: Performance lourde.
+        statement: Éviter pour des interactions trop complexes.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: Éviter pour un contenu lourd à charger.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
-      - level: should
-        statement: Montrer 1 à 5 éléments par vue.
+      - level: must
+        statement: Donner un aria-label à Carousel.PrevButton, à Carousel.NextButton et à chaque Carousel.PageIndicator.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L8
+            role: Spark web, Carousel.PageIndicator, prop aria-label obligatoire
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L208
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L8
+      - level: must
+        statement: Garder maxDots impair, pour que le point actif reste au centre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L194
+            role: Spark web, documentation Storybook de Carousel, section Maximum number of page indicators
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur une image, garantir un contraste suffisant entre les indicateurs de page et le fond ; ajouter un dégradé ou une ombre quand il manque.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L134-L140
+            role: Spark web, documentation Storybook de Carousel, section Inset page picker
           - href: https://spark.adevinta.com/1186e1705/p/96fc6b
-            role: Spec du designer Spark, carousel.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: should
+        statement: Donner à chaque Carousel.Slide un aria-label ou un aria-labelledby, et un texte alternatif aux images.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L206
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Quand les slides ne sont pas focalisables (un carrousel d’images), garder Carousel.PagePicker ou Carousel.Controls, ou les deux.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L207
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+      - level: should
+        statement: Donner à chaque indicateur de page un aria-label qui dit sa page, par exemple « page X sur Y ».
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.stories.tsx#L94
+            role: Spark web, histoire Storybook de Carousel, aria-label des indicateurs
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Les flèches sont cachées aux extrémités, la précédente au début et la suivante à la fin ; avec loop, elles restent visibles.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPrevButton.tsx#L22
+            role: Spark web, Carousel.PrevButton, classe disabled:invisible
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/useCarousel.ts#L67-L70
+            role: Spark web, useCarousel, canScrollPrev et canScrollNext avec loop
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Garder Carousel.PagePicker hors de Carousel.Viewport.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L58-L60
+            role: Spark web, documentation Storybook de Carousel, section Viewport
+      - level: should
+        statement: Sur une image sombre, passer intent surface aux indicateurs de page ; sinon garder support.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L128-L132
+            role: Spark web, documentation Storybook de Carousel, section Inset page picker
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Passer scrollBehavior à instant quand la personne demande de réduire les animations (prefers-reduced-motion).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L165-L168
+            role: Spark web, documentation Storybook de Carousel, section Scroll behavior
+          - href: https://spark.adevinta.com/1186e1705/p/96fc6b
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -65,6 +145,20 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Carousel.Viewport, Carousel.Slides, Carousel.Slide
+        definition: Le conteneur des slides et des commandes, la zone de défilement, puis chaque contenu ; une page montre une ou plusieurs slides.
+      - id: part-2
+        term: Carousel.Controls, Carousel.PrevButton, Carousel.NextButton
+        definition: Précédent et suivant, des IconButton en flèche.
+      - id: part-3
+        term: Carousel.PagePicker, Carousel.PageIndicator
+        definition: Les points qui mènent à une page, un groupe qui se comporte comme un radiogroup ; facultatifs.
 alternatives:
   - to: scrolling-list
 refs:

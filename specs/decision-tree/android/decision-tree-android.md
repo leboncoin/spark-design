@@ -47,8 +47,8 @@ Start here, then go to the family section.
                     - → [RadioButton](../../components/radio-button.md)
                     - In a dropdown
                       - *Is it searchable / filterable?*
-                        - → [ComboBox](../../components/combobox.md)
-                        - → [Dropdown](../../components/dropdown.md)
+                        - → [ComboBox](../../../dsds/components/combobox.dsds.yaml)
+                        - → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
             - → [Slider](../../../dsds/components/slider.dsds.yaml)
@@ -93,7 +93,7 @@ Start here, then go to the family section.
                       - *Is it shown as a vertical side bar (large screens)?*
                         - Vertical side bar
                           - *Is it a side menu that slides in from the screen edge?*
-                            - → [NavigationDrawer](../../components/drawer.md)
+                            - → [NavigationDrawer](../../../dsds/components/drawer.dsds.yaml)
                             - Always visible rail → **NavigationRail**
                         - Bottom bar → **NavigationBar**
                     - Not a bottom bar → [Tab](../../components/tab.md)
@@ -110,7 +110,7 @@ Start here, then go to the family section.
       - *Does it cover the full screen (modal)?*
         - Full-screen modal
           - *Is it specifically for destructive / confirmation actions?*
-            - → [AlertDialog](../../components/alert-dialog.md)
+            - → [AlertDialog](../../../dsds/components/alert-dialog.dsds.yaml)
             - General-purpose modal
               - *Does it slide in from the side?*
                 - → [BottomSheet](../../components/bottom-sheet.md)
@@ -129,7 +129,7 @@ Start here, then go to the family section.
 
 **Is it a temporary notification?**
 
-- → [Snackbar](../../components/toast-snackbar.md)
+- → [Snackbar](../../../dsds/components/toast.dsds.yaml)
 - Not a notification
   - *Is it a small label attached to another element?*
     - → [Badge](../../../dsds/components/badge.dsds.yaml)
@@ -147,8 +147,8 @@ Start here, then go to the family section.
             - → [CircularMeter](../../components/circular-meter.md)
             - Linear or segmented
               - *Is it divided into discrete segments?*
-                - → [SegmentedGauge](../../components/segmented-gauge.md)
-                - → [Meter](../../components/meter.md)
+                - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
+                - → [Meter](../../../dsds/components/meter.dsds.yaml)
 
 ## Structure & utility
 
@@ -179,7 +179,7 @@ Start here, then go to the family section.
         - → [Avatar](../../../dsds/components/avatar.dsds.yaml)
         - Not a profile picture
           - *Is it a picture or an illustration?*
-            - → [Image](../../components/image.md)
+            - → [Image](../../../dsds/components/image.dsds.yaml)
             - → [Icon](../../../dsds/components/icon.dsds.yaml)
     - Text or separator
       - *Is it a separator line between sections?*

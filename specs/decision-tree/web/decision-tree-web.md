@@ -50,7 +50,7 @@ Start here, then go to the family section.
                 - → [RadioGroup](../../components/radio-button.md)
                 - In a dropdown
                   - *Is it searchable / filterable?*
-                    - → [Combobox](../../components/combobox.md)
+                    - → [Combobox](../../../dsds/components/combobox.dsds.yaml)
                     - → [Select](../../../dsds/components/select.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
@@ -101,17 +101,17 @@ Start here, then go to the family section.
       - *Does it cover the full screen (modal)?*
         - Full-screen modal
           - *Is it specifically for destructive / confirmation actions?*
-            - → [AlertDialog](../../components/alert-dialog.md)
+            - → [AlertDialog](../../../dsds/components/alert-dialog.dsds.yaml)
             - General-purpose modal
               - *Does it slide in from the side?*
-                - → [Drawer](../../components/drawer.md)
+                - → [Drawer](../../../dsds/components/drawer.dsds.yaml)
                 - → [Dialog](../../components/modal-dialog.md)
         - Floating / anchored
           - *Does it open a contextual action menu?*
             - Contextual menu
               - *Does it list actions to trigger (not a value to select)?*
                 - → [Menu](../../components/menu.md)
-                - Not an action menu → [Dropdown](../../components/dropdown.md)
+                - Not an action menu → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
             - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
@@ -123,7 +123,7 @@ Start here, then go to the family section.
 
 **Is it a temporary notification?**
 
-- → [Toast](../../components/toast-snackbar.md)
+- → [Toast](../../../dsds/components/toast.dsds.yaml)
 - Not a notification
   - *Is it a small label attached to another element?*
     - → [Badge](../../../dsds/components/badge.dsds.yaml)
@@ -141,11 +141,11 @@ Start here, then go to the family section.
             - → [CircularMeter](../../components/circular-meter.md)
             - Linear or segmented
               - *Is it divided into discrete segments?*
-                - → [SegmentedGauge](../../components/segmented-gauge.md)
+                - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
                 - Linear
                   - *Is it a read-only star rating?*
                     - → [RatingDisplay](../../components/rating.md)
-                    - Not a star rating → [Meter](../../components/meter.md)
+                    - Not a star rating → [Meter](../../../dsds/components/meter.dsds.yaml)
 
 ## Structure & utility
 
@@ -160,13 +160,13 @@ Start here, then go to the family section.
   - *Does it show or hide content on demand?*
     - Shows / hides content
       - *Does it have multiple independent collapsible sections?*
-        - → [Accordion](../../components/accordion.md)
+        - → [Accordion](../../../dsds/components/accordion.dsds.yaml)
         - → **Collapsible**
     - Always visible content
       - *Is it a scrollable list or gallery?*
         - Scrollable
           - *Is it a horizontal media gallery (slides)?*
-            - → [Carousel](../../components/carousel.md)
+            - → [Carousel](../../../dsds/components/carousel.dsds.yaml)
             - → [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
         - Static container
           - *Is it a data grid (rows and columns)?*

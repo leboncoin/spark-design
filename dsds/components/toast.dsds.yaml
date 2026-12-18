@@ -4,9 +4,14 @@ name: ToastProvider
 description: Un message bref et non bloquant, qui confirme une action ou signale une erreur légère (le Snackbar des apps).
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - overlays
+  preview:
+    kind: image
+    url: assets/toast.webp
+    alt: "Aperçu du Snackbar : un message avec une icône d’alerte, le titre « Title » et le texte « Snackbar placeholder », dans un cadre au contour clair, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.overlays
 sections:
   - kind: guidelines
@@ -17,27 +22,31 @@ sections:
         statement: Confirmer une action de la personne (ex. « Annonce publiée »).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Signaler une erreur non bloquante.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Informer brièvement sans interrompre le flux.
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L242-L245
+            role: Spark Android, documentation de Snackbar
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spec du designer Spark, toast-snackbar.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Actions nécessitant une confirmation → utiliser <dsds:dialog>.
         evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L242-L245
+            role: Spark Android, documentation de Snackbar, aucune saisie demandée pour le faire disparaître
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: "Contenu persistant → un message qui reste affiché dans la page (Spark n’a pas de composant Alert ni Banner)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spec du designer Spark, toast-snackbar.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
@@ -53,18 +62,64 @@ sections:
           - to: decision-overlays#snackbar-after-action
             rel: same-as
       - level: should
-        statement: Sur iOS, un Snackbar disparaît tout seul (recommandation Apple) et n’a pas de bouton de fermeture ; sur le web et Android, un bouton de fermeture existe.
+        statement: "Sur iOS, un Snackbar n’a pas de bouton de fermeture : lui donner un autoDismissDelay pour qu’il disparaisse tout seul (recommandation Apple). Sur le web et Android, un bouton de fermeture existe."
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.tsx#L101-L121
+            role: Spark web, Toast, bouton de fermeture affiché quand isClosable est vrai
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L317
+            role: Spark Android, Snackbar, onDismissClick affiché quand withDismissAction est vrai
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58-L66
+            role: Spark iOS, .sparkSnackbar, aucun paramètre de fermeture, autoDismissDelay facultatif
           - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
             role: Figma, composant Snackbar - Toast
         checks:
           - kind: manual
+      - level: should
+        statement: "Choisir l’intent success, alert, error ou info : les autres intents du web et d’iOS sont dépréciés."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/types.ts#L5-L15
+            role: Spark web, ToastIntent, intents dépréciés
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/Enum/SnackbarIntent.swift#L12-L29
+            role: Spark iOS, SnackbarIntent, cas dépréciés
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/SnackbarIntent.kt#L38-L81
+            role: Spark Android, SnackbarIntent, quatre intents
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Placer le toast en bas de l’écran, à droite sur ordinateur et centré sur mobile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L29-L33
+            role: Spark web, ToastProvider, zone d’affichage en bas à droite
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L242-L245
+            role: Spark Android, documentation de Snackbar, vers le bas de l’écran
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/Enum/SnackbarDirection.swift#L19-L20
+            role: Spark iOS, SnackbarDirection, bas par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Sur Android, activer withDismissAction pour un Snackbar de durée Indefinite, afin d’améliorer l’accessibilité.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L335-L337
+            role: Spark Android, SnackbarSparkVisuals, paramètre withDismissAction
+      - level: should-not
+        statement: "Ne pas nommer l’action « Fermer » ni « Annuler » : un Snackbar disparaît tout seul et ne porte qu’une action."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L247-L249
+            role: Spark Android, documentation de Snackbar, une seule action
+      - level: should-not
+        statement: Ne mettre dans title et description que du texte non interactif, sans bouton ni champ ni élément cliquable.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L254-L260
+            role: Spark web, documentation Storybook de Toast, section JSX Content
 alternatives:
   - to: dialog
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/36d4af
     rel: relates-to
     role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+  - href: https://spark.adevinta.com/1186e1705/p/34b742
+    rel: relates-to
+    role: Page zeroheight du Snackbar citée par la documentation de Spark iOS ; non relue
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29694-2226
     rel: design
     role: Composant du fichier Figma Spark Design System

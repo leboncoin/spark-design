@@ -80,7 +80,7 @@ entries:
           - term: zeroheight, styleguide Spark (100904)
             definition: "Les guidelines, sur spark.adevinta.com/1186e1705/p/<id>. Relevé le 2026-12-16, 57 pages lues : 25 composants et 8 fondations (tous leurs onglets sauf Code), et 24 pages de groupe 2 (arbres de décision, accessibilité, règles Spark)."
           - term: Specs du designer Spark
-            definition: "Trente-quatre fichiers Markdown (24 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
+            definition: "Vingt-quatre fichiers Markdown (14 composants, 10 fondations) dans specs/, tirés de zeroheight (statut zh-draft), et les arbres de décision du web, d’iOS et d’Android : un résumé par composant (quand l’utiliser, quand ne pas l’utiliser, plateformes). Ils ne remplacent ni Storybook ni le code des apps ; en cas de désaccord, le code l’emporte. Les composants sans page lue sur le site (Dialog, Toast, Menu…) viennent d’eux."
           - term: Spark iOS et Spark Android (GitHub)
             definition: "Le code des apps, lu dans leurs dépôts GitHub (branche main) : les inventaires de composants (Package.swift pour iOS, Components.kt pour Android), le fichier qui déclare chaque composant, cité par son source, et les migrations (UPGRADING.md d’Android)."
           - term: Figma
@@ -167,6 +167,24 @@ entries:
           - id: tag-spec-code
             term: Le spec de Tag et le code
             definition: "Le spec du designer (zh-draft) donne au Tag du web une largeur maximale de 240 px, modifiable, et nomme Error l’intent d’erreur. Spark web (Tag.styles.tsx) ne fixe aucune largeur maximale (whitespace-nowrap, pas de max-w) et nomme cet intent danger, comme Spark Android et Spark iOS. Le code l’emporte : la largeur maximale est écartée. Le spec réserve aussi l’intent surface aux images ; la doc de Spark Android le dit conçu pour des images ou des surfaces chargées, et la règle retient les deux."
+          - id: accordion-spec-code
+            term: Le spec d’Accordion et le code
+            definition: "Le spec du designer (zh-draft) dit que l’Accordion suit le Disclosure (Show/Hide) Pattern, limite le texte de l’en-tête à 2 lignes avec une troncature par points de suspension, met un padding md à l’horizontale et lg à la verticale dans l’en-tête, anime le contenu en 250 ms, et désactive l’animation avec prefers-reduced-motion. Spark web dit que l’Accordion suit l’Accordion Pattern (Accordion.doc.mdx), ne tronque pas le texte de l’en-tête (AccordionItemTrigger.tsx n’a ni line-clamp ni truncate), met px-lg et py-md, anime le contenu en duration-200 et la flèche en duration-100, et n’applique motion-reduce qu’à la flèche (AccordionItemContent.tsx n’en a pas). Le code l’emporte : l’entrée ne reprend aucun de ces points du spec."
+          - id: combobox-spec-code
+            term: Le spec de Combobox et le code
+            definition: "Le spec du designer (zh-draft) dit que le Combobox est disponible sur iOS, qu’il a un placeholder par défaut « Choose » et un message « No results » quand rien ne correspond. Spark iOS n’a aucun composant Combobox (Package.swift). Spark web (Combobox.tsx, ComboboxInput.tsx, ComboboxEmpty.tsx) n’a aucun texte par défaut : le placeholder est facultatif et Combobox.Empty affiche le texte donné en enfant. Spark Android (ComboBox.kt) a un placeholder facultatif, à null par défaut. Le code l’emporte : le Combobox est absent sur iOS et les deux textes sont écartés. Le spec nomme aussi « Dropdown + filter » et « Input + suggestions » deux modes que le code n’a pas : le web ne connaît que allowCustomValue, qui autorise la saisie libre."
+          - id: drawer-spec-code
+            term: Le spec de Drawer et le code
+            definition: "Le spec du designer (zh-draft) demande un « rôle WAI-ARIA Drawer » et classe le Drawer comme web seulement. Spark web (Drawer.doc.mdx, DrawerContent.tsx) suit le patron WAI-ARIA Dialog, avec role=\"dialog\" : ARIA n’a pas de rôle Drawer. Spark Android a des panneaux de navigation latéraux (ModalNavigationDrawer, DismissibleNavigationDrawer, PermanentNavigationDrawer), absents du catalogue. Le code l’emporte : la règle d’accessibilité reprend le patron Dialog, et l’entrée cite le panneau Android comme équivalent d’un menu latéral."
+          - id: meter-spec-code
+            term: Le spec de Meter et le code
+            definition: "Le spec du designer (zh-draft) dit que le Meter existe sur le web et sur Android (Android : le dossier progress), et lui donne un texte d’aide ou les bornes min et max en option, des formes nommées Rounded-full (par défaut) et Rounded-none, et une durée d’animation de 600 à 900 ms. Spark web (Meter.tsx, MeterTrack.tsx) n’a ni texte d’aide ni affichage des bornes, nomme les formes rounded (par défaut) et square, et anime en 700 ms (MeterTrack.styles.ts). Spark Android n’a pas de Meter linéaire : son Meter (Meter.kt) est circulaire, l’équivalent de CircularMeter, et LinearProgressIndicator est l’équivalent de Progress. Spark iOS n’a pas de Meter, comme le dit le spec. Le code l’emporte : le Meter linéaire n’existe que sur le web, et le texte d’aide et les bornes sont écartés."
+          - id: segmented-gauge-spec-code
+            term: Le spec de SegmentedGauge et le code
+            definition: "Le spec du designer (zh-draft) donne de 3 à 5 segments à la jauge. Spark Android (GaugeSegments.kt) et Spark iOS (SegmentedGaugeSegments.swift) n’offrent que 3 ou 5 segments. Spark web (SegmentedGauge.tsx) ne fixe aucun nombre : il vaut max - min + 1. Le code l’emporte : la règle retient 3 ou 5 segments."
+          - id: toast-spec-code
+            term: Le spec de Toast et le code
+            definition: "Le spec du designer (zh-draft) donne au toast web une entrée en ease-decelerate-back et une sortie en ease-standard, de 400 ms chacune, et trois durées d’affichage : courte (environ 4 s), longue (environ 10 s) et indéfinie. Spark web (Toast.styles.ts) applique ease-standard aux deux sens, dure 400 ms à l’entrée et 250 ms à la sortie, et n’a pas ces trois durées : timeout est un nombre de millisecondes. Spark Android (SnackbarDuration) et Spark iOS (SnackbarAutoDismissDelay) nomment les durées. Le code l’emporte : les règles ne reprennent aucune valeur d’animation ni de durée."
       - kind: definitions
         for: all
         title: Ce que ce relevé ne couvre pas

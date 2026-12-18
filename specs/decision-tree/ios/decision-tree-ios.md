@@ -111,7 +111,7 @@ Start here, then go to the family section.
 
 **Is it a temporary notification?**
 
-- → [Snackbar](../../components/toast-snackbar.md)
+- → [Snackbar](../../../dsds/components/toast.dsds.yaml)
 - Not a notification
   - *Is it a small label attached to another element?*
     - → [Badge](../../../dsds/components/badge.dsds.yaml)
@@ -124,7 +124,7 @@ Start here, then go to the family section.
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../components/circular-meter.md)
-            - Linear or segmented → [SegmentedGauge](../../components/segmented-gauge.md)
+            - Linear or segmented → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
 
 ## Structure & utility
 

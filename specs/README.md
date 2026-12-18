@@ -21,30 +21,20 @@ The date is the day that the mapping was checked against `dsds/`.
 
 | Spec | DSDS id | State | Date |
 | --- | --- | --- | --- |
-| [`accordion`](components/accordion.md) | [`accordion`](../dsds/components/accordion.dsds.yaml) | Covered | 2026-12-17 |
-| [`alert-dialog`](components/alert-dialog.md) | [`alert-dialog`](../dsds/components/alert-dialog.dsds.yaml) | Covered | 2026-12-17 |
 | [`bottom-sheet`](components/bottom-sheet.md) | [`bottom-sheet`](../dsds/components/bottom-sheet.dsds.yaml) | Covered | 2026-12-17 |
 | [`button`](components/button.md) | [`button`](../dsds/components/button.dsds.yaml) | Covered | 2026-12-17 |
 | [`card`](components/card.md) | [`card`](../dsds/components/card.dsds.yaml) | Covered | 2026-12-17 |
-| [`carousel`](components/carousel.md) | [`carousel`](../dsds/components/carousel.dsds.yaml) | Covered | 2026-12-17 |
 | [`checkbox`](components/checkbox.md) | [`checkbox`](../dsds/components/checkbox.dsds.yaml) | Covered | 2026-12-17 |
 | [`chip`](components/chip.md) | [`chip`](../dsds/components/chip.dsds.yaml) | Covered | 2026-12-17 |
 | [`circular-meter`](components/circular-meter.md) | [`circular-meter`](../dsds/components/circular-meter.dsds.yaml) | Covered | 2026-12-17 |
-| [`combobox`](components/combobox.md) | [`combobox`](../dsds/components/combobox.dsds.yaml) | Covered | 2026-12-17 |
-| [`drawer`](components/drawer.md) | [`drawer`](../dsds/components/drawer.dsds.yaml) | Covered | 2026-12-17 |
-| [`dropdown`](components/dropdown.md) | [`dropdown`](../dsds/components/dropdown.dsds.yaml) | Covered | 2026-12-17 |
-| [`image`](components/image.md) | [`image`](../dsds/components/image.dsds.yaml) | Covered | 2026-12-17 |
 | [`input-otp`](components/input-otp.md) | [`input-otp`](../dsds/components/input-otp.dsds.yaml) | Covered | 2026-12-17 |
 | [`menu`](components/menu.md) | [`menu`](../dsds/components/menu.dsds.yaml) | Covered | 2026-12-17 |
-| [`meter`](components/meter.md) | [`meter`](../dsds/components/meter.dsds.yaml) | Covered | 2026-12-17 |
 | [`modal-dialog`](components/modal-dialog.md) | [`dialog`](../dsds/components/dialog.dsds.yaml) | Covered | 2026-12-17 |
 | [`radio-button`](components/radio-button.md) | [`radio-group`](../dsds/components/radio-group.dsds.yaml) | Covered | 2026-12-17 |
 | [`rating`](components/rating.md) | [`rating-display`](../dsds/components/rating-display.dsds.yaml), [`rating-input`](../dsds/components/rating-input.dsds.yaml) | Covered | 2026-12-18 |
 | [`segmented-control`](components/segmented-control.md) | [`segmented-control`](../dsds/components/segmented-control.dsds.yaml) | Covered | 2026-12-17 |
-| [`segmented-gauge`](components/segmented-gauge.md) | [`segmented-gauge`](../dsds/components/segmented-gauge.dsds.yaml) | Covered | 2026-12-17 |
 | [`tab`](components/tab.md) | [`tabs`](../dsds/components/tabs.dsds.yaml), [`tabs-list`](../dsds/components/tabs-list.dsds.yaml), [`tabs-trigger`](../dsds/components/tabs-trigger.dsds.yaml) | Covered | 2026-12-17 |
 | [`table`](components/table.md) | [`table`](../dsds/components/table.dsds.yaml) | Covered | 2026-12-17 |
-| [`toast-snackbar`](components/toast-snackbar.md) | [`toast`](../dsds/components/toast.dsds.yaml) | Covered | 2026-12-17 |
 
 ### Foundations
 

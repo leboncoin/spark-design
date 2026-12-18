@@ -4,9 +4,14 @@ name: Dropdown
 description: Une liste d’options qui s’affiche quand on touche son déclencheur.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
+  preview:
+    kind: image
+    url: assets/dropdown.webp
+    alt: "Aperçu de Dropdown : un champ arrondi avec un texte et une flèche vers le bas, au-dessus d’une liste de deux options, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -16,31 +21,51 @@ sections:
       - level: should
         statement: Sélection dans une liste prédéfinie.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L13-L17
+            role: Spark web, documentation Storybook de Dropdown, une liste fermée d’options qui s’ouvre depuis un bouton
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Alternatives à <dsds:select> quand les plateformes mobiles sont incluses.
+        statement: Une alternative à <dsds:select> quand les plateformes mobiles sont incluses.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
-        statement: Sur iOS, pour des sélections avancées → un TextField qui ouvre une <dsds:bottom-sheet>.
+        statement: "Sur iOS, éviter le Dropdown pour des sélections avancées : le comportement natif s’applique automatiquement."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
-        statement: Interactions complexes dans les items → utiliser Combobox.
+        statement: Interactions complexes dans les items → utiliser <dsds:combobox>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: Sur le web, mettre un Dropdown.ItemText dans un Dropdown.Item dont le contenu n’est pas du texte brut, pour lui donner un nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L261-L265
+            role: Spark web, documentation Storybook de Dropdown, section Custom item
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/DropdownItem.tsx#L93
+            role: Spark web, Dropdown.Item, aria-labelledby pointe vers l’id du Dropdown.ItemText
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, mettre un Dropdown.Label dans chaque Dropdown.Group, pour donner un nom accessible au groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/Dropdown.doc.mdx#L205-L209
+            role: Spark web, documentation Storybook de Dropdown, section Groups
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dropdown/DropdownGroup.tsx#L30
+            role: Spark web, Dropdown.Group, aria-labelledby pointe vers l’id du Dropdown.Label
       - level: should
         statement: "Sur iOS, un Dropdown est un champ de texte qui ouvre une <dsds:bottom-sheet> : Spark iOS n’a pas de menu déroulant."
         evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: Spark iOS, inventaire des composants, ni Dropdown ni menu, mais TextInput et BottomSheet
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section Platforms (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: should
@@ -51,7 +76,7 @@ sections:
         statement: "Pas d’élément interactif dans les items d’un Dropdown : ni case à cocher, ni radio, ni switch."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/323b83
-            role: Spec du designer Spark, dropdown.md, section Accessibility (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
   - kind: guidelines
@@ -69,7 +94,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/323b83
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, que le catalogue Android de Spark lie ; ses règles viennent du spec du designer Spark (zh-draft), page non relue
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36133
     rel: design
     role: Composant du fichier Figma Spark Design System

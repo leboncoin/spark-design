@@ -4,9 +4,14 @@ name: Image
 description: Une image avec un repli, pour des photos et des cartes ; un composant d’Android.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - visual-assets
+  preview:
+    kind: image
+    url: assets/image.webp
+    alt: "Aperçu de Image : deux cercles sur un fond en dégradé violet et bleu, l’un clair avec une icône d’image et le texte « Choose image », l’autre translucide avec une grande icône d’image."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.visual-assets
 sections:
   - kind: guidelines
@@ -17,42 +22,72 @@ sections:
         statement: Clarifier des concepts ou enrichir l’aspect visuel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Fournir des informations importantes (cartes, photos de produits).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Avec un texte alternatif et dans le respect des standards d’accessibilité.
+        statement: Utiliser Image pour un contenu chargé pendant l’exécution, et Illustration pour un visuel fourni avec l’app.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L135-L136
+            role: Spark Android, documentation du paquet image, section Illustration
+      - level: should-not
+        statement: Éviter les images sans valeur ; préférer du texte ou des icônes.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Donner un texte alternatif (contentDescription) à chaque image qui porte un sens, et aucun à une image décorative.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L194-L197
+            role: Spark Android, Image, documentation du paramètre contentDescription
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: must
+        statement: Donner à Image une largeur et une hauteur définies, par exemple avec size ou fillMaxWidth ; sans elles, Image signale une exception au SparkExceptionHandler.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L21-L23
+            role: Spark Android, documentation du paquet image, section Image
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L288-L332
+            role: Spark Android, Image, contrôle de la taille définie
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L288-L332
+            note: Image signale une largeur ou une hauteur non bornée, ou un minimum nul, au SparkExceptionHandler.
       - level: should
-        statement: Avec images optimisées (compression, taille correcte, responsive).
+        statement: Écrire un texte alternatif concis qui décrit le contenu, sans répéter ce que dit déjà une légende.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Optimiser les images (compression, taille correcte, responsive), pour qu’elles ne soient ni lourdes ni lentes à charger.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Préférer les formats d’image standards 1:1, 4:3 et 16:9.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: Arrondir l’image avec Modifier.clip avant de la passer à Image.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L94
+            role: Spark Android, documentation du paquet image, section Applying shape
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
-        statement: Images sans valeur — préférer texte ou icônes.
+        statement: Ne pas utiliser le texte alternatif pour le référencement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Images sans texte alternatif.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Images non optimisées pour les performances.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
-      - level: should-not
-        statement: Images lourdes à chargement lent.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -63,7 +98,7 @@ sections:
         statement: "Ne pas chercher de composant Image dans Spark web : le composant n’y existe pas."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spec du designer Spark, image.md, section Platforms (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
@@ -73,6 +108,35 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Content Filled
+        definition: L’image affichée.
+      - id: part-2
+        term: Content Empty
+        definition: L’icône de repli.
+      - id: part-3
+        term: Container Empty
+        definition: Le fond coloré derrière l’icône de repli.
+      - id: part-4
+        term: Shape
+        definition: L’arrondi, facultatif ; il se pose avec Modifier.clip.
+  - kind: definitions
+    for: all
+    title: États
+    items:
+      - term: Chargé
+        definition: L’image est affichée.
+      - term: Chargement
+        definition: Un indicateur animé remplace l’image.
+      - term: Vide
+        definition: Une icône sur un fond neutre, quand le modèle est nul ou vide, y compris quand le chargement échoue.
+      - term: Erreur
+        definition: Une icône d’avertissement sur un fond d’erreur, quand le chargement échoue.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/096e9f
     rel: relates-to
@@ -80,10 +144,18 @@ refs:
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=26910-74194
     rel: design
     role: Composant du fichier Figma Spark Design System
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md
+    rel: source
+    role: Documentation du paquet image de Spark Android
 source:
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L218
     role: Image (exact)
+specs:
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L218-L251
+    role: Les paramètres de Image et leurs valeurs par défaut
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L372-L378
+    role: La taille de l’icône de repli selon la taille du conteneur
 $extensions:
   com.figma:
     context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.
