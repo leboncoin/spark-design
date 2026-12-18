@@ -564,7 +564,21 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#0d1707" media="(prefers-color-scheme: dark)">')
+  })
+
+  test('has a skip link to the main content, the Spark mark inline and a footer, and loads no outside resource', () => {
+    expect(button).toContain('<a class="skip" href="#main">Aller au contenu</a>')
+    expect(button).toContain('<main id="main" tabindex="-1">')
+    expect(button).toContain('class="brand-tile"')
+    expect(button).toContain('<footer class="foot">')
+    expect(button.indexOf('class="skip"')).toBeLessThan(button.indexOf('<header class="top">'))
+    const css = files.get('style.css') ?? ''
+    expect(/@import|url\(\s*["']?https?:/.test(css)).toBe(false)
+    expect(css).toContain('prefers-reduced-motion: reduce')
+    expect(css).toContain('prefers-color-scheme: dark')
+    expect(css).toContain(':focus-visible')
+    expect(/<(link|script|img)[^>]+(?:href|src)="https?:/.test(button)).toBe(false)
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {

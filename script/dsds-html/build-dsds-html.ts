@@ -1064,7 +1064,22 @@ function navHtml(project: Project, current?: Entry): string {
   return `<nav class="side" id="menu" aria-label="Entrées">${home}${blocks.join('')}</nav>`
 }
 
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
+/**
+ * The Spark mark, from `.art/logo-icon.svg`, drawn inline so that the page makes no request for it. The gradient id is the one of the file.
+ * The markup stays in one line of paths so that the page is small.
+ */
+const SPARK_MARK_PATHS =
+  '<path d="M25.0801 52.3754L25.0801 15.257C25.0801 5.76357 34.8467 -0.731982 43.8342 2.78399L97.2696 23.6883L80.7424 30.2559L41.0501 15.5802C38.8126 14.7529 36.4223 16.3754 36.4223 18.7215L36.4223 47.8682L25.0801 52.3754Z" fill="#F51592"/>' +
+  '<path d="M103.02 33.8853C103.02 36.621 101.329 39.0831 98.7439 40.1091L78.9178 47.9795V48.0096L21.2155 72.3673L18.1735 73.5187L62.9477 90.0734C65.1853 90.9007 67.5756 89.2782 67.5756 86.9321V57.8676L78.9178 53.3603V90.4156C78.9178 99.9039 69.1609 106.399 60.175 102.893L5.29363 81.4786C2.689 80.4623 0.979494 77.9902 0.979494 75.2399L0.979492 71.7683C0.979492 69.0326 2.6712 66.5705 5.25586 65.5445L102.073 27.0806C102.681 28.0917 103.02 29.2623 103.02 30.4882V33.8853Z" fill="url(#spark-gradient)"/>'
+const SPARK_GRADIENT =
+  '<defs><radialGradient id="spark-gradient" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(140.416 163.139) rotate(-134.657) scale(176.502 152.42)">' +
+  '<stop offset="0.580974" stop-color="#7E49DD"/><stop offset="1" stop-color="#4183D7"/></radialGradient></defs>'
+/** The mark for a page: `withGradient` is true once per page, because every use points at the same gradient. */
+const sparkMark = (withGradient: boolean) =>
+  `<svg viewBox="0 0 104 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">${SPARK_MARK_PATHS}${withGradient ? SPARK_GRADIENT : ''}</svg>`
+const ICON = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104" fill="none">${SPARK_MARK_PATHS}${SPARK_GRADIENT}</svg>`,
+)}`
 
 function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
   const problems = shownProblems(project).length
@@ -1078,15 +1093,16 @@ function page(project: Project, title: string, main: string, current?: Entry, to
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1707" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="${ICON}">
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-<a class="brand" href="index.html"><span class="brand-dot"></span>Spark <span class="brand-sub">DSDS</span></a>
+<a class="brand" href="index.html" aria-label="Spark DSDS, accueil"><span class="brand-tile">${sparkMark(true)}</span><span class="brand-name">Spark <span class="brand-sub">DSDS</span></span></a>
 <form class="search" role="search" onsubmit="return false">
 <input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off">
 <kbd class="search-key">/</kbd>
@@ -1098,9 +1114,13 @@ ${problems > 0 ? `<a class="problems-link" href="index.html#problems">${problems
 </header>
 <div class="shell">
 ${navHtml(project, current)}
-<main>${main}</main>
+<main id="main" tabindex="-1">${main}</main>
 ${tocHtml}
 </div>
+<footer class="foot">
+<span class="foot-brand"><span class="brand-tile">${sparkMark(false)}</span>Spark DSDS</span>
+<ul><li><a href="index.html">Accueil</a></li><li><a href="#main">Haut de page</a></li></ul>
+</footer>
 <script src="search.js" defer></script>
 <script src="enhance.js" defer></script>
 </body>
@@ -1196,7 +1216,7 @@ function indexPage(project: Project): string {
         .map((p) => `<li><strong>${esc(PROBLEM_LABEL[p.type] ?? p.type)}</strong> ${esc(p.message)}${problemPlace(project, p)}</li>`)
         .join('')}</ul>`
     : '<p class="note">Aucun problème : tous les liens et toutes les adresses se résolvent.</p>'
-  const main = `<header class="entry-head"><h1>${system ? esc(system.name) : 'Documentation DSDS'}</h1>` +
+  const main = `<header class="entry-head home-head"><h1>${system ? esc(system.name) : 'Documentation DSDS'}</h1>` +
     `${system ? `<div class="lead md">${renderMarkdown(system.data.description ?? '', project, system).html}</div>` : ''}` +
     `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
     `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
