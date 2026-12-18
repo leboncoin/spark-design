@@ -564,7 +564,7 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#0b1a2a" media="(prefers-color-scheme: dark)">')
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -604,7 +604,7 @@ describe('the site', () => {
     expect(button).toContain('<nav class="side"')
     expect(button).toContain('<a href="button.html" class="current" aria-current="page">')
     expect(button).toContain('<a href="link.html">Lien</a>')
-    expect(button).toContain('<aside class="toc">')
+    expect(button).toContain('<ul class="side-toc" aria-label="Sur cette page">')
     expect(button).toContain('href="#component"')
     expect(files.get('index.html')).toContain('class="side-home current"')
   })
@@ -877,8 +877,44 @@ entries:
   })
 
   test('has an icon, so that a browser does not ask for a missing file', () => {
-    const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html')
-    expect(html).toContain('<link rel="icon" href="data:image/svg+xml')
+    const { files } = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n'))
+    expect(files.get('a.html')).toContain('<link rel="icon" href="favicon.svg" type="image/svg+xml">')
+    expect(files.get('favicon.svg')).toContain('<svg')
+  })
+
+  test('shows the Spark logo of .art in the top bar, cropped, with no image tag and no network request', () => {
+    const { files } = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n'))
+    const html = files.get('a.html') ?? ''
+    expect(html).toContain('<span class="brand-logo" aria-hidden="true"></span><span class="sr-only">Spark</span>')
+    for (const name of ['spark-logo-light.svg', 'spark-logo-dark.svg']) {
+      const svg = files.get(name) ?? ''
+      expect(svg).toContain('viewBox="120 121 594 157"')
+      expect(svg).not.toContain('<rect')
+    }
+    expect(files.get('style.css')).toContain('url("spark-logo-dark.svg")')
+    expect(/(src|href)="https?:/.test(html)).toBe(false)
+    expect(files.get('style.css')).not.toContain('@import')
+  })
+
+  test('the palette option adds the Part colours after style.css, and the default build does not', () => {
+    const project = singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')
+    const plain = renderSite(project)
+    expect(plain.files.has('palette-lbc.css')).toBe(false)
+    expect(plain.files.get('a.html')).not.toContain('palette-lbc.css')
+    const lbc = renderSite(project, 'lbc')
+    expect(lbc.files.get('a.html')).toContain('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="palette-lbc.css">')
+    expect(lbc.files.get('index.html')).toContain('href="palette-lbc.css"')
+    expect(lbc.files.get('palette-lbc.css')).toContain('--lbc-main: #ec5a13; /* color.main = {palette.part.clementine.500} */')
+    expect(lbc.files.get('style.css')).toBe(plain.files.get('style.css'))
+  })
+
+  test('has a skip link to the main content, and a menu that opens without a script', () => {
+    const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html') ?? ''
+    expect(html).toContain('<a class="skip" href="#content">')
+    expect(html).toContain('<main id="content" tabindex="-1">')
+    expect(html.indexOf('class="skip"')).toBeLessThan(html.indexOf('class="top"'))
+    expect(html).toContain('<a class="menu-link" href="#menu">')
+    expect(html).toContain('<a class="scrim" href="#content"')
   })
 })
 

@@ -20,6 +20,16 @@
   for (const type of ['wheel', 'pointerdown', 'touchstart', 'keydown']) side?.addEventListener(type, () => { touched = true }, { passive: true })
   centre()
   for (const ms of [100, 400, 1000]) setTimeout(centre, ms)
+  // On a narrow screen the menu is a drawer that the #menu link opens, and the page works without this script: the dark area
+  // and the Escape key close it, and the page stays where the reader was.
+  const closeMenu = () => {
+    const y = window.scrollY
+    location.hash = 'content'
+    window.scrollTo({ top: y, behavior: 'instant' })
+    document.getElementById('content')?.focus({ preventScroll: true })
+  }
+  document.querySelector('.scrim')?.addEventListener('click', (ev) => { ev.preventDefault(); closeMenu() })
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && location.hash === '#menu') closeMenu() })
   for (const pre of document.querySelectorAll('pre')) {
     const button = document.createElement('button')
     button.type = 'button'

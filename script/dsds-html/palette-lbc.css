@@ -1,0 +1,134 @@
+/*
+ * The Part palette of leboncoin, an alternative to the colours of style.css. The build adds this file with `--palette lbc`.
+ *
+ * Source (read only): the local build of the Spark tokens, work in progress, so check the values again when the tokens change.
+ *   light: spark-tokens/DTCG/build/dtcg/spark/themes/part-light.tokens.json, aliases resolved with spark-tokens/DTCG/build/dtcg/spark/palette.tokens.json
+ *   dark:  spark-tokens/DTCG/build/dtcg/spark/themes/part-dark.tokens.json, aliases resolved with spark-tokens/DTCG/build/dtcg/spark/palette.tokens.json
+ * Each value below is the colour that the alias of the role resolves to. The comment names the role and the alias.
+ * Cross-check: color.main is #ec5a13 in the light theme, as in specs/foundations/color.md.
+ * Only the Part Light and Part Dark themes are used. Rules for the use of colour: dsds/themes/lbc-light.dsds.yaml and dsds/accessibility/a11y-colors.dsds.yaml.
+ */
+
+/* Part Light */
+:root {
+  --lbc-background: #ffffff; /* color.background = {palette.extra.white} */
+  --lbc-background-variant: #f4f9fe; /* color.backgroundVariant = {palette.part.blueberry.50} */
+  --lbc-on-background: #152233; /* color.onBackground = {palette.part.blueberry.900} */
+  --lbc-surface: #ffffff; /* color.surface = {palette.extra.white} */
+  --lbc-surface-dark: #2b3441; /* color.surfaceDark = {palette.part.nightshade.800} */
+  --lbc-on-surface-dark: #ffffff; /* color.onSurfaceDark = {palette.extra.white} */
+  --lbc-surface-dark-hovered: #3a4757; /* color.hover.surfaceDark = {palette.part.nightshade.700} */
+  --lbc-neutral: #3a4757; /* color.neutral = {palette.part.nightshade.700} */
+  --lbc-neutral-hovered: #4f6076; /* color.hover.neutral = {palette.part.nightshade.600} */
+  --lbc-neutral-container: #f0f2f5; /* color.neutralContainer = {palette.part.nightshade.100} */
+  --lbc-outline: #acb8c7; /* color.outline = {palette.part.nightshade.400} */
+  --lbc-outline-high: #202730; /* color.outlineHigh = {palette.part.nightshade.900} */
+  --lbc-main: #ec5a13; /* color.main = {palette.part.clementine.500} */
+  --lbc-on-main: #ffffff; /* color.onMain = {palette.extra.white} */
+  --lbc-main-variant: #b84a14; /* color.mainVariant = {palette.part.clementine.600} */
+  --lbc-on-main-variant: #ffffff; /* color.onMainVariant = {palette.extra.white} */
+  --lbc-main-container: #ffe9de; /* color.mainContainer = {palette.part.clementine.100} */
+  --lbc-on-main-container: #89380f; /* color.onMainContainer = {palette.part.clementine.700} */
+  --lbc-support: #094171; /* color.support = {palette.part.blueberry.800} */
+  --lbc-support-container: #e6f2fd; /* color.supportContainer = {palette.part.blueberry.100} */
+  --lbc-accent: #8526d9; /* color.accent = {palette.part.plum.500} */
+  --lbc-accent-container: #e9d6fa; /* color.accentContainer = {palette.part.plum.100} */
+  --lbc-on-accent-container: #360f57; /* color.onAccentContainer = {palette.part.plum.800} */
+  --lbc-success: #1d6340; /* color.success = {palette.part.avocado.700} */
+  --lbc-success-container: #e0f2e9; /* color.successContainer = {palette.part.avocado.100} */
+  --lbc-on-success-container: #1d6340; /* color.onSuccessContainer = {palette.part.avocado.700} */
+  --lbc-error: #ad291f; /* color.error = {palette.part.cherry.600} */
+  --lbc-on-error: #ffffff; /* color.onError = {palette.extra.white} */
+  --lbc-on-alert-container: #664400; /* color.onAlertContainer = {palette.part.banana.800} */
+  --lbc-overlay: rgb(32 39 48 / 0.72); /* color.overlay = literal colour in the token file */
+  --lbc-shadow: rgb(108 129 157 / 0.5); /* color.shadow = literal colour in the token file */
+  --lbc-focus: #0000ff; /* color.focus.ring2 = literal colour in the token file */
+}
+
+/* Part Dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lbc-background: #202730; /* color.background = {palette.part.nightshade.900} */
+    --lbc-background-variant: #13171d; /* color.backgroundVariant = {palette.part.nightshade.1000} */
+    --lbc-on-background: #f6f8f9; /* color.onBackground = {palette.part.nightshade.50} */
+    --lbc-surface: #202730; /* color.surface = {palette.part.nightshade.900} */
+    --lbc-surface-dark: #2b3441; /* color.surfaceDark = {palette.part.nightshade.800} */
+    --lbc-on-surface-dark: #ffffff; /* color.onSurfaceDark = {palette.extra.white} */
+    --lbc-surface-dark-hovered: #3a4757; /* color.hover.surfaceDark = {palette.part.nightshade.700} */
+    --lbc-neutral: #d0d7df; /* color.neutral = {palette.part.nightshade.300} */
+    --lbc-neutral-hovered: #acb8c7; /* color.hover.neutral = {palette.part.nightshade.400} */
+    --lbc-neutral-container: #3a4757; /* color.neutralContainer = {palette.part.nightshade.700} */
+    --lbc-outline: #6c819d; /* color.outline = {palette.part.nightshade.500} */
+    --lbc-outline-high: #f0f2f5; /* color.outlineHigh = {palette.part.nightshade.100} */
+    --lbc-main: #f07b42; /* color.main = {palette.part.clementine.400} */
+    --lbc-on-main: #2f1305; /* color.onMain = {palette.part.clementine.900} */
+    --lbc-main-variant: #f49d71; /* color.mainVariant = {palette.part.clementine.300} */
+    --lbc-on-main-variant: #2f1305; /* color.onMainVariant = {palette.part.clementine.900} */
+    --lbc-main-container: #89380f; /* color.mainContainer = {palette.part.clementine.700} */
+    --lbc-on-main-container: #fff2eb; /* color.onMainContainer = {palette.part.clementine.50} */
+    --lbc-support: #c2e0fa; /* color.support = {palette.part.blueberry.200} */
+    --lbc-support-container: #094171; /* color.supportContainer = {palette.part.blueberry.800} */
+    --lbc-accent: #cfa3f5; /* color.accent = {palette.part.plum.200} */
+    --lbc-accent-container: #501782; /* color.accentContainer = {palette.part.plum.700} */
+    --lbc-on-accent-container: #f5edfd; /* color.onAccentContainer = {palette.part.plum.50} */
+    --lbc-success: #8ecdae; /* color.success = {palette.part.avocado.300} */
+    --lbc-success-container: #1d6340; /* color.successContainer = {palette.part.avocado.700} */
+    --lbc-on-success-container: #f5fbf8; /* color.onSuccessContainer = {palette.part.avocado.50} */
+    --lbc-error: #e8867d; /* color.error = {palette.part.cherry.300} */
+    --lbc-on-error: #2b0b08; /* color.onError = {palette.part.cherry.900} */
+    --lbc-on-alert-container: #fff6e5; /* color.onAlertContainer = {palette.part.banana.50} */
+    --lbc-overlay: rgb(58 71 87 / 0.72); /* color.overlay = literal colour in the token file */
+    --lbc-shadow: rgb(0 0 0 / 0.5); /* color.shadow = literal colour in the token file */
+    --lbc-focus: #d1d1ff; /* color.focus.ring2 = literal colour in the token file */
+  }
+}
+
+/*
+ * The roles of the site, set to Spark roles. The right side names the role, and the left side names the colour of the first design.
+ * Text pairs: on-background and neutral and neutral-hovered on background, background-variant and main-container;
+ * support on background, background-variant and support-container; on-main on main. Graphic parts (borders of fields): outline-high.
+ */
+:root {
+  --bg: var(--lbc-background);                      /* page white */
+  --raised: var(--lbc-surface);                     /* cards, examples */
+  --sunken: var(--lbc-background-variant);          /* table heads, rule heads, inline code */
+  --ink: var(--lbc-on-background);                  /* navy text */
+  --ink-2: var(--lbc-neutral);                      /* secondary text */
+  --muted: var(--lbc-neutral-hovered);              /* small print: the neutral role, strong variant */
+  --line: var(--lbc-neutral-container);             /* hairlines */
+  --line-2: var(--lbc-outline);                     /* borders of blocks and tables */
+  --line-3: var(--lbc-outline-high);                /* borders of controls: 3:1 against the page, as a11y-colors asks */
+  --link: var(--lbc-support);                       /* blue links */
+  --link-wash: var(--lbc-support-container);        /* hover and step marks */
+  --focus: var(--lbc-focus);                        /* keyboard focus ring */
+  --hero: var(--lbc-main-container);                /* the band of the home page */
+  --hero-muted: var(--lbc-neutral);
+  --current-bg: var(--lbc-main-container);          /* the current entry in the navigation */
+  --current-ink: var(--lbc-on-main-container);
+  --must-bg: var(--lbc-main-variant);               /* the level "must": main with on-main gives 3.48:1 in light, under 4.5:1 for small text, so the variant is used */
+  --must-ink: var(--lbc-on-main-variant);
+  --must-not-bg: var(--lbc-error);
+  --must-not-ink: var(--lbc-on-error);
+  --danger: var(--lbc-error);
+  --danger-fill: var(--lbc-error);
+  --on-danger: var(--lbc-on-error);
+  --ok: var(--lbc-success);
+  --ok-ink: var(--lbc-on-success-container);
+  --ok-wash: var(--lbc-success-container);
+  --agent: var(--lbc-accent);
+  --agent-ink: var(--lbc-on-accent-container);
+  --agent-wash: var(--lbc-accent-container);
+  --code-bg: var(--lbc-surface-dark);               /* the code panel is a dark surface in both themes */
+  --code-ink: var(--lbc-on-surface-dark);
+  --code-line: var(--lbc-surface-dark-hovered);
+  --code-focus: var(--lbc-on-surface-dark);
+  --code-ok: var(--lbc-on-surface-dark);
+  --img-bg: var(--lbc-on-surface-dark);
+  --scrim: var(--lbc-overlay);
+  --shadow: 0 1px 2px color-mix(in srgb, var(--lbc-shadow) 40%, transparent), 0 6px 18px color-mix(in srgb, var(--lbc-shadow) 60%, transparent);
+  --kind-system: var(--lbc-on-alert-container);
+  --kind-component: var(--lbc-support);
+  --kind-token: var(--lbc-success);
+  --kind-theme: var(--lbc-accent);
+  --kind-entry: var(--lbc-neutral-hovered);
+}
