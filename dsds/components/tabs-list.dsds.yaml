@@ -4,7 +4,7 @@ name: Tabs.List
 description: La rangée d’onglets de Tabs ; loop fait revenir du dernier au premier, activateOnFocus active l’onglet qui prend le focus.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
   group: component.navigation
@@ -18,6 +18,28 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: Sur le web, les flèches de défilement n’apparaissent que pour une liste horizontale dont les onglets débordent ; elles sont désactivées au début et à la fin du défilement, sauf avec loop.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L68-L73
+            role: Spark web, Tabs.List, flèches visibles seulement en horizontal et en cas de débordement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L82-L90
+            role: Spark web, Tabs.List, flèches désactivées aux extrémités du défilement, sans loop
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
+            role: Spark web, documentation Storybook de Tabs, section Overflow
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: may
+        statement: Régler loop sur la liste pour revenir du dernier onglet au premier, et inversement, au clavier et avec les flèches de défilement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L23-L27
+            role: Spark web, Tabs.List, prop loop
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
+            role: Spark web, documentation Storybook de Tabs, section Overflow
+          - href: https://spark.adevinta.com/1186e1705/p/7461a4
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: "Ne pas utiliser Tabs.List hors de Tabs : il n’a rien à faire basculer."
         checks:

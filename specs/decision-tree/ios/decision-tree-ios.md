@@ -61,7 +61,7 @@ Start here, then go to the family section.
                 - Not a stepper
                   - *Is it for uploading files?*
                     - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
-                    - → [Rating](../../components/rating.md)
+                    - → [Rating](../../../dsds/components/rating-input.dsds.yaml)
 
 ## Actions & navigation
 
@@ -84,8 +84,8 @@ Start here, then go to the family section.
           - *Does it switch between content panels (tabs)?*
             - Tabs or segmented control
               - *Is it primary navigation between distinct sections/pages?*
-                - → [Tab](../../components/tab.md)
-                - → [SegmentedControl](../../components/segmented-control.md)
+                - → [Tab](../../../dsds/components/tabs.dsds.yaml)
+                - → [SegmentedControl](../../../dsds/components/segmented-control.dsds.yaml)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)

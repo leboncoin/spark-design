@@ -61,7 +61,7 @@ Start here, then go to the family section.
                 - Not a stepper
                   - *Is it for uploading files?*
                     - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
-                    - → [Rating](../../components/rating.md)
+                    - → [Rating](../../../dsds/components/rating-input.dsds.yaml)
 
 ## Actions & navigation
 
@@ -84,8 +84,8 @@ Start here, then go to the family section.
           - *Does it switch between content panels (tabs)?*
             - Tabs or segmented control
               - *Is it primary navigation between distinct sections/pages?*
-                - → [Tabs](../../components/tab.md)
-                - → [SegmentedControl](../../components/segmented-control.md)
+                - → [Tabs](../../../dsds/components/tabs.dsds.yaml)
+                - → [SegmentedControl](../../../dsds/components/segmented-control.dsds.yaml)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
@@ -144,7 +144,7 @@ Start here, then go to the family section.
                 - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
                 - Linear
                   - *Is it a read-only star rating?*
-                    - → [RatingDisplay](../../components/rating.md)
+                    - → [RatingDisplay](../../../dsds/components/rating-display.dsds.yaml)
                     - Not a star rating → [Meter](../../../dsds/components/meter.dsds.yaml)
 
 ## Structure & utility
@@ -170,7 +170,7 @@ Start here, then go to the family section.
             - → [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
         - Static container
           - *Is it a data grid (rows and columns)?*
-            - → [Table](../../components/table.md)
+            - → [Table](../../../dsds/components/table.dsds.yaml)
             - Not a data grid
               - *Is it a content card?*
                 - → [Card](../../../dsds/components/card.dsds.yaml)

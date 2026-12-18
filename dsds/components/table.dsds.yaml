@@ -4,9 +4,14 @@ name: Table
 description: "Un tableau de données : en-têtes, lignes, cellules, tri."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - layout
+  preview:
+    kind: image
+    url: assets/table.png
+    alt: "Aperçu de Table : trois lignes de données, chacune avec une case à cocher à gauche et des textes flous en colonnes ; l’en-tête a deux icônes de tri, les deux lignes du bas ont un bouton crayon à droite, et un curseur de souris survole la dernière ligne, sur un fond en dégradé violet et bleu."
+    note: Illustration du spec du designer Spark (zh-draft).
   group: component.layout
 sections:
   - kind: guidelines
@@ -17,32 +22,166 @@ sections:
         statement: Les personnes doivent parcourir et comparer plusieurs attributs sur de nombreux items.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Les données doivent rester alignées (colonnes, formats, unités cohérentes).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: L’expérience bénéficie d’une vue dense (beaucoup d’items visibles à la fois).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Items mieux compris un par un → Spark <dsds:card> / List.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Seulement 1 ou 2 colonnes et peu d’items → une liste plutôt qu’un tableau.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: Sur mobile si la comparaison multi-colonnes n’est pas l’objectif principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/350b57
-            role: Spec du designer Spark, table.md, section When NOT to use (zh-draft)
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    items:
+      - level: must
+        statement: Donner à Table.Grid un aria-label ou un aria-labelledby, qui nomme le tableau.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L216
+            role: Spark web, documentation Storybook de Table, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/internal/TableGrid.tsx#L13-L14
+            role: Spark web, Table.Grid, props aria-label et aria-labelledby
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+        checks:
+          - kind: manual
+      - level: must
+        statement: Pour un tableau vide, passer items={[]} avec renderEmptyState à Table.Body.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L145
+            role: Spark web, documentation Storybook de Table, section Empty state
+        checks:
+          - kind: manual
+      - level: must
+        statement: Donner tous les textes de la barre d’actions groupées (lignes sélectionnées, tout effacer, tout sélectionner) en enfants de Table.BulkBarSelectedCount, Table.BulkBarClearButton et Table.BulkBarSelectAllButton, qui n’affichent aucun texte par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L209
+            role: Spark web, documentation Storybook de Table, section Pagination
+        checks:
+          - kind: manual
+      - level: should
+        statement: Passer isRowHeader à la première colonne quand elle décrit chaque ligne.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L218
+            role: Spark web, documentation Storybook de Table, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Donner un aria-label à Table.BulkBar, pour nommer la barre d’actions groupées.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L229
+            role: Spark web, documentation Storybook de Table, section Accessible labels (i18n)
+      - level: should
+        statement: Pour trier, passer allowsSorting aux colonnes, puis sortDescriptor et onSortChange à Table (la racine) ; le hook useTableSort gère l’état et la liste triée.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L135
+            role: Spark web, documentation Storybook de Table, section Sorting
+      - level: should
+        statement: Passer un compare à useTableSort quand une colonne n’est ni un texte ni un nombre, par exemple des dates au format JJ/MM/AAAA, que le comparateur par défaut ordonne mal.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L139
+            role: Spark web, documentation Storybook de Table, section Sorting
+      - level: should
+        statement: "Associer stickyHeader à maxHeight : sans hauteur limitée, le corps ne défile pas et l’en-tête fixe n’a aucun effet."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L187
+            role: Spark web, documentation Storybook de Table, section Sticky header
+      - level: should
+        statement: Pour un grand jeu de données, associer Table à <dsds:pagination> et tirer la page, les lignes et la sélection de useTablePagination.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L207
+            role: Spark web, documentation Storybook de Table, section Pagination
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: "Avec Table.BulkBar et la pagination, passer hasMultiplePages et onSelectAll à Table : sans hasMultiplePages, les boutons tout effacer et tout sélectionner ne s’affichent pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L209
+            role: Spark web, documentation Storybook de Table, section Pagination
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L121
+            role: Spark web, documentation Storybook de Table, section Table.BulkBarClearButton
+      - level: should
+        statement: Placer les actions par ligne (modifier, supprimer, voir), des boutons ou des menus, à la fin du tableau.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Mettre les images d’un tableau dans la première colonne.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Annoncer les changements dynamiques (tri, filtre, pagination) avec aria-live="polite".
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Garder un focus visible sur chaque élément interactif (en-têtes triables, actions, liens, cases à cocher).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/internal/TableColumnHeader.tsx#L42
+            role: Spark web, Table.Column, anneau de focus des en-têtes (useFocusRing)
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: Désactiver le redimensionnement des colonnes, activé par défaut, avec allowsResizing={false} sur Table pour tout le tableau ou sur une Table.Column pour une seule.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L181
+            role: Spark web, documentation Storybook de Table, section Disable column resizing
+      - level: may
+        statement: "Mettre des composants interactifs (Switch, boutons, liens) dans une cellule : au clavier, Entrée ou F2 donne le focus au premier élément de la cellule, Échap ou F2 le rend à la cellule."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L195
+            role: Spark web, documentation Storybook de Table, section Custom interactive elements
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L260-L264
+            role: Spark web, documentation Storybook de Table, section Grid mode vs interaction mode
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: "Ne pas compter sur le lien d’une ligne (href) quand la sélection est active : React Aria désactive les liens dès qu’une ligne est sélectionnée."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/Table.doc.mdx#L167-L175
+            role: Spark web, documentation Storybook de Table, section Links
+  - kind: guidelines
+    for: all
+    title: Contenu
+    items:
+      - level: should
+        statement: "Écrire des en-têtes de colonne courts et explicites, avec l’unité si elle compte (« Prix (€) »)."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: "Écrire « — » pour une valeur manquante : pas de cellule vide."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Garder les mêmes formats de dates, de devises et d’unités dans tout le tableau.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should
+        statement: Préférer le texte complet à la troncature, pour l’accessibilité ; la troncature reste facultative.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/350b57
+            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -57,6 +196,29 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Table
+        definition: La racine, une colonne flex qui réunit Table.BulkBar, Table.Grid et, en option, <dsds:pagination>.
+      - id: part-2
+        term: Table.BulkBar
+        definition: Facultative. La barre d’actions groupées, avec le nombre de lignes sélectionnées, tout effacer, tout sélectionner et des actions.
+      - id: part-3
+        term: Table.Grid
+        definition: Le tableau lui-même, dans un conteneur qui défile ; il a besoin d’un nom accessible.
+      - id: part-4
+        term: Table.Header, Table.Column
+        definition: Les en-têtes de colonne, qui peuvent trier, se redimensionner et porter une case de sélection globale.
+      - id: part-5
+        term: Table.Body, Table.Row, Table.Cell
+        definition: Les lignes, une par enregistrement, et leurs cellules, qui contiennent du texte, des données ou des composants.
+      - id: part-6
+        term: Case de sélection
+        definition: Facultative. Une <dsds:checkbox> Spark par ligne, quand selectionMode est actif.
 alternatives:
   - to: card
 refs:

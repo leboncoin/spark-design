@@ -13,7 +13,7 @@ spec_version: v2.2
 
 Overview and usage rules for Spark narrative component specs.
 
-> **Content:** zh-draft. 4 components. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). The specs that moved into DSDS are deleted.
+> **Content:** zh-draft. No component spec is left. The first inventory had 49 (48 documented in D-07 (2026-10-30) and the IconButton pilot). All of them moved into DSDS and are deleted.
 > **Writing process:** earlier versions of this file required a D-05 WRITE authorization from the DS Owner. That process belongs to the design team. This repository does not enforce it, and the skills do not require it. A new component gets a DSDS entry and no spec file.
 
 ---
@@ -71,25 +71,6 @@ in a spec. If a piece of information is not verifiable → qualify it explicitly
 > Zeroheight is the existing published documentation. Storybook (`docs-show`) is the complete web spec.
 >
 > **Levels:** CONFIRMED = verified · DIRECTORY_ONLY = directory, content not inspected · CANDIDATE = partial inventory · NOT_SEARCHED = not searched · ZH = Zeroheight page (content read via MCP Zeroheight)
-
-### LAYOUT
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Table | [ZH 350b57](https://zeroheight.com/1186e1705/p/350b57-table) | `components-table` | NOT_SEARCHED | NOT_SEARCHED | [table.md](table.md) |
-
-### NAVIGATION
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Tab | [ZH 7461a4](https://zeroheight.com/1186e1705/p/7461a4-tab) | `components-tabs` | `tab/` DIRECTORY_ONLY | `Tab/` DIRECTORY_ONLY | [tab.md](tab.md) |
-
-### DATA INPUTS
-
-| Component | Zeroheight | Storybook | Android | iOS | Spec PS |
-|---|---|---|---|---|---|
-| Rating | [ZH 63e136](https://zeroheight.com/1186e1705/p/63e136-rating) | `components-rating` | `rating/` DIRECTORY_ONLY | `Rating/` DIRECTORY_ONLY | [rating.md](rating.md) |
-| Segmented Control | [ZH 049d6e](https://zeroheight.com/1186e1705/p/049d6e-segmented-control) | `components-segmentedcontrol` | `segmentedcontrol/` DIRECTORY_ONLY | `SegmentedControl/` DIRECTORY_ONLY | [segmented-control.md](segmented-control.md) |
 
 ### Storybook components without an identified Zeroheight page
 

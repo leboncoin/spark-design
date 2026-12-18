@@ -4,7 +4,7 @@ name: Tabs.Trigger
 description: "Un onglet : l’activer montre son contenu. Sa prop value est obligatoire."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - navigation
   group: component.navigation
@@ -22,6 +22,20 @@ sections:
         refs:
           - to: shared-a11y#icon-only-name
             rel: same-as
+      - level: should
+        statement: Désactiver un onglet avec disabled ; le survol et le focus sont gérés par le composant.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L65-L69
+            role: Spark web, documentation Storybook de Tabs, section Disabled
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tab/Tab.kt#L79-L80
+            role: Spark Android, Tab, paramètre enabled
+      - level: may
+        statement: Sur le web, ajouter un popover à un onglet avec renderMenu ; il s’ouvre à droite en vertical et dessous en horizontal, et Maj+F10 l’ouvre depuis l’onglet qui a le focus.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L111-L115
+            role: Spark web, documentation Storybook de Tabs, section With Popover
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsTrigger.tsx#L71-L77
+            role: Spark web, Tabs.Trigger, raccourci Maj+F10 du popover
 uses:
   - to: tabs
 source:

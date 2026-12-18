@@ -4,9 +4,14 @@ name: RatingDisplay
 description: Une note de 0 à 5 en étoiles, en lecture seule.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - indicators
+  preview:
+    kind: image
+    url: assets/rating-display.webp
+    alt: "Aperçu de RatingDisplay : trois étoiles pleines, une demi-étoile et une étoile vide, suivies de la valeur chiffrée et du nombre d’avis entre parenthèses, sur un fond en dégradé violet et bleu."
+    note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
   group: component.indicators
 sections:
   - kind: guidelines
@@ -53,6 +58,21 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.doc.mdx#L117-L121
             role: Spark web, doc de RatingDisplay, exemple « As a link »
+      - level: may
+        statement: "Résumer la note en une seule étoile, vide, à moitié pleine ou pleine selon la note, avec la valeur chiffrée à côté."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating-display/RatingDisplay.doc.mdx#L98-L106
+            role: Spark web, doc de RatingDisplay, section Single star (variant single-star)
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Rating/Sources/Core/Display/Enum/RatingDisplayStars.swift#L12
+            role: Spark iOS, RatingDisplayStars.one
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/rating/Rating.md#L72
+            role: Spark Android, doc de RatingSimple (une étoile et la valeur chiffrée)
+  - kind: definitions
+    for: all
+    title: Remplissage des étoiles
+    items:
+      - term: Cinq étoiles
+        definition: "La note est arrondie à la demi-étoile la plus proche, sur le web, iOS et Android. Sur le web, getFillMode change cet arrondi."
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/63e136
     rel: relates-to

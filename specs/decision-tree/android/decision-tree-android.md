@@ -58,7 +58,7 @@ Start here, then go to the family section.
                 - Not a stepper
                   - *Is it for uploading files?*
                     - → [FileUpload](../../../dsds/components/file-upload.dsds.yaml)
-                    - → [Rating](../../components/rating.md)
+                    - → [Rating](../../../dsds/components/rating-input.dsds.yaml)
 
 ## Actions & navigation
 
@@ -96,8 +96,8 @@ Start here, then go to the family section.
                             - → [NavigationDrawer](../../../dsds/components/drawer.dsds.yaml)
                             - Always visible rail → **NavigationRail**
                         - Bottom bar → **NavigationBar**
-                    - Not a bottom bar → [Tab](../../components/tab.md)
-                - → [SegmentedControl](../../components/segmented-control.md)
+                    - Not a bottom bar → [Tab](../../../dsds/components/tabs.dsds.yaml)
+                - → [SegmentedControl](../../../dsds/components/segmented-control.dsds.yaml)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)

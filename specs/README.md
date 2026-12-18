@@ -19,12 +19,7 @@ The date is the day that the mapping was checked against `dsds/`.
 
 ### Components
 
-| Spec | DSDS id | State | Date |
-| --- | --- | --- | --- |
-| [`rating`](components/rating.md) | [`rating-display`](../dsds/components/rating-display.dsds.yaml), [`rating-input`](../dsds/components/rating-input.dsds.yaml) | Covered | 2026-12-18 |
-| [`segmented-control`](components/segmented-control.md) | [`segmented-control`](../dsds/components/segmented-control.dsds.yaml) | Covered | 2026-12-17 |
-| [`tab`](components/tab.md) | [`tabs`](../dsds/components/tabs.dsds.yaml), [`tabs-list`](../dsds/components/tabs-list.dsds.yaml), [`tabs-trigger`](../dsds/components/tabs-trigger.dsds.yaml) | Covered | 2026-12-17 |
-| [`table`](components/table.md) | [`table`](../dsds/components/table.dsds.yaml) | Covered | 2026-12-17 |
+No component spec is left. Each one moved into its entry in [`dsds/components/`](../dsds/components) and is deleted.
 
 ### Foundations
 
