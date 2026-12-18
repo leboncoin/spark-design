@@ -1078,7 +1078,7 @@ function brandLogo(file: string): string {
     .replace(/viewBox="[^"]*"/, 'viewBox="120 121 594 157"')
 }
 
-function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
+function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = [], palette?: Palette): string {
   const problems = shownProblems(project).length
   return `<!doctype html>
 <html lang="fr">
@@ -1087,10 +1087,10 @@ function page(project: Project, title: string, main: string, current?: Entry, to
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1a2a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="${palette ? '#202730' : '#0b1a2a'}" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+${palette ? `<link rel="stylesheet" href="palette-${palette}.css">\n` : ''}<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#content">Aller au contenu</a>
@@ -1185,7 +1185,7 @@ function problemPlace(project: Project, problem: Problem): string {
   return ` <a class="note" href="${esc(pageFile(entry.id))}${esc(anchor)}">${esc(problem.at)}</a>`
 }
 
-function indexPage(project: Project): string {
+function indexPage(project: Project, palette?: Palette): string {
   const li = (e: Entry) => `<li><a href="${esc(pageFile(e.id))}">${esc(e.name)}</a>` +
     `${str(e.data.description) ? `<span class="entry-desc">${esc(plainText(e.data.description).slice(0, 130))}</span>` : ''}</li>`
   const byKind = entriesByKind(project)
@@ -1216,7 +1216,7 @@ function indexPage(project: Project): string {
     `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
     `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
     `${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
-  return page(project, 'Accueil', main)
+  return page(project, 'Accueil', main, undefined, [], palette)
 }
 
 const ASSETS = import.meta.dirname
@@ -1224,7 +1224,14 @@ const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
 
-export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
+/**
+ * The palettes: `--palette lbc` adds `palette-lbc.css` after `style.css`, which sets the colours of the leboncoin Part themes.
+ * Without a palette the site keeps its own colours and writes to `dist/dsds`.
+ */
+const PALETTES = ['lbc'] as const
+type Palette = (typeof PALETTES)[number]
+
+export function renderSite(project: Project, palette?: Palette): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
   // First pass: render every body to collect the inline links, because a "mentioned in" list needs all of them. The second pass keeps the output.
   for (const entry of project.entries) {
@@ -1236,10 +1243,11 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   reportLoops(project)
   for (const entry of project.entries) {
     const { html, toc } = entryBody(project, entry)
-    files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc))
+    files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc, palette))
   }
-  files.set('index.html', indexPage(project))
+  files.set('index.html', indexPage(project, palette))
   files.set('style.css', STYLE)
+  if (palette) files.set(`palette-${palette}.css`, readFileSync(join(ASSETS, `palette-${palette}.css`), 'utf8'))
   files.set('spark-logo-light.svg', brandLogo('spark-logo-light.svg'))
   files.set('spark-logo-dark.svg', brandLogo('spark-logo-dark.svg'))
   files.set('favicon.svg', readFileSync(join(ASSETS, '..', '..', '.art', 'logo-icon.svg'), 'utf8'))
@@ -1262,9 +1270,9 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  * Writes the site into `outDir`. `pages` is the number of entry pages (index.html is not counted), `files` the number of DSDS documents read,
  * and `bytes` the size of everything written, the copied images included. `problems` holds every problem, also those the site leaves out.
  */
-export function buildSite(baseFile: string, outDir: string) {
+export function buildSite(baseFile: string, outDir: string, palette?: Palette) {
   const project = loadProject(baseFile)
-  const { files, assets, problems } = renderSite(project)
+  const { files, assets, problems } = renderSite(project, palette)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
   for (const [name, content] of files) {
@@ -1279,7 +1287,7 @@ export function buildSite(baseFile: string, outDir: string) {
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1287,12 +1295,13 @@ function usageError(message: string): never {
 }
 
 if (import.meta.main) {
-  let flags: { base: string; out: string; strict: boolean }
+  let flags: { base: string; out?: string; palette?: string; strict: boolean }
   try {
     flags = parseArgs({
       options: {
         base: { type: 'string', default: 'dsds/spark.dsds.yaml' },
-        out: { type: 'string', default: 'dist/dsds' },
+        out: { type: 'string' },
+        palette: { type: 'string' },
         strict: { type: 'boolean', default: false },
       },
     }).values
@@ -1301,7 +1310,12 @@ if (import.meta.main) {
   }
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()
-  const result = buildSite(resolve(flags.base), resolve(flags.out))
+  if (flags.palette !== undefined && !(PALETTES as readonly string[]).includes(flags.palette)) {
+    usageError(`La palette « ${flags.palette} » n’existe pas (palettes : ${PALETTES.join(', ')}).`)
+  }
+  const palette = flags.palette as Palette | undefined
+  const out = flags.out ?? (palette ? `dist/dsds-${palette}` : 'dist/dsds')
+  const result = buildSite(resolve(flags.base), resolve(out), palette)
   const ms = Math.round(performance.now() - started)
   const size = `${(result.bytes / 1024).toFixed(0)} Ko`
   const counts = `${plural(result.files, 'fichier')}, ${plural(result.pages, 'page')}, ${size}, ${ms} ms, ${plural(result.problems.length, 'problème')}`

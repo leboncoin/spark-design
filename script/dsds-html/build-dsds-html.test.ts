@@ -896,6 +896,18 @@ entries:
     expect(files.get('style.css')).not.toContain('@import')
   })
 
+  test('the palette option adds the Part colours after style.css, and the default build does not', () => {
+    const project = singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')
+    const plain = renderSite(project)
+    expect(plain.files.has('palette-lbc.css')).toBe(false)
+    expect(plain.files.get('a.html')).not.toContain('palette-lbc.css')
+    const lbc = renderSite(project, 'lbc')
+    expect(lbc.files.get('a.html')).toContain('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="palette-lbc.css">')
+    expect(lbc.files.get('index.html')).toContain('href="palette-lbc.css"')
+    expect(lbc.files.get('palette-lbc.css')).toContain('--lbc-main: #ec5a13; /* color.main = {palette.part.clementine.500} */')
+    expect(lbc.files.get('style.css')).toBe(plain.files.get('style.css'))
+  })
+
   test('has a skip link to the main content, and a menu that opens without a script', () => {
     const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html') ?? ''
     expect(html).toContain('<a class="skip" href="#content">')
