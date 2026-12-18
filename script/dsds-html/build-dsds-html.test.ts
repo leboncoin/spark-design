@@ -564,7 +564,7 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">')
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -878,7 +878,36 @@ entries:
 
   test('has an icon, so that a browser does not ask for a missing file', () => {
     const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html')
-    expect(html).toContain('<link rel="icon" href="data:image/svg+xml')
+    expect(html).toContain('<link rel="icon" href="logo-icon.svg" type="image/svg+xml">')
+  })
+
+  test('shows the Spark logo of the repository in the header, one per theme, and ships the files', () => {
+    const { files } = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n'))
+    const html = files.get('a.html') ?? ''
+    expect(html).toContain('<img class="logo-light" src="spark-logo-light.svg" alt="Spark"')
+    expect(html).toContain('<img class="logo-dark" src="spark-logo-dark.svg" alt="Spark"')
+    for (const logo of ['spark-logo-light.svg', 'spark-logo-dark.svg', 'logo-icon.svg']) expect(files.get(logo)).toContain('<svg')
+  })
+
+  test('has a skip link to the main content and a target for it', () => {
+    const html = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html') ?? ''
+    expect(html).toContain('<a class="skip" href="#main">')
+    expect(html).toContain('<main id="main" tabindex="-1">')
+  })
+
+  test('puts the sections of a page in tabs under its header, and none on a page with a single section', () => {
+    const many = renderSite(singleProject(`entries:
+  - kind: entry
+    id: a
+    name: A
+    sections:
+      - {kind: guidelines, title: Un, items: [{level: must, statement: x}]}
+      - {kind: guidelines, title: Deux, items: [{level: must, statement: y}]}
+`)).files.get('a.html') ?? ''
+    expect(many).toContain('<nav class="tabs" aria-label="Sections de la page"><a href="#section-0">Un</a><a href="#section-1">Deux</a></nav>')
+    expect(many.indexOf('class="entry-head"')).toBeLessThan(many.indexOf('class="tabs"'))
+    const one = renderSite(singleProject('entries:\n  - {kind: entry, id: a, name: A}\n')).files.get('a.html') ?? ''
+    expect(one).not.toContain('class="tabs"')
   })
 })
 
@@ -939,6 +968,30 @@ describe('the command line', () => {
       expect(result.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
       expect(result.stderr).not.toContain('    at ')
     }
+  })
+})
+
+describe('the palette option', () => {
+  const SCRIPT = join(import.meta.dirname, 'build-dsds-html.ts')
+  const clean = 'entries:\n  - {kind: component, id: a, name: A}\n'
+
+  test('`--palette lbc` adds the Part palette and writes dist/dsds-lbc, and the default build stays as it is', () => {
+    const cwd = writeTree('dsds-palette-', { 'dsds/spark.dsds.yaml': clean })
+    const run = (...args: string[]) => spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' })
+    expect(run().status).toBe(0)
+    expect(run('--palette', 'lbc').status).toBe(0)
+    const plain = readFileSync(join(cwd, 'dist', 'dsds', 'a.html'), 'utf8')
+    const part = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')
+    expect(plain).not.toContain('palette-lbc.css')
+    expect(existsSync(join(cwd, 'dist', 'dsds', 'palette-lbc.css'))).toBe(false)
+    expect(part).toContain('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="palette-lbc.css">')
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'palette-lbc.css'), 'utf8')).toContain('--part-main-variant: light-dark(#b84a14, #f49d71)')
+    // Only the link differs: the markup, the default styles and the scripts are the same.
+    expect(part.replace('\n<link rel="stylesheet" href="palette-lbc.css">', '').replace('content="#ffffff"', 'content="#fdf8ff"').replace('content="#202730"', 'content="#141218"')).toBe(plain)
+    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')).toBe(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8'))
+    const unknown = run('--palette', 'nope')
+    expect(unknown.status).toBe(2)
+    expect(unknown.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
   })
 })
 
@@ -1011,7 +1064,7 @@ describe('images', () => {
     writeFileSync(join(root, 'pictures', 'notes.txt'), 'text')
     writeFileSync(join(tmpdir(), 'dsds-outside.png'), 'png')
     const html = pageOf(project)
-    expect(html).not.toContain('<img')
+    expect(/<img[^>]*assets\//.test(html)).toBe(false)
     expect(html).toContain('<span class="img-alt">a</span>')
     expect(html).toContain('<span class="img-alt">d</span>')
     expect(project.problems.filter((p) => p.type === 'image-not-embedded').length).toBe(3)
