@@ -1013,7 +1013,7 @@ function statusHtml(ctx: Ctx): string {
     `${refList(ctx, OUT_LABEL['replaced-by'] ?? '', status.replacedBy)}${successorsHtml(ctx, status)}</div>`
 }
 
-function entryBody(project: Project, entry: Entry): { html: string; toc: { id: string; label: string }[] } {
+function entryBody(project: Project, entry: Entry): string {
   const ctx: Ctx = { project, entry, reused: reusedBy(project) }
   const sections = arr(entry.data.sections).map((s, i) => ({ s, i })).sort((a, b) => sectionOrder(a.s) - sectionOrder(b.s) || a.i - b.i)
   const sheet = componentHtml(ctx)
@@ -1025,8 +1025,18 @@ function entryBody(project: Project, entry: Entry): { html: string; toc: { id: s
   ]
   const lead = str(entry.data.description) ? `<div class="lead md">${renderMarkdown(entry.data.description, project, entry).html}</div>` : ''
   const head = `<header class="entry-head"><h1>${esc(entry.name)}</h1>${lead}${metaHtml(entry)}${figmaLinks(entry)}</header>`
-  const body = `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
-  return { html: `${body}${pagerHtml(project, entry)}`, toc }
+  const body = `${sections.map(({ s }, n) => sectionHtml(ctx, s, n)).join('')}${sheet}${relations}`
+  return `${head}${previewHtml(project, entry)}${statusHtml(ctx)}${tabsHtml(toc, 'Sections de la page', true)}<div class="panels">${body}</div>${pagerHtml(project, entry)}`
+}
+
+/**
+ * A bar of tabs. Each tab is a link to a section, so that the page reads without JavaScript. With `data-switch`, `enhance.js` turns the
+ * bar into real tabs that show one section at a time.
+ */
+function tabsHtml(items: { id: string; label: string }[], label: string, switching: boolean): string {
+  if (items.length < 2) return ''
+  return `<nav class="tabs"${switching ? ' data-switch' : ''} aria-label="${esc(label)}"><ul>` +
+    `${items.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav>`
 }
 
 /** The previous and the next entry of the same group, to read a family in order. */
@@ -1061,45 +1071,46 @@ function navHtml(project: Project, current?: Entry): string {
     return `<details class="nav-kind" data-kind="${esc(kind)}"${open}><summary>${esc(KIND_PLURAL[kind] ?? kind)} ${count}</summary>${inner}</details>`
   })
   const home = `<a class="side-home${current ? '' : ' current'}" href="index.html">Accueil</a>`
-  return `<nav class="side" id="menu" aria-label="Entrées">${home}${blocks.join('')}</nav>`
+  const close = '<a class="side-close" href="#main">Fermer le menu</a>'
+  return `<nav class="side" id="menu" aria-label="Entrées">${close}${home}${blocks.join('')}</nav>`
 }
 
-const ICON = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ff6e14'/%3E%3C/svg%3E`
+const ART = join(import.meta.dirname, '..', '..', '.art')
+const LOGO_ICON = readFileSync(join(ART, 'logo-icon.svg'), 'utf8')
+/** The icon of Spark as a data URL, so that a browser does not ask for a file. */
+const ICON = `data:image/svg+xml,${encodeURIComponent(LOGO_ICON.replace(/\s+/g, ' ').trim())}`
 
-function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
+function page(project: Project, title: string, main: string, current?: Entry): string {
   const problems = shownProblems(project).length
-  const tocHtml = toc.length > 1
-    ? `<aside class="toc"><nav aria-label="Sur cette page"><p>Sur cette page</p><ul>` +
-      `${toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join('')}</ul></nav></aside>`
-    : ''
   return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <title>${esc(title)} · Spark DSDS</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="${ICON}">
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-<a class="brand" href="index.html"><span class="brand-dot"></span>Spark <span class="brand-sub">DSDS</span></a>
+<a class="menu-link" href="#menu"><span class="menu-icon" aria-hidden="true"></span>Menu</a>
+<a class="brand" href="index.html"><span class="brand-logo" aria-hidden="true"></span>Spark <span class="brand-sub">DSDS</span></a>
 <form class="search" role="search" onsubmit="return false">
 <input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher un composant, un token ou une règle" autocomplete="off">
 <kbd class="search-key">/</kbd>
 <ul id="results" hidden></ul>
 </form>
-<a class="menu-link" href="#menu">Menu</a>
 ${problems > 0 ? `<a class="problems-link" href="index.html#problems">${problems} problème${problems > 1 ? 's' : ''}</a>` : ''}
 <noscript><span class="note">La recherche demande JavaScript.</span></noscript>
 </header>
 <div class="shell">
 ${navHtml(project, current)}
-<main>${main}</main>
-${tocHtml}
+<a class="scrim" href="#main" tabindex="-1" aria-hidden="true"></a>
+<main id="main" tabindex="-1">${main}</main>
 </div>
 <script src="search.js" defer></script>
 <script src="enhance.js" defer></script>
@@ -1189,7 +1200,7 @@ function indexPage(project: Project): string {
     return `<section class="section" id="type-${esc(kind)}" data-kind="${esc(kind)}"><div class="section-head"><h2>${title}</h2></div>${inner}</section>`
   })
   const system = project.entries.find((e) => e.kind === 'system')
-  const kindNav = `<ul class="type-nav">${byKind.map(({ kind: k }) => `<li><a href="#type-${esc(k)}">${esc(KIND_PLURAL[k] ?? k)}</a></li>`).join('')}</ul>`
+  const kindNav = tabsHtml(byKind.map(({ kind: k }) => ({ id: `type-${k}`, label: KIND_PLURAL[k] ?? k })), 'Types d’entrées', false)
   const problems = shownProblems(project)
   const problemsHtml = problems.length > 0
     ? `<p class="note">Ces points viennent de la lecture des documents : le site s’affiche quand même.</p><ul class="problems">${problems
@@ -1199,8 +1210,8 @@ function indexPage(project: Project): string {
   const main = `<header class="entry-head"><h1>${system ? esc(system.name) : 'Documentation DSDS'}</h1>` +
     `${system ? `<div class="lead md">${renderMarkdown(system.data.description ?? '', project, system).html}</div>` : ''}` +
     `<ul class="facts"><li>${plural(project.entries.length, 'entrée')}</li><li>${plural(project.files.length, 'fichier')}</li>` +
-    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul>${kindNav}</header>` +
-    `${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section>`
+    `${system ? `<li><a href="${esc(pageFile(system.id))}">Page du système</a></li>` : ''}</ul></header>${kindNav}` +
+    `<div class="panels">${kindSections.join('')}<section class="section" id="problems"><div class="section-head"><h2>Problèmes de lecture</h2></div>${problemsHtml}</section></div>`
   return page(project, 'Accueil', main)
 }
 
@@ -1220,11 +1231,11 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
   }
   reportLoops(project)
   for (const entry of project.entries) {
-    const { html, toc } = entryBody(project, entry)
-    files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc))
+    files.set(pageFile(entry.id), page(project, entry.name, entryBody(project, entry), entry))
   }
   files.set('index.html', indexPage(project))
   files.set('style.css', STYLE)
+  files.set('spark-icon.svg', LOGO_ICON)
   const index = project.entries.map((e) => {
     const texts: string[] = [e.name]
     for (const { node } of itemsOf(e)) {
