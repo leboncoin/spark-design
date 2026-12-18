@@ -29,7 +29,7 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L3
             role: Spark Android, documentation de Tag, la personne ne peut pas interagir avec un Tag
           - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, onglet Overview, section When not to use
   - kind: guidelines
     for: all
     items:
@@ -38,8 +38,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L64
             role: Spark Android, documentation de Tag, section Tag Ai
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: should
@@ -47,45 +45,41 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L38
             role: Spark Android, documentation de Tag, section Tag Intent Surface
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: "Écrire un texte qui reste compréhensible dans son contexte : éviter un Tag « Info » isolé."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/44defd
+            role: Spark, page zeroheight, onglet A11Y
       - level: should
-        statement: Un texte court et clair ; pas de texte long dans un Tag, et du gras seulement dans un Tag.
+        statement: Écrire un texte court et clair, sans texte long ; le gras n’est permis que dans un Tag.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
+          - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/46e205
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
         statement: Regrouper les tags pour lire toute l’information d’un coup ; ne pas les séparer dans un contenu.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
+          - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/46e205
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
-        statement: Une information courte, de un ou deux mots.
+        statement: Réserver le Tag à une information courte, secondaire mais utile.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, onglet Overview, section When to Use It
       - level: should-not
-        statement: "Laisser le texte visible servir de nom accessible : éviter un aria-label différent sans raison."
+        statement: "Éviter un aria-label qui diffère du texte visible, sans raison précise : le texte visible sert de nom accessible."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/44defd
+            role: Spark, page zeroheight, onglet A11Y
       - level: should-not
         statement: Éviter de porter une information critique par la couleur seule.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, onglet Overview, section When not to use
       - level: must-not
         statement: "Ne pas donner le focus à un Tag : il est non interactif."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L43
             role: Spark web, Tag, un span sans tabindex
-          - href: https://spark.adevinta.com/1186e1705/p/295e88
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: must-not
@@ -101,6 +95,27 @@ sections:
             role: type-check
             note: Les types TypeScript du paquet refusent surface hors de filled ; aucun type ne refuse ai hors de tinted.
           - kind: manual
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Conteneur
+        definition: "Un span non focalisable, réglé par design, intent, size et shape (rounded par défaut)."
+      - id: part-2
+        term: Texte
+        definition: Le libellé du tag, court.
+      - id: part-3
+        term: Icône
+        definition: Facultative. Sur le web, un composant Icon placé à gauche ou à droite du texte ; sur Android, une icône décorative au début.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#tag-spec-code
+            rel: same-as
   - kind: examples
     for: all
     title: Exemples
@@ -155,28 +170,28 @@ traits:
   - traitType: variant
     kind: enum
     id: intent
-    description: La couleur du tag (défaut support).
+    description: "La couleur du tag (défaut support sur le web et sur Android, main sur iOS). Le sens de chaque valeur vient du KDoc de TagIntent de Spark Android, sauf ai, qui vient de la documentation de Tag.Ai."
     values:
       - id: main
-        description: Valeur `main` de la prop `intent`.
+        description: Les informations les plus importantes.
       - id: surface
-        description: Valeur `surface` de la prop `intent`.
+        description: Un tag posé sur une image ou une surface chargée ; avec le design filled seulement.
       - id: support
-        description: Valeur `support` de la prop `intent`.
+        description: Une information mise en avant ; la valeur par défaut sur le web.
       - id: alert
-        description: Valeur `alert` de la prop `intent`.
+        description: Un retour négatif.
       - id: accent
-        description: Valeur `accent` de la prop `intent`.
+        description: Un composant visuellement accentué.
       - id: ai
-        description: Valeur `ai` de la prop `intent`.
+        description: Un contenu produit ou aidé par une IA (sur Android, Tag.Ai) ; avec le design tinted seulement.
       - id: success
-        description: Valeur `success` de la prop `intent`.
+        description: Un retour positif.
       - id: danger
-        description: Valeur `danger` de la prop `intent`.
+        description: Un retour négatif et dangereux.
       - id: info
-        description: Valeur `info` de la prop `intent`.
+        description: Un retour informatif.
       - id: neutral
-        description: Valeur `neutral` de la prop `intent`.
+        description: Un retour neutre.
 combos:
   - subject: intent.surface
     level: must

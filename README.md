@@ -13,25 +13,32 @@ This repository holds the documentation of Spark: components, design tokens and 
 
 The Design System Doc Spec (DSDS) files in [`dsds/`](dsds) are the source of truth for the rules. The code and [`leboncoin/spark-tokens`](https://github.com/leboncoin/spark-tokens) hold the values. The folder [`specs/`](specs) holds the decision trees.
 
-## 📚 Contents
+## 🚀 Quick start
 
-| Folder | Description | Status |
-|---|---|---|
-| [`dsds`](dsds/README.md) | The Spark documentation as YAML documents in the [Design System Doc Spec](https://designsystemdocspec.org) format, with a generator for an HTML site | Rules in DSDS |
-| [`specs/decision-tree`](specs/decision-tree) | Answer a few questions to find the right component to use ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)) | Stays in `specs/`, shown by the DSDS entry [`decision-tree`](dsds/decisions/decision-tree.dsds.yaml) |
-
-## 📄 DSDS documents
-
-The [`dsds`](dsds) folder holds the DSDS documents. They are YAML files that people and agents can read, and their text is in French. [`dsds/README.md`](dsds/README.md) explains how to read them, add an entry and write a rule.
-
-To read them as a website, you need [Node.js](https://nodejs.org) 24.2 or later. Node runs the TypeScript generator directly, so an older version fails. The file [`.nvmrc`](.nvmrc) selects Node 24 for `nvm`.
+You need [Node.js](https://nodejs.org) 24.2 or later and [`nvm`](https://github.com/nvm-sh/nvm).
 
 ```sh
+git clone https://github.com/leboncoin/spark-design.git
+cd spark-design
+nvm use
 npm ci
-npm run dsds:html
+npm run check
 ```
 
-Use `npm ci` on a fresh clone. It installs the versions in `package-lock.json` and leaves that file unchanged. The generator writes a static site to `dist/dsds` (ignored by Git). Open `dist/dsds/index.html` in a browser.
+Then open `dist/dsds/index.html` in a browser. A green run ends with a line that contains `0 problème`. [`dsds/README.md`](dsds/README.md#check-the-documents) lists the steps of `npm run check`.
+
+If `node -v` shows a version below 24.2, run `nvm install`. The generator uses `import.meta.main`. On Node 22.18 to 24.1 it exits with code 2 and names the version. On an older Node it stops with a Node error. `npm ci` installs the versions in `package-lock.json`. The site goes to `dist/dsds`, which Git ignores.
+
+## 📚 Contents
+
+| Folder | Description |
+|---|---|
+| [`dsds`](dsds/README.md) | The Spark rules as YAML documents in the [Design System Doc Spec](https://designsystemdocspec.org) format. Their text is in French. |
+| [`specs/decision-tree`](specs/decision-tree/README.md) | Generated decision trees that help to find the right component ([Web](specs/decision-tree/web/decision-tree-web.md), [iOS](specs/decision-tree/ios/decision-tree-ios.md), [Android](specs/decision-tree/android/decision-tree-android.md)). The DSDS entry [`decision-tree`](dsds/decisions/decision-tree.dsds.yaml) shows them. |
+| [`script`](script) | The generator of the HTML site, its tests, and the build of the decision trees. |
+| [`.claude/skills`](.claude/skills) | Three skills for Claude Code: `spark-component-add`, `spark-component-asset-add` and `spark-decision-tree-update`. |
+| [`.github/workflows`](.github/workflows) | The CI that runs `npm run check`. |
+| [`.art`](.art) | The logos. |
 
 ## 🧭 Decision tree
 
@@ -55,8 +62,20 @@ Design tokens and icons are managed in [leboncoin/spark-tokens](https://github.c
 
 ## 🤝 Contributing
 
-- Edit the rules in [`dsds/`](dsds). A new component gets a DSDS entry. Change a decision tree with the `spark-decision-tree-update` skill, not by hand.
-- Run `npm run check` before you open a pull request. It also runs in GitHub Actions, and [`dsds/README.md`](dsds/README.md) lists its steps and the paths that trigger it.
+- Add an entry: [`dsds/README.md#add-an-entry`](dsds/README.md#add-an-entry).
+- Write a rule: [`dsds/README.md#write-a-rule`](dsds/README.md#write-a-rule).
+- Record a conflict between sources: [`dsds/README.md#record-a-conflict`](dsds/README.md#record-a-conflict).
+- Change a decision tree: [`specs/decision-tree/README.md`](specs/decision-tree/README.md). The skill `spark-decision-tree-update` is an optional shortcut.
+
+A change travels in four steps:
+
+1. Write Conventional Commits, for example `docs(dsds): add the rating input entry`.
+2. Record a source conflict in [`dsds/spark.dsds.yaml`](dsds/spark.dsds.yaml).
+3. Run `npm run check`. It also runs in GitHub Actions.
+4. Open a pull request to `main`. The [template](.github/PULL_REQUEST_TEMPLATE.md) asks for your sources.
+
+Keep to these rules:
+
 - Never invent a value, behaviour or rule that is not backed by a verified source.
 - Reference design tokens instead of copying their values.
 - Cite the source of each verified statement.

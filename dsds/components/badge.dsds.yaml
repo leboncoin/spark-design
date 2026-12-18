@@ -26,29 +26,31 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/8711ec
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Éviter un Badge pour un texte long (<dsds:tag>).
+        statement: "Éviter un Badge pour un texte long : utiliser un <dsds:tag>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8711ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, onglet Overview (Use cases, When to not use)
       - level: must-not
         statement: "Ne pas utiliser un Badge pour déclencher une action (<dsds:button>) : il est non interactif et ne prend pas le focus."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/BadgeItem.tsx#L46
             role: Spark web, BadgeItem, un span avec role status
-          - href: https://spark.adevinta.com/1186e1705/p/8711ec
-            role: Spark, page zeroheight
+          - href: https://spark.adevinta.com/1186e1705/p/8711ec-badge/b/98915d
+            role: Spark, page zeroheight, onglet Design Guidelines, section Interaction
         checks:
           - kind: manual
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: "Donner un aria-label lisible : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue."
+        statement: "Sur le web, donner un aria-label lisible : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue. Sur Android, le Badge fixe lui-même sa description."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.doc.mdx#L75
             role: Spark web, Storybook components-badge, section Accessibility
-          - href: https://spark.adevinta.com/1186e1705/p/8711ec
-            role: Spark, page zeroheight, onglet A11Y
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/badge/Badge.kt#L133
+            role: Spark Android, Badge, contentDescription posé par le composant
+          - href: https://spark.adevinta.com/1186e1705/p/8711ec-badge/b/95ad8e
+            role: Spark, page zeroheight, onglet A11Y, section Labeling elements
         checks:
           - kind: manual
       - level: may
@@ -66,17 +68,56 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/badge/Badge.kt#L158
             role: Spark Android, Badge sans count
       - level: must-not
-        statement: 'Ne pas écrire intent="basic" : basic est déprécié (support) et absent du code, alors que le spec du designer le liste.'
+        statement: 'Ne pas écrire intent="basic" : basic est déprécié au profit de support, et absent du code.'
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/BadgeItem.styles.tsx#L12
             role: Spark web, BadgeItem.styles, liste des intents
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/badge/BadgeIntent.kt#L32
             role: Spark Android, BadgeIntent
+          - href: https://spark.adevinta.com/1186e1705/p/8711ec-badge/b/98915d
+            role: Spark, page zeroheight, onglet Design Guidelines, section Colors - Intent
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/BadgeItem.styles.tsx#L12
             role: type-check
             note: Les types TypeScript du paquet refusent une valeur hors de la liste de la prop intent.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#badge-intent-basic
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Sur le web, un compteur sur un élément
+        description: |-
+          Avec des enfants, le Badge se place en haut à droite de l’élément ; aria-label le nomme.
+
+          ```tsx
+          <Badge count={3} aria-label="3 notifications">
+            <Avatar>…</Avatar>
+          </Badge>
+          ```
+      - title: Sur iOS
+        description: |-
+          Le thème doit être fourni avec sparkTheme ; l’intent et la taille se règlent par des modificateurs.
+
+          ```swift
+          SparkBadge()
+              .sparkTheme(self.theme)
+              .sparkBadgeIntent(.main)
+              .sparkBadgeSize(.medium)
+          ```
+      - title: Sur Android
+        description: |-
+          count donne le nombre ; au-delà de overflowCount, le badge affiche le seuil suivi d’un +.
+
+          ```kotlin
+          Badge(count = 3, intent = BadgeIntent.Danger)
+          ```
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/8711ec
     rel: relates-to

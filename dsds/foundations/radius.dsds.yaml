@@ -13,7 +13,7 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        statement: "Sur le web, choisir un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133-L138
             role: Spark web, thème Tailwind, --radius-0 à --radius-full
@@ -25,7 +25,7 @@ sections:
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: may
-        statement: "Les composants ont leur alias de rayon : rounded-button, rounded-chip, rounded-input et rounded-tag."
+        statement: "Sur le web, les composants ont leur alias de rayon : rounded-button, rounded-chip, rounded-input et rounded-tag."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L141-L144
             role: Spark web, thème Tailwind, --radius-button, --radius-chip, --radius-input, --radius-tag
@@ -86,11 +86,18 @@ sections:
       - term: Android
         definition: "SparkShapes (Shape.kt) a sept niveaux : none, extraSmall, small, medium, large, extraLarge et full (CircleShape). Par la taille, sm, md, lg et xl du web correspondent à extraSmall, small, large et extraLarge."
       - term: leboncoin/spark-tokens
-        definition: "tokens/spark/size/border.json5 a size.border.radius, de none à xl, sans full ni alias. Son xl diffère du xl du web, d’iOS et d’Android."
+        definition: "Les tokens de fondation de spark-tokens sont générés dans build/dtcg/spark/foundation.tokens.json : radius, spacing, borderWidth, opacity, font, typography, shadow et grid. radius va de none à xl, plus full. Le seul alias de composant est component.button.radius, dans components.tokens.json ; le dépôt n’a pas de fichier radius.json."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#radius-spec-code
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1584
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; Border Radius Tokens
-  - href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/size/border.json5#L10-L16
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L2-L41
     rel: relates-to
-    role: spark-tokens, size.border.radius
+    role: spark-tokens, radius

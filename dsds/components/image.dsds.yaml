@@ -19,39 +19,60 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Clarifier des concepts ou enrichir l’aspect visuel.
+        statement: Utiliser une image pour clarifier un concept ou enrichir l’aspect visuel.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
       - level: should
-        statement: Fournir des informations importantes (cartes, photos de produits).
+        statement: Utiliser une image qui apporte une information importante, comme une carte géographique ou une photo de produit.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Utiliser Image pour un contenu chargé pendant l’exécution, et Illustration pour un visuel fourni avec l’app.
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L135-L136
-            role: Spark Android, documentation du paquet image, section Illustration
+            role: Spark, page zeroheight, section Usages
       - level: should-not
-        statement: Éviter les images sans valeur ; préférer du texte ou des icônes.
+        statement: Éviter une image qui n’apporte aucune valeur ; préférer du texte ou des icônes.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Donner un texte alternatif (contentDescription) à chaque image qui porte un sens, et aucun à une image décorative.
+        statement: Donner un texte alternatif à chaque image qui porte un sens, et aucun à une image décorative (contentDescription sur Android).
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L194-L197
             role: Spark Android, Image, documentation du paramètre contentDescription
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
         checks:
           - kind: manual
+      - level: should
+        statement: Écrire un texte alternatif concis qui décrit le contenu, sans répéter ce que dit déjà une légende.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f-image/b/72cd2e
+            role: Spark, page zeroheight, onglet Android
+      - level: should
+        statement: Optimiser les images (compression, taille correcte, responsive), pour qu’elles ne soient ni lourdes ni lentes à charger.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f
+            role: Spark, page zeroheight, section Usages
+      - level: should
+        statement: Préférer les formats d’image standards 1:1, 4:3 et 16:9.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f-image/b/72cd2e
+            role: Spark, page zeroheight, onglet Android
+      - level: should-not
+        statement: Ne pas utiliser le texte alternatif pour le référencement.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/096e9f-image/b/72cd2e
+            role: Spark, page zeroheight, onglet Android
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
       - level: must
-        statement: Donner à Image une largeur et une hauteur définies, par exemple avec size ou fillMaxWidth ; sans elles, Image signale une exception au SparkExceptionHandler.
+        statement: Sur Android, donner à Image une largeur et une hauteur définies, par exemple avec size ou fillMaxWidth ; sans elles, Image signale une exception au SparkExceptionHandler.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L21-L23
             role: Spark Android, documentation du paquet image, section Image
@@ -62,43 +83,30 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L288-L332
             note: Image signale une largeur ou une hauteur non bornée, ou un minimum nul, au SparkExceptionHandler.
       - level: should
-        statement: Écrire un texte alternatif concis qui décrit le contenu, sans répéter ce que dit déjà une légende.
+        statement: Sur Android, utiliser Image pour un contenu chargé pendant l’exécution, et Illustration pour un visuel fourni avec l’app.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Optimiser les images (compression, taille correcte, responsive), pour qu’elles ne soient ni lourdes ni lentes à charger.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Préférer les formats d’image standards 1:1, 4:3 et 16:9.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L135-L136
+            role: Spark Android, documentation du paquet image, section Illustration
       - level: may
-        statement: Arrondir l’image avec Modifier.clip avant de la passer à Image.
+        statement: Sur Android, arrondir l’image avec Modifier.clip avant de la passer à Image.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L94
             role: Spark Android, documentation du paquet image, section Applying shape
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: may
+        statement: "Sur le web, afficher une image avec l’élément natif <img> et un attribut alt, car Spark n’a pas de composant Image : ses propres exemples de Card font ainsi."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.stories.tsx#L51-L55
+            role: Spark web, exemple de Card, un élément img avec alt
+      - level: may
+        statement: "Sur iOS, afficher une image chargée à l’exécution avec l’AsyncImage de SwiftUI, hors de Spark : Spark n’a pas de composant Image, et son composant Avatar emploie AsyncImage."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Avatar/Sources/Core/View/Internal/Avatar.swift#L99
+            role: Spark iOS, Avatar, AsyncImage
       - level: should-not
-        statement: Ne pas utiliser le texte alternatif pour le référencement.
+        statement: "Sur le web, ne pas chercher de composant Image dans Spark : il n’existe pas."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: should-not
-        statement: "Ne pas chercher de composant Image dans Spark web : le composant n’y existe pas."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/096e9f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Platforms
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
@@ -140,7 +148,7 @@ sections:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/096e9f
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, sections Introduction, Platforms et Usages
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=26910-74194
     rel: design
     role: Composant du fichier Figma Spark Design System

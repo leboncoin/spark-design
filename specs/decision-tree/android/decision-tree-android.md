@@ -4,6 +4,8 @@ Answer the questions to find the component to use.
 
 Spark Android (Jetpack Compose) component names.
 
+Each link opens the DSDS entry of the component, a YAML file in French. A name in bold has no DSDS entry yet.
+
 ## Overview
 
 Start here, then go to the family section.
@@ -34,21 +36,24 @@ Start here, then go to the family section.
     - Not a toggle
       - *Is it a selection control (choose from options)?*
         - A selection control
-          - *Are options shown as large selectable cards?*
-            - → **SelectionCard**
-            - Not cards
-              - *Can the user select multiple items?*
-                - Multiple items selectable
-                  - *Are choices shown as dismissible chips / pills?*
-                    - → [Chip](../../../dsds/components/chip.dsds.yaml)
-                    - → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
-                - Single item only
-                  - *Are options always visible (not in a dropdown)?*
-                    - → [RadioButton](../../../dsds/components/radio-group.dsds.yaml)
-                    - In a dropdown
-                      - *Is it searchable / filterable?*
-                        - → [ComboBox](../../../dsds/components/combobox.dsds.yaml)
-                        - → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
+          - *Can the user select multiple items?*
+            - Multiple items selectable
+              - *Are choices shown as dismissible chips / pills?*
+                - → [Chip](../../../dsds/components/chip.dsds.yaml)
+                - Checkbox
+                  - *Are options shown as large selectable cards?*
+                    - → [Checkbox.Card](../../../dsds/components/checkbox.dsds.yaml)
+                    - Not cards → [Checkbox](../../../dsds/components/checkbox.dsds.yaml)
+            - Single item only
+              - *Are options always visible (not in a dropdown)?*
+                - RadioButton
+                  - *Are options shown as large selectable cards?*
+                    - → [RadioButton.Card](../../../dsds/components/radio-group.dsds.yaml)
+                    - Not cards → [RadioButton](../../../dsds/components/radio-group.dsds.yaml)
+                - In a dropdown
+                  - *Is it searchable / filterable?*
+                    - → [ComboBox](../../../dsds/components/combobox.dsds.yaml)
+                    - → [Dropdown](../../../dsds/components/dropdown.dsds.yaml)
         - Numeric or file control
           - *Is it a continuous range (slider)?*
             - → [Slider](../../../dsds/components/slider.dsds.yaml)
@@ -87,25 +92,22 @@ Start here, then go to the family section.
           - *Does it switch between content panels (tabs)?*
             - Tabs or segmented control
               - *Is it primary navigation between distinct sections/pages?*
-                - Primary navigation
-                  - *Is it the main app navigation shown as a bottom bar?*
-                    - Main app navigation
-                      - *Is it shown as a vertical side bar (large screens)?*
-                        - Vertical side bar
-                          - *Is it a side menu that slides in from the screen edge?*
-                            - → [NavigationDrawer](../../../dsds/components/drawer.dsds.yaml)
-                            - Always visible rail → **NavigationRail**
-                        - Bottom bar → **NavigationBar**
-                    - Not a bottom bar → [Tab](../../../dsds/components/tabs.dsds.yaml)
+                - → [Tab](../../../dsds/components/tabs.dsds.yaml)
                 - → [SegmentedControl](../../../dsds/components/segmented-control.dsds.yaml)
             - Not tabs
               - *Does it track steps in a multi-step flow?*
                 - → [ProgressTracker](../../../dsds/components/progress-tracker.dsds.yaml)
                 - → [DotsIndicator](../../../dsds/components/dots-indicator.dsds.yaml)
         - Cross-page
-          - *Is it an inline text hyperlink?*
-            - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
-            - Not a text link → [Button](../../../dsds/components/button.dsds.yaml)
+          - *Is it a side menu that slides in from the screen edge?*
+            - → [ModalNavigationDrawer](../../../dsds/components/drawer.dsds.yaml)
+            - Not a side menu
+              - *Is it the main app navigation shown as a bottom bar?*
+                - → [NavigationBar](../../../dsds/components/navigation-bar.dsds.yaml)
+                - Not a bottom bar
+                  - *Is it an inline text hyperlink?*
+                    - → [TextLink](../../../dsds/components/text-link.dsds.yaml)
+                    - Not a text link → [Button](../../../dsds/components/button.dsds.yaml)
     - Overlay / popup
       - *Does it cover the full screen (modal)?*
         - Full-screen modal
@@ -146,9 +148,9 @@ Start here, then go to the family section.
           - *Is it circular?*
             - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
             - Linear or segmented
-              - *Is it divided into discrete segments?*
-                - → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
-                - → [Meter](../../../dsds/components/meter.dsds.yaml)
+              - *Is it a read-only star rating?*
+                - → [RatingDisplay](../../../dsds/components/rating-display.dsds.yaml)
+                - Not a star rating → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
 
 ## Structure & utility
 
@@ -159,19 +161,13 @@ Start here, then go to the family section.
 
 **Is it structural content (layout or display)?**
 
-- Layout structure
-  - *Is it the whole screen layout (bars, content, FAB, snackbar slots)?*
-    - → **Scaffold**
-    - A part of the screen
-      - *Is it the top bar of a screen (title, navigation, actions)?*
-        - Screen bar
-          - *Is it at the bottom of the screen (actions, FAB)?*
-            - → **BottomAppBar**
-            - Top of the screen → **TopAppBar**
-        - Content container
-          - *Is it a row of a list (text, icon, trailing action)?*
-            - → **ListItem**
-            - Not a list row → [Card](../../../dsds/components/card.dsds.yaml)
+- Content structure
+  - *Is it a bar at the top or bottom edge of a screen?*
+    - Screen bar
+      - *Is it at the bottom of the screen?*
+        - → [BottomAppBar](../../../dsds/components/bottom-app-bar.dsds.yaml)
+        - Top of the screen → [TopAppBar](../../../dsds/components/top-app-bar.dsds.yaml)
+    - Not a screen bar → [Card](../../../dsds/components/card.dsds.yaml)
 - Visual element or utility
   - *Is it an icon or a user image?*
     - Icon or image
@@ -185,6 +181,25 @@ Start here, then go to the family section.
       - *Is it a separator line between sections?*
         - → [Divider](../../../dsds/components/divider.dsds.yaml)
         - → [Tag](../../../dsds/components/tag.dsds.yaml)
+
+## Not on this platform
+
+The platform adapter removes these web components from this tree.
+
+- [Accordion](../../../dsds/components/accordion.dsds.yaml)
+- [Breadcrumb](../../../dsds/components/breadcrumb.dsds.yaml)
+- [Carousel](../../../dsds/components/carousel.dsds.yaml)
+- **Collapsible**
+- [FormField](../../../dsds/components/form-field.dsds.yaml)
+- [InputOTP](../../../dsds/components/input-otp.dsds.yaml)
+- **Kbd**
+- [Label](../../../dsds/components/label.dsds.yaml)
+- [Meter](../../../dsds/components/meter.dsds.yaml)
+- **Portal**
+- [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
+- **Slot**
+- [Table](../../../dsds/components/table.dsds.yaml)
+- **VisuallyHidden**
 
 ## Full tree
 
@@ -241,52 +256,57 @@ flowchart LR
   class n5 comp
   n4 --> n5
   n6{{"Is it a selection control (choose from options)?"}}
-  n7{{"Are options shown as large selectable cards?"}}
-  n8(["SelectionCard"])
-  class n8 comp
-  n7 --> n8
-  n9{{"Can the user select multiple items?"}}
-  n10{{"Are choices shown as dismissible chips / pills?"}}
-  n11(["Chip"])
+  n7{{"Can the user select multiple items?"}}
+  n8{{"Are choices shown as dismissible chips / pills?"}}
+  n9(["Chip"])
+  class n9 comp
+  n8 --> n9
+  n10{{"Are options shown as large selectable cards?"}}
+  n11(["Checkbox.Card"])
   class n11 comp
   n10 --> n11
   n12(["Checkbox"])
   class n12 comp
   n10 --> n12
-  n9 -->|"Multiple items selectable"| n10
+  n8 -->|"Checkbox"| n10
+  n7 -->|"Multiple items selectable"| n8
   n13{{"Are options always visible (not in a dropdown)?"}}
-  n14(["RadioButton"])
-  class n14 comp
-  n13 --> n14
-  n15{{"Is it searchable / filterable?"}}
-  n16(["ComboBox"])
+  n14{{"Are options shown as large selectable cards?"}}
+  n15(["RadioButton.Card"])
+  class n15 comp
+  n14 --> n15
+  n16(["RadioButton"])
   class n16 comp
-  n15 --> n16
-  n17(["Dropdown"])
-  class n17 comp
-  n15 --> n17
-  n13 -->|"In a dropdown"| n15
-  n9 -->|"Single item only"| n13
-  n7 -->|"Not cards"| n9
-  n6 -->|"A selection control"| n7
-  n18{{"Is it a continuous range (slider)?"}}
-  n19(["Slider"])
+  n14 --> n16
+  n13 -->|"RadioButton"| n14
+  n17{{"Is it searchable / filterable?"}}
+  n18(["ComboBox"])
+  class n18 comp
+  n17 --> n18
+  n19(["Dropdown"])
   class n19 comp
-  n18 --> n19
-  n20{{"Does it increment / decrement a value step by step?"}}
-  n21(["Stepper"])
+  n17 --> n19
+  n13 -->|"In a dropdown"| n17
+  n7 -->|"Single item only"| n13
+  n6 -->|"A selection control"| n7
+  n20{{"Is it a continuous range (slider)?"}}
+  n21(["Slider"])
   class n21 comp
   n20 --> n21
-  n22{{"Is it for uploading files?"}}
-  n23(["FileUpload"])
+  n22{{"Does it increment / decrement a value step by step?"}}
+  n23(["Stepper"])
   class n23 comp
   n22 --> n23
-  n24(["Rating"])
-  class n24 comp
-  n22 --> n24
-  n20 -->|"Not a stepper"| n22
-  n18 -->|"Not a slider"| n20
-  n6 -->|"Numeric or file control"| n18
+  n24{{"Is it for uploading files?"}}
+  n25(["FileUpload"])
+  class n25 comp
+  n24 --> n25
+  n26(["Rating"])
+  class n26 comp
+  n24 --> n26
+  n22 -->|"Not a stepper"| n24
+  n20 -->|"Not a slider"| n22
+  n6 -->|"Numeric or file control"| n20
   n4 -->|"Not a toggle"| n6
   n0 -->|"Not a text field"| n4
   classDef comp fill:#094171,color:#fff,stroke:#094171
@@ -323,69 +343,64 @@ flowchart LR
   n9{{"Is it for in-page navigation?"}}
   n10{{"Does it switch between content panels (tabs)?"}}
   n11{{"Is it primary navigation between distinct sections/pages?"}}
-  n12{{"Is it the main app navigation shown as a bottom bar?"}}
-  n13{{"Is it shown as a vertical side bar (large screens)?"}}
-  n14{{"Is it a side menu that slides in from the screen edge?"}}
-  n15(["NavigationDrawer"])
+  n12(["Tab"])
+  class n12 comp
+  n11 --> n12
+  n13(["SegmentedControl"])
+  class n13 comp
+  n11 --> n13
+  n10 -->|"Tabs or segmented control"| n11
+  n14{{"Does it track steps in a multi-step flow?"}}
+  n15(["ProgressTracker"])
   class n15 comp
   n14 --> n15
-  n16(["NavigationRail"])
+  n16(["DotsIndicator"])
   class n16 comp
   n14 --> n16
-  n13 -->|"Vertical side bar"| n14
-  n17(["NavigationBar"])
-  class n17 comp
-  n13 --> n17
-  n12 -->|"Main app navigation"| n13
-  n18(["Tab"])
-  class n18 comp
-  n12 --> n18
-  n11 -->|"Primary navigation"| n12
-  n19(["SegmentedControl"])
-  class n19 comp
-  n11 --> n19
-  n10 -->|"Tabs or segmented control"| n11
-  n20{{"Does it track steps in a multi-step flow?"}}
-  n21(["ProgressTracker"])
-  class n21 comp
-  n20 --> n21
-  n22(["DotsIndicator"])
-  class n22 comp
-  n20 --> n22
-  n10 -->|"Not tabs"| n20
+  n10 -->|"Not tabs"| n14
   n9 -->|"In-page"| n10
-  n23{{"Is it an inline text hyperlink?"}}
-  n24(["TextLink"])
-  class n24 comp
-  n23 --> n24
-  n25(["Button"])
-  class n25 comp
-  n23 --> n25
-  n9 -->|"Cross-page"| n23
+  n17{{"Is it a side menu that slides in from the screen edge?"}}
+  n18(["ModalNavigationDrawer"])
+  class n18 comp
+  n17 --> n18
+  n19{{"Is it the main app navigation shown as a bottom bar?"}}
+  n20(["NavigationBar"])
+  class n20 comp
+  n19 --> n20
+  n21{{"Is it an inline text hyperlink?"}}
+  n22(["TextLink"])
+  class n22 comp
+  n21 --> n22
+  n23(["Button"])
+  class n23 comp
+  n21 --> n23
+  n19 -->|"Not a bottom bar"| n21
+  n17 -->|"Not a side menu"| n19
+  n9 -->|"Cross-page"| n17
   n8 -->|"Navigation"| n9
-  n26{{"Does it cover the full screen (modal)?"}}
-  n27{{"Is it specifically for destructive / confirmation actions?"}}
-  n28(["AlertDialog"])
+  n24{{"Does it cover the full screen (modal)?"}}
+  n25{{"Is it specifically for destructive / confirmation actions?"}}
+  n26(["AlertDialog"])
+  class n26 comp
+  n25 --> n26
+  n27{{"Does it slide in from the side?"}}
+  n28(["BottomSheet"])
   class n28 comp
   n27 --> n28
-  n29{{"Does it slide in from the side?"}}
-  n30(["BottomSheet"])
-  class n30 comp
-  n29 --> n30
-  n31(["ModalScaffold"])
+  n29(["ModalScaffold"])
+  class n29 comp
+  n27 --> n29
+  n25 -->|"General-purpose modal"| n27
+  n24 -->|"Full-screen modal"| n25
+  n30{{"Does it open a contextual action menu?"}}
+  n31(["DropdownMenu"])
   class n31 comp
-  n29 --> n31
-  n27 -->|"General-purpose modal"| n29
-  n26 -->|"Full-screen modal"| n27
-  n32{{"Does it open a contextual action menu?"}}
-  n33(["DropdownMenu"])
-  class n33 comp
-  n32 --> n33
-  n34(["Popover"])
-  class n34 comp
-  n32 --> n34
-  n26 -->|"Floating / anchored"| n32
-  n8 -->|"Overlay / popup"| n26
+  n30 --> n31
+  n32(["Popover"])
+  class n32 comp
+  n30 --> n32
+  n24 -->|"Floating / anchored"| n30
+  n8 -->|"Overlay / popup"| n24
   n0 -->|"Navigation or overlay"| n8
   classDef comp fill:#094171,color:#fff,stroke:#094171
   classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px
@@ -424,11 +439,11 @@ flowchart LR
   n11(["CircularMeter"])
   class n11 comp
   n10 --> n11
-  n12{{"Is it divided into discrete segments?"}}
-  n13(["SegmentedGauge"])
+  n12{{"Is it a read-only star rating?"}}
+  n13(["RatingDisplay"])
   class n13 comp
   n12 --> n13
-  n14(["Meter"])
+  n14(["SegmentedGauge"])
   class n14 comp
   n12 --> n14
   n10 -->|"Linear or segmented"| n12
@@ -447,52 +462,42 @@ flowchart LR
 ```mermaid
 flowchart LR
   n0{{"Is it structural content (layout or display)?"}}
-  n1{{"Is it the whole screen layout (bars, content, FAB, snackbar slots)?"}}
-  n2(["Scaffold"])
-  class n2 comp
-  n1 --> n2
-  n3{{"Is it the top bar of a screen (title, navigation, actions)?"}}
-  n4{{"Is it at the bottom of the screen (actions, FAB)?"}}
-  n5(["BottomAppBar"])
+  n1{{"Is it a bar at the top or bottom edge of a screen?"}}
+  n2{{"Is it at the bottom of the screen?"}}
+  n3(["BottomAppBar"])
+  class n3 comp
+  n2 --> n3
+  n4(["TopAppBar"])
+  class n4 comp
+  n2 --> n4
+  n1 -->|"Screen bar"| n2
+  n5(["Card"])
   class n5 comp
-  n4 --> n5
-  n6(["TopAppBar"])
-  class n6 comp
-  n4 --> n6
-  n3 -->|"Screen bar"| n4
-  n7{{"Is it a row of a list (text, icon, trailing action)?"}}
-  n8(["ListItem"])
+  n1 --> n5
+  n0 -->|"Content structure"| n1
+  n6{{"Is it an icon or a user image?"}}
+  n7{{"Is it a user profile picture?"}}
+  n8(["Avatar"])
   class n8 comp
   n7 --> n8
-  n9(["Card"])
-  class n9 comp
-  n7 --> n9
-  n3 -->|"Content container"| n7
-  n1 -->|"A part of the screen"| n3
-  n0 -->|"Layout structure"| n1
-  n10{{"Is it an icon or a user image?"}}
-  n11{{"Is it a user profile picture?"}}
-  n12(["Avatar"])
-  class n12 comp
-  n11 --> n12
-  n13{{"Is it a picture or an illustration?"}}
-  n14(["Image"])
+  n9{{"Is it a picture or an illustration?"}}
+  n10(["Image"])
+  class n10 comp
+  n9 --> n10
+  n11(["Icon"])
+  class n11 comp
+  n9 --> n11
+  n7 -->|"Not a profile picture"| n9
+  n6 -->|"Icon or image"| n7
+  n12{{"Is it a separator line between sections?"}}
+  n13(["Divider"])
+  class n13 comp
+  n12 --> n13
+  n14(["Tag"])
   class n14 comp
-  n13 --> n14
-  n15(["Icon"])
-  class n15 comp
-  n13 --> n15
-  n11 -->|"Not a profile picture"| n13
-  n10 -->|"Icon or image"| n11
-  n16{{"Is it a separator line between sections?"}}
-  n17(["Divider"])
-  class n17 comp
-  n16 --> n17
-  n18(["Tag"])
-  class n18 comp
-  n16 --> n18
-  n10 -->|"Text or separator"| n16
-  n0 -->|"Visual element or utility"| n10
+  n12 --> n14
+  n6 -->|"Text or separator"| n12
+  n0 -->|"Visual element or utility"| n6
   classDef comp fill:#094171,color:#fff,stroke:#094171
   classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px
 ```
@@ -520,109 +525,107 @@ flowchart LR
   class n7 comp
   n6 --> n7
   n8{{"Is it a selection control (choose from options)?"}}
-  n9{{"Are options shown as large selectable cards?"}}
-  n10(["SelectionCard"])
-  class n10 comp
-  n9 --> n10
-  n11{{"Can the user select multiple items?"}}
-  n12{{"Are choices shown as dismissible chips / pills?"}}
-  n13(["Chip"])
+  n9{{"Can the user select multiple items?"}}
+  n10{{"Are choices shown as dismissible chips / pills?"}}
+  n11(["Chip"])
+  class n11 comp
+  n10 --> n11
+  n12{{"Are options shown as large selectable cards?"}}
+  n13(["Checkbox.Card"])
   class n13 comp
   n12 --> n13
   n14(["Checkbox"])
   class n14 comp
   n12 --> n14
-  n11 -->|"Multiple items selectable"| n12
+  n10 -->|"Checkbox"| n12
+  n9 -->|"Multiple items selectable"| n10
   n15{{"Are options always visible (not in a dropdown)?"}}
-  n16(["RadioButton"])
-  class n16 comp
-  n15 --> n16
-  n17{{"Is it searchable / filterable?"}}
-  n18(["ComboBox"])
+  n16{{"Are options shown as large selectable cards?"}}
+  n17(["RadioButton.Card"])
+  class n17 comp
+  n16 --> n17
+  n18(["RadioButton"])
   class n18 comp
-  n17 --> n18
-  n19(["Dropdown"])
-  class n19 comp
-  n17 --> n19
-  n15 -->|"In a dropdown"| n17
-  n11 -->|"Single item only"| n15
-  n9 -->|"Not cards"| n11
-  n8 -->|"A selection control"| n9
-  n20{{"Is it a continuous range (slider)?"}}
-  n21(["Slider"])
+  n16 --> n18
+  n15 -->|"RadioButton"| n16
+  n19{{"Is it searchable / filterable?"}}
+  n20(["ComboBox"])
+  class n20 comp
+  n19 --> n20
+  n21(["Dropdown"])
   class n21 comp
-  n20 --> n21
-  n22{{"Does it increment / decrement a value step by step?"}}
-  n23(["Stepper"])
+  n19 --> n21
+  n15 -->|"In a dropdown"| n19
+  n9 -->|"Single item only"| n15
+  n8 -->|"A selection control"| n9
+  n22{{"Is it a continuous range (slider)?"}}
+  n23(["Slider"])
   class n23 comp
   n22 --> n23
-  n24{{"Is it for uploading files?"}}
-  n25(["FileUpload"])
+  n24{{"Does it increment / decrement a value step by step?"}}
+  n25(["Stepper"])
   class n25 comp
   n24 --> n25
-  n26(["Rating"])
-  class n26 comp
-  n24 --> n26
-  n22 -->|"Not a stepper"| n24
-  n20 -->|"Not a slider"| n22
-  n8 -->|"Numeric or file control"| n20
+  n26{{"Is it for uploading files?"}}
+  n27(["FileUpload"])
+  class n27 comp
+  n26 --> n27
+  n28(["Rating"])
+  class n28 comp
+  n26 --> n28
+  n24 -->|"Not a stepper"| n26
+  n22 -->|"Not a slider"| n24
+  n8 -->|"Numeric or file control"| n22
   n6 -->|"Not a toggle"| n8
   n2 -->|"Not a text field"| n6
   n1 -->|"Collects / modifies data"| n2
-  n27{{"Does it trigger an action (a button)?"}}
-  n28{{"Does it show only an icon (no text label)?"}}
-  n29{{"Does it toggle between on and off states?"}}
-  n30(["IconToggleButton"])
-  class n30 comp
-  n29 --> n30
-  n31(["IconButton"])
-  class n31 comp
-  n29 --> n31
-  n28 -->|"Icon only"| n29
-  n32{{"Is it a floating main action of the screen?"}}
-  n33(["FloatingActionButton"])
+  n29{{"Does it trigger an action (a button)?"}}
+  n30{{"Does it show only an icon (no text label)?"}}
+  n31{{"Does it toggle between on and off states?"}}
+  n32(["IconToggleButton"])
+  class n32 comp
+  n31 --> n32
+  n33(["IconButton"])
   class n33 comp
-  n32 --> n33
-  n34(["Button"])
-  class n34 comp
-  n32 --> n34
-  n28 -->|"Has a text label"| n32
-  n27 -->|"A button"| n28
-  n35{{"Does it navigate to a different page or in-page section?"}}
-  n36{{"Is it for in-page navigation?"}}
-  n37{{"Does it switch between content panels (tabs)?"}}
-  n38{{"Is it primary navigation between distinct sections/pages?"}}
-  n39{{"Is it the main app navigation shown as a bottom bar?"}}
-  n40{{"Is it shown as a vertical side bar (large screens)?"}}
-  n41{{"Is it a side menu that slides in from the screen edge?"}}
-  n42(["NavigationDrawer"])
+  n31 --> n33
+  n30 -->|"Icon only"| n31
+  n34{{"Is it a floating main action of the screen?"}}
+  n35(["FloatingActionButton"])
+  class n35 comp
+  n34 --> n35
+  n36(["Button"])
+  class n36 comp
+  n34 --> n36
+  n30 -->|"Has a text label"| n34
+  n29 -->|"A button"| n30
+  n37{{"Does it navigate to a different page or in-page section?"}}
+  n38{{"Is it for in-page navigation?"}}
+  n39{{"Does it switch between content panels (tabs)?"}}
+  n40{{"Is it primary navigation between distinct sections/pages?"}}
+  n41(["Tab"])
+  class n41 comp
+  n40 --> n41
+  n42(["SegmentedControl"])
   class n42 comp
-  n41 --> n42
-  n43(["NavigationRail"])
-  class n43 comp
-  n41 --> n43
-  n40 -->|"Vertical side bar"| n41
-  n44(["NavigationBar"])
+  n40 --> n42
+  n39 -->|"Tabs or segmented control"| n40
+  n43{{"Does it track steps in a multi-step flow?"}}
+  n44(["ProgressTracker"])
   class n44 comp
-  n40 --> n44
-  n39 -->|"Main app navigation"| n40
-  n45(["Tab"])
+  n43 --> n44
+  n45(["DotsIndicator"])
   class n45 comp
-  n39 --> n45
-  n38 -->|"Primary navigation"| n39
-  n46(["SegmentedControl"])
-  class n46 comp
-  n38 --> n46
-  n37 -->|"Tabs or segmented control"| n38
-  n47{{"Does it track steps in a multi-step flow?"}}
-  n48(["ProgressTracker"])
-  class n48 comp
-  n47 --> n48
-  n49(["DotsIndicator"])
+  n43 --> n45
+  n39 -->|"Not tabs"| n43
+  n38 -->|"In-page"| n39
+  n46{{"Is it a side menu that slides in from the screen edge?"}}
+  n47(["ModalNavigationDrawer"])
+  class n47 comp
+  n46 --> n47
+  n48{{"Is it the main app navigation shown as a bottom bar?"}}
+  n49(["NavigationBar"])
   class n49 comp
-  n47 --> n49
-  n37 -->|"Not tabs"| n47
-  n36 -->|"In-page"| n37
+  n48 --> n49
   n50{{"Is it an inline text hyperlink?"}}
   n51(["TextLink"])
   class n51 comp
@@ -630,8 +633,10 @@ flowchart LR
   n52(["Button"])
   class n52 comp
   n50 --> n52
-  n36 -->|"Cross-page"| n50
-  n35 -->|"Navigation"| n36
+  n48 -->|"Not a bottom bar"| n50
+  n46 -->|"Not a side menu"| n48
+  n38 -->|"Cross-page"| n46
+  n37 -->|"Navigation"| n38
   n53{{"Does it cover the full screen (modal)?"}}
   n54{{"Is it specifically for destructive / confirmation actions?"}}
   n55(["AlertDialog"])
@@ -654,9 +659,9 @@ flowchart LR
   class n61 comp
   n59 --> n61
   n53 -->|"Floating / anchored"| n59
-  n35 -->|"Overlay / popup"| n53
-  n27 -->|"Navigation or overlay"| n35
-  n1 -->|"Action or navigation"| n27
+  n37 -->|"Overlay / popup"| n53
+  n29 -->|"Navigation or overlay"| n37
+  n1 -->|"Action or navigation"| n29
   n0 -->|"A control (input, action, or navigation)"| n1
   n62{{"Does it communicate status or progress?"}}
   n63{{"Is it a temporary notification?"}}
@@ -685,11 +690,11 @@ flowchart LR
   n74(["CircularMeter"])
   class n74 comp
   n73 --> n74
-  n75{{"Is it divided into discrete segments?"}}
-  n76(["SegmentedGauge"])
+  n75{{"Is it a read-only star rating?"}}
+  n76(["RatingDisplay"])
   class n76 comp
   n75 --> n76
-  n77(["Meter"])
+  n77(["SegmentedGauge"])
   class n77 comp
   n75 --> n77
   n73 -->|"Linear or segmented"| n75
@@ -698,52 +703,42 @@ flowchart LR
   n63 -->|"Not a notification"| n65
   n62 -->|"Status or feedback"| n63
   n78{{"Is it structural content (layout or display)?"}}
-  n79{{"Is it the whole screen layout (bars, content, FAB, snackbar slots)?"}}
-  n80(["Scaffold"])
-  class n80 comp
-  n79 --> n80
-  n81{{"Is it the top bar of a screen (title, navigation, actions)?"}}
-  n82{{"Is it at the bottom of the screen (actions, FAB)?"}}
-  n83(["BottomAppBar"])
+  n79{{"Is it a bar at the top or bottom edge of a screen?"}}
+  n80{{"Is it at the bottom of the screen?"}}
+  n81(["BottomAppBar"])
+  class n81 comp
+  n80 --> n81
+  n82(["TopAppBar"])
+  class n82 comp
+  n80 --> n82
+  n79 -->|"Screen bar"| n80
+  n83(["Card"])
   class n83 comp
-  n82 --> n83
-  n84(["TopAppBar"])
-  class n84 comp
-  n82 --> n84
-  n81 -->|"Screen bar"| n82
-  n85{{"Is it a row of a list (text, icon, trailing action)?"}}
-  n86(["ListItem"])
+  n79 --> n83
+  n78 -->|"Content structure"| n79
+  n84{{"Is it an icon or a user image?"}}
+  n85{{"Is it a user profile picture?"}}
+  n86(["Avatar"])
   class n86 comp
   n85 --> n86
-  n87(["Card"])
-  class n87 comp
-  n85 --> n87
-  n81 -->|"Content container"| n85
-  n79 -->|"A part of the screen"| n81
-  n78 -->|"Layout structure"| n79
-  n88{{"Is it an icon or a user image?"}}
-  n89{{"Is it a user profile picture?"}}
-  n90(["Avatar"])
-  class n90 comp
-  n89 --> n90
-  n91{{"Is it a picture or an illustration?"}}
-  n92(["Image"])
+  n87{{"Is it a picture or an illustration?"}}
+  n88(["Image"])
+  class n88 comp
+  n87 --> n88
+  n89(["Icon"])
+  class n89 comp
+  n87 --> n89
+  n85 -->|"Not a profile picture"| n87
+  n84 -->|"Icon or image"| n85
+  n90{{"Is it a separator line between sections?"}}
+  n91(["Divider"])
+  class n91 comp
+  n90 --> n91
+  n92(["Tag"])
   class n92 comp
-  n91 --> n92
-  n93(["Icon"])
-  class n93 comp
-  n91 --> n93
-  n89 -->|"Not a profile picture"| n91
-  n88 -->|"Icon or image"| n89
-  n94{{"Is it a separator line between sections?"}}
-  n95(["Divider"])
-  class n95 comp
-  n94 --> n95
-  n96(["Tag"])
-  class n96 comp
-  n94 --> n96
-  n88 -->|"Text or separator"| n94
-  n78 -->|"Visual element or utility"| n88
+  n90 --> n92
+  n84 -->|"Text or separator"| n90
+  n78 -->|"Visual element or utility"| n84
   n62 -->|"Structure, layout, or utility"| n78
   n0 -->|"Display, structure, or utility component"| n62
   classDef comp fill:#094171,color:#fff,stroke:#094171

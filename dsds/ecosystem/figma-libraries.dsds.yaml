@@ -1,10 +1,10 @@
 kind: entry
 id: figma-libraries
 name: Les bibliothèques Figma
-description: Les bibliothèques Figma de l’écosystème Spark, trouvées par la recherche de composants du fichier Spark Design System.
+description: Les bibliothèques Figma de l’écosystème Spark, lues dans le panneau des bibliothèques du fichier Spark Design System.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - figma
   group: ecosystem
@@ -14,14 +14,23 @@ sections:
     items:
       - level: should
         statement: "Un composant de LBC Global (Category button, Feedback buttons, Tag highlight, Sales status tags, Purchase status tags, Pro boost options, Button Paypal) est hors Spark : à signaler comme tel."
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System
+            role: "Figma, recherche de composants du fichier Spark Design System : ces sept composants sont dans la bibliothèque LBC Global Component Library, distincte de la bibliothèque Spark Design System (relevé du 2026-12-18)"
         checks:
           - kind: manual
       - level: must-not
-        statement: "Ne pas prendre un composant de la bibliothèque « [DRAFT] Spark rebranding » : c’est un brouillon."
+        statement: "Ne pas prendre un composant d’une bibliothèque de brouillon (« [DRAFT] Spark rebranding », « [Draft] Test Rebranding ») : c’est un brouillon."
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System
+            role: "Figma, panneau des bibliothèques du fichier Spark Design System : les deux bibliothèques portent « DRAFT » ou « Draft » dans leur nom et ne sont pas ajoutées au fichier (relevé du 2026-12-18)"
         checks:
           - kind: manual
       - level: must-not
-        statement: "Ne pas prendre un composant de Largus, de MUI for Figma ou de Panda library : des bibliothèques anciennes ou tierces, hors Spark."
+        statement: "Ne pas prendre un composant de Largus, de MUI for Figma ou de Panda library : ces bibliothèques de l’organisation ne sont pas des bibliothèques Spark."
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System
+            role: "Figma, panneau des bibliothèques du fichier Spark Design System : « Largus - Web », « Largus - Tokens », « Panda library » et « MUI for Figma v5.4.0 - Material UI ADEVINTA » sont disponibles dans l’organisation, mais le fichier ne les a pas ajoutées (relevé du 2026-12-18)"
         checks:
           - kind: manual
   - kind: definitions
@@ -31,8 +40,22 @@ sections:
       - term: Spark Design System
         definition: "Les composants de Spark, pour le web, Android et iOS : Button, Chip, Tag, Card, Selection card, Snackbar - Toast, Menu, Bottom Sheet, Table…"
       - term: LBC Global Component Library
-        definition: Des composants propres à leboncoin, hors Spark.
+        definition: Des composants propres à leboncoin, hors Spark, ajoutés au fichier Spark Design System.
+      - term: LBC Iconography
+        definition: "La bibliothèque d’icônes de leboncoin, ajoutée au fichier Spark Design System. Les icônes sont hors de Spark (<dsds:spark-outside>)."
+      - term: LBC Common Library
+        definition: Une bibliothèque ajoutée au fichier Spark Design System. Son contenu n’a pas été relu.
       - term: "[DRAFT] Spark rebranding"
-        definition: Un brouillon du rebranding de Spark.
-      - term: Largus - Web, MUI for Figma v5.4.0, Panda library
-        definition: Des bibliothèques anciennes ou tierces.
+        definition: "Un brouillon du rebranding de Spark. « [Draft] Test Rebranding » est un autre brouillon du même genre."
+      - term: Largus - Web, Largus - Tokens, MUI for Figma v5.4.0, Panda library
+        definition: Des bibliothèques de l’organisation qui ne sont pas des bibliothèques Spark, et que le fichier Spark Design System n’a pas ajoutées.
+refs:
+  - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System
+    rel: design
+    role: Fichier Figma Spark Design System, dont le panneau des bibliothèques est la source de cette entrée
+  - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs
+    rel: design
+    role: Fichier Figma Spark Component Specs, une page de specs par composant
+  - href: https://www.figma.com/design/Bb9KfyAxvpbSprnUDmWUnt/LBC-Iconography
+    rel: design
+    role: Fichier Figma LBC Iconography, la bibliothèque d’icônes de leboncoin

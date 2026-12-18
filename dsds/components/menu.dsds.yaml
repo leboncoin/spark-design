@@ -11,7 +11,7 @@ metadata:
     kind: image
     url: assets/menu.png
     alt: "Aperçu de Menu : un bouton arrondi au-dessus d’une liste qui a le titre « Label » et deux lignes d’items, avec un curseur de souris, sur un fond en dégradé violet et bleu."
-    note: Illustration du spec du designer Spark (zh-draft).
+    note: Illustration du spec du designer Spark (zh-draft), supprimé depuis.
   group: component.navigation
 sections:
   - kind: guidelines
@@ -19,75 +19,88 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Proposer une liste d’actions liées à un élément ou contexte spécifique.
+        statement: Utiliser un Menu pour proposer une liste d’actions liées à un élément ou à un contexte précis.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Fournir des actions secondaires qui ne tiennent pas dans l’UI principale.
+        statement: Utiliser un Menu pour les actions de débordement, qui ne tiennent pas dans l’UI principale.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Actions destructives dans un cadre contrôlé.
+        statement: Utiliser un Menu pour laisser choisir une action parmi plusieurs actions liées.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
+      - level: should
+        statement: Utiliser un Menu pour proposer une action secondaire ou destructive dans un cadre contrôlé.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: 2 options seulement → préférer un toggle ou un segmented control.
+        statement: "Éviter un Menu pour deux options seulement : préférer un toggle ou un segmented control."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Options nécessitant formulaire ou confirmation → dialog ou bottom sheet.
+        statement: "Éviter un Menu pour des options qui demandent un formulaire ou une confirmation : préférer un dialog ou une bottom sheet."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Navigation entre vues → tabs ou navigation drawer.
+        statement: "Éviter un Menu pour naviguer entre des vues : préférer des tabs ou un navigation drawer."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Sélections multiples → dropdown.
+        statement: "Éviter un Menu pour des sélections multiples : préférer un dropdown."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
+            role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     items:
       - level: should
         statement: Écrire des labels courts (1 à 3 mots) qui disent l’action, avec un verbe suivi d’un nom si besoin (« Modifier », « Supprimer », « Copier le lien »).
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/77a323
+            role: Spark, page zeroheight, onglet Content
       - level: should
         statement: Écrire les labels en casse de phrase, pas en casse de titre.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/77a323
+            role: Spark, page zeroheight, onglet Content
       - level: should
         statement: Placer les actions destructives en dernier, séparées des autres par un séparateur.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/77a323
+            role: Spark, page zeroheight, onglet Content
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/59f82c
+            role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
         statement: "Mettre des icônes à tous les items d’un groupe, ou à aucun."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/77a323
+            role: Spark, page zeroheight, onglet Content
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/59f82c
+            role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
-        statement: Limiter les sous-menus en cascade à 3 niveaux.
+        statement: Limiter les sous-menus en cascade à 3 au plus.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/59f82c
+            role: Spark, page zeroheight, onglet Design Guidelines
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
       - level: should
         statement: "Sur le web, mettre un Menu.GroupLabel dans chaque Menu.Group, pour nommer le groupe : le lecteur d’écran annonce le label avant les items."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L268-L283
             role: Spark web, documentation Storybook de Menu, sections ARIA Roles and Attributes et Screen Reader Support
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: "Sur le web, garder les touches du patron WAI-ARIA Menu Button : flèches haut et bas, Début, Fin, Entrée ou Espace pour activer, Échap pour fermer, Tab pour sortir."
         evidence:
@@ -95,22 +108,21 @@ sections:
             role: Spark web, documentation Storybook de Menu, section Keyboard Interactions
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.test.tsx#L111
             role: Spark web, test de Menu, fermeture avec Échap
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: À la fermeture du menu, le focus revient sur le déclencheur.
+        statement: "Sur le web, garder les touches des sous-menus : la flèche droite sur le déclencheur d’un sous-menu l’ouvre et met le focus sur son premier item, la flèche gauche le ferme et rend le focus au déclencheur, et Échap dans un sous-menu ferme seulement ce sous-menu."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L258-L265
+            role: Spark web, documentation Storybook de Menu, section Keyboard Interactions
+      - level: should
+        statement: "Sur le web, à l’ouverture du menu, le focus va au premier item, ou au dernier quand le menu s’ouvre avec la flèche haut ; à la fermeture, le focus revient sur le déclencheur."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L285-L291
             role: Spark web, documentation Storybook de Menu, section Focus Management
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Un item désactivé est annoncé comme indisponible aux technologies d’assistance (aria-disabled).
+        statement: Sur le web, un item désactivé est annoncé comme indisponible aux technologies d’assistance (aria-disabled).
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L275
             role: Spark web, documentation Storybook de Menu, aria-disabled sur les items désactivés
-          - href: https://spark.adevinta.com/1186e1705/p/799d00
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: "Sur iOS et Android, le menu de Spark enveloppe le menu natif de la plateforme (<dsds:spark#natif>) : il en garde le comportement."
         evidence:
@@ -120,6 +132,11 @@ sections:
             role: Spark Android, DropdownMenu.kt, le DropdownMenu de Material 3
         checks:
           - kind: manual
+      - level: should
+        statement: "Sur Android, fermer le menu dans onDismissRequest, que DropdownMenu appelle au toucher hors du menu ou à la touche Retour."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L112-L113
+            role: Spark Android, DropdownMenu, documentation de onDismissRequest
       - level: may
         statement: Sur le web, utiliser Menu.CheckboxItem pour cocher plusieurs items, ou Menu.RadioItem pour n’en choisir qu’un dans un Menu.RadioGroup ; le menu reste ouvert après le choix.
         evidence:
@@ -141,19 +158,58 @@ sections:
             role: Spark web, Menu.SubmenuTrigger, icône de flèche à la fin de l’item
   - kind: definitions
     for: all
+    title: Anatomie sur le web
+    context: anatomy
+    items:
+      - id: part-1
+        term: Menu.Trigger
+        definition: Le bouton qui ouvre et ferme le menu.
+      - id: part-2
+        term: Menu.Portal
+        definition: Le conteneur qui rend le menu dans une autre partie du DOM, pour éviter les problèmes de z-index et de débordement.
+      - id: part-3
+        term: Menu.Positioner
+        definition: Le conteneur qui place le menu par rapport au déclencheur et aux bords de l’écran.
+      - id: part-4
+        term: Menu.Popup
+        definition: Le conteneur défilant qui tient les items du menu.
+      - id: part-5
+        term: Menu.Item
+        definition: Un item qui lance une action.
+      - id: part-6
+        term: Menu.LinkItem
+        definition: Un item qui mène à une URL.
+      - id: part-7
+        term: Menu.CheckboxItem
+        definition: Un item qui se coche et se décoche.
+      - id: part-8
+        term: Menu.RadioGroup et Menu.RadioItem
+        definition: Un groupe d’items dont un seul est choisi à la fois.
+      - id: part-9
+        term: Menu.Group et Menu.GroupLabel
+        definition: Un groupe d’items liés, et le label qui le nomme.
+      - id: part-10
+        term: Menu.Separator
+        definition: Le trait qui sépare des items ou des groupes.
+      - id: part-11
+        term: Menu.Submenu et Menu.SubmenuTrigger
+        definition: Un sous-menu, et l’item qui l’ouvre.
+  - kind: definitions
+    for: all
     title: Conflit entre les sources
     items:
       - refs:
           - to: spark#menu-native
             rel: same-as
+      - refs:
           - to: spark#menu-spec-code
             rel: same-as
 alternatives:
   - to: dropdown
 refs:
-  - href: https://spark.adevinta.com/1186e1705/p/799d00
+  - href: https://spark.adevinta.com/1186e1705/p/799d00-menu/b/209636
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Overview
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36813
     rel: design
     role: Composant du fichier Figma Spark Design System

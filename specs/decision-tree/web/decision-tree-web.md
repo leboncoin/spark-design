@@ -4,6 +4,8 @@ Answer the questions to find the component to use.
 
 Source: Spark Storybook, *Components list > Decision tree*.
 
+Each link opens the DSDS entry of the component, a YAML file in French. A name in bold has no DSDS entry yet.
+
 ## Overview
 
 Start here, then go to the family section.

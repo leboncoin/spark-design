@@ -1,7 +1,7 @@
 kind: token
 id: opacity.dim-3
 name: dim-3
-description: Le niveau d’opacité des éléments et des composants désactivés.
+description: Le niveau d’opacité des éléments et des composants désactivés. Sur le web, il voile aussi la fenêtre parente quand une fenêtre imbriquée s’ouvre ; le voile derrière une fenêtre est dim-1.
 metadata:
   updated:
     date: 2026-12-18
@@ -13,15 +13,17 @@ sections:
     for: all
     items:
       - level: should
-        statement: opacity-dim-3 sur un élément désactivé ; bg-overlay/dim-3 pour le voile d’une fenêtre.
+        statement: "Sur le web, poser opacity-dim-3 sur un élément désactivé."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L7
             role: Spark web, Card, disabled:opacity-dim-3
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L20
-            role: Spark web, Dialog, bg-overlay/dim-3 sur la fenêtre sous une fenêtre imbriquée
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L838-L842
             role: Spark Android, SparkColors, dim3 pour l’émphase désactivée
           - href: https://spark.adevinta.com/1186e1705/p/08fa21
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-3 porte l’usage Disabled
+refs:
+  - to: color.overlay
+    rel: relates-to
+    role: Le voile d’une fenêtre, qui prend dim-1 ; dim-3 voile la fenêtre parente sous une fenêtre imbriquée
 source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L128
 tokenType: number

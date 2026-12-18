@@ -23,35 +23,37 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L14
             role: Spark web, documentation Storybook de Meter, description
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
       - level: should
-        statement: Valeur proportionnelle unique, non comparative.
+        statement: Utiliser un Meter pour une seule valeur proportionnelle, lue d’un coup d’œil.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
       - level: should-not
-        statement: Comparer plusieurs valeurs → utiliser un autre composant.
+        statement: Éviter un Meter pour comparer plusieurs valeurs.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/207b6b
+            role: Spark, page zeroheight, onglet Design Guidelines, section Dos & Don’ts
       - level: should-not
-        statement: Données précises ou analytiques.
+        statement: Éviter un Meter pour des données précises ou analytiques.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
       - level: should-not
-        statement: Valeurs au-dessus de 100% ou processus multi-étapes.
+        statement: Éviter un Meter pour une valeur au-dessus de 100 % ou pour un processus en plusieurs étapes.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
       - level: should-not
-        statement: Tâche en cours → utiliser <dsds:progress>.
+        statement: Pour la progression d’une tâche en cours, utiliser un <dsds:progress> plutôt qu’un Meter.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L16-L21
             role: Spark web, documentation Storybook de Meter, avertissement sur le Progress
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
+            role: Spark, page zeroheight, onglet Overview, section Use cases
   - kind: guidelines
     for: all
     items:
@@ -67,10 +69,14 @@ sections:
       - level: must
         statement: "Laisser le texte suivre les réglages d’accessibilité du système (zoom) : à 200 %, la valeur et le libellé restent lisibles."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/019624
+            role: Spark, page zeroheight, onglet A11Y, section Zoom
         checks:
           - kind: manual
+      - level: must
+        refs:
+          - to: a11y-colors#color-not-alone
+            rel: same-as
       - level: should
         statement: Fournir value, min et max, qui donnent aria-valuenow, aria-valuemin et aria-valuemax, et les mettre à jour quand la valeur change.
         evidence:
@@ -81,15 +87,15 @@ sections:
       - level: should
         statement: Écrire un libellé court et non redondant.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/74c069
+            role: Spark, page zeroheight, onglet Content, section Label
       - level: should
         statement: Écrire la valeur d’un ratio en pourcentage, arrondie à l’entier.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L33-L52
             role: Spark web, test de Meter, valeur lue en pourcentage
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/74c069
+            role: Spark, page zeroheight, onglet Content, section Value
       - level: may
         statement: Animer l’entrée de l’indicateur, de 0 jusqu’à sa valeur ; la transition est coupée quand la personne demande moins de mouvement.
         evidence:
@@ -97,13 +103,6 @@ sections:
             role: Spark web, Meter.Track, animation à l’entrée dans la fenêtre
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/MeterTrack.styles.ts#L13
             role: Spark web, styles de l’indicateur, transition et motion-reduce
-      - level: must-not
-        statement: Ne pas porter le niveau par la couleur seule.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -117,6 +116,13 @@ sections:
       - level: should-not
         refs:
           - to: shared-platform#absent-android
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#meter-spec-code
             rel: same-as
   - kind: definitions
     for: all
@@ -142,7 +148,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/57e756
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, Animation, A11Y
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36747
     rel: design
     role: Composant du fichier Figma Spark Design System

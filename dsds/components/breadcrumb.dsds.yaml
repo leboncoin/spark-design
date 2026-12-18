@@ -24,12 +24,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L13
             role: Storybook, components-breadcrumb, introduction
           - href: https://spark.adevinta.com/1186e1705/p/7412aa
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should-not
-        statement: Éviter le Breadcrumb sur une page sans hiérarchie ni niveau parent.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/7412aa
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, introduction
   - kind: guidelines
     for: all
     items:
@@ -69,11 +64,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/breadcrumb/Breadcrumb.doc.mdx#L80-L84
             role: Storybook, components-breadcrumb, section Truncate
-      - level: may
-        statement: Sur mobile, le fil d’Ariane peut être masqué quand la place manque.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/7412aa
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -102,6 +92,36 @@ sections:
       - id: part-3
         term: Breadcrumb.Separator
         definition: Le séparateur entre deux niveaux.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#breadcrumb-current-page
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Un chemin à trois niveaux
+        description: |-
+          Les niveaux parents sont des liens, la page courante est Breadcrumb.CurrentPage, et aria-label nomme la région de navigation.
+
+          ```tsx
+          <Breadcrumb aria-label="Breadcrumb">
+            <Breadcrumb.Item>
+              <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator />
+            <Breadcrumb.Item>
+              <Breadcrumb.Link href="/components">Components</Breadcrumb.Link>
+            </Breadcrumb.Item>
+            <Breadcrumb.Separator />
+            <Breadcrumb.Item>
+              <Breadcrumb.CurrentPage>Breadcrumb</Breadcrumb.CurrentPage>
+            </Breadcrumb.Item>
+          </Breadcrumb>
+          ```
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/7412aa
     rel: relates-to

@@ -17,10 +17,15 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L7
             role: Spark web, thème clair, --color-on-accent-container
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
             note: Écart connu et décidé par le propriétaire du DS.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#on-accent-container-ai-hovered
+            rel: same-as
 source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L7
 tokenType: color

@@ -15,10 +15,14 @@ sections:
     items:
       - level: should
         statement: "Utiliser Card.Content dans <dsds:card> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Content.tsx#L21
+            role: Spark web, code de Card.Content, qui lit le contexte de Card (design, intent et hasType)
   - kind: guidelines
     for: all
     items:
-      - level: should
+      - id: card-title
+        level: should
         statement: Le titre de la carte est un titre h2 ou h3 dans Card.Content, et aria-labelledby le désigne.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L147

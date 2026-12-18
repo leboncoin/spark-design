@@ -1,18 +1,18 @@
 kind: component
 id: label
 name: Label
-description: Le texte qui décrit un champ de formulaire et lui donne son nom accessible.
+description: Le texte qui décrit un champ de formulaire et lui donne son nom accessible ; un composant du web seulement.
 metadata:
   updated:
     date: 2026-12-18
   tags:
-    - indicators
+    - data-inputs
   preview:
     kind: image
     url: assets/label.webp
     alt: "Vignette générique du composant Label : deux traits clairs, l’un long et l’autre court, sur un dégradé violet et bleu. Elle ne montre pas le composant."
     note: Illustration du catalogue Android de Spark (spark-catalog, variante nuit).
-  group: component.indicators
+  group: component.data-inputs
 sections:
   - kind: guidelines
     for: all
@@ -24,7 +24,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L10
             role: Storybook, components-label, description du composant
           - href: https://spark.adevinta.com/1186e1705/p/59f539
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, description du composant
   - kind: guidelines
     for: all
     items:
@@ -33,6 +33,8 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L65
             role: Storybook, components-label, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/59f539
+            role: Spark, page zeroheight, section Accessibility
         checks:
           - kind: manual
       - level: must
@@ -47,16 +49,20 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L65
             role: Storybook, components-label, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/59f539
+            role: Spark, page zeroheight, section Accessibility
       - level: should
-        statement: Un Label agrandit la zone cliquable du champ qu’il décrit, et un clic sur le Label donne le focus au champ.
+        statement: Un clic sur le Label donne le focus au champ qu’il décrit.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/59f539
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Behaviour - interactions
       - level: may
         statement: Changer l’indicateur de champ obligatoire en passant children à Label.RequiredIndicator.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L55-L57
             role: Storybook, components-label, section Required
+          - href: https://spark.adevinta.com/1186e1705/p/59f539
+            role: Spark, page zeroheight, section Types / Variants
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -82,10 +88,17 @@ sections:
       - id: part-2
         term: Label.RequiredIndicator
         definition: L’indicateur facultatif d’un champ obligatoire, rendu dans le Label.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#label-required-indicator-color
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/59f539
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, sections Anatomy, Behaviour, Types / Variants, Colour and sizes et Accessibility
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/label

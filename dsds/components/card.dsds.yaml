@@ -32,43 +32,75 @@ sections:
     for: all
     items:
       - level: must
-        statement: Le titre de la carte est un titre (h2 ou h3) dans Card.Content, jamais dans Card.Type, qui n’est qu’une étiquette.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L147
-            role: Spark web, documentation Storybook de Card, section Heading Hierarchy
-        checks:
-          - kind: manual
-      - level: must
-        statement: "Une carte statique est un conteneur ; une carte interactive l’est en entier. Si elle contient des boutons ou des liens, ne pas tout envelopper dans un a : LinkBox et LinkBox.Raised."
+        statement: Une carte statique est un conteneur ; une carte interactive l’est en entier.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L111
             role: Spark web, documentation Storybook de Card, section LinkBox (un lien dans un lien est interdit)
-          - href: https://spark.adevinta.com/1186e1705/p/51f428
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/342b48
             role: Spark, page zeroheight, onglet Guidelines Design
         checks:
           - kind: manual
       - level: should
-        statement: Pour une carte cliquable, asChild sur un a ou un button ; un lien dans une carte-lien passe par LinkBox.
+        refs:
+          - to: card-content#card-title
+            rel: same-as
+      - level: should
+        statement: "Avec une bannière, la bordure d’une carte outlined est plus épaisse : 2 px (border-width-md) sur le web et 2 dp (Card.HighlightOutlined) sur Android ; sans bannière, 1 px et 1 dp (Card.Outlined)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L49
+            role: Spark web, Card.styles.tsx, border-md avec Card.Type et border-sm sans
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L622-L626
+            role: Spark Android, Card.HighlightOutlined, borderWidth de 2 dp par défaut
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L344-L349
+            role: Spark Android, Card.Outlined, borderWidth de 1 dp par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/342b48
+            role: Spark, page zeroheight, onglet Guidelines Design
+      - level: should
+        statement: Chaque carte d’une liste a un appel à l’action unique, distinct de celui des autres cartes.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/930d1a
+            role: Spark, page zeroheight, onglet A11Y
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, si une carte contient des boutons ou des liens, ne pas envelopper toute la carte dans un a : utiliser LinkBox et LinkBox.Raised."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L111
+            role: Spark web, documentation Storybook de Card, section LinkBox (un lien dans un lien est interdit)
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, pour une carte cliquable, mettre asChild sur un a ou un button ; un lien dans une carte-lien passe par LinkBox.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/utils.ts#L75
             role: Spark web, utils.ts, la carte devient interactive avec un a ou un button
       - level: should
-        statement: Avec une bannière, la bordure d’une carte outlined fait 2 px (border-width-md) ; sans bannière, 1 px.
+        statement: Sur le web, plusieurs cartes dans une liste ont un balisage de liste (ul et li).
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L49
-            role: Spark web, Card.styles.tsx, border-md avec Card.Type et border-sm sans
-          - href: https://spark.adevinta.com/1186e1705/p/51f428
-            role: Spark, page zeroheight, onglet Guidelines Design
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/930d1a
+            role: Spark, page zeroheight, onglet A11Y
       - level: should
-        statement: Plusieurs cartes dans une liste ont un balisage de liste (ul et li).
+        statement: "Sur Android, pour une carte avec bannière, utiliser Card.HighlightFlat, Card.HighlightElevated ou Card.HighlightOutlined : la bannière est le paramètre heading, de couleur main par défaut : le paramètre est headingColor pour Card.HighlightFlat et Card.HighlightElevated, headingAndBorderColor pour Card.HighlightOutlined (qui colore aussi la bordure)."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/51f428
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Chaque carte d’une liste a un appel à l’action unique, distinct de celui des autres cartes.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/51f428
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L551
+            role: Spark Android, Card.HighlightFlat
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L480
+            role: Spark Android, Card.HighlightElevated
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L622
+            role: Spark Android, Card.HighlightOutlined
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.md#L47-L71
+            role: Spark Android, documentation de Card, sections Highlight Flat Card et Highlight Elevated Card
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#card-spec-code
+            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie
@@ -76,7 +108,7 @@ sections:
     items:
       - id: type
         term: Banner
-        definition: Une bannière en dégradé, en haut de la carte, qui dit son type ou sa catégorie (« Best seller »).
+        definition: Une bannière en dégradé, en haut de la carte, qui dit son type ou sa catégorie (« Best seller »). Sur Android, c’est le paramètre heading des cartes Highlight.
         uses:
           - to: card-type
       - id: content
@@ -128,7 +160,7 @@ source:
     role: SparkCard (exact)
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L344
-    role: Card.Outlined (approx)
+    role: Card.Outlined (approx) ; les cartes avec bannière sont Card.HighlightFlat, Card.HighlightElevated et Card.HighlightOutlined
 imports:
   - platform: web
     code: import { Card } from '@spark-ui/components/card'

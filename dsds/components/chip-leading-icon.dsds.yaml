@@ -14,7 +14,10 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser Chip.LeadingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser Chip.LeadingIcon dans <dsds:chip> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L99-L102
+            role: Spark web, useChipElement, la Chip cherche ses parties parmi ses enfants
   - kind: guidelines
     for: all
     items:

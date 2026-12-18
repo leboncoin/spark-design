@@ -14,14 +14,12 @@ sections:
     for: all
     items:
       - level: must-not
-        statement: "Ne pas écrire text-danger ni bg-danger-container : écrire error."
+        statement: "Sur le web, ne pas écrire text-danger ni bg-danger-container : écrire error."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: Spark web, thème Tailwind ; danger n’est pas un token du thème
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.stories.tsx#L22
             role: 'Spark web, story du contrast check, Tag avec intent="danger" ; une prop de composant'
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7

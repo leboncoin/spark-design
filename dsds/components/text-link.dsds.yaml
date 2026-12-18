@@ -19,7 +19,7 @@ sections:
     framing: when-to-use
     items:
       - level: must
-        statement: "Un TextLink est toujours dans un paragraphe, de la couleur et de la taille de son parent : un lien isolé n’existe pas, il se traite comme un Button."
+        statement: "Un TextLink est toujours dans un paragraphe, de la couleur et de la taille de son parent : un lien isolé n’existe pas, il se traite comme un <dsds:button>, même avec un style de lien souligné."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L14
             role: Spark web, documentation Storybook de TextLink, un lien en ligne
@@ -37,20 +37,15 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L50
             role: Spark web, TextLink, commentaire du composant
       - level: should-not
-        statement: "Éviter un TextLink pour une action principale : utiliser un Button."
+        statement: "Éviter un TextLink pour une action, principale ou secondaire : utiliser un <dsds:button>, qui exécute une action, alors que le TextLink mène à une autre page ou à une autre information."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: "Spark, page zeroheight, onglet Overview, tableau « When to use a Text Link vs. a Button? » (navigation : Text Link ; action principale et action secondaire : Button)"
+          - href: https://spark.adevinta.com/1186e1705/p/34b742
+            role: "Spark, page zeroheight du Button, onglet Overview, tableau « Difference between button and text link » (Button : « Performs an action » ; TextLink : « Leads to another page or info »)"
   - kind: guidelines
     for: all
     items:
-      - level: must
-        statement: Un TextLink de type Isolated, pour une action secondaire dans un paragraphe qui ne mène pas à une autre page, est sémantiquement un bouton, pas un lien.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/75ed11
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
       - level: must
         statement: Chaque lien dit où il va, de façon explicite ; un lien qui ouvre une nouvelle page porte une icône qui l’indique et « nouvelle page » dans l’attribut title.
         evidence:
@@ -61,8 +56,8 @@ sections:
       - level: should
         statement: Garder le texte court, quatre mots au plus ; un texte long est difficile à parcourir.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/75ed11
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11-textlink/b/6241f1
+            role: Spark, page zeroheight, onglet Content
       - level: should
         statement: bold met un lien en valeur dans un paragraphe ; intent règle sa couleur (current par défaut).
         evidence:
@@ -71,14 +66,14 @@ sections:
       - level: should
         statement: Sur mobile et sur les apps, éviter plusieurs liens dans un même paragraphe, pour l’accessibilité.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11-textlink/b/29c05c
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
         statement: Garder le soulignement et le gras par défaut ; ne les retirer que dans des cas précis.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.tsx#L23-L26
             role: Spark web, TextLink, commentaire de la prop underline
-          - href: https://spark.adevinta.com/1186e1705/p/75ed11
+          - href: https://spark.adevinta.com/1186e1705/p/75ed11-textlink/b/29c05c
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: may
         statement: Un <dsds:icon> de Spark peut se placer dans un TextLink ; le soulignement (underline) est vrai par défaut.
@@ -90,6 +85,50 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/75ed11
             role: Spark, page zeroheight, onglet Overview
+  - kind: guidelines
+    for: all
+    title: Lien en ligne et bouton isolé par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur Android, donner un onClickLabel à TextLink : le paramètre est obligatoire et nomme l’action pour les lecteurs d’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L96
+            role: Spark Android, documentation de TextLink, paramètre onClickLabel
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L118-L120
+            role: Spark Android, TextLink, onClickLabel sans valeur par défaut
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L118-L120
+            role: compilation
+            note: La signature de TextLink n’a pas de valeur par défaut pour onClickLabel.
+      - level: should
+        statement: "Sur le web, TextLink est le lien en ligne, une balise a dans un paragraphe ; pour un lien qui se tient seul, utiliser un <dsds:button>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/text-link/TextLink.doc.mdx#L14
+            role: Spark web, documentation Storybook de TextLink, un lien en ligne
+      - level: should
+        statement: "Sur Android, TextLink est le texte cliquable, avec un AnnotatedString ; pour un lien qui se tient seul, utiliser TextLinkButton, un bouton souligné."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L93-L96
+            role: Spark Android, documentation de TextLink, texte annoté et onClickLabel
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L166-L185
+            role: Spark Android, TextLinkButton, un bouton de lien souligné avec onClick
+      - level: should
+        statement: "Sur iOS, SparkTextLink est un contrôle à part, un Button SwiftUI avec le trait lien, un texte et une image facultative, et non un fragment de texte : son nom accessible est son texte, sauf accessibilityLabel."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextLink/Sources/Core/View/SparkTextLink.swift#L153-L166
+            role: Spark iOS, SparkTextLink, init (texte, image, action) et Button du corps
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextLink/Sources/Core/View/SparkTextLink.swift#L79-L80
+            role: Spark iOS, documentation de SparkTextLink, accessibilityLabel égal au texte
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#button-icon-button-size-sm
+            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie
@@ -119,10 +158,10 @@ source:
     role: Spark web, TextLink
   - platform: ios
     href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextLink/Sources/Core/View/SparkTextLink.swift#L95
-    role: SparkTextLink (exact)
+    role: SparkTextLink (approx)
   - platform: android
-    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L185
-    role: TextLinkButton (exact)
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/text/TextLink.kt#L118
+    role: TextLink (approx)
 imports:
   - platform: web
     code: import { TextLink } from '@spark-ui/components/text-link'

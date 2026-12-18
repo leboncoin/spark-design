@@ -112,74 +112,84 @@ flowchart LR
   class n46 comp
   n45 --> n46
   n47{{"Does it open a contextual action menu?"}}
-  n48(["BottomSheet"])
-  class n48 comp
-  n47 --> n48
-  n49(["Popover"])
+  n48{{"Does it list actions to trigger (not a value to select)?"}}
+  n49(["Menu"])
   class n49 comp
-  n47 --> n49
+  n48 --> n49
+  n50(["BottomSheet"])
+  class n50 comp
+  n48 --> n50
+  n47 -->|"Contextual menu"| n48
+  n51(["Popover"])
+  class n51 comp
+  n47 --> n51
   n45 -->|"Floating / anchored"| n47
   n33 -->|"Overlay / popup"| n45
   n29 -->|"Navigation or overlay"| n33
   n1 -->|"Action or navigation"| n29
   n0 -->|"A control (input, action, or navigation)"| n1
-  n50{{"Does it communicate status or progress?"}}
-  n51{{"Is it a temporary notification?"}}
-  n52(["Snackbar"])
-  class n52 comp
-  n51 --> n52
-  n53{{"Is it a small label attached to another element?"}}
-  n54(["Badge"])
+  n52{{"Does it communicate status or progress?"}}
+  n53{{"Is it a temporary notification?"}}
+  n54(["Snackbar"])
   class n54 comp
   n53 --> n54
-  n55{{"Is it showing a loading / indeterminate state?"}}
-  n56{{"Is it a spinning / animated indicator?"}}
-  n57(["Spinner"])
-  class n57 comp
-  n56 --> n57
-  n58(["ProgressBar"])
-  class n58 comp
-  n56 --> n58
-  n55 -->|"Loading state"| n56
-  n59{{"Is it circular?"}}
-  n60(["CircularMeter"])
+  n55{{"Is it a small label attached to another element?"}}
+  n56(["Badge"])
+  class n56 comp
+  n55 --> n56
+  n57{{"Is it showing a loading / indeterminate state?"}}
+  n58{{"Is it a spinning / animated indicator?"}}
+  n59(["Spinner"])
+  class n59 comp
+  n58 --> n59
+  n60(["ProgressBar"])
   class n60 comp
-  n59 --> n60
-  n61(["SegmentedGauge"])
-  class n61 comp
-  n59 --> n61
-  n55 -->|"Fixed-value gauge"| n59
-  n53 -->|"Progress or gauge"| n55
-  n51 -->|"Not a notification"| n53
-  n50 -->|"Status or feedback"| n51
-  n62{{"Is it structural content (layout or display)?"}}
-  n63{{"Is it a content card?"}}
-  n64(["Card"])
+  n58 --> n60
+  n57 -->|"Loading state"| n58
+  n61{{"Is it circular?"}}
+  n62(["CircularMeter"])
+  class n62 comp
+  n61 --> n62
+  n63{{"Is it a read-only star rating?"}}
+  n64(["RatingDisplay"])
   class n64 comp
   n63 --> n64
-  n65(["FormField"])
+  n65(["SegmentedGauge"])
   class n65 comp
   n63 --> n65
-  n62 -->|"Content structure"| n63
-  n66{{"Is it an icon or a user image?"}}
-  n67{{"Is it a user profile picture?"}}
-  n68(["Avatar"])
+  n61 -->|"Linear or segmented"| n63
+  n57 -->|"Fixed-value gauge"| n61
+  n55 -->|"Progress or gauge"| n57
+  n53 -->|"Not a notification"| n55
+  n52 -->|"Status or feedback"| n53
+  n66{{"Is it structural content (layout or display)?"}}
+  n67{{"Is it a content card?"}}
+  n68(["Card"])
   class n68 comp
   n67 --> n68
-  n69(["Icon"])
+  n69(["FormField"])
   class n69 comp
   n67 --> n69
-  n66 -->|"Icon or image"| n67
-  n70{{"Is it a separator line between sections?"}}
-  n71(["Divider"])
-  class n71 comp
-  n70 --> n71
-  n72(["Tag"])
+  n66 -->|"Content structure"| n67
+  n70{{"Is it an icon or a user image?"}}
+  n71{{"Is it a user profile picture?"}}
+  n72(["Avatar"])
   class n72 comp
-  n70 --> n72
-  n66 -->|"Text or separator"| n70
-  n62 -->|"Visual element or utility"| n66
-  n50 -->|"Structure, layout, or utility"| n62
-  n0 -->|"Display, structure, or utility component"| n50
+  n71 --> n72
+  n73(["Icon"])
+  class n73 comp
+  n71 --> n73
+  n70 -->|"Icon or image"| n71
+  n74{{"Is it a separator line between sections?"}}
+  n75(["Divider"])
+  class n75 comp
+  n74 --> n75
+  n76(["Tag"])
+  class n76 comp
+  n74 --> n76
+  n70 -->|"Text or separator"| n74
+  n66 -->|"Visual element or utility"| n70
+  n52 -->|"Structure, layout, or utility"| n66
+  n0 -->|"Display, structure, or utility component"| n52
   classDef comp fill:#094171,color:#fff,stroke:#094171
   classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px

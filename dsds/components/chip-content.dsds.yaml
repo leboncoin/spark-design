@@ -4,7 +4,7 @@ name: Chip.Content
 description: Le texte d’une Chip, dans un span.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - actions
   group: component.actions
@@ -14,12 +14,18 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser Chip.Content dans <dsds:chip> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser Chip.Content dans <dsds:chip> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L99-L102
+            role: Spark web, useChipElement, la Chip cherche ses parties parmi ses enfants
   - kind: guidelines
     for: all
     items:
       - level: should
-        statement: "Le libellé est court : il décrit la valeur filtrée ou l’action."
+        statement: Sur le web, garder le texte de Chip.Content court, un ou deux mots.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d
+            role: Spark, page zeroheight, onglet Overview ; la règle de la page vaut pour toutes les plateformes, le préfixe « Sur le web » vient de ce que Chip.Content n’existe que sur le web
 uses:
   - to: chip
 source:

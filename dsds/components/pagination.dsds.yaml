@@ -19,22 +19,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser Pagination pour indiquer une série de contenus répartis sur plusieurs pages : la découpe évite de submerger la personne et donne une idée de la taille des données."
+        statement: "Utiliser Pagination pour indiquer une série de contenus répartis sur plusieurs pages : la découpe d’une grande quantité de contenu évite de submerger la personne et donne une idée de la taille des données."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L13
             role: Spark web, documentation Storybook de Pagination
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Utiliser Pagination quand l’API pagine déjà les données.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should-not
-        statement: Éviter Pagination pour des listes courtes ou à défilement infini.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, introduction
   - kind: guidelines
     for: all
     items:
@@ -44,7 +34,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L105
             role: Spark web, documentation Storybook de Pagination, section Visible page items
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Dos & Don’ts
         checks:
           - kind: manual
       - level: must
@@ -64,7 +54,7 @@ sections:
         statement: Donner à la navigation un nom unique quand une page en porte plusieurs.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Accessibility - Guidelines
       - level: should
         statement: Précédent est désactivé sur la première page, Suivant sur la dernière, et les deux avec une seule page.
         evidence:
@@ -81,7 +71,7 @@ sections:
         statement: Sur mobile, afficher 7 éléments au plus, pour éviter le retour à la ligne.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Dos & Don’ts
       - level: may
         statement: Passer noEllipsis quand la place manque, par exemple sur un petit écran, pour afficher plus de pages numérotées que de points de suspension.
         evidence:
@@ -91,7 +81,7 @@ sections:
         statement: Ne pas mélanger les versions avec et sans troncature.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/311949
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Dos & Don’ts
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -123,6 +113,13 @@ sections:
       - id: part-4
         term: Ellipsis
         definition: Marque un saut entre les pages visibles.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#pagination-spec-code
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/311949
     rel: relates-to

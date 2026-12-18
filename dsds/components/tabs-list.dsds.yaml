@@ -15,6 +15,11 @@ sections:
     items:
       - level: should
         statement: "Utiliser Tabs.List dans <dsds:tabs> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L22-L35
+            role: Spark web, documentation Storybook de Tabs, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/index.ts#L9-L17
+            role: Spark web, Tabs, List exposé comme partie de Tabs
   - kind: guidelines
     for: all
     items:
@@ -27,8 +32,6 @@ sections:
             role: Spark web, Tabs.List, flèches désactivées aux extrémités du défilement, sans loop
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
             role: Spark web, documentation Storybook de Tabs, section Overflow
-          - href: https://spark.adevinta.com/1186e1705/p/7461a4
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: may
@@ -38,10 +41,13 @@ sections:
             role: Spark web, Tabs.List, prop loop
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L91-L95
             role: Spark web, documentation Storybook de Tabs, section Overflow
-          - href: https://spark.adevinta.com/1186e1705/p/7461a4
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: "Ne pas utiliser Tabs.List hors de Tabs : il n’a rien à faire basculer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsList.tsx#L50
+            role: Spark web, Tabs.List, orientation lue dans le contexte de Tabs
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.tsx#L49-L66
+            role: Spark web, Tabs, contexte et racine Base UI qui enveloppent la liste
         checks:
           - kind: manual
 uses:

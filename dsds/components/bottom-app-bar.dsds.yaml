@@ -1,0 +1,65 @@
+kind: component
+id: bottom-app-bar
+name: BottomAppBar
+description: La barre en bas d’un écran, avec des actions et, au choix, un FloatingActionButton ; un composant d’Android.
+metadata:
+  updated:
+    date: 2026-12-18
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser BottomAppBar pour des commandes de navigation et une action principale en bas de l’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L126-L128
+            role: Spark Android, documentation du paquet appbar, section BottomAppBar
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/BottomAppBar.kt#L206-L212
+            role: Spark Android, documentation de BottomAppBar
+      - level: may
+        statement: Placer un FloatingActionButton à la fin de la barre, avec le paramètre floatingActionButton.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L128-L150
+            role: Spark Android, documentation du paquet appbar, section BottomAppBar
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Pour que la barre prenne de l’élévation quand le contenu a défilé, passer BottomAppBarSparkDefaults.bottomAppBarScrollBehavior() et le relier au contenu avec nestedScroll.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L152-L172
+            role: Spark Android, documentation du paquet appbar, section Scroll behaviour
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Sur le web, ne pas chercher de composant BottomAppBar dans Spark : il n’existe pas."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
+            role: inventory
+            note: Le paquet @spark-ui/components n’a pas de composant de barre d’application.
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+refs:
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md
+    rel: source
+    role: Documentation du paquet appbar de Spark Android
+source:
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/BottomAppBar.kt#L236
+    role: BottomAppBar (exact)
+specs:
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/BottomAppBar.kt#L206-L233
+    role: Les paramètres de BottomAppBar avec FloatingActionButton
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/BottomAppBar.kt#L275-L301
+    role: Les paramètres de BottomAppBar sans FloatingActionButton

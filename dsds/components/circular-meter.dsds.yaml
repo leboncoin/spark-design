@@ -11,7 +11,7 @@ metadata:
     kind: image
     url: assets/circular-meter.png
     alt: "Aperçu de CircularMeter : un cercle dont l’arc est rempli à moitié, avec la valeur « 50% » et le libellé « Label » au centre, sur un fond en dégradé violet et bleu."
-    note: Illustration du spec du designer Spark (zh-draft).
+    note: Illustration du spec du designer Spark (zh-draft), supprimé depuis. Le catalogue Android de Spark n’a pas d’image de CircularMeter.
   group: component.indicators
 sections:
   - kind: guidelines
@@ -19,29 +19,34 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher un score ou taux de complétion de façon visuelle et compacte.
+        statement: Utiliser un CircularMeter pour afficher un score ou un taux de complétion de façon visuelle et compacte.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L20
             role: Spark web, documentation Storybook de CircularMeter, visualisation circulaire d’une valeur dans une plage
           - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases
       - level: should
-        statement: Quand l’espace vertical est limité et la donnée est unique.
+        statement: Utiliser un CircularMeter quand l’espace horizontal est limité (mobile, cartes d’indicateurs clés) et que comparer des tendances n’est pas le but.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases
       - level: should-not
-        statement: Comparer plusieurs valeurs → utiliser un autre composant.
+        statement: Éviter un CircularMeter pour comparer plusieurs valeurs ; la page zeroheight conseille un graphique en barres.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases
       - level: should-not
-        statement: Processus en cours (chargement progressif) → utiliser <dsds:progress>.
+        statement: "Éviter un CircularMeter pour une progression linéaire, en plusieurs étapes ou en cours (un chargement) : utiliser <dsds:progress>."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L20
             role: Spark web, documentation Storybook de CircularMeter, pour une valeur statique dans une plage
           - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases
+      - level: should-not
+        statement: Éviter un CircularMeter pour des données très précises ou analytiques, ou pour des valeurs non proportionnelles ou au-delà de 100 %.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/35093b
+            role: Spark, page zeroheight, section Use cases
   - kind: guidelines
     for: all
     items:
@@ -63,11 +68,13 @@ sections:
             role: Spark web, documentation Storybook de CircularMeter, section Accessibility
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
             role: Spark web, test de CircularMeter, aria-valuemin, aria-valuemax et aria-valuenow
-          - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
+      - level: must
+        refs:
+          - to: a11y-colors#color-not-alone
+            rel: same-as
       - level: should
         statement: Mettre à jour ces valeurs quand la valeur du CircularMeter change.
         evidence:
@@ -92,13 +99,6 @@ sections:
             role: Spark web, CircularMeter.Track, animation à l’entrée dans la fenêtre
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeterTrack.tsx#L90-L94
             role: Spark web, CircularMeter.Track, transition et motion-reduce
-      - level: must-not
-        statement: Ne pas porter la valeur par la couleur seule.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/35093b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
   - kind: definitions
     for: all
     title: Anatomie
@@ -113,13 +113,23 @@ sections:
       - id: part-3
         term: CircularMeter.Content
         definition: Le contenu central, facultatif, qui groupe le libellé et la valeur (CircularMeter.Label et CircularMeter.Value) ; CircularMeter.Content se place hors de CircularMeter.Track ; la valeur et le libellé peuvent aussi être des enfants de la piste. Sur iOS, il prend la forme d’une valeur, d’une valeur avec libellé, d’une icône ou d’une image.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#specs-absent-code-present
+            rel: same-as
+      - refs:
+          - to: spark#circular-meter-spec-code
+            rel: same-as
 alternatives:
   - to: meter
   - to: progress
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/35093b
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, section Use cases
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/circular-meter

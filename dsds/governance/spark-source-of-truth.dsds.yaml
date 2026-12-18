@@ -20,7 +20,7 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "En cas de différence, la bonne version est la documentation : les décisions définies et documentées. S’il n’y en a pas, ou si elle est dépréciée, la créer et la joindre à la demande."
+        statement: "En cas de différence entre Figma et le code, la bonne version est la documentation : les décisions définies et documentées. S’il n’y en a pas, ou si elle est dépréciée, la créer et la joindre à la demande. Ce DSDS reprend cette documentation et ordonne ses propres sources avec <dsds:spark#source-order> : quand une page de zeroheight contredit le code, le code l’emporte et le conflit est noté dans <dsds:spark>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/246403
             role: Spark, page zeroheight « Source of truth »

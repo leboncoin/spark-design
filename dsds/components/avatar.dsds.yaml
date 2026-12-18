@@ -23,15 +23,11 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
             role: Spark, page zeroheight, onglet Overview
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: "Ne pas utiliser un Avatar pour représenter un contenu (une catégorie, une marque, un visuel éditorial) : utiliser une image, une vignette, un logo ou une icône dédiée."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3
             role: Spark, page zeroheight, onglet Overview
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
   - kind: guidelines
@@ -40,7 +36,7 @@ sections:
       - level: must
         statement: Un Avatar n’est interactif que si l’action est claire, avec une action principale ; sur le web jamais un conteneur cliquable générique, sur les apps un composant natif interactif.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
@@ -51,22 +47,22 @@ sections:
             role: Spark web, Avatar.OnlineBadge, angle de 135 degrés par défaut
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarUser.kt#L103-L104
             role: Spark Android, Avatar.User, addon sur le bord du cercle en bas à droite
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
       - level: must
         statement: Un Avatar non interactif n’est pas focusable, et un indicateur de présence est annoncé (« en ligne actuellement ») sans que l’avatar soit annoncé deux fois.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/932a77
             role: Spark, page zeroheight, onglet A11Y
         checks:
           - kind: manual
       - level: must
         statement: "Soit l’avatar entier est interactif, soit le bouton en surimpression porte l’action : jamais les deux."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
+            role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
       - level: must
@@ -82,8 +78,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
             role: Spark web, Avatar.Action, prop ariaLabel obligatoire
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
@@ -106,8 +100,6 @@ sections:
             role: Spark web, Avatar, forme circle par défaut
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L124-L126
             role: Spark web, documentation Storybook d’Avatar, section Shapes
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Une bordure se pose avec les tokens de bordure, en couleur surface ou outline.
         evidence:
@@ -123,20 +115,18 @@ sections:
       - level: should
         statement: N’afficher la présence que si elle est utile, fiable et comprise par les personnes.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
+            role: Spark, page zeroheight, onglet Design guidelines
       - level: should
         statement: Quand le nom est déjà visible à côté de l’Avatar, traiter l’Avatar comme décoratif pour ne pas annoncer deux fois la même identité.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/932a77
+            role: Spark, page zeroheight, onglet A11Y
       - level: should
         statement: Un Avatar interactif annonce son action ; utiliser un lien pour naviguer et un bouton pour agir.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L92-L94
             role: Spark web, documentation Storybook d’Avatar, section As a link
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Utiliser l’icône crayon pour modifier une photo de profil, l’icône plus pour en ajouter une.
         evidence:
@@ -144,15 +134,13 @@ sections:
             role: Spark web, Avatar.Action, icône crayon par défaut
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarAddonScope.kt#L86
             role: Spark Android, iconButton, icône plus par défaut
-          - href: https://spark.adevinta.com/1186e1705/p/8342f3
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: may
-        statement: isOnline affiche un badge de présence.
+        statement: Utiliser isOnline pour afficher un badge de présence.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L106
             role: Spark web, documentation Storybook d’Avatar, section Online Status
       - level: may
-        statement: "Avatar.Placeholder couvre l’absence d’image : l’initiale du nom par défaut, ou une icône passée en children."
+        statement: "Utiliser Avatar.Placeholder quand l’image manque : il montre l’initiale du nom par défaut, ou une icône passée en children."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L116-L120
             role: Spark web, documentation Storybook d’Avatar, section Placeholder
@@ -172,6 +160,45 @@ sections:
       - id: part-3
         term: Avatar.Action
         definition: Le bouton modifier ou ajouter, en bas à droite, conseillé à partir de la taille lg.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#avatar-spec-code
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Sur le web, un avatar en ligne
+        description: |-
+          username donne le nom accessible, onlineText celui du badge de présence.
+
+          ```tsx
+          <Avatar size="xl" isOnline username="John Doe" onlineText="Online">
+            <Avatar.User>
+              <Avatar.Placeholder />
+              <Avatar.Image src={avatarImg} />
+            </Avatar.User>
+            <Avatar.OnlineBadge />
+          </Avatar>
+          ```
+      - title: Sur iOS
+        description: |-
+          image donne l’image, placeholder le texte du repli (en général des initiales). Le thème doit être fourni avec sparkTheme.
+
+          ```swift
+          SparkUserAvatar(image: Image("avatar"), placeholder: "Bob Doe")
+              .sparkTheme(self.theme)
+          ```
+      - title: Sur Android
+        description: |-
+          Sans model, ou si l’image ne charge pas, l’avatar montre la première lettre de username.
+
+          ```kotlin
+          Avatar.User(username = "Bob Doe", model = photoUrl)
+          ```
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/8342f3
     rel: relates-to

@@ -20,9 +20,14 @@ flowchart LR
   n9(["CircularMeter"])
   class n9 comp
   n8 --> n9
-  n10(["SegmentedGauge"])
-  class n10 comp
-  n8 --> n10
+  n10{{"Is it a read-only star rating?"}}
+  n11(["RatingDisplay"])
+  class n11 comp
+  n10 --> n11
+  n12(["SegmentedGauge"])
+  class n12 comp
+  n10 --> n12
+  n8 -->|"Linear or segmented"| n10
   n4 -->|"Fixed-value gauge"| n8
   n2 -->|"Progress or gauge"| n4
   n0 -->|"Not a notification"| n2

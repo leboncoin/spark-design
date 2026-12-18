@@ -1,4 +1,13 @@
-// The search box: it finds an entry by its name, its id, its group, its description or the text of its items.
+// The search box. It finds an entry by its name, its id, its group, the start of its description or the start of the text of its items.
+// Index: search-index.js sets window.DSDS_INDEX, an array with one object per entry, written by renderSite in build-dsds-html.ts:
+//   { id, name, kind, label, group, url, desc, text }
+//   label is the French name of the kind, url the page of the entry, desc the first 220 characters of the description in plain text,
+//   and text the entry name followed by the statement (or term or title) and the definition (or body) of each item, cut at 3000 characters.
+//   So a word that appears only after those 3000 characters finds nothing.
+// Match: the query and the fields are lower-cased, and an entry matches when it holds every word of the query. Accents count, so « ecran »
+// does not find « écran ». The entries that hold more words in their name or id come first, and the list stops at 10.
+// Markup: the input #q and the list #results, both inside .search (a click outside .search hides the list). Each result is
+// li > a[href] > span.result-kind. The page loads search-index.js from its own folder.
 (() => {
   const input = document.getElementById('q')
   const list = document.getElementById('results')

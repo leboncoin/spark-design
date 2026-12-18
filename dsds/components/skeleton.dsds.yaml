@@ -19,77 +19,91 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Plusieurs éléments de contenu chargent en parallèle.
+        statement: Utiliser un Skeleton quand plusieurs éléments de contenu chargent en parallèle.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When to Use It)
       - level: should
-        statement: Quand un spinner seul n’est pas suffisamment visible.
+        statement: Utiliser un Skeleton quand un spinner seul n’est pas assez visible pour signaler le chargement.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When to Use It)
       - level: should
-        statement: Avatars, cartes, tableaux, listes, graphiques.
+        statement: Utiliser un Skeleton pour un avatar, une carte, un graphique, un bloc de contenu, une liste ou un tableau.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When to Use It)
       - level: should-not
-        statement: Contenu qui apparaît instantanément.
+        statement: Éviter un Skeleton pour un contenu qui apparaît instantanément.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Actions inline ou feedback immédiat → utiliser <dsds:spinner>.
+        statement: "Éviter un Skeleton pour une action inline ou un retour immédiat : un <dsds:spinner>, ou le contenu sans état de chargement."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Chargement en arrière-plan → utiliser <dsds:spinner>.
+        statement: "Éviter un Skeleton pour un chargement en arrière-plan ou pour une partie seulement du contenu : un <dsds:spinner>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
       - level: should-not
-        statement: Si un <dsds:spinner> est déjà utilisé comme indicateur principal.
+        statement: Éviter un Skeleton quand un <dsds:spinner> sert déjà d’indicateur principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (When Not to Use It)
   - kind: guidelines
     for: all
     items:
       - level: should
-        statement: Donner un label au Skeleton pour les lecteurs d’écran ; il n’est pas dans l’arbre d’accessibilité et il n’est pas focusable.
+        statement: Sur le web, donner un label au Skeleton (prop label), qui ajoute un texte visuellement caché pour les lecteurs d’écran ; le Skeleton lui-même est en role=presentation, hors de l’arbre d’accessibilité, et n’est pas focusable.
         evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.tsx#L29
+            role: Spark web, Skeleton, role=presentation et label en texte masqué
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.doc.mdx#L99-L103
             role: Storybook, components-skeleton, Accessibility
       - level: should
-        statement: Un Skeleton pour un grand espace ou plusieurs sections ; un <dsds:spinner> quand la mise en page du contenu est imprévisible.
+        statement: Choisir un Skeleton pour un grand espace ou plusieurs sections, et un <dsds:spinner> quand la mise en page du contenu est imprévisible.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
       - level: should
-        statement: Donner au Skeleton les dimensions du contenu attendu.
+        statement: Donner au Skeleton les dimensions du contenu attendu, avec les mêmes espacements et marges, pour éviter un saut de mise en page à l’arrivée du contenu.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Si le chargement échoue, remplacer le Skeleton par un message d’erreur accessible.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should
-        statement: Sur Android, cacher le Skeleton aux lecteurs d’écran.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/43dea8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages (Implementation)
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
     tags:
       - platform
     items:
+      - level: should
+        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
+            role: Spark Android, documentation de Placeholder, section Modifiers et Modifier.placeholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L41
+            role: Spark Android, documentation de Placeholder, Modifier.textPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L56
+            role: Spark Android, documentation de Placeholder, Modifier.illustrationPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L57
+            role: Spark Android, Modifier.placeholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L77
+            role: Spark Android, Modifier.textPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L102
+            role: Spark Android, Modifier.illustrationPlaceholder
       - level: should-not
         refs:
           - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#skeleton-spec-code
             rel: same-as
   - kind: definitions
     for: all
@@ -111,7 +125,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/43dea8
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, sections Introduction, Platforms et Usages
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/skeleton

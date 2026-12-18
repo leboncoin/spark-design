@@ -20,30 +20,12 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L54
             role: Storybook, Styling/Design Tokens, Color Tokens
           - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: "Spark, page zeroheight Colors, sections The color system et UI themes (relue le 2026-12-18) : un langage de tokens sémantiques, aux mêmes noms pour toutes les marques"
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
-      - level: must
-        statement: "Un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L152
-            role: Storybook, Styling/Design Tokens, bg-main text-on-main
-          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L187
-            role: Storybook, Styling/Design Tokens, text-on-surface
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
-      - level: must
-        statement: "L’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-3, text-main/dim-2. Pas bg-main/50."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08fa21
-            role: Spark, page zeroheight, onglet Overview
-        checks:
-          - kind: manual
       - level: must
         statement: "Un état ne se dit jamais par la couleur seule (une chip sélectionnée, une erreur). Contraste : texte 4,5:1 au moins, grand texte et icônes porteuses de sens 3:1."
         evidence:
@@ -55,6 +37,31 @@ sections:
             role: Spark, page zeroheight « Are not the only way to display informations »
         checks:
           - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - id: on-pair
+        level: must
+        statement: "Sur le web, un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L152
+            role: Storybook, Styling/Design Tokens, bg-main text-on-main
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L187
+            role: Storybook, Styling/Design Tokens, text-on-surface
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, l’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-1, text-main/dim-2. Pas bg-main/50."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1670
+            role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
       - level: should
         statement: "Sur le web, les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
         evidence:
@@ -62,33 +69,54 @@ sections:
             role: Spark web, thème clair, --color-main-hovered
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L88
             role: Storybook, Styling/Design Tokens, bg-main-hovered
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: "Mesurer le contraste d’une paire fond et on- avant d’y poser du texte : le thème ne le garantit pas pour chaque paire. La page Storybook des thèmes montre le score de chaque paire."
+        statement: "Sur le web, mesurer le contraste d’une paire fond et on- avant d’y poser du texte : le thème ne le garantit pas pour chaque paire. La page Storybook des thèmes montre le score de chaque paire."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.doc.mdx
             role: Storybook, Styling/Themes - Contrast check ; chaque paire est testée, le score peut être Failed
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: "Réserver la couleur focus à l’anneau de focus (u-outline, u-outline-inset)."
+        statement: "Réserver la couleur focus à l’anneau de focus. Sur le web, il se pose avec u-outline ou u-outline-inset."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
             role: Spark web, u-outline et u-outline-inset, outline-color focus
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L807
             role: Spark Android, SparkColors, doc de focus
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+      - level: should-not
+        statement: "Sur le web, ne pas chercher les familles new, business ni service : le thème ne les a pas. Elles n’existent que sur Android et sur iOS."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L38-L123
+            role: Spark web, thème Tailwind, les familles de couleurs, sans new, business ni service
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L1070-L1090
+            role: Spark Android, SparkColors, new, business et service
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Colors/Colors.swift#L23-L25
+            role: Spark iOS, protocole Colors, new, business et service
+      - level: should-not
+        statement: "Sur Android, ne pas chercher de token overlay : Android a scrim, dont le système gère la couleur et l’opacité. Le web et iOS ont overlay."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L836-L837
+            role: Spark Android, SparkColors, doc de scrim
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L121-L122
+            role: Spark web, thème Tailwind, --color-overlay et --color-on-overlay
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Colors/Content/Base/ColorsBase.swift#L35-L36
+            role: Spark iOS, ColorsBase, overlay et onOverlay
+      - level: should-not
+        statement: "Sur Android et sur iOS, ne pas chercher de token hovered : seul le web en a. iOS a des tokens d’état pressed."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Colors/Content/States/ColorsStates.swift#L14-L16
+            role: Spark iOS, ColorsStates, les états pressed, sans état hovered
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L845
+            role: Spark Android, SparkColors, sans token hovered
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L14
+            role: Spark web, thème clair, --color-main-hovered
       - level: must-not
-        statement: 'Ne pas utiliser les tokens dépréciés : basic devient support ; danger n’est pas un token CSS (la couleur est error ; intent="danger" reste la prop des composants).'
+        statement: "Sur le web, ne pas utiliser les tokens basic ni danger. basic est supprimé au profit de support ; danger n’est pas un token CSS : la couleur est error, et intent=\"danger\" reste la prop des composants."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: Spark web, thème Tailwind ; ni basic ni danger ne sont des tokens du thème
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/CHANGELOG.md#L731-L735
+            role: "Spark web, CHANGELOG de theme-utils : la famille de couleurs basic est supprimée, support la remplace"
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.stories.tsx#L22
             role: 'Spark web, story du contrast check, Tag avec intent="danger" ; une prop de composant, pas un token'
-          - href: https://spark.adevinta.com/1186e1705/p/0879a9
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
@@ -105,17 +133,26 @@ sections:
       - term: accent
         definition: Attire l’attention sur un élément ou une information, sans concurrencer main. Mêmes rôles que main, variant compris. on-accent-container est gelé par le propriétaire du DS.
       - term: ai
-        definition: "Les fonctions d’IA. Six rôles (sans variant). En cours de rebranding : mauve sur le web, bleu sur Android, prune sur iOS."
+        definition: "Les contenus et les fonctions d’IA (voir <dsds:color.ai>). Six rôles (sans variant). En cours de rebranding : mauve sur le web, bleu sur Android, prune sur iOS."
       - term: success, error, alert, info, neutral
         definition: Les couleurs de retour d’état. Six rôles chacune (couleur, on-, hovered, container, on-container, container-hovered).
+      - term: new, business, service
+        definition: "Les familles d’Android et d’iOS, absentes du web."
       - term: background, surface
         definition: Les fonds de base. surface a aussi surface-hovered, surface-inverse (et on-surface-inverse), surface-dark ; background a background-variant.
       - term: outline, outline-high
         definition: "Les contours : border-outline, border-outline-high."
       - term: overlay
-        definition: "Le voile derrière une fenêtre : bg-overlay/dim-3."
+        definition: "Le voile derrière une fenêtre. Sur le web, Dialog, Drawer et AlertDialog le posent en bg-overlay/dim-1 ; dim-3 ne sert qu’au voile de la fenêtre parente quand une fenêtre imbriquée s’ouvre. Android a scrim à la place. Voir <dsds:color.overlay>."
       - term: focus, shadow
-        definition: La couleur de l’anneau de focus (bg-focus) et celle des ombres (--color-shadow).
+        definition: "La couleur de l’anneau de focus (bg-focus) et celle des ombres (--color-shadow). Voir <dsds:color.focus>."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#on-accent-container-ai-hovered
+            rel: same-as
   - kind: definitions
     for: all
     title: Les thèmes
@@ -135,3 +172,12 @@ refs:
   - href: https://spark.adevinta.com/1186e1705/p/0879a9
     rel: relates-to
     role: Page zeroheight Colors
+  - to: color.ai
+    rel: relates-to
+    role: La famille ai
+  - to: color.focus
+    rel: relates-to
+    role: Le token focus
+  - to: color.overlay
+    rel: relates-to
+    role: Le token overlay

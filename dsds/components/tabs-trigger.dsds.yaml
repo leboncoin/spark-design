@@ -15,6 +15,11 @@ sections:
     items:
       - level: should
         statement: "Utiliser Tabs.Trigger dans <dsds:tabs> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/Tabs.doc.mdx#L22-L35
+            role: Spark web, documentation Storybook de Tabs, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tabs/TabsTrigger.tsx#L62
+            role: Spark web, Tabs.Trigger, intent, size et orientation lus dans le contexte de Tabs
   - kind: guidelines
     for: all
     items:

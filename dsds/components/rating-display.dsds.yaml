@@ -33,14 +33,6 @@ sections:
   - kind: guidelines
     for: all
     items:
-      - id: label-and-default
-        level: must
-        statement: "Le label et l’aide d’un Rating à saisir ne sont pas dans le composant : les écrire avec FormField. Un Rating à saisir part sans valeur présélectionnée, sauf besoin explicite."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/63e136
-            role: Spark, page zeroheight, onglet Content
-        checks:
-          - kind: manual
       - level: must
         statement: "Donner à RatingDisplay un aria-label qui dit la note et le nombre d’avis (« sur 128 avis ») : la prop est obligatoire et le composant n’en génère pas."
         evidence:
@@ -73,6 +65,13 @@ sections:
     items:
       - term: Cinq étoiles
         definition: "La note est arrondie à la demi-étoile la plus proche, sur le web, iOS et Android. Sur le web, getFillMode change cet arrondi."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#rating-spec-code
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/63e136
     rel: relates-to

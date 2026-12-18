@@ -19,57 +19,87 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Valeur numérique avec plage définie (ex. quantité de voyageurs, âge)."
+        statement: Utiliser un Stepper pour une valeur numérique dans une plage définie (par exemple une quantité ou un nombre d’invités).
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.md#L3-L4
             role: Spark Android, documentation du paquet stepper
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When to use)
       - level: should
-        statement: Petits ajustements incrémentaux nécessitant peu de clics.
+        statement: Utiliser un Stepper pour de petits ajustements incrémentaux qui demandent peu de clics.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When to use)
       - level: should
-        statement: Contourner les limitations clavier sur mobile.
+        statement: Utiliser un Stepper pour contourner les limites du clavier sur mobile, par exemple les interactions sans clavier et l’envoi d’un formulaire.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When to use)
       - level: should-not
-        statement: Plage infinie.
+        statement: Éviter un Stepper quand la plage de valeurs est infinie.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When Not to Use It)
       - level: should-not
-        statement: Valeur fractionnaire.
+        statement: Éviter un Stepper quand la valeur peut être fractionnaire.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When Not to Use It)
       - level: should-not
-        statement: Valeur hors plage ou arbitraire → utiliser Input.
+        statement: "Éviter un Stepper pour une valeur hors plage ou arbitraire : un <dsds:input>."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases (When Not to Use It)
+  - kind: guidelines
+    for: all
+    title: Accessibilité sur le web
+    tags:
+      - platform
+    items:
+      - level: must
+        refs:
+          - to: shared-a11y#icon-only-name
+            rel: same-as
+      - level: must
+        statement: "Sur le web, donner un aria-label à Stepper.DecrementButton et à Stepper.IncrementButton : le type des boutons l’exige."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/types.ts#L7-L10
+            role: Spark web, StepperButtonProps, dérivé de IconButtonProps
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.tsx#L7
+            role: Spark web, IconButtonProps, aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.tsx#L7
+            role: type-check
   - kind: guidelines
     for: all
     items:
-      - level: must
-        statement: "Dire la plage et l’unité dans le texte d’aide (ex. « Saisir entre 1 et 12 »)."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
       - level: should
-        statement: Écrire le label comme une unité (« Voyageurs » plutôt que « Nombre de voyageurs »).
+        statement: "Sur le web, nommer le Stepper : par le FormField.Label d’un FormField, ou, hors d’un FormField, par un aria-label sur Stepper, que le Stepper transmet au champ."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/StepperInput.tsx#L15-L16
+            role: Spark web, Stepper.Input, aria-label retiré quand un FormField a un label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.tsx#L55-L56
+            role: Spark web, Stepper, aria-label transmis au champ
       - level: should
         statement: Sur le web, placer le Stepper dans un FormField pour lui donner un label, un message d’aide et un message d’erreur.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.doc.mdx#L130-L132
             role: Spark web, documentation Storybook de Stepper, section Form field
+      - level: should
+        statement: "Sur iOS, appeler contextAccessibilityLabel pour dire ce que le Stepper règle : VoiceOver lit alors le contexte, puis l’action, pour chaque bouton."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L441-L453
+            role: SparkStepper, contextAccessibilityLabel
+      - level: should
+        statement: Sur Android, nommer le Stepper avec Stepper.NudgerForm ou Stepper.InputForm, dont le paramètre label est obligatoire ; les boutons n’ont pas de nom propre, la sémantique du Stepper les remplace dans Stepper.Nudger et le champ de saisie est le contrôle accessible dans Stepper.Input.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.kt#L565-L567
+            role: Spark Android, StepperFormScaffold, label dans la sémantique du Stepper
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/internal/SparkNudger.kt#L97
+            role: Spark Android, Nudger, contentDescription vide des boutons
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/internal/SparkStepperInput.kt#L164
+            role: Spark Android, Stepper.Input, boutons visuels seulement
       - level: should
         statement: Les boutons moins et plus se désactivent quand la valeur atteint le minimum ou le maximum.
         evidence:
@@ -77,8 +107,8 @@ sections:
             role: Spark web, documentation Storybook de Stepper, section Minimum and maximum values
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.md#L60
             role: Spark Android, Stepper.Nudger, paramètre range
-          - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/UseCase/StepperGetIsDisabledUseCase.swift#L37-L40
+            role: SparkStepper, bouton désactivé à la borne
       - level: should
         statement: Sur iOS, le Stepper n’a ni saisie éditable ni état de retour (erreur, alerte, succès) et sa valeur n’est jamais vide ; un appui long fait avancer plus vite.
         evidence:
@@ -91,7 +121,7 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/UseCase/StepperGetAcceleratedIntervalUseCase.swift#L24-L26
             role: SparkStepper, l’intervalle de répétition diminue
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, sections Use cases et Comparative table
   - kind: definitions
     for: all
     title: Anatomie
@@ -140,7 +170,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/95f37c
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, sections Introduction, Platforms, Use cases et Comparative table
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/stepper

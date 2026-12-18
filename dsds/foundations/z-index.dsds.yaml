@@ -13,14 +13,14 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Un niveau nommé : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais une valeur brute (z-[9999], z-50)."
+        statement: "Sur le web, choisir un niveau nommé : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais une valeur brute (z-[9999], z-50)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L224-L234
             role: Spark web, thème Tailwind, --z-index-hide à --z-index-tooltip
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
             role: Storybook, Styling/Design Tokens, Z-Index Tokens
           - href: https://spark.adevinta.com/1186e1705/p/071068
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight z-index (relue le 2026-12-18), tableau des valeurs ; les onze niveaux, de hide à tooltip
         checks:
           - kind: manual
       - level: must
@@ -33,11 +33,11 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L5
             role: Spark web, DialogContent, z-modal
           - href: https://spark.adevinta.com/1186e1705/p/071068
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight z-index (relue le 2026-12-18), tableau des valeurs ; overlay se place sous modal
         checks:
           - kind: manual
       - level: should
-        statement: "Pour un élément propre à l’app, prendre le niveau du composant Spark de même rôle : z-dropdown pour une liste déroulante, z-sticky pour un en-tête ou un pied collant, z-overlay pour le fond d’une modale ou d’un tiroir, z-modal pour une boîte de dialogue, z-popover pour un popover, z-skip-link pour le lien d’évitement, z-toast pour un toast, z-tooltip pour une infobulle."
+        statement: "Sur le web, pour un élément propre à l’app, prendre le niveau du composant Spark de même rôle : z-dropdown pour une liste déroulante, z-sticky pour un en-tête ou un pied collant, z-overlay pour le fond d’une modale ou d’un tiroir, z-modal pour une boîte de dialogue, z-popover pour un popover, z-skip-link pour le lien d’évitement, z-toast pour un toast, z-tooltip pour une infobulle."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxPopover.tsx#L36
             role: Spark web, ComboboxPopover, z-dropdown
@@ -47,15 +47,13 @@ sections:
             role: Spark web, PopoverContent, z-dropdown ou z-popover selon elevation
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L31
             role: Spark web, Toast, z-toast
-          - href: https://spark.adevinta.com/1186e1705/p/071068
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; z-skip-link et z-tooltip n’ont pas d’usage dans les composants du web
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L232-L234
+            role: Spark web, thème Tailwind, --z-index-skip-link et --z-index-tooltip ; une recherche dans spark-web (2026-12-18) ne trouve aucun composant qui utilise z-skip-link ni z-tooltip
       - level: must-not
-        statement: "Ne pas changer sur place le niveau de z-index d’un composant Spark."
+        statement: "Sur le web, ne pas changer sur place le niveau de z-index d’un composant Spark."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L5
             role: Spark web, DialogContent ; le composant pose lui-même son niveau
-          - href: https://spark.adevinta.com/1186e1705/p/071068
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
   - kind: guidelines
@@ -71,8 +69,6 @@ sections:
             role: Spark iOS, Theme ; border, colors, elevation, layout, typography, dims, sans z-index
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/surface/Surface.kt#L95-L96
             role: Spark Android, Surface ; l’élévation n’agit pas sur le z-index, Modifier.zIndex change l’ordre de dessin
-          - href: https://spark.adevinta.com/1186e1705/p/071068
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Theme/Theme.swift#L13
@@ -91,7 +87,14 @@ sections:
       - term: iOS et Android
         definition: "Aucun équivalent : le thème d’iOS n’a pas de z-index, et ElevationTokens d’Android règle l’ombre, pas l’ordre de dessin. Correspondance absente."
       - term: leboncoin/spark-tokens
-        definition: "Le dépôt n’a pas de z-index : tokens/spark ne contient que les couleurs, l’opacité, border, font et padding."
+        definition: "Les tokens de fondation de spark-tokens sont générés dans build/dtcg/spark/foundation.tokens.json : radius, spacing, borderWidth, opacity, font, typography, shadow et grid. Le dépôt n’a pas de z-index."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#z-index-spec-code
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
     rel: relates-to

@@ -4,7 +4,7 @@ name: InputGroup.LeadingAddon
 description: "Un addon avant le champ : un texte, une unité ou une action ; design text, inline ou solid."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
   group: component.data-inputs
@@ -14,12 +14,23 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser InputGroup.LeadingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser InputGroup.LeadingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.tsx#L79-L83
+            role: Spark web, InputGroup, repère ses parties dans ses enfants par leur id
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
+            role: Storybook, components-input, section API Reference, InputGroup
   - kind: guidelines
     for: all
+    title: Sur le web
+    tags:
+      - platform
     items:
       - level: should
-        statement: "Préférer l’addon solid quand il est interactif : la zone cliquable est plus grande."
+        statement: "Sur le web, préférer l’addon solid quand il est interactif : la zone cliquable est plus grande."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L108
+            role: Storybook, components-input, section Addons
 uses:
   - to: input-group
 source:

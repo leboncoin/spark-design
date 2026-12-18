@@ -31,14 +31,14 @@ sections:
         statement: Pour avoir l’aspect d’un SegmentedControl quand le besoin est un filtre, des <dsds:chip> sont un compromis acceptable, à condition que leur rôle accessible suive l’usage réel (chip de filtre ou de sélection).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Alternative
       - level: should-not
-        statement: "Éviter un SegmentedControl pour une sélection multiple ou un nombre d’options variable, comme un filtre par catégorie : une <dsds:checkbox> ou des <dsds:chip>."
+        statement: "Éviter un SegmentedControl pour une sélection multiple : des <dsds:checkbox> ou des <dsds:chip>."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L312-L314
             role: Spark Android, documentation de SegmentedControl, section Design Guidelines
           - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section When to not use
       - level: should-not
         statement: "Éviter un SegmentedControl pour des libellés longs ou complexes : un <dsds:radio-group>."
         evidence:
@@ -47,33 +47,26 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L312
             role: Spark Android, documentation de SegmentedControl, section Design Guidelines
           - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should-not
-        statement: "Ne pas choisir un SegmentedControl ou des onglets pour leur seul aspect : la sémantique, le clavier et le rôle accessible doivent suivre l’usage réel."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section When to not use
       - level: should-not
         statement: "Ne pas utiliser des <dsds:tabs> pour naviguer entre des pages : chaque onglet y est lié à un panneau de la même page, et ce lien ne tient plus quand l’onglet change de page."
         evidence:
           - href: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
             role: ARIA Authoring Practices Guide, patron Tabs
-          - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: must-not
         statement: "Ne jamais utiliser un SegmentedControl pour aller à une autre page : s’il change l’URL, c’est le mauvais composant (un lien, une navigation dédiée, ou une <dsds:card> qui redirige). Son rôle radio trompe alors les technologies d’assistance."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L127-L131
             role: Spark web, documentation Storybook de SegmentedControl, section Accessibility
           - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight, onglet Overview
+            role: Spark, page zeroheight, sections Introduction et When to not use
         checks:
           - kind: manual
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Comme champ de formulaire, 2 à 4 options courtes seulement, dans un <dsds:form-field> qui lui donne son label.
+        statement: "Sur le web, utiliser un SegmentedControl comme champ de formulaire seulement pour 2 à 4 options courtes, dans un <dsds:form-field> qui lui donne son label."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L72-L87
             role: Spark web, documentation Storybook de SegmentedControl, section Form field
@@ -91,18 +84,18 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "De 2 à 8 segments : en dessous de 2, un radio ou une case ; au-delà de 8, un <dsds:select>."
+        statement: "Ne pas dépasser 8 segments : au-delà, un <dsds:select>."
         evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
-            role: Spark Android, SegmentedControl, plage de segments imposée
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L313
+            role: Spark Android, documentation de SegmentedControl, section Design Guidelines
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedControl/Sources/Core/View/Public/SparkSegmentedControl.swift#L15
             role: Spark iOS, SparkSegmentedControl, de 2 à 8 segments
           - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight, onglets Overview et Design Guidelines
+            role: Spark, page zeroheight, sections Introduction et When to not use
         checks:
           - kind: manual
       - level: should
-        statement: "Au-delà de 4 segments par ligne, répartir les segments sur plusieurs lignes : rowLength sur le web et sur iOS, SegmentedControl.Vertical sur Android."
+        statement: "Pour répartir les segments sur plusieurs lignes, utiliser rowLength sur le web et sur iOS (4 par ligne par défaut sur iOS), et SegmentedControl.Vertical sur Android (4 à 8 segments sur deux lignes)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L103-L105
             role: Spark web, documentation Storybook de SegmentedControl, section Multi-row layout
@@ -110,19 +103,56 @@ sections:
             role: Spark iOS, SparkSegmentedControl, section Row Length
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L11-L18
             role: Spark Android, documentation de SegmentedControl, section Variants
-          - href: https://spark.adevinta.com/1186e1705/p/049d6e
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Sur Android, passer role = Role.Tab quand le SegmentedControl change toute une zone de contenu ; le rôle radio sert à choisir une valeur.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L71-L73
             role: Spark Android, documentation de SegmentedControl, section Role
+  - kind: guidelines
+    for: all
+    title: Nombre de segments par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur Android, SegmentedControl.Horizontal accepte de 2 à 5 segments et SegmentedControl.Vertical de 4 à 8 ; require lève une exception hors de cette plage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
+            role: Spark Android, SegmentedControl, plage de segments imposée par require
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControlTokens.kt#L47-L56
+            role: Spark Android, SegmentedControlTokens, bornes de chaque variante
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
+            role: require à l’exécution
+      - level: must
+        statement: Sur iOS, compter de 2 à 8 segments.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedControl/Sources/Core/View/Public/SparkSegmentedControl.swift#L15
+            role: Spark iOS, SparkSegmentedControl, de 2 à 8 segments (documentation du composant)
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, compter de 2 à 8 segments : le code ne limite pas leur nombre, la limite vient de la page zeroheight."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.tsx#L110-L114
+            role: Spark web, SegmentedControl, rowLength répartit les segments en colonnes ; aucune vérification du nombre de segments dans le fichier
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight, section Introduction
+        checks:
+          - kind: manual
   - kind: definitions
     for: all
     title: Conflit entre les sources
     items:
       - refs:
           - to: spark#specs-absent-code-present
+            rel: same-as
+      - refs:
+          - to: spark#segmented-control-spec-code
+            rel: same-as
+      - refs:
+          - to: spark#segmented-control-count
             rel: same-as
   - kind: definitions
     for: all

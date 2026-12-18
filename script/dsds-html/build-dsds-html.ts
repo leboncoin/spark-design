@@ -4,7 +4,7 @@
 //   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds. Both resolve from the current folder.
 //   --strict  exit with code 1 when there is any problem, including those that the site leaves out (see shownProblems).
 // Exit codes: 0 when the site is written (with or without problems, without --strict), 1 under --strict when there is a problem,
-// 2 on a usage error (an unknown flag, an extra argument, or a base document that does not exist).
+// 2 on a usage error (an unknown flag, an extra argument, or a base document that does not exist) or on a Node older than MIN_NODE.
 // Any other failure ends with Node’s error and a non-zero code.
 // Output: stdout has one summary line, stderr has one line per problem, `type: message (at)`. The problem types are listed above PROBLEM_LABEL.
 // The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, and assets/ for the images.
@@ -665,6 +665,97 @@ function reportLoops(project: Project) {
   })
 }
 
+// ---------- checks of this repository
+// The DSDS processing rules know nothing of these two checks. They come from the conventions of dsds/README.md: a conflict between
+// sources is written once in the base document and linked from the entries it affects, and a strong rule says where it comes from.
+
+/** The title of the section of the base document that holds one item per conflict between sources. */
+export const CONFLICT_SECTION = 'Les conflits entre les sources'
+
+/**
+ * The `must` and `should` rules that may have no evidence, as `entry#address`. Add a rule here only when its source cannot be
+ * cited, and say why next to it. Use a rule `id`, so that the address stays the same when the statement changes.
+ */
+export const RULES_WITHOUT_EVIDENCE = new Set<string>([
+  // Rules of this DSDS about its own sources and usage. No upstream document states them, and a `checks` entry holds what can be tested.
+  'spark#source-order',
+  'spark#spark-first',
+])
+
+/** The first words of a text, for a message. */
+const firstWords = (md: unknown, count = 8) => {
+  const words = plainText(md).split(' ').filter(Boolean)
+  return words.slice(0, count).join(' ') + (words.length > count ? '…' : '')
+}
+
+/**
+ * The targets of the `dsds:` links in the texts of an entry's own data. It reads the source, not the rendered page, because a page
+ * also shows the text of the items it reuses with `same-as`, and that text belongs to another entry.
+ */
+function inlineTargetsOf(entry: Entry): string[] {
+  const out: string[] = []
+  const walkMd = (node: MdNode) => {
+    if ((node.type === 'link' || node.type === 'definition') && /^dsds:/i.test(String(node.url))) out.push(String(node.url).slice(5))
+    for (const c of node.children ?? []) walkMd(c)
+  }
+  const walk = (value: unknown) => {
+    if (typeof value === 'string') {
+      if (/dsds:/i.test(value)) walkMd(fromMarkdown(value) as MdNode)
+    } else if (value && typeof value === 'object') for (const v of Object.values(value)) walk(v)
+  }
+  walk(entry.data)
+  return out.map((target) => {
+    try {
+      return decodeURIComponent(target)
+    } catch {
+      return target
+    }
+  })
+}
+
+/**
+ * Reports a conflict that no other entry links (with a `to` of any relation, `same-as` included, or a `dsds:` link in a text), and a
+ * conflict without an `id`. A link from the entry that holds the conflict does not count.
+ */
+function reportUnlinkedConflicts(project: Project) {
+  const linked = new Map<Obj, Set<Entry>>()
+  const add = (node: Obj | undefined, from: Entry) => {
+    if (node) linked.set(node, new Set([...(linked.get(node) ?? []), from]))
+  }
+  for (const s of sameAsLinks(project)) add(s.target.node, s.entry)
+  for (const p of pointersOf(project)) if (p.toAddress) add(addressesOf(p.toEntry).get(p.toAddress)?.node, p.from)
+  for (const from of project.entries) {
+    for (const target of inlineTargetsOf(from)) {
+      const hash = target.indexOf('#')
+      const to = hash < 0 ? undefined : project.byId.get(target.slice(0, hash))
+      if (to) add(addressesOf(to).get(target.slice(hash + 1))?.node, from)
+    }
+  }
+  for (const entry of project.entries.filter((e) => e.file === project.baseFile)) {
+    for (const section of arr(entry.data.sections).filter((s) => s.title === CONFLICT_SECTION)) {
+      for (const node of arr(section.items)) {
+        if (!str(node.id)) {
+          report(project, 'conflict-not-linked', `Le conflit « ${firstWords(node.term)} » n’a pas d’id, donc aucune entrée ne peut le relier`, atOf(entry, node))
+        } else if (![...(linked.get(node) ?? [])].some((from) => from !== entry)) {
+          report(project, 'conflict-not-linked', `Le conflit ${node.id} n’est relié depuis aucune entrée`, keyOf(entry, node.id))
+        }
+      }
+    }
+  }
+}
+
+/** Reports a `must` or `should` rule that has no `evidence` and reuses no rule with `same-as` (that rule then gives the evidence). */
+function reportRulesWithoutEvidence(project: Project) {
+  for (const entry of project.entries) {
+    for (const { node, sectionKind } of itemsOf(entry)) {
+      if (sectionKind !== 'guidelines' || (node.level !== 'must' && node.level !== 'should')) continue
+      if (arr(node.evidence).length > 0 || sameAsOf(node) || RULES_WITHOUT_EVIDENCE.has(atOf(entry, node))) continue
+      const rule = str(node.id) ?? `« ${firstWords(node.statement)} »`
+      report(project, 'rule-without-evidence', `La règle ${rule} de ${entry.id} est ${node.level} mais n’a ni evidence ni same-as`, atOf(entry, node))
+    }
+  }
+}
+
 type Succession = { successors: string[]; choose: boolean }
 
 /** What replaces something deprecated: the last successors of the `replaced-by` chain, and whether a reader must choose (§7). */
@@ -1131,22 +1222,24 @@ const shownProblems = (project: Project) => project.problems.filter((p) => !p.ty
 /*
  * The problem types. `at` is where the problem is: an entry id, or `entry#address` for an item.
  *
- * | type                 | cause                                                                             | shown        |
- * | -------------------- | --------------------------------------------------------------------------------- | ------------ |
- * | `entry-without-id`   | an entry has no `id`                                                              | site         |
- * | `duplicate-entry`    | two entries have the same `id`, and the second is dropped                         | site         |
- * | `file-unreadable`    | a file that `rel: file` reaches is not valid YAML                                 | command line |
- * | `file-outside`       | a `rel: file` href is a URL or leaves the folder of the base document             | command line |
- * | `file-missing`       | a `rel: file` href names a file that does not exist                               | command line |
- * | `unlisted-file`      | a `*.dsds.yaml` file in the base document’s folder that no `rel: file` reaches    | site         |
- * | `image-not-embedded` | a local image is missing, of an unknown type, outside the repository or over 5 MB | site         |
- * | `unresolved-entry`   | a `to` or a `dsds:` link names an entry that does not exist                       | site         |
- * | `unresolved-item`    | a `to` or a `dsds:` link names an address that the entry does not have            | site         |
- * | `ambiguous-address`  | two items of an entry have the same address, or a link names such an address      | site         |
- * | `same-as-kind`       | a `same-as` reuses an item of a different kind                                    | site         |
- * | `level-mismatch`     | a reusing rule states a level that differs from the rule it reuses                | site         |
- * | `malformed-link`     | a `dsds:` link is not shaped like a `to`                                          | site         |
- * | `cycle`              | a `uses`, `extends`, `same-as` or `replaced-by` chain leads back to its start     | site         |
+ * | type                    | cause                                                                             | shown        |
+ * | ----------------------- | --------------------------------------------------------------------------------- | ------------ |
+ * | `entry-without-id`      | an entry has no `id`                                                              | site         |
+ * | `duplicate-entry`       | two entries have the same `id`, and the second is dropped                         | site         |
+ * | `file-unreadable`       | a file that `rel: file` reaches is not valid YAML                                 | command line |
+ * | `file-outside`          | a `rel: file` href is a URL or leaves the folder of the base document             | command line |
+ * | `file-missing`          | a `rel: file` href names a file that does not exist                               | command line |
+ * | `unlisted-file`         | a `*.dsds.yaml` file in the base document’s folder that no `rel: file` reaches    | site         |
+ * | `image-not-embedded`    | a local image is missing, of an unknown type, outside the repository or over 5 MB | site         |
+ * | `unresolved-entry`      | a `to` or a `dsds:` link names an entry that does not exist                       | site         |
+ * | `unresolved-item`       | a `to` or a `dsds:` link names an address that the entry does not have            | site         |
+ * | `ambiguous-address`     | two items of an entry have the same address, or a link names such an address      | site         |
+ * | `same-as-kind`          | a `same-as` reuses an item of a different kind                                    | site         |
+ * | `level-mismatch`        | a reusing rule states a level that differs from the rule it reuses                | site         |
+ * | `malformed-link`        | a `dsds:` link is not shaped like a `to`                                          | site         |
+ * | `cycle`                 | a `uses`, `extends`, `same-as` or `replaced-by` chain leads back to its start     | site         |
+ * | `conflict-not-linked`   | a conflict of the base document has no `id`, or no other entry links it           | site         |
+ * | `rule-without-evidence` | a `must` or `should` rule has no `evidence` and no `same-as`                      | site         |
  */
 const PROBLEM_LABEL: Record<string, string> = {
   'unlisted-file': 'Fichier non listé',
@@ -1160,6 +1253,8 @@ const PROBLEM_LABEL: Record<string, string> = {
   'malformed-link': 'Lien mal formé',
   'duplicate-entry': 'Id en double',
   'entry-without-id': 'Entrée sans id',
+  'conflict-not-linked': 'Conflit non relié',
+  'rule-without-evidence': 'Règle sans source',
 }
 
 /** Where a problem is, as a link to the page of the entry (and the item) that holds it. */
@@ -1219,6 +1314,8 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
     entryBody(project, entry)
   }
   reportLoops(project)
+  reportUnlinkedConflicts(project)
+  reportRulesWithoutEvidence(project)
   for (const entry of project.entries) {
     const { html, toc } = entryBody(project, entry)
     files.set(pageFile(entry.id), page(project, entry.name, html, entry, toc))
@@ -1265,6 +1362,32 @@ const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spar
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
+  process.exit(2)
+}
+
+/** The oldest Node that runs this file. Node added `import.meta.main` in 24.2.0, and before that it is `undefined`. */
+export const MIN_NODE = '24.2'
+
+/** True when the Node version `version` (`24.1.9` or `v24.1.9`) is MIN_NODE or later. */
+export function isNodeSupported(version: string): boolean {
+  const [major, minor] = version.replace(/^v/, '').split('.').map(Number)
+  const [minMajor, minMinor] = MIN_NODE.split('.').map(Number)
+  return major > minMajor || (major === minMajor && minor >= minMinor)
+}
+
+// An older Node would skip the block below without a word, because `import.meta.main` is `undefined` there. So this check finds
+// the entry script from `process.argv[1]` instead: the real path of that file is `import.meta.filename` when this file is the entry.
+// The guard runs only on a Node that loads a `.ts` file without a flag: 22.18 or later on the 22 line, 23.6 or later on the 23 line.
+// An older Node stops with its own error before it reaches this line.
+const isEntryScript = () => {
+  try {
+    return realpathSync(process.argv[1] ?? '') === import.meta.filename
+  } catch {
+    return false
+  }
+}
+if (isEntryScript() && !isNodeSupported(process.versions.node)) {
+  console.error(`Ce script demande Node ${MIN_NODE} ou plus récent, et la version trouvée est Node ${process.versions.node}.`)
   process.exit(2)
 }
 

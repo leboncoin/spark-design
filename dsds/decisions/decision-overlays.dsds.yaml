@@ -1,10 +1,10 @@
 kind: entry
 id: decision-overlays
 name: Choisir une superposition
-description: "L’arbre de décision de Spark pour les superpositions : <dsds:alert-dialog>, <dsds:dialog>, <dsds:bottom-sheet>, <dsds:drawer>, <dsds:popover> ou un Snackbar (<dsds:toast>)."
+description: "L’arbre de décision de Spark pour les superpositions : <dsds:alert-dialog>, <dsds:dialog>, <dsds:bottom-sheet>, <dsds:drawer>, <dsds:popover>, <dsds:menu> ou un Snackbar (<dsds:toast>)."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - decision-tree
   group: decision-tree
@@ -55,16 +55,35 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
             role: Spark, page zeroheight « Overlays »
+      - level: should
+        statement: Un Menu pour une liste d’actions ou de choix sur une surface temporaire, ouverte par une action de la personne (toucher, clic, appui long) ; elle se ferme après la sélection ou en touchant à côté.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/799d00
+            role: Spark, page zeroheight « Menu »
       - id: snackbar-after-action
         level: should
         statement: "Un Snackbar pour un retour bref sur une action de la personne : il n’est pas déclenchable à la demande, seulement en lien avec certaines actions."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
             role: Spark, page zeroheight « Overlays »
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#alert-dialog-platforms
+            rel: same-as
+      - refs:
+          - to: spark#dialog-ios
+            rel: same-as
+      - refs:
+          - to: spark#dialog-critical-information
+            rel: same-as
 uses:
   - to: alert-dialog
   - to: dialog
   - to: bottom-sheet
   - to: drawer
   - to: popover
+  - to: menu
   - to: toast

@@ -1,0 +1,79 @@
+kind: component
+id: navigation-bar
+name: NavigationBar
+description: La barre de navigation principale en bas de l’écran, entre trois et cinq destinations ; un composant d’Android, dont l’API est expérimentale.
+metadata:
+  updated:
+    date: 2026-12-18
+  tags:
+    - navigation
+  group: component.navigation
+sections:
+  - kind: guidelines
+    for: all
+    framing: when-to-use
+    items:
+      - level: should
+        statement: Utiliser NavigationBar pour passer d’une destination principale de l’app à une autre, avec une barre toujours visible en bas de l’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L176-L178
+            role: Spark Android, documentation du paquet appbar, section NavigationBar
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L90-L91
+            role: Spark Android, documentation de NavigationBar
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: Mettre trois à cinq NavigationBarItem dans une NavigationBar, chacun pour une seule destination.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L178
+            role: Spark Android, documentation du paquet appbar, section NavigationBar
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L95-L96
+            role: Spark Android, documentation de NavigationBar
+      - level: should
+        statement: Avec trois destinations, afficher l’icône et le libellé de chacune ; avec quatre, afficher l’icône et le libellé de la destination active et l’icône des autres, dont le libellé est recommandé ; avec cinq, afficher le libellé des autres seulement quand la place le permet.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L130-L137
+            role: Spark Android, documentation de NavigationBarItem
+      - level: may
+        statement: Passer alwaysShowLabel = false pour masquer le libellé des destinations inactives quand la place manque ; la destination active garde le sien.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L205
+            role: Spark Android, documentation du paquet appbar, section NavigationBar
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, déclarer @OptIn(ExperimentalSparkApi::class) pour appeler NavigationBar : son API est expérimentale et peut changer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L108-L110
+            role: Spark Android, NavigationBar marquée @ExperimentalSparkApi
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-annotation/src/commonMain/kotlin/com/adevinta/spark/ExperimentalSparkApi.kt#L24-L29
+            role: Spark Android, ExperimentalSparkApi, un RequiresOptIn de niveau WARNING
+      - level: should-not
+        statement: "Sur le web, ne pas chercher de composant NavigationBar dans Spark : il n’existe pas."
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
+            role: inventory
+            note: Le paquet @spark-ui/components n’a pas de composant de barre de navigation.
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+refs:
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md
+    rel: source
+    role: Documentation du paquet appbar de Spark Android
+source:
+  - platform: android
+    href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L110
+    role: NavigationBar (exact)
+specs:
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L100-L114
+    role: Les paramètres de NavigationBar
+  - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L158
+    role: NavigationBarItem, une destination de la barre

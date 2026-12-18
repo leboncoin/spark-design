@@ -31,6 +31,19 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        statement: "Donner un label visible au Textarea : le placeholder n’en tient pas lieu. Sur le web, le label reste dans un FormField.Label ; dans certains cas, le cacher à l’écran en l’enveloppant dans VisuallyHidden, pour que les lecteurs d’écran le lisent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L138-L142
+            role: Spark web, documentation Storybook de Textarea, section Hidden label (« In certain cases, a visible label may not be necessary »)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.stories.tsx#L62-L72
+            role: Spark web, story FieldHiddenLabel, un FormField.Label qui enveloppe VisuallyHidden
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/48febf
+            role: Spark, page zeroheight de Select, onglet Design Guidelines (règle commune aux champs de saisie)
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
+            role: Spark, page zeroheight, onglet Web, section Content (Label) ; un champ de texte a toujours un label
+        checks:
+          - kind: manual
       - level: should
         statement: Utiliser FormField.CharactersCount pour afficher le nombre de caractères restants.
         evidence:
@@ -42,15 +55,19 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L94
             role: Storybook de Spark web, Textarea, section Disabled
       - level: should
-        statement: Largeur minimale 280 ; hauteur minimale 44, ou 56 avec le label selon la plateforme.
+        statement: Prévoir une largeur minimale de 280 et une hauteur minimale de 44, ou de 56 avec le label selon la plateforme.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/365c2e
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
             role: Spark, page zeroheight, onglet Web
       - level: should
         statement: Le bouton d’effacement est celui du Textarea sur le web et Android, mais celui du <dsds:form-field> sur iOS.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/365c2e
-            role: Spark, page zeroheight, onglet Web
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/TextareaClearButton.tsx#L11-L13
+            role: Spark web, TextareaClearButton, le bouton d’effacement du Textarea
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/MultilineTextField.kt#L144
+            role: Spark Android, MultilineTextField, l’icône d’effacement du champ
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L18
+            role: Spark iOS, SparkTextEditor, le bouton d’effacement vient du FormField
       - level: may
         statement: Sur le web, laisser le champ redimensionnable (isResizable, vrai par défaut) ou le fixer avec isResizable à false. Android n’a pas de poignée de redimensionnement.
         evidence:
@@ -60,12 +77,19 @@ sections:
             role: Storybook de Spark web, Textarea, section Resizable
   - kind: definitions
     for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#textarea-ios
+            rel: same-as
+  - kind: definitions
+    for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
         term: Label
-        definition: Facultatif. Sur le web, il vient de FormField.Label.
+        definition: "Visible, comme pour tout champ de saisie (le placeholder n’en tient pas lieu). Sur le web, il vient de FormField.Label, car Textarea n’a pas de prop label, et VisuallyHidden peut le cacher à l’écran ; sur Android, c’est le paramètre label de MultilineTextField, qui accepte null dans le code."
       - id: part-2
         term: Marqueur obligatoire
         definition: "Facultatif : un astérisque après le label, lu « label obligatoire » (required sur Android)."

@@ -41,24 +41,27 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.doc.mdx#L98-L128
             role: Spark web, documentation Storybook de RadioGroup, section Form field
       - level: should
-        statement: Choisir RadioGroup plutôt que <dsds:segmented-control> dès qu’il y a plus de 4 options, ou des options longues.
+        statement: Choisir RadioGroup plutôt que <dsds:segmented-control> quand les libellés des options sont longs ou complexes.
+        alternatives:
+          - to: segmented-control
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight de SegmentedControl, section When to not use
       - level: should
         statement: Présélectionner une option du groupe.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/98058f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
+            role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: "Sur le web, garder les touches du patron WAI-ARIA Radio Group : Tab met le focus sur l’option cochée ou, à défaut, sur la première ; les flèches passent d’une option à l’autre ; Espace coche l’option qui a le focus."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.doc.mdx#L136-L147
             role: Spark web, documentation Storybook de RadioGroup, section Accessibility
-      - level: should
-        statement: Choisir la disposition verticale, la valeur par défaut ; la disposition horizontale reste possible.
+      - level: may
+        statement: Sur le web, la prop orientation règle la disposition du groupe ; elle vaut vertical par défaut.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L62
-            role: Spark web, RadioGroup, orientation vertical par défaut
-          - href: https://spark.adevinta.com/1186e1705/p/98058f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark web, RadioGroup, orientation vaut vertical par défaut
       - level: may
         statement: reverse place le libellé à gauche du radio, à droite par défaut.
         evidence:
@@ -67,8 +70,8 @@ sections:
       - level: should-not
         statement: Éviter la disposition horizontale sur mobile.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/98058f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
+            role: Spark, page zeroheight, onglet Guideline Design
   - kind: guidelines
     for: all
     title: Carte de sélection
@@ -80,12 +83,12 @@ sections:
             role: Spark Android, documentation de RadioButton.Card, paramètre toggle
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/RadioCard/View/SparkRadioCard.swift#L14
             role: Spark iOS, SparkRadioCard, radio masquable par sparkRadioCardIsRadioButtonHidden
-          - href: https://spark.adevinta.com/1186e1705/p/98058f
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Ne mélanger ni les dispositions horizontale et verticale ni les formats de médias dans un même groupe de cartes.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/98058f
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Sur Android, mettre les cartes d’un groupe dans un parent Modifier.selectableGroup(), pour que les lecteurs d’écran les annoncent comme un seul groupe.
@@ -100,13 +103,13 @@ sections:
       - level: should
         statement: Reprendre les tokens de contour, d’intent et de désactivation de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
         evidence:
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71885-13222
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
+            role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Écrire des libellés courts et des descriptions concises, avec des cartes de même taille dans un groupe.
         evidence:
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71885-13222
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
+            role: Spark, page zeroheight, onglet Guideline Design
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -136,6 +139,16 @@ sections:
       - id: part-3
         term: Radio label
         definition: Décrit l’option ; en choisir une autre remplace la précédente.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#radio-group-spec-code
+            rel: same-as
+      - refs:
+          - to: spark#segmented-control-spec-code
+            rel: same-as
 uses:
   - to: form-field
 alternatives:

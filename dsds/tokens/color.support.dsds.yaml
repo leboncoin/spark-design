@@ -12,8 +12,12 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        refs:
+          - to: color#on-pair
+            rel: same-as
       - level: should
-        statement: bg-support avec text-on-support ; bg-support-container avec text-on-support-container.
+        statement: "Sur le web, écrire bg-support avec text-on-support, ou bg-support-container avec text-on-support-container."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L304
             role: Storybook, Styling/Design Tokens, bg-support text-on-support

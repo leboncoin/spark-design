@@ -25,11 +25,11 @@ flowchart LR
   n11(["CircularMeter"])
   class n11 comp
   n10 --> n11
-  n12{{"Is it divided into discrete segments?"}}
-  n13(["SegmentedGauge"])
+  n12{{"Is it a read-only star rating?"}}
+  n13(["RatingDisplay"])
   class n13 comp
   n12 --> n13
-  n14(["Meter"])
+  n14(["SegmentedGauge"])
   class n14 comp
   n12 --> n14
   n10 -->|"Linear or segmented"| n12

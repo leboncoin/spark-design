@@ -23,21 +23,21 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx
             role: Spark web, documentation Storybook de ScrollingList
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/324010
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Éviter pour un contenu critique qui doit rester visible, pour comparer côte à côte, pour de très longues listes sans recherche ni filtre, ou pour un contenu lourd.
+        statement: Éviter une ScrollingList pour un contenu critique qui doit rester visible, pour comparer côte à côte, pour de très longues listes sans recherche ni filtre, ou pour un contenu lourd.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/324010
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: ScrollingList.SkipButton permet au clavier de passer la liste entière.
+        statement: Ajouter ScrollingList.SkipButton, pour que le clavier puisse passer la liste entière.
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx
-            role: Spark web, documentation Storybook de ScrollingList, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L25
+            role: Spark web, documentation Storybook de ScrollingList, SkipButton obligatoire
         checks:
           - kind: manual
       - level: must
@@ -50,7 +50,7 @@ sections:
       - level: must
         statement: Les flèches ont une icône cohérente et une zone tactile d’au moins 44 × 44 px, même en Small.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/215cff
+          - href: https://spark.adevinta.com/1186e1705/p/215cff-scrolling-list/b/9492e9
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
@@ -58,9 +58,9 @@ sections:
     for: all
     items:
       - level: should
-        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords pour montrer qu’il reste du contenu.
+        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords avec withFade, pour montrer qu’il reste du contenu.
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L176
             role: Spark web, documentation Storybook de ScrollingList, section Accessibility
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.tsx#L32-L35
             role: Spark web, ScrollingList, prop withFade
@@ -84,14 +84,21 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: Navigation arrow
-        definition: Une flèche gauche ou droite, un IconButton avec une ombre facultative ; masquée au début et à la fin de la liste.
+        term: ScrollingList.PrevButton, ScrollingList.NextButton
+        definition: "Les flèches gauche et droite, des IconButton de taille sm, de design filled et d’intent surface, avec une ombre. Une flèche désactivée devient invisible : au bord de la liste, sauf avec loop, ou quand la liste ne déborde pas."
       - id: part-2
         term: ScrollingList.SkipButton
         definition: Un bouton visible au clavier seulement, pour passer toute la liste.
       - id: part-3
         term: ScrollingList.Item
         definition: Un élément de la liste, qui garde sa largeur naturelle.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#scrolling-list-defaults
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/215cff
     rel: relates-to

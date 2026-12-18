@@ -19,41 +19,49 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher une note ou score qualifié (ex. score de qualité d’annonce).
+        statement: Utiliser une SegmentedGauge pour montrer un niveau, un score ou une note qualifiée, par exemple un niveau de prix ou un potentiel.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L300-L301
             role: Spark Android, documentation de SegmentedGauge, jauge en lecture seule pour des niveaux qualitatifs
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L15-L16
             role: Spark iOS, documentation de SparkSegmentedGauge, niveau le long d’une échelle
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage
       - level: should
-        statement: Quand la valeur est discrète et mappée à des niveaux sémantiques.
+        statement: Utiliser une SegmentedGauge quand la valeur est qualitative et non exacte (« modéré », pas « 75 % »).
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L300-L301
             role: Spark Android, documentation de SegmentedGauge, niveaux qualitatifs
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should-not
-        statement: Valeur continue et précise → utiliser <dsds:meter> ou <dsds:circular-meter>.
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When to Use It)
+      - level: should
+        statement: Utiliser une SegmentedGauge pour comparer plusieurs éléments sur une même échelle, par exemple des produits.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When to Use It)
       - level: should-not
-        statement: Processus en cours → utiliser <dsds:progress>.
+        statement: "Éviter une SegmentedGauge pour une donnée précise ou numérique : un graphique ou une jauge numérique (<dsds:meter>, <dsds:circular-meter>)."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When not to use)
+      - level: should-not
+        statement: Éviter une SegmentedGauge quand la personne doit interagir avec la valeur (choisir, filtrer ou modifier).
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When not to use)
+      - level: should-not
+        statement: Éviter une SegmentedGauge quand le sens des couleurs n’est pas clair ou n’est pas constant.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When not to use)
+      - level: should-not
+        statement: Éviter une SegmentedGauge trop petite pour se lire facilement, comme dans une mise en page mobile dense ou un tableau compact.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/71a76b-segmented-gauge/b/269150
+            role: Spark, page zeroheight, onglet Overview, section Usage (When not to use)
   - kind: guidelines
     for: all
     items:
-      - level: must
-        statement: Ne pas faire passer la valeur par la couleur seule.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-        checks:
-          - kind: manual
       - level: must
         statement: "Donner à la jauge une alternative textuelle pour les lecteurs d’écran : une description visible, ou sur le web un aria-label quand aucun libellé n’est associé."
         evidence:
@@ -63,19 +71,17 @@ sections:
             role: Spark Android, SparkSegmentedGauge, description requise et sémantique fusionnée
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L228
             role: Spark iOS, SparkSegmentedGauge, éléments d’accessibilité combinés
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
       - level: should
-        statement: Choisir 3 ou 5 segments.
+        statement: "Choisir 3 ou 5 segments : Spark Android et Spark iOS n’offrent que ces deux nombres, alors que Spark web calcule le nombre de segments par max - min + 1, sans limite."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/GaugeSegments.kt#L33-L39
             role: Spark Android, GaugeSegments, 3 ou 5 segments
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/Enum/Public/SegmentedGaugeSegments.swift#L11-L12
             role: Spark iOS, SegmentedGaugeSegments, three et five
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.tsx#L106
+            role: Spark web, SegmentedGauge, nombre de segments tiré de min et max
       - level: should
         statement: "Sans donnée, montrer l’état « sans donnée » : pas de value sur le web, pas de type sur Android, noData sur iOS."
         evidence:
@@ -85,15 +91,11 @@ sections:
             role: Spark Android, documentation de SegmentedGauge, type null sans segment rempli
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/Enum/Public/SegmentedGaugeType.swift#L43
             role: Spark iOS, SegmentedGaugeType, noData
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Pour une couleur personnalisée, préférer les tokens de couleur Spark, qui gardent un bon contraste en mode sombre et en contraste élevé.
+        statement: Sur le web, pour une couleur personnalisée, préférer les tokens de couleur Spark, qui gardent un bon contraste en mode sombre et en contraste élevé.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.doc.mdx#L54-L58
             role: Spark web, documentation Storybook de SegmentedGauge, section Custom colors
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should-not
         statement: "Ne pas afficher la jauge à la verticale : ses segments restent alignés en ligne."
         evidence:
@@ -103,15 +105,20 @@ sections:
             role: Spark Android, SparkSegmentedGauge, segments dans un Row
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L173
             role: Spark iOS, SparkSegmentedGauge, segments dans un SparkHStack
-          - href: https://spark.adevinta.com/1186e1705/p/71a76b
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#segmented-gauge-spec-code
+            rel: same-as
 alternatives:
   - to: meter
   - to: circular-meter
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/71a76b
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglets Overview, Guidelines Design, Content, A11Y
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/segmented-gauge

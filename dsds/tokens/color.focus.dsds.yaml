@@ -1,0 +1,34 @@
+kind: token
+id: color.focus
+name: focus
+description: La couleur de l’anneau de focus.
+metadata:
+  updated:
+    date: 2026-12-18
+  status:
+    status: stable
+  group: color
+sections:
+  - kind: guidelines
+    for: all
+    items:
+      - level: should
+        statement: "Sur le web, poser l’anneau de focus avec u-outline ou u-outline-inset : ces utilitaires prennent déjà la couleur focus."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
+            role: Spark web, u-outline et u-outline-inset, outline-color focus
+      - level: should-not
+        statement: "Sur le web, ne pas écrire on-focus, focus-container ni on-focus-container : le thème n’a que focus. Android et iOS ont ces trois rôles."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L118
+            role: Spark web, thème Tailwind, --color-focus, sans autre rôle de la famille
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L1060-L1066
+            role: Spark Android, SparkColors, focus, onFocus et leurs variantes de conteneur
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Colors/Content/Focus/ColorsFocus.swift#L10-L14
+            role: Spark iOS, ColorsFocus, focus, onFocus, focusContainer et onFocusContainer
+refs:
+  - to: color
+    rel: relates-to
+    role: La règle sur la couleur focus
+source: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L118
+tokenType: color

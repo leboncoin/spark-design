@@ -26,12 +26,17 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/View/Public/SparkDotsIndicator.swift#L11
             role: Spark iOS, documentation de SparkDotsIndicator
           - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Use cases
       - level: should
         statement: "Ajouter un libellé numérique, par exemple « 3 / 12 », quand la personne a besoin de la position exacte dans une longue séquence."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.md#L12
             role: Spark Android, documentation de DotsIndicator, section When to Use
+      - level: should-not
+        statement: Éviter un DotsIndicator pour plus de 6 ou 7 pages, où les points deviennent illisibles ou perdent leur sens (idéalement, 2 à 5 pages), et pour des pages de types différents ou d’importance inégale.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/481e53
+            role: Spark, page zeroheight, section Use cases
   - kind: guidelines
     for: all
     items:
@@ -87,8 +92,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/DotsIndicator/Sources/Core/Enum/DotsIndicatorSize.swift#L13-L18
             role: Spark iOS, DotsIndicatorSize
-          - href: https://spark.adevinta.com/1186e1705/p/481e53
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Sur Android, ne pas attendre de toucher de l’indicateur, qui n’affiche que la position ; changer la page avec un pager ou d’autres commandes.
         evidence:
@@ -109,7 +112,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/481e53
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, section Use cases
 source:
   - platform: web
     href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L18
@@ -120,3 +123,10 @@ source:
   - platform: android
     href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dotsindicator/DotsIndicator.kt#L57
     role: DotsIndicator (exact)
+imports:
+  - platform: web
+    code: import { Carousel } from '@spark-ui/components/carousel'
+    package: "@spark-ui/components"
+specs:
+  - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L6
+    role: "Les types TypeScript du composant : props et valeurs permises (Carousel.PageIndicator, qui n’existe pas hors de Carousel)"

@@ -19,25 +19,41 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher du contenu contextuel supplémentaire lié à un élément précis.
+        statement: Utiliser un Popover pour afficher une information complémentaire et non critique, déclenchée par une action de la personne, ou une aide contextuelle qui n’interrompt pas le flux principal.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
       - level: should
-        statement: Infobulles riches, actions secondaires contextuelles.
+        statement: Utiliser un Popover pour un contenu interactif (liens, actions) ancré à un élément précis.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
       - level: should-not
-        statement: Contenu primaire ou navigation → utiliser <dsds:drawer> ou Modal.
+        statement: "Sur le web et Android, éviter un Popover pour une information critique ou une saisie obligatoire : un <dsds:dialog> ou une <dsds:alert-dialog>. Sur iOS, ces composants n’existent pas : une <dsds:bottom-sheet> (<dsds:decision-overlays#dialog-not-ios>)."
+        alternatives:
+          - to: dialog
+          - to: alert-dialog
+          - to: bottom-sheet
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays », Dialog sur le web et Android, absent sur iOS où une BottomSheet le remplace
       - level: should-not
-        statement: Notifications → utiliser Toast/Snackbar.
+        statement: "Éviter un Popover pour un contenu qui doit rester affiché : une <dsds:bottom-sheet> sur les apps, un <dsds:drawer> sur le web, où la BottomSheet n’existe pas."
+        alternatives:
+          - to: bottom-sheet
+          - to: drawer
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Usages
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays », BottomSheet sur les apps seulement, Drawer sur le web
+      - level: should-not
+        statement: "Éviter d’empiler plusieurs Popover : en garder un seul, ciblé."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/88a08c
+            role: Spark, page zeroheight, section Usages
   - kind: guidelines
     for: all
     items:
@@ -56,8 +72,6 @@ sections:
             role: Spark iOS, PopoverIntent, tous les intents dépréciés sauf info et surface
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
             role: Spark web, Popover, intent surface par défaut
-          - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
         statement: Donner un nom accessible au Popover avec Popover.Header, ou avec aria-labelledby sur Popover.Content.
         evidence:
@@ -70,17 +84,64 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L101-L103
             role: Spark web, documentation Storybook de Popover, partie Arrow
-          - href: https://spark.adevinta.com/1186e1705/p/88a08c
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, garder les touches du patron WAI-ARIA Dialog : Espace et Entrée ouvrent et ferment le Popover, Tab et Maj+Tab déplacent le focus, Échap ferme le Popover et rend le focus à Popover.Trigger."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L177-L183
+            role: Spark web, documentation Storybook de Popover, section Keyboard Interactions
+      - level: should
+        statement: "Sur Android, laisser focusable à true, sa valeur par défaut : le focus d’accessibilité va au premier élément du Popover ; à false, les personnes qui utilisent une technologie d’assistance doivent balayer l’écran pour l’atteindre."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/popover/Popover.kt#L79-L83
+            role: Spark Android, documentation de Popover, paramètre focusable
       - level: may
         statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/96ff5d
             role: Spark, page zeroheight « Overlays »
+  - kind: definitions
+    for: all
+    title: Anatomie
+    context: anatomy
+    items:
+      - id: part-1
+        term: Popover.Trigger
+        definition: Sur le web, le bouton qui ouvre et ferme le Popover ; le contenu se place contre lui par défaut.
+      - id: part-2
+        term: Popover.Anchor
+        definition: Sur le web, un élément facultatif contre lequel se place le contenu, quand ce n’est pas le déclencheur ; plusieurs déclencheurs peuvent ouvrir le même Popover.
+      - id: part-3
+        term: Popover.Portal
+        definition: Sur le web, place le contenu dans le body.
+      - id: part-4
+        term: Popover.Content
+        definition: La surface qui s’ouvre ; sur Android, c’est le paramètre popover, et sur iOS, le paramètre content de sparkPopover.
+      - id: part-5
+        term: Popover.Header
+        definition: Sur le web, l’en-tête du contenu, qui donne aussi son nom accessible au Popover.
+      - id: part-6
+        term: Popover.Arrow
+        definition: Sur le web, une flèche facultative qui relie le contenu à son ancre.
+      - id: part-7
+        term: Popover.CloseButton
+        definition: Le bouton qui ferme le Popover ; sur Android, isDismissButtonEnabled l’affiche.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#popover-spec-code
+            rel: same-as
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/88a08c
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, sections Introduction, Platform et Usages
   - href: https://github.com/leboncoin/spark-web
     rel: source
     role: Code de Spark web, packages/components/src/popover

@@ -2,7 +2,9 @@
 
 Answer the questions to find the component to use.
 
-Adapted from the web decision tree (Spark Storybook). Components not available on iOS are removed and components use their iOS name (without the `Spark` prefix).
+Adapted from the web decision tree (Spark Storybook). Components not available on iOS are removed and components use their iOS name (without the `Spark` prefix). Menu has no iOS name: on iOS, a `SparkButton` opens the menu.
+
+Each link opens the DSDS entry of the component, a YAML file in French. A name in bold has no DSDS entry yet.
 
 ## Overview
 
@@ -99,7 +101,10 @@ Start here, then go to the family section.
         - Full-screen modal → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
         - Floating / anchored
           - *Does it open a contextual action menu?*
-            - → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
+            - Contextual menu
+              - *Does it list actions to trigger (not a value to select)?*
+                - SparkButton with a menu → [Menu](../../../dsds/components/menu.dsds.yaml)
+                - Not an action menu → [BottomSheet](../../../dsds/components/bottom-sheet.dsds.yaml)
             - → [Popover](../../../dsds/components/popover.dsds.yaml)
 
 ## Status & feedback
@@ -124,7 +129,10 @@ Start here, then go to the family section.
         - Fixed-value gauge
           - *Is it circular?*
             - → [CircularMeter](../../../dsds/components/circular-meter.dsds.yaml)
-            - Linear or segmented → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
+            - Linear or segmented
+              - *Is it a read-only star rating?*
+                - → [RatingDisplay](../../../dsds/components/rating-display.dsds.yaml)
+                - Not a star rating → [SegmentedGauge](../../../dsds/components/segmented-gauge.dsds.yaml)
 
 ## Structure & utility
 
@@ -149,6 +157,26 @@ Start here, then go to the family section.
       - *Is it a separator line between sections?*
         - → [Divider](../../../dsds/components/divider.dsds.yaml)
         - → [Tag](../../../dsds/components/tag.dsds.yaml)
+
+## Not on this platform
+
+The platform adapter removes these web components from this tree.
+
+- [Accordion](../../../dsds/components/accordion.dsds.yaml)
+- [AlertDialog](../../../dsds/components/alert-dialog.dsds.yaml)
+- [Breadcrumb](../../../dsds/components/breadcrumb.dsds.yaml)
+- [Carousel](../../../dsds/components/carousel.dsds.yaml)
+- **Collapsible**
+- [Dialog](../../../dsds/components/dialog.dsds.yaml)
+- **Kbd**
+- [Label](../../../dsds/components/label.dsds.yaml)
+- [Meter](../../../dsds/components/meter.dsds.yaml)
+- **Portal**
+- [ScrollingList](../../../dsds/components/scrolling-list.dsds.yaml)
+- [Skeleton](../../../dsds/components/skeleton.dsds.yaml)
+- **Slot**
+- [Table](../../../dsds/components/table.dsds.yaml)
+- **VisuallyHidden**
 
 ## Full tree
 
@@ -312,12 +340,17 @@ flowchart LR
   class n17 comp
   n16 --> n17
   n18{{"Does it open a contextual action menu?"}}
-  n19(["BottomSheet"])
-  class n19 comp
-  n18 --> n19
-  n20(["Popover"])
+  n19{{"Does it list actions to trigger (not a value to select)?"}}
+  n20(["Menu"])
   class n20 comp
-  n18 --> n20
+  n19 --> n20
+  n21(["BottomSheet"])
+  class n21 comp
+  n19 --> n21
+  n18 -->|"Contextual menu"| n19
+  n22(["Popover"])
+  class n22 comp
+  n18 --> n22
   n16 -->|"Floating / anchored"| n18
   n4 -->|"Overlay / popup"| n16
   n0 -->|"Navigation or overlay"| n4
@@ -353,9 +386,14 @@ flowchart LR
   n9(["CircularMeter"])
   class n9 comp
   n8 --> n9
-  n10(["SegmentedGauge"])
-  class n10 comp
-  n8 --> n10
+  n10{{"Is it a read-only star rating?"}}
+  n11(["RatingDisplay"])
+  class n11 comp
+  n10 --> n11
+  n12(["SegmentedGauge"])
+  class n12 comp
+  n10 --> n12
+  n8 -->|"Linear or segmented"| n10
   n4 -->|"Fixed-value gauge"| n8
   n2 -->|"Progress or gauge"| n4
   n0 -->|"Not a notification"| n2
@@ -521,75 +559,85 @@ flowchart LR
   class n46 comp
   n45 --> n46
   n47{{"Does it open a contextual action menu?"}}
-  n48(["BottomSheet"])
-  class n48 comp
-  n47 --> n48
-  n49(["Popover"])
+  n48{{"Does it list actions to trigger (not a value to select)?"}}
+  n49(["Menu"])
   class n49 comp
-  n47 --> n49
+  n48 --> n49
+  n50(["BottomSheet"])
+  class n50 comp
+  n48 --> n50
+  n47 -->|"Contextual menu"| n48
+  n51(["Popover"])
+  class n51 comp
+  n47 --> n51
   n45 -->|"Floating / anchored"| n47
   n33 -->|"Overlay / popup"| n45
   n29 -->|"Navigation or overlay"| n33
   n1 -->|"Action or navigation"| n29
   n0 -->|"A control (input, action, or navigation)"| n1
-  n50{{"Does it communicate status or progress?"}}
-  n51{{"Is it a temporary notification?"}}
-  n52(["Snackbar"])
-  class n52 comp
-  n51 --> n52
-  n53{{"Is it a small label attached to another element?"}}
-  n54(["Badge"])
+  n52{{"Does it communicate status or progress?"}}
+  n53{{"Is it a temporary notification?"}}
+  n54(["Snackbar"])
   class n54 comp
   n53 --> n54
-  n55{{"Is it showing a loading / indeterminate state?"}}
-  n56{{"Is it a spinning / animated indicator?"}}
-  n57(["Spinner"])
-  class n57 comp
-  n56 --> n57
-  n58(["ProgressBar"])
-  class n58 comp
-  n56 --> n58
-  n55 -->|"Loading state"| n56
-  n59{{"Is it circular?"}}
-  n60(["CircularMeter"])
+  n55{{"Is it a small label attached to another element?"}}
+  n56(["Badge"])
+  class n56 comp
+  n55 --> n56
+  n57{{"Is it showing a loading / indeterminate state?"}}
+  n58{{"Is it a spinning / animated indicator?"}}
+  n59(["Spinner"])
+  class n59 comp
+  n58 --> n59
+  n60(["ProgressBar"])
   class n60 comp
-  n59 --> n60
-  n61(["SegmentedGauge"])
-  class n61 comp
-  n59 --> n61
-  n55 -->|"Fixed-value gauge"| n59
-  n53 -->|"Progress or gauge"| n55
-  n51 -->|"Not a notification"| n53
-  n50 -->|"Status or feedback"| n51
-  n62{{"Is it structural content (layout or display)?"}}
-  n63{{"Is it a content card?"}}
-  n64(["Card"])
+  n58 --> n60
+  n57 -->|"Loading state"| n58
+  n61{{"Is it circular?"}}
+  n62(["CircularMeter"])
+  class n62 comp
+  n61 --> n62
+  n63{{"Is it a read-only star rating?"}}
+  n64(["RatingDisplay"])
   class n64 comp
   n63 --> n64
-  n65(["FormField"])
+  n65(["SegmentedGauge"])
   class n65 comp
   n63 --> n65
-  n62 -->|"Content structure"| n63
-  n66{{"Is it an icon or a user image?"}}
-  n67{{"Is it a user profile picture?"}}
-  n68(["Avatar"])
+  n61 -->|"Linear or segmented"| n63
+  n57 -->|"Fixed-value gauge"| n61
+  n55 -->|"Progress or gauge"| n57
+  n53 -->|"Not a notification"| n55
+  n52 -->|"Status or feedback"| n53
+  n66{{"Is it structural content (layout or display)?"}}
+  n67{{"Is it a content card?"}}
+  n68(["Card"])
   class n68 comp
   n67 --> n68
-  n69(["Icon"])
+  n69(["FormField"])
   class n69 comp
   n67 --> n69
-  n66 -->|"Icon or image"| n67
-  n70{{"Is it a separator line between sections?"}}
-  n71(["Divider"])
-  class n71 comp
-  n70 --> n71
-  n72(["Tag"])
+  n66 -->|"Content structure"| n67
+  n70{{"Is it an icon or a user image?"}}
+  n71{{"Is it a user profile picture?"}}
+  n72(["Avatar"])
   class n72 comp
-  n70 --> n72
-  n66 -->|"Text or separator"| n70
-  n62 -->|"Visual element or utility"| n66
-  n50 -->|"Structure, layout, or utility"| n62
-  n0 -->|"Display, structure, or utility component"| n50
+  n71 --> n72
+  n73(["Icon"])
+  class n73 comp
+  n71 --> n73
+  n70 -->|"Icon or image"| n71
+  n74{{"Is it a separator line between sections?"}}
+  n75(["Divider"])
+  class n75 comp
+  n74 --> n75
+  n76(["Tag"])
+  class n76 comp
+  n74 --> n76
+  n70 -->|"Text or separator"| n74
+  n66 -->|"Visual element or utility"| n70
+  n52 -->|"Structure, layout, or utility"| n66
+  n0 -->|"Display, structure, or utility component"| n52
   classDef comp fill:#094171,color:#fff,stroke:#094171
   classDef family fill:#fff,color:#094171,stroke:#094171,stroke-width:2px
 ```

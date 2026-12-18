@@ -13,14 +13,24 @@ sections:
     for: all
     items:
       - level: must
-        statement: "Sur le web, une épaisseur nommée : border-0, border-sm, border-md, border-lg."
+        statement: "Sur le web, choisir une épaisseur nommée : border-0, border-sm, border-md, border-lg."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17-L20
+            role: Spark web, thème Tailwind, --border-width-0 à --border-width-lg
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1626
+            role: Storybook, Styling/Design Tokens, Border Width Tokens
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: should
-        statement: "La couleur vient d’un token : border-outline, border-outline-high, ou une famille (border-main)."
+        statement: "La couleur de la bordure vient d’un token : border-outline, border-outline-high, ou une famille (border-main)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L866-L885
+            role: Storybook, Styling/Design Tokens, border-outline et border-outline-high
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L972
+            role: Storybook, Styling/Design Tokens, border-main
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
@@ -28,12 +38,13 @@ sections:
       - platform
     items:
       - level: should-not
-        statement: "Ne pas chercher d’épaisseur lg sur iOS ni sur Android : Spark iOS et spark-tokens s’arrêtent à medium, et Spark Android n’a aucune échelle d’épaisseurs, chaque composant fixe la sienne."
+        statement: "Ne pas chercher d’épaisseur lg sur iOS ni sur Android : Spark iOS s’arrête à medium, et Spark Android n’a aucune échelle d’épaisseurs, chaque composant fixe la sienne."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Border/Width/BorderWidth.swift#L12-L16
+            role: Spark iOS, BorderWidth, none, small et medium
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/SparkTheme.kt#L170
+            role: Spark Android, SparkTheme, sans épaisseur de bordure
         checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/size/border.json5#L4
-            role: inventory
-            note: Les épaisseurs de spark-tokens, de none à md.
           - kind: programmatic
             href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Border/Width/BorderWidth.swift#L13
             role: inventory
@@ -42,13 +53,20 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/SparkTheme.kt#L170
             role: inventory
             note: Les tokens du thème de Spark Android, sans épaisseur de bordure.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#border-spec-code
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1626
     rel: relates-to
     role: Storybook, Styling/Design Tokens ; le thème Tailwind de Spark
-  - href: https://github.com/leboncoin/spark-tokens/blob/main/tokens/spark/size/border.json5#L4
+  - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/foundation.tokens.json#L87-L119
     rel: relates-to
-    role: spark-tokens, size.border.width
+    role: spark-tokens, borderWidth, de none à xl
   - href: https://spark.adevinta.com/1186e1705/p/006929
     rel: relates-to
     role: Page zeroheight Borders

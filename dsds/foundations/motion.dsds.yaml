@@ -13,7 +13,7 @@ sections:
     for: all
     items:
       - level: should
-        statement: "Une courbe nommée : animation-ease-standard, animation-ease-decelerate, animation-ease-accelerate, animation-ease-linear, et les variantes -back de standard, decelerate et accelerate. Ne recopier un cubic-bezier qu’en dernier recours."
+        statement: "Sur le web, choisir une courbe nommée : animation-ease-standard, animation-ease-decelerate, animation-ease-accelerate, animation-ease-linear, et les variantes -back de standard, decelerate et accelerate. Ne recopier un cubic-bezier qu’en dernier recours."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L10-L19
             role: Spark web, thème Tailwind, les variables --ease-*
@@ -21,10 +21,8 @@ sections:
             role: Spark web, thème Tailwind, utilitaire animation-ease-*
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L124-L126
             role: Storybook, Styling/Animations, Easing Functions
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Garder la durée par défaut de Spark (--spark-animation-duration). Pour un autre mouvement, poser animation-duration-<millisecondes> avec la durée que la page Styling/Animations recommande pour lui (slide in, slide out, fade, scale, ping, rotate, shake).
+        statement: "Sur le web, garder la durée par défaut de Spark (--spark-animation-duration). Pour un autre mouvement, poser animation-duration-<millisecondes> avec la durée que la page Styling/Animations recommande pour lui (slide in, slide out, fade, scale, ping, rotate, shake)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L21
             role: Spark web, thème Tailwind, --spark-animation-duration
@@ -32,23 +30,16 @@ sections:
             role: Spark web, thème Tailwind, utilitaire animation-duration-*
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L380-L458
             role: Storybook, Styling/Animations, durée et courbe recommandées de chaque animation
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
       - level: should
-        statement: Pour un mouvement simple, utiliser une transition CSS. Réserver les keyframes (classes animate-*) aux mouvements complexes.
+        statement: "Sur le web, pour un mouvement simple, utiliser une transition CSS. Réserver les keyframes (classes animate-*) aux mouvements complexes."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L28-L34
             role: Storybook, Styling/Animations, Introduction
       - level: may
-        statement: Donner à l’entrée et à la sortie d’un même élément une durée et une courbe différentes, avec data-[state=open] et data-[state=closed].
+        statement: "Sur le web, donner à l’entrée et à la sortie d’un même élément une durée et une courbe différentes, avec data-[state=open] et data-[state=closed]."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L307-L326
             role: Storybook, Styling/Animations, Combined utilities
-      - level: should-not
-        statement: Ne pas associer une durée à un composant dont le mouvement n’est pas documenté.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
   - kind: guidelines
     for: all
     title: Mouvement et accessibilité
@@ -60,44 +51,42 @@ sections:
             role: Storybook, Styling/Animations, Accessibility
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Common/Sources/Core/SwiftUI/Extension/View/View+OptionalAnimationExtension.swift#L16-L26
             role: Spark iOS, withOptionalAnimation, pas d’animation quand Réduire les animations est actif
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
         checks:
           - kind: manual
             note: "Revue du design et du code : pour chaque animation, vérifier qu’elle est coupée ou remplacée quand la préférence est active. Aucun code de Spark Android ne lit cette préférence (recherche dans Spark Android, 2026-12-18)."
       - level: must
         statement: Une animation qui démarre seule, dure plus de 5 secondes et s’affiche à côté d’un autre contenu doit pouvoir être mise en pause ou arrêtée.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.2.2
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
         checks:
           - kind: manual
             note: "Revue du design : repérer les animations automatiques de plus de 5 secondes."
       - level: should
         statement: Avant de garder une animation en mouvement, juger si elle est essentielle. Si elle ne l’est pas, la rendre désactivable.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.3.3
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
       - level: should
         statement: Pour une animation sur mesure, prévoir une image fixe, ou figer la dernière image.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.3.3
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
       - level: should
-        statement: Limiter une animation décorative à 5 secondes. Quand une animation doit durer davantage, ajouter un bouton lecture et pause en bas à droite de la zone animée, avec une zone tactile de 44 × 44 px au moins, une icône sur mobile et un libellé complet sur grand écran (« Mettre l’animation en pause », « Lancer l’animation »).
+        statement: Limiter une animation décorative à 5 secondes. Quand une animation doit durer davantage, ajouter un bouton lecture et pause en bas à droite de la zone animée, avec une zone tactile de 44 × 44 px au moins, une icône sur mobile et un libellé complet sur grand écran (« Mettre l’animation en pause », « Lire l’animation »).
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.2.2
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
       - level: should
         statement: Éviter les flashs. Arrêter une animation qui clignote après un court délai, et la tester dans son contexte réel, sur la page entière.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.3.1
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
       - level: must-not
         statement: Ne pas faire clignoter un élément plus de 3 fois par seconde.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/0223ec
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue ; critère WCAG 2.3.1
+          - href: https://spark.adevinta.com/1186e1705/p/0223ec-motion/b/18db2b
+            role: Spark, page zeroheight, onglet Accessibility
         checks:
           - kind: manual
             note: "Revue du design : tester l’animation dans son contexte réel, sur la page entière."
@@ -132,7 +121,14 @@ sections:
       - term: iOS et Android
         definition: "Aucun équivalent : le thème d’iOS n’a ni durée ni courbe, et les tokens d’Android ne portent que l’animation de l’élévation. Correspondance absente."
       - term: leboncoin/spark-tokens
-        definition: "Le dépôt n’a pas de mouvement : tokens/spark ne contient que asset, color, component, opacity et size."
+        definition: "Les tokens de fondation de spark-tokens sont générés dans build/dtcg/spark/foundation.tokens.json : radius, spacing, borderWidth, opacity, font, typography, shadow et grid. Le dépôt n’a pas de mouvement."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#motion-spec-code
+            rel: same-as
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx
     rel: relates-to

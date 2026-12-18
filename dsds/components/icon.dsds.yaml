@@ -19,20 +19,12 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Utiliser Icon pour dessiner un glyphe avec une taille et une couleur cohérentes avec le texte.
+        statement: Utiliser Icon pour dessiner un glyphe avec une taille et une couleur cohérentes avec le texte ; le SVG enveloppé est disponible dans la bibliothèque LBC Iconography.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L18-L20
             role: Spark web, Icon, commentaire du composant
-      - level: should
-        statement: Accompagner un texte avec l’icône pour en renforcer le sens.
-        evidence:
           - href: https://spark.adevinta.com/1186e1705/p/11373f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-      - level: should-not
-        statement: Éviter une icône qui ne vient pas de la bibliothèque Spark Iconography.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/11373f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Anatomy
   - kind: guidelines
     for: all
     items:
@@ -41,6 +33,10 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L36-L41
             role: Spark web, Icon, aria-hidden sur le SVG et label masqué à l’écran
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/icons/Icon.kt#L52-L55
+            role: Spark Android, Icon, documentation du paramètre contentDescription
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L43-L48
+            role: Spark iOS, SparkIcon, section Accessibility de la documentation
           - href: https://spark.adevinta.com/1186e1705/p/6462bb
             role: Spark, page zeroheight « Screen readers › Images »
         checks:
@@ -49,8 +45,21 @@ sections:
         refs:
           - to: shared-a11y#icon-only-name
             rel: same-as
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur iOS, pour une icône informative, mettre accessibilityHidden à false et donner un accessibilityLabel à SparkIcon, qui est masqué par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L43-L48
+            role: Spark iOS, SparkIcon, section Accessibility de la documentation
+        checks:
+          - kind: manual
       - level: should
-        statement: Donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce ; la même croix peut vouloir dire fermer ou supprimer.
+        statement: Sur le web, donner un label à une icône qui porte du sens, pour que le lecteur d’écran l’annonce ; la même croix peut vouloir dire fermer ou supprimer.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L12-L15
             role: Spark web, Icon, prop label
@@ -58,20 +67,34 @@ sections:
             role: Storybook, components-icon, section Label
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L65
             role: Storybook, components-icon, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight, section Accessibility
       - level: should
-        statement: Régler la taille par size et la couleur par intent ; avec current, l’icône suit la taille et la couleur du texte.
+        statement: "Sur le web, régler la taille par size et la couleur par intent ; avec current, l’icône suit la taille et la couleur du texte."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L4-L33
             role: Spark web, Icon, variantes size et intent
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L42-L56
             role: Storybook, components-icon, sections Intent et Sizes
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight, sections Colors - Intent et Sizes
       - level: should
-        statement: Pour une couleur que intent ne propose pas, poser la couleur sur un parent ; avec intent current, l’icône la reprend par currentColor.
+        statement: "Sur le web, pour une couleur que intent ne propose pas, poser la couleur sur un parent ; avec intent current, l’icône la reprend par currentColor."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L13
             role: Spark web, Icon, intent current
           - href: https://spark.adevinta.com/1186e1705/p/11373f
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+            role: Spark, page zeroheight, section Colors - Intent
+      - level: should
+        statement: "Sur Android, régler la taille par le paramètre size (IconSize) ; sans valeur, l’icône a la taille IconSize.Medium."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/icons/Icon.kt#L58-L59
+            role: Spark Android, Icon, documentation du paramètre size
+      - level: should
+        statement: Sur iOS, régler la couleur par sparkIconIntent et la taille par sparkIconSize.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L34-L37
+            role: Spark iOS, SparkIcon, valeurs d’environnement iconIntent et iconSize
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/11373f
     rel: relates-to

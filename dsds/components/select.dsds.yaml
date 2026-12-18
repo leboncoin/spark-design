@@ -21,18 +21,18 @@ sections:
       - level: should
         statement: Utiliser un Select à partir de 5 options, quand la place est limitée et qu’un seul choix est attendu dans une liste connue.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/85c535
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/90f522
             role: Spark, page zeroheight, onglet Overview
       - level: should-not
         statement: Pour 2 à 4 options, préférer <dsds:radio-group> ou <dsds:segmented-control> ; pour plusieurs choix, <dsds:checkbox> ; pour chercher ou filtrer, une saisie avec suggestions (Combobox).
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/85c535
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/90f522
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     items:
       - level: must
-        statement: Chaque Select.Group a un Select.Label, qui lui donne son nom accessible.
+        statement: Sur le web, donner à chaque Select.Group un Select.Label, qui lui donne son nom accessible.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L128-L134
             role: Storybook, components-select, section Groups
@@ -43,11 +43,11 @@ sections:
           - to: shared-a11y#visible-label
             rel: same-as
       - level: should
-        statement: L’icône du déclencheur est décorative et ne remplace pas le label.
+        statement: Sur le web, l’icône du déclencheur (Select.LeadingIcon) est décorative et ne remplace pas le label.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L72-L74
             role: Storybook, components-select, section Select.LeadingIcon
-          - href: https://spark.adevinta.com/1186e1705/p/85c535
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/48febf
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
         statement: "Sur le web, le Select enveloppe le select natif du navigateur (<dsds:spark#natif>) : un seul choix, obligatoire. Pour plusieurs choix, un <dsds:dropdown> multiselect ; pour filtrer, un Combobox."
@@ -55,7 +55,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
       - level: may
-        statement: state (alert, success, error) change le contour ; ou le poser sur le FormField.
+        statement: Sur le web, la prop state (alert, success ou error) change le contour du Select ; elle peut aussi se poser sur le FormField.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/select/Select.doc.mdx#L142-L146
             role: Storybook, components-select, section Status
@@ -100,6 +100,30 @@ sections:
       - id: part-4
         term: Select.Group, Select.Label
         definition: Un groupe d’options et son nom accessible ; les flèches du clavier ne s’arrêtent pas sur le Select.Label.
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Select avec un label, dans un FormField (web)
+        description: |-
+          ```tsx
+          import { FormField } from '@spark-ui/components/form-field'
+          import { Select } from '@spark-ui/components/select'
+
+          <FormField name="book">
+            <FormField.Label>Book</FormField.Label>
+            <Select>
+              <Select.Trigger>
+                <Select.Value placeholder="Pick a book" />
+              </Select.Trigger>
+              <Select.Items>
+                <Select.Item value="book-1">To Kill a Mockingbird</Select.Item>
+                <Select.Item value="book-2">War and Peace</Select.Item>
+                <Select.Item value="book-3">The Idiot</Select.Item>
+              </Select.Items>
+            </Select>
+          </FormField>
+          ```
 uses:
   - to: form-field
 alternatives:

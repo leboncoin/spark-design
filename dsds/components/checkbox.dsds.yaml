@@ -34,7 +34,7 @@ sections:
       - level: must
         statement: Dans un groupe obligatoire, l’astérisque se met sur le label du groupe.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
@@ -65,20 +65,20 @@ sections:
       - level: should
         statement: Une case « Tout sélectionner » au-dessus de la liste prend l’état indeterminate quand la sélection est partielle.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Aligner un groupe à la verticale quand c’est possible.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/CheckboxGroup.tsx#L34
             role: Spark web, CheckboxGroup, orientation vertical par défaut
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Répartir un groupe sur deux colonnes au plus, et les cartes de sélection sur quatre au plus.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: Garder la taille unique de la case, sans variante.
         evidence:
@@ -86,7 +86,7 @@ sections:
             role: Spark web, styles de CheckboxInput, une seule taille
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Checkbox/Constants/CheckboxConstants.swift#L13
             role: Spark iOS, CheckboxConstants, size
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
         statement: "Pour une case personnalisée, reprendre soi-même le patron WAI-ARIA Checkbox à trois états (aria-checked vaut true, false ou mixed) et la touche Espace : le composant ne le fait plus."
@@ -112,7 +112,7 @@ sections:
       - level: must-not
         statement: "Ne pas mettre de lien dans le label sur Android et iOS : du texte simple seulement."
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
@@ -125,7 +125,7 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/SelectionCard.md#L199
             role: Spark Android, documentation des cartes de sélection, section Design rules
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
         checks:
           - kind: manual
@@ -143,8 +143,8 @@ sections:
             role: Spark iOS, SparkCheckboxCard, titre, description, addon ou contenu libre
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/CheckBox.kt#L173
             role: Spark Android, documentation de Checkbox.Card, paramètre content
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71890-16891
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design, section Selection card
       - level: should
         statement: Afficher la case par défaut, pour montrer le type de sélection ; si elle est cachée, une aide dit qu’on peut choisir plusieurs options.
         evidence:
@@ -152,20 +152,20 @@ sections:
             role: Spark Android, documentation de Checkbox.Card, paramètre toggle
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/CheckboxCard/Environment/Public/CheckboxCardIsCheckboxHiddenEnvironmentValues.swift#L17-L23
             role: Spark iOS, sparkCheckboxCardIsCheckboxHidden, case affichée par défaut
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71890-16891
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design, section Selection card
       - level: should
-        statement: Reprendre les tokens de contour, d’intent et de désactivation de la carte sans les surcharger, et les tokens de typographie Spark.
+        statement: Reprendre les tokens existants de contour, Support et de désactivation (Dim) de la carte, et les tokens de typographie Spark.
         evidence:
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71890-16891
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design, section Selection card
       - level: should
         statement: Écrire des labels courts et des descriptions concises, avec des cartes de même taille dans un groupe.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/SelectionCard.md#L198
             role: Spark Android, documentation des cartes de sélection, section Design rules
-          - href: https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71890-16891
-            role: Figma, Spark Component Specs, carte de sélection ; règle reprise du spec du designer (zh-draft), nœud non relu
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design, section Selection card
       - level: may
         statement: Placer la case à côté du contenu (horizontal, par défaut) ou au-dessus (vertical, contenu centré).
         evidence:
@@ -180,10 +180,10 @@ sections:
       - platform
     items:
       - level: may
-        statement: Sur iOS et Android, la zone tactile dépasse la case de 8 px.
+        statement: Sur iOS et Android, la zone tactile dépasse la case de 8 px en haut et en bas.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
+            role: Spark, page zeroheight, onglet Guideline Design
       - level: should-not
         statement: "Ne pas chercher de carte de sélection sur le web : Spark web n’exporte que Checkbox et CheckboxGroup."
         evidence:
@@ -207,6 +207,54 @@ sections:
       - id: part-3
         term: Checkbox label
         definition: Décrit l’information à cocher ou à décocher.
+      - term: Checkbox et CheckboxGroup (web)
+        definition: Checkbox est la case seule, avec son label en enfants ; CheckboxGroup réunit plusieurs cases et porte name, value ou defaultValue.
+      - term: SparkCheckbox (iOS)
+        definition: La case, avec un titre facultatif et une liaison selectionState (selected, unselected ou indeterminate).
+      - term: CheckboxLabelled (Android)
+        definition: La case et son contenu, avec state, onClick, enabled et error ; Checkbox est la case nue.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#checkbox-spec-code
+            rel: same-as
+  - kind: examples
+    for: all
+    title: Exemples
+    items:
+      - title: Sur le web, un groupe de cases
+        description: |-
+          CheckboxGroup donne name et réunit les valeurs choisies.
+
+          ```tsx
+          <CheckboxGroup name="sport">
+            <Checkbox value="soccer">Soccer</Checkbox>
+            <Checkbox value="tennis">Tennis</Checkbox>
+            <Checkbox value="baseball">Baseball</Checkbox>
+          </CheckboxGroup>
+          ```
+      - title: Sur iOS, une case avec un titre
+        description: |-
+          Le thème doit être fourni avec sparkTheme.
+
+          ```swift
+          SparkCheckbox(
+              "My placeholder",
+              selectionState: self.$selectionState
+          )
+          .sparkTheme(self.theme)
+          ```
+      - title: Sur Android, une case avec son label
+        description: |-
+          Le label est le contenu ; onClick demande le changement d’état.
+
+          ```kotlin
+          CheckboxLabelled(state = state, onClick = { … }) {
+              Text("Soccer")
+          }
+          ```
 uses:
   - to: form-field
 alternatives:
@@ -215,7 +263,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/76f5a8
     rel: relates-to
-    role: Page zeroheight du composant, onglets Overview, Design Guidelines, Content, A11Y
+    role: Page zeroheight du composant, onglets Overview, Guideline Design, Content, A11Y
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=27838-6888
     rel: design
     role: Composant du fichier Figma Spark Design System

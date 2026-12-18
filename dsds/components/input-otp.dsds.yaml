@@ -11,7 +11,7 @@ metadata:
     kind: image
     url: assets/input-otp.png
     alt: "Aperçu de InputOTP : six cases, avec les chiffres 3, 4 et 3, un séparateur, le chiffre 7, la case active et son curseur, puis une case vide, sur un fond en dégradé violet et bleu."
-    note: Illustration du spec du designer Spark (zh-draft).
+    note: Illustration du spec du designer Spark (zh-draft), supprimé depuis.
   group: component.data-inputs
 sections:
   - kind: guidelines
@@ -19,49 +19,89 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Vérification 2FA/MFA avec code numérique court (4–6 chiffres).
+        statement: Utiliser un InputOTP pour vérifier une action de la personne avec un code à usage unique (2FA, MFA).
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/843453-input-otp/b/382d76
+            role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Codes envoyés par SMS, e-mail ou app d’authentification.
+        statement: Utiliser un InputOTP pour un code numérique court (4 à 6 chiffres), envoyé par SMS, par e-mail ou par une application d’authentification.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/843453-input-otp/b/382d76
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Mots de passe ou codes longs → utiliser <dsds:input> standard.
+        statement: Ne pas utiliser un InputOTP pour un mot de passe ou un code long, mais un <dsds:input> standard.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
+          - href: https://spark.adevinta.com/1186e1705/p/843453-input-otp/b/382d76
+            role: Spark, page zeroheight, onglet Overview
       - level: should-not
-        statement: Quand une alternative plus robuste est disponible (biométrie, passkeys).
+        statement: Éviter un InputOTP quand aucune validation côté serveur ne contrôle le code.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/843453
-            role: Spark, page zeroheight ; règle reprise du spec du designer (zh-draft), page non relue
-  - kind: guidelines
-    for: all
-    items:
-      - level: should
-        statement: Donner un nom accessible au code, avec un FormField.Label dans un <dsds:form-field> ou, sans FormField, un aria-label sur InputOTP.
+          - href: https://spark.adevinta.com/1186e1705/p/843453-input-otp/b/382d76
+            role: Spark, page zeroheight, onglet Overview
+      - level: should-not
+        statement: Éviter un InputOTP quand une alternative plus simple ou plus solide existe, comme la biométrie ou les passkeys.
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L250-L267
-            role: Spark web, InputOTP, aria-labelledby du FormField ou aria-label sur le groupe
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L207-L208
-            role: Spark web, documentation Storybook de InputOTP, section Best Practices
-      - level: should
-        statement: Pour un code numérique, mettre type="number", qui écarte les caractères non numériques, et inputMode, qui choisit le clavier adapté sur mobile.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L209-L210
-            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+          - href: https://spark.adevinta.com/1186e1705/p/843453-input-otp/b/382d76
+            role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
     title: Disponibilité par plateforme
     tags:
       - platform
     items:
+      - level: should
+        statement: Sur le web, donner un nom accessible au code, avec un FormField.Label dans un <dsds:form-field> ou, sans FormField, un aria-label sur InputOTP.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L250-L267
+            role: Spark web, InputOTP, aria-labelledby du FormField ou aria-label sur le groupe
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L207-L208
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+      - level: should
+        statement: Sur le web, pour un code numérique, mettre type="number", qui écarte les caractères non numériques, et inputMode, qui choisit le clavier adapté sur mobile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L209-L210
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+      - level: should
+        statement: Sur iOS, donner un accessibilityLabel à SparkInputOTP, pour que le lecteur d’écran dise de quel code il s’agit.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/View/Public/SparkInputOTP.swift#L97-L99
+            role: Spark iOS, SparkInputOTP, section Accessibility de la documentation
+      - level: may
+        statement: Sur iOS, régler le nombre de cases avec sparkInputOTPDigits (4, 6 ou 8, six par défaut) et le type de code avec sparkInputOTPCodeType (chiffres par défaut, lettres ou alphanumérique).
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/View/Public/SparkInputOTP.swift#L85-L91
+            role: Spark iOS, SparkInputOTP, valeurs d’environnement digits et codeType
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/Enum/InputOTPDigits.swift#L13-L21
+            role: Spark iOS, InputOTPDigits, quatre, six ou huit chiffres
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/Enum/InputOTPCodeType.swift#L16-L24
+            role: Spark iOS, InputOTPCodeType, number, letter et alphanumeric
       - level: should-not
         refs:
           - to: shared-platform#absent-android
+            rel: same-as
+  - kind: definitions
+    for: all
+    title: Anatomie sur le web
+    context: anatomy
+    items:
+      - id: part-1
+        term: InputOTP
+        definition: Le conteneur, qui a role="group" pour que les cases forment une seule unité.
+      - id: part-2
+        term: InputOTP.Group
+        definition: Un groupe de cases, pour les séparer visuellement.
+      - id: part-3
+        term: InputOTP.Slot
+        definition: Une case, qui affiche un seul caractère de la valeur ; son index vient de sa position.
+      - id: part-4
+        term: InputOTP.Separator
+        definition: Le séparateur visuel entre deux groupes de cases.
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#input-otp-spec-code
             rel: same-as
 uses:
   - to: form-field
@@ -70,7 +110,7 @@ alternatives:
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/843453
     rel: relates-to
-    role: Page zeroheight du composant ; ses règles viennent du spec du designer Spark (zh-draft), pas relue dans le navigateur
+    role: Page zeroheight du composant, onglet Design Guidelines
   - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P/Spark-Design-System?node-id=29792-36783
     rel: design
     role: Composant du fichier Figma Spark Design System

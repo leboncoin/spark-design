@@ -24,7 +24,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
 | `governance/` | Flexibility (do not style a component with a class name), the source of truth, what is outside Spark (themes, icons, native components), the "Specs Spark" and Visual guideline pages of zeroheight. |
 | `foundations/` | The token families: colours, typography, spacing and `sz` sizes, breakpoints and grid, radius, borders, shadows, opacities, layering, motion. |
-| `tokens/` | The tokens that have their own rule: `basic` and `danger` (deprecated), `support`, `error`, `on-accent-container` (frozen), `dim-3`. |
+| `tokens/` | The tokens that have their own rule: `ai`, `basic` and `danger` (deprecated), `support`, `error`, `focus`, `on-accent-container` (frozen), `overlay`, `dim-3`. |
 | `themes/lbc-light.dsds.yaml` | The leboncoin light theme and where it differs from Figma. |
 | `ecosystem/` | The Figma libraries of the Spark ecosystem, and the ones not to use. |
 
@@ -46,7 +46,7 @@ DSDS holds the rules. The code and [`leboncoin/spark-tokens`](https://github.com
 
 ## Add an entry
 
-A new component gets a DSDS entry and no spec file.
+A new component gets a DSDS entry.
 
 1. Copy the file of a similar component, for example `cp dsds/components/badge.dsds.yaml dsds/components/<id>.dsds.yaml`. The `id` is the kebab-case name of the Spark web component (`IconButton` becomes `icon-button`).
 2. Set `kind: component`, `id`, `name`, `metadata.group` (an existing group such as `component.indicators`) and `metadata.updated.date`. Replace every rule and link that you copied.
@@ -62,10 +62,15 @@ A new component gets a DSDS entry and no spec file.
 4. Fill the links to the sources:
    - `source`: one item per platform, with the file that declares the component and `(exact)` or `(approx)` in the `role`.
    - `specs`: the place that states the props and values, usually the TypeScript types of the package.
+   - `imports`: the import line of the web package, with `platform`, `code` and `package`, as in `badge.dsds.yaml`.
+   - `alternatives`: one `to: <entry-id>` item for each component that a reader can use instead. `icon-button.dsds.yaml` lists `button`.
    - `$extensions.com.figma`: `fileKey` and `nodeId` come from the Figma URL (`figma.com/design/<fileKey>/...?node-id=29605-21711`, written `29605:21711`). `componentSetKey` is the `key` of the component set in the Figma library. The same block holds the page in the Spark Component Specs file under `specs`.
-5. Run `npm run check`. In the last line, the numbers of files and pages must each be one higher than before.
+5. Say which platforms have the component. A platform that lacks it gets a section `Disponibilité par plateforme` (`tags: [platform]`) that links to `shared-platform#absent-ios` or `shared-platform#absent-android` with `same-as`. `skeleton.dsds.yaml` is an example.
+6. Add the image. Remove the copied `metadata.preview`, then run the skill `spark-component-asset-add`. Without this step, the new page shows the Badge image, and `--strict` stays green.
+7. Place the component in the decision trees with the skill `spark-decision-tree-update`. [`specs/decision-tree/README.md`](../specs/decision-tree/README.md) explains the trees.
+8. Run `npm run check`. In the last line, the numbers of files and pages must each be one higher than before.
 
-Omit `$extensions.com.figma` when the component, or the part of a component, has no component in the Spark Design System Figma file. Today 29 of the 64 component files omit it. Most are parts of Card, Chip, InputGroup and Tabs. The others, such as `combobox` and `pagination`, have no recorded Figma component. Never write a key that you did not read.
+Omit `$extensions.com.figma` when the component, or the part of a component, has no component in the Spark Design System Figma file. Today 32 of the 67 component files omit it. 13 are parts of Card, Chip, InputGroup and Tabs. The other 19, such as `combobox` and `pagination`, have no recorded Figma component. Never write a key that you did not read.
 
 ## Write a rule
 
@@ -86,10 +91,11 @@ sections:
           - kind: manual
 ```
 
-- `level` is `must`, `should`, `may`, `should-not` or `must-not`. Write the items of a section in that order. `npm run format` sorts them.
+- `level` is `must`, `should`, `may`, `should-not` or `must-not`. Write the items of a section in that order. `npm run format` does not sort them. Only `npm run lint` warns about the order (DSDS-19, advice).
 - `statement` is in French.
-- `evidence` cites the source of the rule. A rule without a source does not enter. Cite the sources in the order of [Sources](#sources): the code, then zeroheight, then the designer specs, then Figma.
+- `evidence` cites the source of the rule. A rule without a source does not enter. The site generator reports a `must` or `should` rule that has neither `evidence` nor `same-as`, as `rule-without-evidence`. It does not check `must-not` and `should-not` rules. The exceptions are in `RULES_WITHOUT_EVIDENCE` in `script/dsds-html/build-dsds-html.ts`. Cite the sources in the order of [Sources](#sources): the code, then zeroheight, then Figma. The designer specs are deleted, so a new rule never cites one.
 - `checks` belongs on every `must` and `must-not`. Use `programmatic` (with an `href` to the source that verifies it) when a Spark source verifies the rule, otherwise `manual`.
+- A rule for one platform starts with "Sur le web, ", "Sur iOS, " or "Sur Android, ". A rule for both apps starts with "Sur iOS et Android, ". Put several such rules in a section with `tags: [platform]`. A rule without that start is true on every platform. `for` is the audience of the section (`all`, `human` or `agent`), not the platform.
 - `id` is optional. Add it when another entry links to the rule. Any rule with an `id` can be the target of a `same-as`, as `<entry-id>#<rule-id>`.
 
 A rule that several components share goes in `shared` of the base document. Each component then reuses it with `same-as`, which takes its statement, evidence and checks from the target:
@@ -103,9 +109,33 @@ A rule that several components share goes in `shared` of the base document. Each
 
 Give the same `level` as the target, or none. A different level is reported as `level-mismatch`. Never write a value that Spark already holds. Point to it with `source` or `specs`.
 
+## Record a conflict
+
+Two sources can disagree. Write the conflict once, in the section "Les conflits entre les sources" of the entry `spark` in `dsds/spark.dsds.yaml`. Each conflict is an item with a kebab-case `id`, a `term` that names the subject and a `definition` in French. The definition says what each source states, then which source wins, or that the conflict is not settled.
+
+```yaml
+- id: <kebab-case-id>
+  term: <Le sujet du conflit>
+  definition: "<Ce que dit chaque source, puis la source qui l’emporte.>"
+```
+
+Then link the conflict from each entry that it affects. Add a section `Conflit entre les sources` with a `same-as` link. `dialog.dsds.yaml` does this for `spark#dialog-ios`.
+
+```yaml
+- kind: definitions
+  for: all
+  title: Conflit entre les sources
+  items:
+    - refs:
+        - to: spark#<kebab-case-id>
+          rel: same-as
+```
+
+Every conflict must be linked from at least one entry. The site generator reports the ones that are not, under the problem type `conflict-not-linked`.
+
 ## Check the documents
 
-You need [Node.js](https://nodejs.org) 24.2 or later. Node runs the TypeScript generator directly, with no build step, and the generator uses `import.meta.main`, which Node has from 24.2. The `engines` field of `package.json` only warns, so an older Node can fail later with an unclear error.
+You need [Node.js](https://nodejs.org) 24.2 or later. Node runs the TypeScript generator directly, with no build step, and the generator uses `import.meta.main`, which Node has from 22.18 and 24.2. The `engines` field of `package.json` only warns. On Node 22.18 to 24.1, the generator exits with code 2 and names the version that it found. On an older Node, it stops with a Node error.
 
 ```sh
 npm ci
@@ -117,19 +147,19 @@ npm run check
 `npm run check` runs these steps in order and stops at the first one that fails. You can also run each one alone. The last step writes the site to `dist/dsds`.
 
 1. `npm run validate`: the official validator, strict.
-2. `npm run format:check`: field and item order.
+2. `npm run format:check`: field order. `npm run format` fixes it.
 3. `npm run lint`: the advisory documentation rules.
 4. `npm test`: the tests of the generator, including a build of these documents.
 5. `npm run dsds:html -- --strict`: a build of the site that fails on any problem.
 
-A green run ends with a line such as `DSDS : 94 fichiers, 96 pages, 6603 Ko, 168 ms, 0 problème → /path/to/dist/dsds`. The numbers change as the documents grow. What matters is `0 problème`.
+A green run ends with a line such as `DSDS : 96 fichiers, 98 pages, 7558 Ko, 248 ms, 0 problème → /path/to/dist/dsds`. The numbers change as the documents grow. What matters is `0 problème`.
 
 ### When `npm run check` fails
 
 | Step | Typical cause | Fix |
 | --- | --- | --- |
 | `validate` | A document breaks the format: a field is unknown, misspelt or of the wrong type, or a link points at an entry that does not exist. | Read the file and the path in the message, for example `sections[1].items[1]`, and correct that field. |
-| `format:check` | Fields or items are not in the order that the format asks for. | Run `npm run format`, then `npm run check` again. |
+| `format:check` | Fields are not in the order that the format asks for. It does not check the order of items. | Run `npm run format`, then `npm run check` again. |
 | `lint` | It does not fail. It prints advice. | Read the warnings and fix those that apply to your change. |
 | `test` | A test of the generator fails. A test also builds the real documents, so a problem in a document can fail it. | Read the name of the failing test. If you changed only documents, run the last step to see the problem. |
 | `dsds:html -- --strict` | A problem in a document. The build prints one line per problem on the screen. | Find the type in [Command line and problems](#command-line-and-problems). |
@@ -150,6 +180,16 @@ The decision-tree paths are there because the entry `decision-tree` shows images
 
 The generator is in [`script/dsds-html`](../script/dsds-html). It follows the processing rules of [designsystemdocspec.org/processing](https://designsystemdocspec.org/processing).
 
+### What a page shows
+
+- **Search.** Press <kbd>/</kbd> to move to the search box. The search reads the name, the id, the group, the first 220 characters of the description and the first 3000 characters of the text of the items. Every word of the query must match, and accents count. The list holds 10 results at most. <kbd>Enter</kbd> opens the first result, <kbd>↓</kbd> and <kbd>↑</kbd> move in the list and <kbd>Esc</kbd> clears the box.
+- **Sidebar.** It lists every entry by kind and group. The kind of the current page is open, and the list scrolls to the current entry.
+- **Table of contents.** "Sur cette page" lists the sections of the entry, its technical sheet and its relations. A page shows it when it has two items or more.
+- **Previous and next.** Two links at the end of a page go to the neighbouring entries of the same group, in alphabetical order. A group of one entry has none.
+- **Mentionné dans.** In the relations of a page, this list names the entries whose text links to the page with a `dsds:` link.
+- **Copy buttons.** Each code block has a "Copier" button. Each rule has a link to itself that copies its address.
+- **Technical sheet.** "Fiche technique" shows the `source`, `imports`, `specs`, traits and combinations of the entry, when it has them.
+
 ### Images
 
 A Markdown image in a document shows in the site when all of these are true:
@@ -164,6 +204,8 @@ The image is copied to `assets/`. These cases differ:
 - An image with a web address, a path that starts with `/` or an address that starts with `#` shows its alternative text. Nothing is reported, and `--strict` still passes.
 
 An entry can set `metadata.preview` to show a figure above its sections. It takes `kind: image`, `url`, `alt` and `note`. The `url` is a local path, under the rules above, or an `http` or `https` address. A preview that cannot be used shows nothing. A local file that cannot be used is also reported.
+
+The component previews are in `dsds/components/assets/`. Most are WebP files from the Android `spark-catalog` (night variant). The others are PNG files, kept for the components that have no Android image and for `text-link`, whose Android image breaks the word over two lines. The skill `spark-component-asset-add` adds or replaces one.
 
 ### Command line and problems
 
@@ -185,7 +227,7 @@ Both paths resolve from the current folder.
 | --- | --- |
 | 0 | The site is written. Without `--strict`, this is true even when there are problems. |
 | 1 | `--strict` is set and there is at least one problem. |
-| 2 | A usage error: an unknown flag, an extra argument or a base document that does not exist. The message and the usage line go to the error output. |
+| 2 | A usage error (an unknown flag, an extra argument or a base document that does not exist) or a Node from 22.18 to 24.1, which the generator rejects and names. An older Node stops with its own error before the generator runs. The message and, for a usage error, the usage line go to the error output. |
 
 The summary line goes to the standard output. Each problem goes to the error output, as `type: message (place)`, in French. The folder gets `index.html`, one `<id>.html` per entry, `style.css`, `search.js`, `search-index.js`, `enhance.js` and `assets/`.
 
@@ -207,3 +249,5 @@ The home page of the site lists the problems under "Problèmes de lecture". It l
 | `level-mismatch` | A reusing rule states a level that differs from the rule that it reuses. | Remove the level, or make it the same. |
 | `malformed-link` | A `dsds:` link is not an entry `id`, optionally followed by `#` and an address. It has a space or another character that an `id` cannot hold. | Write `<dsds:entry-id>` or `<dsds:entry-id#address>`. |
 | `cycle` | A chain of `uses`, `extends`, `same-as` or `replaced-by` links leads back to its start. | Break the chain. |
+| `conflict-not-linked` | An item of "Les conflits entre les sources" in `spark.dsds.yaml` has no `id`, or no other entry links it with a `to` or a `dsds:` link. An item reuses only its first `same-as` link. | Give the conflict an `id`, then link it, see [Record a conflict](#record-a-conflict). |
+| `rule-without-evidence` | A `must` or `should` rule has no `evidence` and no `same-as` link. | Add the source of the rule under `evidence`, or reuse a rule with `same-as`. |

@@ -4,7 +4,7 @@ name: InputGroup.TrailingAddon
 description: "Un addon après le champ : une unité (€, km, m²), un texte ou une action."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - data-inputs
   group: component.data-inputs
@@ -14,14 +14,25 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Utiliser InputGroup.TrailingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+        statement: "Sur le web, utiliser InputGroup.TrailingAddon dans <dsds:input-group> seulement : c’est une partie du composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.tsx#L79-L83
+            role: Spark web, InputGroup, repère ses parties dans ses enfants par leur id
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
+            role: Storybook, components-input, section API Reference, InputGroup
   - kind: guidelines
     for: all
+    title: Sur le web
+    tags:
+      - platform
     items:
-      - level: must
-        statement: Une unité ou un symbole s’écrit en texte direct dans l’addon, jamais dans une icône.
-        checks:
-          - kind: manual
+      - level: should
+        statement: "Sur le web, écrire une unité ou un symbole dans l’addon en texte direct : un enfant en texte brut reçoit le design text."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputAddon.tsx#L21-L30
+            role: Spark web, InputAddon, un enfant en texte brut donne le design text
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
+            role: Spark web, story Addons, texte brut dans LeadingAddon et TrailingAddon
 uses:
   - to: input-group
 source:

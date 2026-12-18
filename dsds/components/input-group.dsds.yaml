@@ -4,24 +4,49 @@ name: InputGroup
 description: Réunit un Input avec des addons, des icônes et un bouton d’effacement.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
-    - other
-  group: component.other
+    - data-inputs
+  group: component.data-inputs
 sections:
   - kind: guidelines
     for: all
     framing: when-to-use
     items:
       - level: should
-        statement: Utiliser InputGroup dès que le champ a une icône, un addon ou un bouton d’effacement.
+        statement: Sur le web, utiliser InputGroup dès que le champ a une icône, un addon ou un bouton d’effacement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
+            role: Storybook, components-input, section API Reference, InputGroup
   - kind: guidelines
     for: all
+    title: Sur le web
+    tags:
+      - platform
     items:
       - level: should
-        statement: Poser disabled sur InputGroup, pas sur Input.
+        statement: Sur le web, poser disabled sur InputGroup, pas sur Input.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L120
+            role: Storybook, components-input, section Disabled
       - level: may
-        statement: state (alert, success, error) change le contour du groupe.
+        statement: Sur le web, state (alert, success, error) change le contour du groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L132
+            role: Storybook, components-input, section State
+  - kind: guidelines
+    for: all
+    title: Sur iOS et Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS et Android, régler les addons et les icônes sur le champ lui-même (<dsds:input>) : Spark n’a pas de composant InputGroup."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/View/SwiftUI/SparkTextField.swift#L284-L291
+            role: Spark iOS, SparkTextField, leftView, rightView, leftAddon et rightAddon sont des paramètres du champ
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/TextField.kt#L121-L122
+            role: Spark Android, TextField, leadingContent et trailingContent sont des paramètres du champ
   - kind: definitions
     for: all
     title: Anatomie

@@ -12,8 +12,12 @@ sections:
   - kind: guidelines
     for: all
     items:
+      - level: must
+        refs:
+          - to: color#on-pair
+            rel: same-as
       - level: should
-        statement: text-error, border-error, bg-error-container avec text-on-error-container.
+        statement: "Sur le web, écrire text-error, border-error, ou bg-error-container avec text-on-error-container."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1050-L1064
             role: Storybook, Styling/Design Tokens, text-error, border-error, bg-error-container, text-on-error-container

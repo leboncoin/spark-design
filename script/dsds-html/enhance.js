@@ -1,5 +1,7 @@
 // Small touches, none of them needed to read a page: the current entry centred in the sidebar, a copy button on code blocks,
-// and a copy of the link of a rule.
+// and a copy of the link of a rule. It reads no index.
+// Markup: the sidebar .side with the link of the current page as a.current, every pre (it gets a button.copy), and every .rule[id]
+// (it gets a.permalink first). build-dsds-html.ts writes that markup, and style.css styles .copy, .done, .permalink and .copied.
 (() => {
   const flash = (button, text, back) => {
     button.textContent = text

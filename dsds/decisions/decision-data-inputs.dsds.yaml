@@ -1,10 +1,10 @@
 kind: entry
 id: decision-data-inputs
 name: Choisir une saisie
-description: "L’arbre de décision de Spark pour les saisies, par plateforme : des options prédéfinies (<dsds:select>, <dsds:dropdown>, <dsds:combobox>) ou une saisie libre (<dsds:input>, <dsds:textarea>)."
+description: "L’arbre de décision de Spark pour les saisies, par plateforme : des options prédéfinies (<dsds:select>, <dsds:dropdown>, <dsds:combobox>) ou une saisie libre (<dsds:input>, <dsds:textarea>), et les choix à cocher, à sélectionner ou à régler (<dsds:checkbox>, <dsds:radio-group>, <dsds:switch>, <dsds:slider>)."
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-18
   tags:
     - decision-tree
   group: decision-tree
@@ -60,6 +60,26 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
       - level: should
+        statement: Une Checkbox pour plusieurs choix à cocher, ou aucun, qui ne s’excluent pas (notifications, filtres). Un choix exclusif est un RadioGroup.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/76f5a8
+            role: Spark, page zeroheight « Checkbox »
+      - level: should
+        statement: Un RadioGroup pour un seul choix parmi deux options ou plus, toutes visibles pour les comparer.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/98058f
+            role: Spark, page zeroheight « Radio Button »
+      - level: should
+        statement: Un Switch pour un réglage simple activé ou non (notifications, mode sombre, Wi-Fi). Sur iOS, il s’appelle Toggle.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6
+            role: Spark, page zeroheight « Switch / Toggle »
+      - level: should
+        statement: Un Slider pour une valeur numérique et ordonnée que la personne ajuste progressivement, quand la précision exacte n’est pas critique (volume, luminosité, fourchette de prix). Pour une valeur exacte, un Input.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/25cceb
+            role: Spark, page zeroheight « Slider »
+      - level: should
         statement: "Un FormField autour de tout champ : c’est un composant de mise en page qui accepte tous les composants de saisie."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08868b
@@ -80,10 +100,29 @@ sections:
         definition: "Web : Textarea. Android : MultilineTextField. iOS : TextEditor."
       - term: Saisie libre avec suggestions
         definition: "Web : Combobox. Android : Combobox. iOS : TextField et BottomSheet."
+      - term: Plusieurs choix à cocher, ou aucun
+        definition: "Web : Checkbox. Android : CheckboxLabelled. iOS : SparkCheckbox."
+      - term: Un seul choix parmi des options toutes visibles
+        definition: "Web : RadioGroup. Android : RadioButtonLabelled (équivalent approché). iOS : SparkRadioGroup."
+      - term: Un réglage activé ou non
+        definition: "Web : Switch. Android : SwitchLabelled. iOS : SparkToggle."
+      - term: Une valeur numérique dans une plage
+        definition: "Web : Slider. Android : Slider. iOS : SparkSlider."
+  - kind: definitions
+    for: all
+    title: Conflit entre les sources
+    items:
+      - refs:
+          - to: spark#combobox-spec-code
+            rel: same-as
 uses:
   - to: select
   - to: dropdown
   - to: combobox
   - to: input
   - to: textarea
+  - to: checkbox
+  - to: radio-group
+  - to: switch
+  - to: slider
   - to: form-field

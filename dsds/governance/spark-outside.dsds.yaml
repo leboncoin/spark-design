@@ -16,7 +16,7 @@ sections:
       - term: Thèmes
         definition: Un thème est un ensemble de tokens (couleur, espacement, typographie). Tous les thèmes sont compatibles avec les composants de Spark et les composants natifs. L’équipe Visual les définit, les guildes iOS, Android et Web les implémentent.
       - term: Les huit thèmes
-        definition: Pro et Part, chacun en mode clair et sombre, chacun en contraste normal et élevé. Les quatre thèmes Pro ont pour propriétaire LBC ; les quatre thèmes Part, Spark.
+        definition: "Pro et Part, chacun en mode clair et sombre, chacun en contraste normal et élevé. Les quatre thèmes Pro ont pour propriétaire LBC ; les quatre thèmes Part, Spark. Seul le thème Part clair a une entrée, <dsds:lbc-light>, qui donne aussi les noms des autres thèmes dans Spark web et spark-tokens."
       - term: Icônes et illustrations
         definition: Des contenus variables, créés et gérés par l’équipe Visual. Le composant Icon et le composant Image, eux, font partie de Spark.
       - term: Composants natifs
