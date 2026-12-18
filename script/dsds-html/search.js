@@ -59,6 +59,11 @@
     if (ev.key === 'ArrowUp') { ev.preventDefault(); (links[at - 1] || input).focus() }
   })
   document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'k' && (ev.metaKey || ev.ctrlKey)) {
+      ev.preventDefault()
+      input.focus()
+      input.select()
+    }
     if (ev.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement?.tagName || '')) {
       ev.preventDefault()
       input.focus()
