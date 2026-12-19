@@ -19,7 +19,7 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 | Path | Content |
 | --- | --- |
 | `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the decision for each conflict between sources, the availability per platform, the shared accessibility and platform rules, and the list of the other files. |
-| `conflicts.md` | The full account of each conflict between sources, and the detail of the state of each source. For maintainers. The site does not read it. |
+| `conflicts.md` | The open decisions for the design system owner, the full account of each conflict between sources, and the detail of the state of each source. For maintainers. The site does not read it. |
 | `components/` | One entry per component and per component part (Tabs, Card, Chip, InputGroup): when to use it, how, anatomy, examples, the iOS and Android equivalents, and the Figma links when the component has them. |
 | `decisions/` | The four Spark decision pages: actions, overlays, loading, inputs (with the names per platform), and `decision-tree`, which points at the full trees in [`specs/decision-tree`](../specs/decision-tree) and shows their diagrams. |
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |

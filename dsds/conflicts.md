@@ -10,6 +10,23 @@ When you record a conflict, write the detail here under the id, and write the de
 
 The text is kept as written in the base document. The `<dsds:...>` links in it are not live in this file.
 
+## Open decisions
+
+The rewrite of the entries for product readers found these doubts. Each one needs an answer from the design system owner. The entries keep their current wording until the owner decides. When a decision is made, change the entry, add the conflict above when two sources disagree, and remove the line from this table.
+
+| Entry | Doubt | Question for the owner |
+| --- | --- | --- |
+| `chip` | The description says that a Chip launches a contextual action. Another rule says to avoid a Chip for an action and to use a Button or an IconButton. | Which one is right? |
+| `progress-tracker` | A `must` rule asks for at least 3 steps. Spark Android accepts 2 to 6 steps (see `progress-tracker-variant`). | Which minimum applies? |
+| `button` | A rule says to avoid a Button for an action that is not principal. The Secondary and Tertiary variants exist for such actions. | Keep the rule or reword it? |
+| `decision-actions` | The rule "one primary button per screen" has no exception. The `button` entry excludes modal windows. | Add the exception? |
+| `a11y-principles` | The rule on target size says 40 × 40 px. The conflict `target-size` keeps 44 px on mobile for a main element. | Align the rule with 44 px? |
+| `lbc-light` | The `must` rule on writing colours with theme classes lost the evidence for its ban on writing the variable or the value. That evidence came from the deleted designer spec. | Keep the ban and find a source, or drop it? |
+| `textarea` | The rule "Donner un label visible" requires a visible label, and the same rule allows hiding it. Its evidence supports hiding it. | Which level and wording? |
+| `toast` | A rule is about `ToastProvider`, but the entry describes the Toast. | Move the rule to its own entry, or rename it? |
+| `input` | On iOS, the meaning of the clear-button modes `whileEditing` and `unlessEditing` is not stated in the entry. They stay in the `for: agent` section. | What do they mean in plain words? |
+| `circular-meter`, `menu`, `input-otp` | The preview notes still say that the image comes from the deleted designer spec. | Keep the notes or reword them? |
+
 ## State of the sources
 
 ### Storybook de Spark web
