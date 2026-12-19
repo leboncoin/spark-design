@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dsds:html": "node script/dsds-html/build-dsds-html.ts",
+    "dsds:agent": "node script/dsds-agent/build-dsds-agent.ts",
     "validate": "dsds-validate --strict dsds/spark.dsds.yaml dsds/*/*.yaml",
     "format": "dsds-format dsds/spark.dsds.yaml dsds/*/*.yaml",
     "format:check": "dsds-format --check dsds/spark.dsds.yaml dsds/*/*.yaml",

@@ -1,10 +1,10 @@
 {
   "mcpServers": {
     "dsds": {
-      "command": "npx",
-      "args": ["-y", "dsds-mcp"],
+      "command": "sh",
+      "args": ["-c", "node script/dsds-agent/build-dsds-agent.ts >&2 && exec npx -y dsds-mcp"],
       "env": {
-        "DSDS_PATHS": "dsds/spark.dsds.yaml"
+        "DSDS_PATHS": "dist/dsds-agent/spark.dsds.yaml"
       }
     }
   }

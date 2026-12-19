@@ -12,6 +12,7 @@ import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } 
 import { parseArgs } from 'node:util'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { parse } from 'yaml'
+import { keepSectionsFor } from '../dsds-audience.ts'
 
 export type Obj = Record<string, any>
 export type Entry = { id: string; kind: string; name: string; data: Obj; file: string; shared: boolean; group?: string }
@@ -91,7 +92,7 @@ export function loadProject(baseFile: string): Project {
     if (!id) return void report(project, 'entry-without-id', `Dans ${relative(baseDir, file)}`)
     if (project.byId.has(id)) return void report(project, 'duplicate-entry', `L’id « ${id} » est déjà pris (${relative(baseDir, file)})`, id)
     const kind = shared ? 'entry' : (str(data.kind) ?? 'entry')
-    const entry: Entry = { id, kind, name: str(data.name) ?? id, data, file, shared, group: str(data.metadata?.group) }
+    const entry: Entry = { id, kind, name: str(data.name) ?? id, data: keepSectionsFor(data, 'human') as Obj, file, shared, group: str(data.metadata?.group) }
     project.entries.push(entry)
     project.byId.set(id, entry)
   }
@@ -701,7 +702,6 @@ export function successionOf(project: Project, status: Obj | undefined, at?: str
 }
 
 const LEVEL_TITLE: Record<string, string> = { must: 'doit', should: 'devrait', may: 'peut', 'should-not': 'ne devrait pas', 'must-not': 'ne doit pas' }
-const FOR_LABEL: Record<string, string> = { all: 'Humains et agents', human: 'Humains', agent: 'Agents' }
 const KIND_LABEL: Record<string, string> = { system: 'Système', component: 'Composant', token: 'Token', theme: 'Thème', entry: 'Entrée' }
 const KIND_PLURAL: Record<string, string> = { system: 'Systèmes', component: 'Composants', token: 'Tokens', theme: 'Thèmes', entry: 'Entrées' }
 const KIND_ORDER = ['system', 'component', 'token', 'theme', 'entry']
@@ -716,11 +716,6 @@ const kindLabel = (kind: string) => KIND_LABEL[kind] ?? kind
 function levelPill(level: unknown): string {
   if (!str(level)) return ''
   return `<span class="level level-${esc(level)}" title="${esc(LEVEL_TITLE[String(level)] ?? level)}">${esc(level)}</span>`
-}
-
-function forPill(value: unknown): string {
-  const label = esc(FOR_LABEL[String(value ?? 'all')] ?? value)
-  return `<span class="for for-${esc(value ?? 'all')}" title="Public : ${label}">${label}</span>`
 }
 
 function tagChips(tags: unknown): string {
@@ -885,7 +880,7 @@ function sectionHtml(ctx: Ctx, s: Obj, n: number): string {
   else if (kind === 'examples') body = items.map((i) => exampleHtml(ctx, i)).join('')
   else body = freeformHtml(ctx, arr(s.freeform), 1)
   return `<section class="section section-${esc(kind)}" id="section-${n}">` +
-    `<div class="section-head"><h2>${esc(title)}</h2><div class="section-meta">${framing}${anatomy}${forPill(s.for)}${tagChips(s.tags)}</div></div>` +
+    `<div class="section-head"><h2>${esc(title)}</h2><div class="section-meta">${framing}${anatomy}${tagChips(s.tags)}</div></div>` +
     `${md(ctx, s.description)}${s.context === 'anatomy' ? '' : md(ctx, s.context)}${body}</section>`
 }
 
