@@ -214,7 +214,7 @@ The component previews are in `dsds/components/assets/`. Most are WebP files fro
 ### Command line and problems
 
 ```sh
-node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
+node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc|m3] [--strict]
 ```
 
 `npm run dsds:html -- <flags>` runs the same command.
@@ -222,7 +222,8 @@ node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out di
 | Flag | Default | Meaning |
 | --- | --- | --- |
 | `--base` | `dsds/spark.dsds.yaml` | The base document. |
-| `--out` | `dist/dsds` | The folder for the site. |
+| `--out` | `dist/dsds` | The folder for the site. With `--palette m3`, the default is `dist/dsds-m3`. |
+| `--palette` | `lbc` | The colours of the site. `lbc` is the leboncoin Part palette. `m3` keeps the Material Design 3 colours. |
 | `--strict` | off | Exit with code 1 when there is any problem. |
 
 Both paths resolve from the current folder.

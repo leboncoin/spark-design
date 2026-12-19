@@ -33,10 +33,10 @@ export type Project = {
   assets: Map<string, string>
   /** Images must live under this folder (the parent of the base document's folder, the repository root). */
   assetRoot: string
-  /** The colour palette of the site. Unset is the default one. `lbc` adds the leboncoin Part palette (`palette-lbc.css`) after the default styles. */
-  palette?: Palette
+  /** The colour palette of the site. `lbc` (the default) adds the leboncoin Part palette (`palette-lbc.css`) after the default styles. `m3` keeps the Material Design 3 colours of `style.css`. */
+  palette: Palette
 }
-export type Palette = 'lbc'
+export type Palette = 'lbc' | 'm3'
 export type Strength = 'id' | 'text' | 'reused'
 export type Addr = { address: string; source: Strength; ambiguous: boolean; node: Obj; sectionKind: string }
 export type InlineLink = {
@@ -96,6 +96,7 @@ export function loadProject(baseFile: string): Project {
     problems: [],
     mentions: new Map(),
     assets: new Map(),
+    palette: 'lbc',
     assetRoot: resolve(baseDir, '..'),
   }
   const seen = new Set<string>()
@@ -1320,7 +1321,7 @@ const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
-/** The Part palette of leboncoin, loaded after `style.css` when the site is built with `--palette lbc`. */
+/** The Part palette of leboncoin, loaded after `style.css` unless the site is built with `--palette m3`. */
 const PALETTE_LBC = readFileSync(join(ASSETS, 'palette-lbc.css'), 'utf8')
 /** The Spark logos of the repository (`.art`), copied as they are: the header uses the one that suits the theme, the tab icon uses the mark. */
 const ART = join(ASSETS, '..', '..', '.art')
@@ -1367,7 +1368,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  */
 export function buildSite(baseFile: string, outDir: string, options: { palette?: Palette } = {}) {
   const project = loadProject(baseFile)
-  project.palette = options.palette
+  if (options.palette) project.palette = options.palette
   const { files, assets, problems } = renderSite(project)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
@@ -1383,7 +1384,7 @@ export function buildSite(baseFile: string, outDir: string, options: { palette?:
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc|m3] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1430,10 +1431,10 @@ if (import.meta.main) {
   } catch (error) {
     usageError((error as Error).message)
   }
-  if (flags.palette !== undefined && flags.palette !== 'lbc') usageError(`La palette « ${flags.palette} » n’existe pas : seule « lbc » est connue.`)
+  if (flags.palette !== undefined && flags.palette !== 'lbc' && flags.palette !== 'm3') usageError(`La palette « ${flags.palette} » n’existe pas : « lbc » et « m3 » sont connues.`)
   const palette = flags.palette as Palette | undefined
-  // `--palette lbc` writes next to the default site unless `--out` says otherwise.
-  const outDir = flags.out ?? (palette ? 'dist/dsds-lbc' : 'dist/dsds')
+  // `--palette m3` writes next to the default site unless `--out` says otherwise.
+  const outDir = flags.out ?? (palette === 'm3' ? 'dist/dsds-m3' : 'dist/dsds')
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()
   const result = buildSite(resolve(flags.base), resolve(outDir), { palette })
