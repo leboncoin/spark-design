@@ -18,7 +18,8 @@ The files describe Spark only: what Spark requires of a screen, with the source 
 
 | Path | Content |
 | --- | --- |
-| `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the conflicts between sources, the availability per platform, the shared accessibility and platform rules, and the list of the other files. |
+| `spark.dsds.yaml` | The base document: the Spark system, its sources and their state, the decision for each conflict between sources, the availability per platform, the shared accessibility and platform rules, and the list of the other files. |
+| `conflicts.md` | The full account of each conflict between sources, and the detail of the state of each source. For maintainers. The site does not read it. |
 | `components/` | One entry per component and per component part (Tabs, Card, Chip, InputGroup): when to use it, how, anatomy, examples, the iOS and Android equivalents, and the Figma links when the component has them. |
 | `decisions/` | The four Spark decision pages: actions, overlays, loading, inputs (with the names per platform), and `decision-tree`, which points at the full trees in [`specs/decision-tree`](../specs/decision-tree) and shows their diagrams. |
 | `accessibility/` | The accessibility principles, forms (required fields, label, errors), colours (contrast) and content (buttons, images, links, gestures). |
@@ -111,12 +112,15 @@ Give the same `level` as the target, or none. A different level is reported as `
 
 ## Record a conflict
 
-Two sources can disagree. Write the conflict once, in the section "Les conflits entre les sources" of the entry `spark` in `dsds/spark.dsds.yaml`. Each conflict is an item with a kebab-case `id`, a `term` that names the subject and a `definition` in French. The definition says what each source states, then which source wins, or that the conflict is not settled.
+Two sources can disagree. Write the conflict in two places, with the same `id`.
+
+1. Write the decision in the section "Les conflits entre les sources" of the entry `spark` in `dsds/spark.dsds.yaml`. Each conflict is an item with a kebab-case `id`, a `term` that names the subject (a component and a topic, not "le spec") and a `definition` in French. The definition is short. It says which source wins, or that the conflict is not settled, and what the entries retain. Product owners and designers read it.
+2. Write the full account in [`conflicts.md`](conflicts.md), under a heading with the same `id`. It says what each source states, with the file names. Maintainers read it.
 
 ```yaml
 - id: <kebab-case-id>
   term: <Le sujet du conflit>
-  definition: "<Ce que dit chaque source, puis la source qui l’emporte.>"
+  definition: "<La source qui l’emporte, ou « Non tranché », et ce que l’entrée retient.>"
 ```
 
 Then link the conflict from each entry that it affects. Add a section `Conflit entre les sources` with a `same-as` link. `dialog.dsds.yaml` does this for `spark#dialog-ios`.
