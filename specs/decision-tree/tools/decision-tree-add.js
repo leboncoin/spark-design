@@ -1,4 +1,3 @@
-// Applies the components of decision-tree-additions.json for one stack.
 // usage: node decision-tree-add.js <in.json> <out.json> <web|ios|android>
 const fs=require('fs'),path=require('path');
 const [inFile,outFile,stack]=process.argv.slice(2);

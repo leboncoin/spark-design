@@ -1,4 +1,3 @@
-// Converts the upstream decisionTree.ts of leboncoin/spark-web to plain JSON (strips the TS import and type).
 // Usage: node ts2json.js <decisionTree.ts> <out.json>
 // Output: writes <out.json>, in the format of specs/decision-tree/tools/decision-tree-web.json.
 // Exit codes: 0 on success, 2 for a wrong number of arguments, 1 when the file cannot be read or evaluated.

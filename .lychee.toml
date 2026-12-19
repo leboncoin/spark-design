@@ -1,27 +1,17 @@
-# Settings for the weekly external link check (.github/workflows/link-check.yml).
-# The site generator already fails on broken internal links, so this file checks
-# external links only.
-
-# Check web links only. This skips file:, mailto: and relative links.
 scheme = ["https", "http"]
 
 # Figma returns HTTP 403 to a client without a login.
 exclude = ['^https://www\.figma\.com/']
 
-# Treat a success or a rate limit (HTTP 429) as valid.
 accept = ["200..=299", "429"]
 
-# Give slow hosts time, and retry transient failures.
 timeout = 20
 max_retries = 3
 retry_wait_time = 5
 
-# Stay polite with hosts that serve many links, for example github.com.
 host_concurrency = 4
 host_request_interval = "250ms"
 
-# Reuse results when someone runs the workflow again within the same week.
-# Retry rate limits and server errors on the next run.
 cache = true
 max_cache_age = "6d"
 cache_exclude_status = ["429", "500..=599"]
