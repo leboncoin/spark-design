@@ -4,7 +4,7 @@ name: Specs Spark et guideline Visual, et contrôle des maquettes
 description: Ce que dit la documentation Spark d’un composant, ce que dit la guideline Visual, et comment contrôler qu’une maquette suit Spark.
 metadata:
   updated:
-    date: 2026-12-17
+    date: 2026-12-19
   tags:
     - governance
   group: governance
@@ -21,10 +21,17 @@ sections:
     for: all
     title: Qui dit quoi
     items:
-      - term: Les specs Spark
-        definition: "Le fonctionnement du composant : rôle, anatomie, comportement et interaction, types et variantes, états, contenu, tailles par plateforme, espacements internes, interdits fonctionnels, accessibilité du système (clavier, ARIA, focus, zoom à 200 %)."
+      - id: les-specs-spark
+        term: Les specs Spark
+        definition: "Le fonctionnement du composant : rôle, anatomie, comportement et interaction, types et variantes, états, contenu, tailles par plateforme, espacements internes, interdits fonctionnels, accessibilité du système (clavier, focus, zoom à 200 %)."
       - term: La guideline Visual
-        definition: "L’expression visuelle du composant : contexte produit, cas d’usage par variante, intent (couleur), tailles visuelles, longueur du contenu et troncature, animation, espaces entre éléments, bonnes pratiques, accessibilité des cas d’usage (contrastes, lisibilité, icônes et couleur seule)."
+        definition: "L’expression visuelle du composant : contexte produit, cas d’usage par variante, <dsds:spark#intent> (couleur), tailles visuelles, longueur du contenu et troncature, animation, espaces entre éléments, bonnes pratiques, accessibilité des cas d’usage (contrastes, lisibilité, icônes et couleur seule)."
+  - kind: definitions
+    for: agent
+    title: Détails techniques de « Qui dit quoi »
+    items:
+      - term: Les specs Spark
+        definition: L’accessibilité du système comprend aussi ARIA.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/1905c6
     rel: relates-to

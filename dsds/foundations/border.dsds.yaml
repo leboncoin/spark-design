@@ -4,16 +4,17 @@ name: Bordures
 description: Les épaisseurs de bordure de Spark.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, choisir une épaisseur nommée : border-0, border-sm, border-md, border-lg."
+        statement: "Sur le web, choisir une des quatre épaisseurs nommées de Spark : 0, sm, md ou lg. Une épaisseur hors du thème ne dessine rien."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17-L20
             role: Spark web, thème Tailwind, --border-width-0 à --border-width-lg
@@ -25,7 +26,7 @@ sections:
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: should
-        statement: "La couleur de la bordure vient d’un token : border-outline, border-outline-high, ou une famille (border-main)."
+        statement: "La couleur de la bordure vient d’un token de couleur : le contour (outline), le contour renforcé (outline-high), ou une famille de couleur comme main. Voir <dsds:color>."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L866-L885
             role: Storybook, Styling/Design Tokens, border-outline et border-outline-high
@@ -33,7 +34,7 @@ sections:
             role: Storybook, Styling/Design Tokens, border-main
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Épaisseurs par plateforme
     tags:
       - platform
     items:
@@ -53,6 +54,31 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/SparkTheme.kt#L170
             role: inventory
             note: Les tokens du thème de Spark Android, sans épaisseur de bordure.
+  - kind: guidelines
+    for: agent
+    title: Classes et variables du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, poser l’épaisseur par sa classe nommée : border-0, border-sm, border-md, border-lg (variables --border-width-0 à --border-width-lg)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17-L20
+            role: Spark web, thème Tailwind, --border-width-0 à --border-width-lg
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1626
+            role: Storybook, Styling/Design Tokens, Border Width Tokens
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L17
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: should
+        statement: "Sur le web, prendre la couleur de la bordure dans une classe de token : border-outline, border-outline-high, ou une famille (border-main)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L866-L885
+            role: Storybook, Styling/Design Tokens, border-outline et border-outline-high
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L972
+            role: Storybook, Styling/Design Tokens, border-main
   - kind: definitions
     for: all
     title: Conflit entre les sources

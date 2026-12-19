@@ -4,7 +4,7 @@ name: Spinner
 description: Une icône qui tourne et indique un chargement ou un traitement en cours.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -26,12 +26,12 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spark, page zeroheight, section Usage (When to Use It)
       - level: should
-        statement: Utiliser un Spinner pour le chargement d’un contenu dans une page, une section ou une superposition.
+        statement: Utiliser un Spinner pour le chargement d’un contenu dans un écran, une section ou une superposition.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/7651da
             role: Spark, page zeroheight, section Usage (When to Use It)
       - level: should
-        statement: "Pour un bouton en état de chargement, laisser le <dsds:button> afficher lui-même le chargement (isLoading) sur le web, iOS et Android."
+        statement: "Pour un bouton en état de chargement, laisser le <dsds:button> afficher lui-même le chargement, sur le web, iOS et Android."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.tsx#L35-L37
             role: Spark web, Button, prop isLoading
@@ -62,6 +62,29 @@ sections:
             role: Spark, page zeroheight, section Usage (When not to use)
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, donner au Spinner un libellé : le texte de repli que les lecteurs d’écran annoncent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/spinner/Spinner.doc.mdx#L50
+            role: Spark web, documentation Storybook de Spinner, section Label
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur iOS, un Spinner est masqué aux lecteurs d’écran par défaut ; quand il ne l’est pas, lui donner un libellé accessible."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Spinner/Sources/Core/View/SparkSpinner.swift#L44-L49
+            role: Spark iOS, SparkSpinner, section Accessibility
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité
+    tags:
+      - platform
     items:
       - level: must
         statement: Sur le web, donner un label au Spinner, le texte de repli que les lecteurs d’écran annoncent.
@@ -84,6 +107,15 @@ sections:
             role: Spark iOS, SparkSpinner, section Accessibility
         checks:
           - kind: manual
+      - level: should
+        statement: "Pour un bouton en état de chargement, laisser le <dsds:button> afficher lui-même le chargement (isLoading) sur le web, iOS et Android."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.tsx#L35-L37
+            role: Spark web, Button, prop isLoading
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L262-L263
+            role: Spark iOS, SparkButton, état de chargement
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonFilled.kt#L68-L69
+            role: Spark Android, Button, paramètre isLoading
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -91,6 +123,14 @@ sections:
       - refs:
           - to: spark#spinner-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une section qui se charge
+        description: Une section de l’écran attend son contenu. Un Spinner s’affiche. Si le contenu arrive en moins de 300 ms, rien ne s’affiche.
+      - title: Un bouton qui envoie
+        description: La personne appuie sur un <dsds:button> et attend. Le Button affiche lui-même le chargement, sans Spinner à côté.
 alternatives:
   - to: skeleton
   - to: progress

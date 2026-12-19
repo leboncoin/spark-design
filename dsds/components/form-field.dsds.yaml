@@ -4,7 +4,7 @@ name: FormField
 description: Réunit le label, l’aide, le message d’erreur ou d’alerte et l’état d’un champ de formulaire.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,6 +30,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         refs:
@@ -61,7 +62,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/423a01-form-field/b/5976be
             role: Spark, page zeroheight, onglet Design guideline
       - level: should
-        statement: Seul l’état d’erreur colore le texte d’aide ; les états d’erreur, de succès et d’alerte ajoutent une icône en tête.
+        statement: Seul l’état d’erreur colore le texte d’aide ; les états d’erreur, de succès et d’alerte ajoutent une icône en tête. Voir la section Les états.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/423a01-form-field/b/5976be
             role: Spark, page zeroheight, onglet Design guideline
@@ -91,7 +92,75 @@ sections:
       - platform
     items:
       - level: must
-        statement: Sur le web, un formulaire qui a des champs obligatoires le dit en toutes lettres en tête de formulaire, hors des champs, et marque chaque champ par isRequired.
+        statement: Sur le web, un formulaire qui a des champs obligatoires le dit en toutes lettres en tête de formulaire, hors des champs, et marque chaque champ obligatoire.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L178-L183
+            role: Storybook, components-formfield, section Required
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur le web, le compteur de caractères a une description et une annonce pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldCharactersCount.tsx#L7-L14
+            role: Spark web, FormFieldCharactersCount, props description et liveAnnouncement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L161-L170
+            role: Storybook, components-formfield, section Characters count
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, placer chaque <dsds:input> dans un FormField : hors d’un FormField, l’Input ne reçoit pas son label du contexte, donc il faut relier le label soi-même. Les composants de saisie de Spark lisent le FormField, ils ne le créent pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldControl.tsx#L24-L39
+            role: Spark web, useFormFieldControl, qui lit le contexte et rend des valeurs vides hors d’un FormField
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L27-L30
+            role: Spark web, Input, id, name, isInvalid, isRequired et description issus du FormField
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldLabel.tsx#L30
+            role: Spark web, FormField.Label, htmlFor reprend l’identifiant du contrôle
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L65-L88
+            role: Spark web, Input, id issu du FormField, puis {...others} qui peut le remplacer
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L65
+            role: Storybook, components-label, section Accessibility, un label relie un contrôle en l’enveloppant ou par htmlFor
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L17
+            role: Storybook, components-formfield, les composants de saisie utilisent FormField.Control
+      - level: should
+        statement: Sur le web, dire pourquoi un champ est en erreur par un message d’erreur, et aider par un message d’aide.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L117-L137
+            role: Storybook, components-formfield, sections HelperMessage et ErrorMessage
+      - level: may
+        statement: Sur le web, poser l’état (alerte, succès, erreur) sur le FormField plutôt que sur le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L193-L195
+            role: Storybook, components-formfield, section State
+  - kind: guidelines
+    for: all
+    title: Sur iOS
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur iOS, entourer le champ d’un FormField, qui porte le titre, l’aide et l’astérisque des champs obligatoires ; il n’a que deux états, par défaut et erreur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FormField/Sources/Core/View/SwiftUI/FormFieldView.swift#L71-L76
+            role: Spark iOS, FormFieldView, paramètres feedbackState, title, helper, isRequired et component
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web et d’iOS
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, marquer chaque champ obligatoire par isRequired. Le formulaire le dit en toutes lettres en tête de formulaire, hors des champs.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L178-L183
             role: Storybook, components-formfield, section Required
@@ -107,7 +176,7 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: "Sur le web, placer chaque <dsds:input> dans un FormField : hors d’un FormField, l’Input ne reçoit ni identifiant ni label du contexte, donc relier le label soi-même (id et htmlFor, ou aria-label). Les composants de saisie de Spark lisent le contexte du FormField, ils ne le créent pas."
+        statement: "Sur le web, hors d’un FormField, relier le label de l’Input soi-même (id et htmlFor, ou aria-label) : l’Input ne reçoit ni identifiant ni label du contexte. Les composants de saisie de Spark lisent le contexte du FormField, ils ne le créent pas."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldControl.tsx#L24-L39
             role: Spark web, useFormFieldControl, qui lit le contexte et rend des valeurs vides hors d’un FormField
@@ -126,32 +195,29 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L117-L137
             role: Storybook, components-formfield, sections HelperMessage et ErrorMessage
-      - level: may
-        statement: Sur le web, poser state (alert, success, error) sur FormField plutôt que sur le champ.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L193-L195
-            role: Storybook, components-formfield, section State
-  - kind: guidelines
-    for: all
-    title: Sur iOS
-    tags:
-      - platform
-    items:
       - level: should
         statement: Sur iOS, entourer le champ d’un FormFieldView, qui porte le titre, l’aide et l’astérisque (isRequired) ; il n’a que deux états, default et error.
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FormField/Sources/Core/View/SwiftUI/FormFieldView.swift#L71-L76
             role: Spark iOS, FormFieldView, paramètres feedbackState, title, helper, isRequired et component
-  - kind: guidelines
+      - level: may
+        statement: Sur le web, poser la prop state (alert, success, error) sur FormField plutôt que sur le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L193-L195
+            role: Storybook, components-formfield, section State
+  - kind: definitions
     for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
+    title: Les états
     items:
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-android
-            rel: same-as
+      - id: state-error
+        term: Erreur
+        definition: Le champ pose problème, et le message d’erreur dit pourquoi. Le texte d’aide prend la couleur d’erreur, et une icône s’ajoute en tête.
+      - id: state-alert
+        term: Alerte
+        definition: Un avertissement sur le champ. Une icône s’ajoute en tête du message, sans colorer le texte.
+      - id: state-success
+        term: Succès
+        definition: Un retour positif sur le champ. Une icône s’ajoute en tête du message, sans colorer le texte.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -168,8 +234,8 @@ sections:
         term: Label
         definition: Le libellé du champ ; un astérisque le suit quand le champ est obligatoire.
       - id: part-2
-        term: Control
-        definition: Le champ lui-même ; les composants de saisie de Spark lisent le contexte du FormField, ils ne le créent pas.
+        term: Champ
+        definition: Le champ lui-même.
         uses:
           - to: input
           - to: textarea
@@ -178,13 +244,25 @@ sections:
           - to: radio-group
           - to: switch
       - id: part-3
-        term: HelperMessage
+        term: Message d’aide
         definition: L’aide sous le champ.
       - id: part-4
-        term: ErrorMessage, AlertMessage, SuccessMessage
+        term: Message d’erreur, d’alerte ou de succès
         definition: Le retour d’état ; seul l’état d’erreur colore le texte, et chaque état ajoute une icône en tête.
       - id: part-5
-        term: CharactersCount
+        term: Compteur de caractères
+        definition: Le compteur de caractères ; il demande une longueur maximale.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Control
+        definition: Le champ lui-même. Les composants de saisie de Spark lisent le contexte du FormField, ils ne le créent pas.
+      - term: HelperMessage
+        definition: Le message d’aide.
+      - term: ErrorMessage, AlertMessage, SuccessMessage
+        definition: Les messages de retour d’état.
+      - term: CharactersCount
         definition: Le compteur de caractères ; maxLength est obligatoire.
   - kind: steps
     for: all
@@ -196,10 +274,18 @@ sections:
         description: Court et clair ; ni le placeholder ni l’aide ne le répètent.
       - id: step-required
         title: Les champs obligatoires sont marqués
-        description: isRequired, et une note en tête du formulaire.
+        description: Chaque champ obligatoire est marqué comme tel, et une note en tête du formulaire le dit.
       - id: step-clear
         title: Le bouton d’effacement est celui du champ
-        description: Celui de FormField seulement pour un Textarea sur iOS.
+        description: Celui du FormField seulement pour un Textarea sur iOS.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un champ d’adresse e-mail
+        description: Le champ a un label court, « Adresse e-mail », et une aide sous le champ. Si l’adresse n’est pas valide, un message d’erreur dit pourquoi, avec une icône en tête.
+      - title: Un formulaire avec des champs obligatoires
+        description: Une note en tête du formulaire dit en toutes lettres que certains champs sont obligatoires. Chaque champ obligatoire porte un astérisque après son label.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/423a01
     rel: relates-to

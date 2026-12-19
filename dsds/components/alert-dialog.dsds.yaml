@@ -4,7 +4,7 @@ name: AlertDialog
 description: Une fenêtre modale qui interrompt pour un contenu important et demande une réponse.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -55,7 +55,96 @@ sections:
             role: Spark, page zeroheight, section Usages (When not to use)
   - kind: guidelines
     for: all
-    title: Contenu, boutons et accessibilité
+    title: Contenu et boutons
+    items:
+      - level: must
+        statement: "Sur le web, donner un titre à chaque AlertDialog : c’est son nom pour les personnes qui utilisent un lecteur d’écran. Il peut rester invisible à l’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.doc.mdx#L170
+            role: Spark web, documentation Storybook d’AlertDialog, section Guidelines
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, prévoir au moins une action de fermeture dans le pied de l’AlertDialog (l’annulation ou l’action) : un clic en dehors de la fenêtre ne la ferme pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.test.tsx#L179-L203
+            role: Spark web, test qui vérifie qu’un clic à l’extérieur ne ferme pas l’AlertDialog
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spark, page zeroheight, section Introduction (une réponse explicite est exigée)
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, décrire l’AlertDialog par un texte quand le contenu est simple : ce texte est sa description pour les technologies d’assistance."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.doc.mdx#L115-L117
+            role: Spark web, documentation Storybook d’AlertDialog, section Description
+      - level: should
+        statement: "Sur le web, laisser le focus à l’ouverture sur le bouton d’annulation, comme le fait AlertDialog par défaut : cela évite une action destructive accidentelle. Ne le diriger vers un autre élément que pour un élément précis du corps, par exemple un champ de formulaire."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialogContent.tsx#L26-L28
+            role: Spark web, AlertDialog.Content, focus initial sur le bouton d’annulation
+      - level: should
+        statement: "Sur le web, quand le déclencheur n’existe plus à la fermeture (ouverture par un événement du système), rendre le focus à un élément connu."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/MIGRATION.md#L69-L94
+            role: Spark web, MIGRATION.md d’AlertDialog, prop finalFocus
+      - level: should
+        statement: "Sur Android, mettre un ou deux boutons dans le pied, jamais plus : une action de confirmation, et une annulation facultative."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L108-L113
+            role: Spark Android, AlertDialog.kt, un confirmButton et un dismissButton facultatif
+      - level: should
+        statement: "Sur le web, distinguer visuellement l’action de l’annulation. Pour une suppression, l’annulation est un Button Ghost et l’action un Button Danger."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.doc.mdx#L121-L131
+            role: "Spark web, documentation Storybook d’AlertDialog, sections Cancel et Action : les deux boutons doivent se distinguer visuellement"
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.stories.tsx#L61-L71
+            role: Spark web, story Usage, l’annulation en intent neutral et design ghost, l’action en intent danger
+      - level: should
+        statement: "Écrire un titre court, direct et précis : « Supprimer cette annonce ? » plutôt que « Attention »."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1-alert-dialog/b/25bb68
+            role: Spark, page zeroheight, onglet Content
+      - level: should
+        statement: Expliquer les conséquences de l’action, pour que la personne les comprenne avant de décider.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1
+            role: Spark, page zeroheight, section Usages (When to Use It)
+      - level: should
+        statement: "Écrire des libellés clairs : « Supprimer » et « Annuler » plutôt que « Oui » et « Non »."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/991cc1-alert-dialog/b/25bb68
+            role: Spark, page zeroheight, onglet Content
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, le composant de Spark enveloppe l’alerte native de Material 3 (<dsds:spark#natif>) et reste expérimental. Sur iOS, Spark n’a pas d’alerte : une BottomSheet, ou l’alerte native d’iOS, qui est hors de Spark."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L105-L107
+            role: Spark Android, AlertDialog.kt, annotation @ExperimentalSparkApi
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        refs:
+          - to: decision-overlays#alert-dialog-web-android
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     items:
       - level: must
         statement: Sur le web, donner un AlertDialog.Title à chaque AlertDialog, car il est son nom accessible. Pour le cacher à l’écran, l’envelopper dans VisuallyHidden.
@@ -89,35 +178,23 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/MIGRATION.md#L69-L94
             role: Spark web, MIGRATION.md d’AlertDialog, prop finalFocus
       - level: should
-        statement: "Sur Android, mettre un ou deux boutons dans le pied, jamais plus : un confirmButton, et un dismissButton facultatif."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L108-L113
-            role: Spark Android, AlertDialog.kt, un confirmButton et un dismissButton facultatif
-      - level: should
         statement: "Sur le web, distinguer visuellement l’action de l’annulation. La story le fait ainsi pour une suppression : l’annulation en intent neutral et design ghost, l’action en intent danger."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.doc.mdx#L121-L131
             role: "Spark web, documentation Storybook d’AlertDialog, sections Cancel et Action : les deux boutons doivent se distinguer visuellement"
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialog.stories.tsx#L61-L71
             role: Spark web, story Usage, l’annulation en intent neutral et design ghost, l’action en intent danger
-      - level: should
-        statement: "Écrire un titre court, direct et précis : « Supprimer cette annonce ? » plutôt que « Attention »."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/991cc1-alert-dialog/b/25bb68
-            role: Spark, page zeroheight, onglet Content
-      - level: should
-        statement: Expliquer les conséquences de l’action, pour que la personne les comprenne avant de décider.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/991cc1
-            role: Spark, page zeroheight, section Usages (When to Use It)
-      - level: should
-        statement: "Écrire des libellés clairs : « Supprimer » et « Annuler » plutôt que « Oui » et « Non »."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/991cc1-alert-dialog/b/25bb68
-            role: Spark, page zeroheight, onglet Content
   - kind: guidelines
-    for: all
+    for: agent
+    title: Paramètres d’Android et d’iOS
+    tags:
+      - platform
     items:
+      - level: should
+        statement: "Sur Android, mettre un ou deux boutons dans le pied, jamais plus : un confirmButton, et un dismissButton facultatif."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/AlertDialog.kt#L108-L113
+            role: Spark Android, AlertDialog.kt, un confirmButton et un dismissButton facultatif
       - level: should
         statement: "Sur Android, le composant de Spark enveloppe l’alerte native de Material 3 (<dsds:spark#natif>) et reste expérimental : il demande l’opt-in à ExperimentalSparkApi. Sur iOS, Spark n’a pas d’alerte : une BottomSheet, ou l’alerte native de SwiftUI, qui est hors de Spark."
         evidence:
@@ -125,24 +202,24 @@ sections:
             role: Spark Android, AlertDialog.kt, annotation @ExperimentalSparkApi
         checks:
           - kind: manual
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: should
-        refs:
-          - to: decision-overlays#alert-dialog-web-android
-            rel: same-as
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-ios
-            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
+    items:
+      - term: Sur le web, le déclencheur
+        definition: Le bouton qui ouvre l’AlertDialog.
+      - term: Sur le web, l’en-tête
+        definition: Contient le titre.
+      - term: Sur le web, le corps
+        definition: Contient la description.
+      - term: Sur le web, le pied
+        definition: Contient l’annulation et l’action.
+      - term: Sur Android
+        definition: "Une action de confirmation, avec en facultatif une annulation, une icône, un titre et un texte. Le titre n’y est pas obligatoire."
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
     items:
       - term: Sur le web, AlertDialog
         definition: "Contient toutes les parties. Trigger l’ouvre ; Portal envoie Overlay et Content dans le body ; Content porte Header (avec Title), Body (avec Description) et Footer (avec Cancel et Action)."
@@ -159,8 +236,14 @@ sections:
           - to: spark#dialog-critical-information
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Supprimer une annonce
+        description: "Sur le web, l’AlertDialog a le titre « Supprimer cette annonce ? » et explique que l’action est irréversible. L’annulation, « Annuler », est un Button Ghost. L’action, « Supprimer », est un Button Danger."
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Confirmer une suppression sur le web
         description: |-

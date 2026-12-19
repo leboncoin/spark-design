@@ -4,7 +4,7 @@ name: TopAppBar
 description: La barre en haut d’un écran, avec le titre, l’icône de navigation et les actions ; un composant d’Android, dont l’API est expérimentale.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - navigation
   group: component.navigation
@@ -21,20 +21,21 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/TopAppBar.kt#L112-L114
             role: Spark Android, documentation de TopAppBar
       - level: may
-        statement: Choisir CenterAlignedTopAppBar pour un titre centré, et MediumTopAppBar ou LargeTopAppBar pour un grand titre sur une seconde ligne, qui se replie quand le contenu défile.
+        statement: "Choisir la variante selon le titre voulu : voir la section Les variantes."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L7-L14
             role: Spark Android, documentation du paquet appbar, section Top App Bars
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: Placer dans navigationIcon un IconButton avec UpNavigationIcon ou une icône de menu, et dans actions des IconButton.
+        statement: Prévoir une icône de navigation, un IconButton avec la flèche de retour ou une icône de menu, et des actions sous forme d’IconButton.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L18-L25
             role: Spark Android, documentation du paquet appbar, paramètres partagés
       - level: should
-        statement: Changer les couleurs avec la fabrique de TopAppBarSparkDefaults qui correspond à la variante.
+        statement: Changer les couleurs de la barre avec les couleurs prévues pour la variante choisie.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L103-L122
             role: Spark Android, documentation du paquet appbar, section Colours
@@ -44,13 +45,6 @@ sections:
     tags:
       - platform
     items:
-      - level: should
-        statement: "Sur Android, déclarer @OptIn(ExperimentalSparkApi::class) pour appeler TopAppBar ou ses variantes : leur API est expérimentale et peut changer."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/TopAppBar.kt#L133-L135
-            role: Spark Android, TopAppBar marquée @ExperimentalSparkApi
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark-annotation/src/commonMain/kotlin/com/adevinta/spark/ExperimentalSparkApi.kt#L24-L29
-            role: Spark Android, ExperimentalSparkApi, un RequiresOptIn de niveau WARNING
       - level: should-not
         statement: "Sur le web, ne pas chercher de composant TopAppBar dans Spark : il n’existe pas."
         checks:
@@ -62,6 +56,46 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et API expérimentale d’Android
+    items:
+      - level: should
+        statement: Placer dans navigationIcon un IconButton avec UpNavigationIcon ou une icône de menu, et dans actions des IconButton.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L18-L25
+            role: Spark Android, documentation du paquet appbar, paramètres partagés
+      - level: should
+        statement: Changer les couleurs avec la fabrique de TopAppBarSparkDefaults qui correspond à la variante.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L103-L122
+            role: Spark Android, documentation du paquet appbar, section Colours
+      - level: should
+        statement: "Sur Android, déclarer @OptIn(ExperimentalSparkApi::class) pour appeler TopAppBar ou ses variantes : leur API est expérimentale et peut changer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/TopAppBar.kt#L133-L135
+            role: Spark Android, TopAppBar marquée @ExperimentalSparkApi
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-annotation/src/commonMain/kotlin/com/adevinta/spark/ExperimentalSparkApi.kt#L24-L29
+            role: Spark Android, ExperimentalSparkApi, un RequiresOptIn de niveau WARNING
+  - kind: definitions
+    for: all
+    title: Les variantes
+    items:
+      - id: base
+        term: TopAppBar
+        definition: La barre de base, avec le titre de l’écran, l’icône de navigation et les actions principales.
+      - id: center-aligned
+        term: CenterAlignedTopAppBar
+        definition: La barre dont le titre est centré.
+      - id: medium-large
+        term: MediumTopAppBar, LargeTopAppBar
+        definition: Les barres avec un grand titre sur une seconde ligne, qui se replie quand le contenu défile.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un écran de détail
+        description: En haut de l’écran, la barre montre le titre, une flèche de retour et les actions principales sous forme d’IconButton.
 refs:
   - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md
     rel: source

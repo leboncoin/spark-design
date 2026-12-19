@@ -1,16 +1,46 @@
 kind: token
 id: color.overlay
 name: overlay
-description: Le voile derrière une fenêtre (Dialog, Drawer, AlertDialog). Sur le web, il se pose avec un niveau dim.
+description: Le voile derrière une fenêtre (Dialog, Drawer, AlertDialog). Sur le web, il se pose avec un niveau d’opacité dim.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: color
 sections:
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, poser le voile derrière une fenêtre (Dialog, Drawer, AlertDialog) au niveau d’opacité dim-1."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogOverlay.tsx#L19
+            role: Spark web, Dialog.Overlay, bg-overlay/dim-1
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/DrawerOverlay.tsx#L22
+            role: Spark web, Drawer.Overlay, bg-overlay/dim-1
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/alert-dialog/AlertDialogOverlay.tsx#L22
+            role: Spark web, AlertDialog.Overlay, bg-overlay/dim-1
+          - href: https://github.com/leboncoin/spark-tokens/blob/main/build/dtcg/spark/themes/part-light.tokens.json#L64
+            role: spark-tokens, thème part-light, le token overlay prend l’opacité dim1
+      - level: should-not
+        statement: "Sur le web, ne pas poser le voile derrière une fenêtre au niveau dim-3 : ce niveau voile la fenêtre parente quand une fenêtre imbriquée s’ouvre, et Dialog et Drawer le posent eux-mêmes."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L20
+            role: Spark web, Dialog.Content, bg-overlay/dim-3 sur la fenêtre parente sous une fenêtre imbriquée
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/DrawerContent.styles.tsx#L16
+            role: Spark web, Drawer.Content, bg-overlay/dim-3 sur la fenêtre parente sous une fenêtre imbriquée
+      - level: should-not
+        statement: "Sur Android, ne pas chercher ce token : Android a scrim, dont le système gère la couleur et l’opacité."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L836-L837
+            role: Spark Android, SparkColors, doc de scrim
+  - kind: guidelines
+    for: agent
+    title: Classes du web
     items:
       - level: should
         statement: "Sur le web, poser le voile derrière une fenêtre en bg-overlay/dim-1, comme Dialog, Drawer et AlertDialog."
@@ -30,11 +60,6 @@ sections:
             role: Spark web, Dialog.Content, bg-overlay/dim-3 sur la fenêtre parente sous une fenêtre imbriquée
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/DrawerContent.styles.tsx#L16
             role: Spark web, Drawer.Content, bg-overlay/dim-3 sur la fenêtre parente sous une fenêtre imbriquée
-      - level: should-not
-        statement: "Sur Android, ne pas chercher ce token : Android a scrim, dont le système gère la couleur et l’opacité."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L836-L837
-            role: Spark Android, SparkColors, doc de scrim
 refs:
   - to: color
     rel: relates-to

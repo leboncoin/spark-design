@@ -4,7 +4,7 @@ name: RadioGroup
 description: Choisir une seule option dans une série.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,6 +30,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         refs:
@@ -52,18 +53,13 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
             role: Spark, page zeroheight, onglet Guideline Design
-      - level: should
-        statement: "Sur le web, garder les touches du patron WAI-ARIA Radio Group : Tab met le focus sur l’option cochée ou, à défaut, sur la première ; les flèches passent d’une option à l’autre ; Espace coche l’option qui a le focus."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.doc.mdx#L136-L147
-            role: Spark web, documentation Storybook de RadioGroup, section Accessibility
       - level: may
-        statement: Sur le web, la prop orientation règle la disposition du groupe ; elle vaut vertical par défaut.
+        statement: Sur le web, la disposition du groupe peut être changée ; elle est verticale par défaut.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L62
             role: Spark web, RadioGroup, orientation vaut vertical par défaut
       - level: may
-        statement: reverse place le libellé à gauche du radio, à droite par défaut.
+        statement: Le libellé peut être placé à gauche du radio ; il est à droite par défaut.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L54-L57
             role: Spark web, RadioGroup, prop reverse
@@ -91,17 +87,17 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
-        statement: Sur Android, mettre les cartes d’un groupe dans un parent Modifier.selectableGroup(), pour que les lecteurs d’écran les annoncent comme un seul groupe.
+        statement: Sur Android, mettre les cartes d’un groupe dans un même parent, pour que les lecteurs d’écran les annoncent comme un seul groupe.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/RadioButton.kt#L158-L160
             role: Spark Android, documentation de RadioButton.Card
       - level: should
-        statement: Sur iOS, sans label visible pour le groupe de cartes, ajouter un accessibilityLabel au groupe.
+        statement: Sur iOS, sans label visible pour le groupe de cartes, donner au groupe un label d’accessibilité.
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/RadioCard/View/SparkRadioCardGroup.swift#L56-L59
             role: Spark iOS, documentation de SparkRadioCardGroup, section Accessibility
       - level: should
-        statement: Reprendre les tokens de contour, d’intent et de désactivation de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
+        statement: Reprendre les <dsds:spark#token> de contour, d’<dsds:spark#intent> et de désactivation de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98058f-radio-button/b/31450b
             role: Spark, page zeroheight, onglet Guideline Design
@@ -112,7 +108,7 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
@@ -125,6 +121,35 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
             role: inventory
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité
+    items:
+      - level: should
+        statement: "Sur le web, garder les touches du patron WAI-ARIA Radio Group : Tab met le focus sur l’option cochée ou, à défaut, sur la première ; les flèches passent d’une option à l’autre ; Espace coche l’option qui a le focus."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.doc.mdx#L136-L147
+            role: Spark web, documentation Storybook de RadioGroup, section Accessibility
+      - level: should
+        statement: Sur Android, mettre les cartes d’un groupe dans un parent Modifier.selectableGroup(), pour que les lecteurs d’écran les annoncent comme un seul groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/RadioButton.kt#L158-L160
+            role: Spark Android, documentation de RadioButton.Card
+      - level: should
+        statement: Sur iOS, sans label visible pour le groupe de cartes, ajouter un accessibilityLabel au groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/RadioCard/View/SparkRadioCardGroup.swift#L56-L59
+            role: Spark iOS, documentation de SparkRadioCardGroup, section Accessibility
+      - level: may
+        statement: Sur le web, la prop orientation règle la disposition du groupe ; elle vaut vertical par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L62
+            role: Spark web, RadioGroup, orientation vaut vertical par défaut
+      - level: may
+        statement: Sur le web, la prop reverse place le libellé à gauche du radio, à droite par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/radio-group/RadioGroup.tsx#L54-L57
+            role: Spark web, RadioGroup, prop reverse
   - kind: definitions
     for: all
     title: Anatomie
@@ -149,6 +174,12 @@ sections:
       - refs:
           - to: spark#segmented-control-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un mode de livraison
+        description: La personne choisit un seul mode de livraison parmi trois. Les trois options sont visibles pour les comparer, et l’une d’elles est présélectionnée.
 uses:
   - to: form-field
 alternatives:

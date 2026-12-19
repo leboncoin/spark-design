@@ -4,7 +4,7 @@ name: InputGroup.TrailingAddon
 description: "Un addon après le champ : une unité (€, km, m²), un texte ou une action."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs
@@ -23,6 +23,19 @@ sections:
   - kind: guidelines
     for: all
     title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur le web, écrire une unité ou un symbole dans l’addon en texte simple.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputAddon.tsx#L21-L30
+            role: Spark web, InputAddon, un enfant en texte brut donne le design text
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
+            role: Spark web, story Addons, texte brut dans LeadingAddon et TrailingAddon
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     tags:
       - platform
     items:

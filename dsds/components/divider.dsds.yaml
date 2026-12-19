@@ -4,7 +4,7 @@ name: Divider
 description: Sépare le contenu en groupes distincts.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   preview:
@@ -32,6 +32,7 @@ sections:
             role: Spark, page zeroheight, onglet Guideline Design
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
         statement: Préférer l’espace blanc à plusieurs séparateurs ; un séparateur est discret et sépare des groupes de contenu semblable.
@@ -39,7 +40,12 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/867b47-divider/b/25c7f8
             role: Spark, page zeroheight, onglet Guideline Design
       - level: should
-        statement: Sur surface et fond, le séparateur est outline en dim 3 ; sur un conteneur coloré, on-{couleur}-container en dim 3. Un séparateur module (plus visible) sépare des sujets différents, avec modération.
+        statement: "Sur une surface ou un fond, le séparateur a la couleur outline, avec l’opacité <dsds:opacity.dim-3> ; sur un conteneur coloré, la couleur on-{couleur}-container, avec la même opacité."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47-divider/b/25c7f8
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should
+        statement: Un séparateur module (plus visible) sépare des sujets différents, avec modération.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/867b47-divider/b/25c7f8
             role: Spark, page zeroheight, onglet Guideline Design
@@ -62,6 +68,29 @@ sections:
       - platform
     items:
       - level: should
+        statement: "Sur le web, quand la ligne n’est que visuelle, elle perd son rôle de séparateur : elle est décorative."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/divider/Divider.tsx#L50-L51
+            role: Spark web, Divider, isDecorative donne le rôle none
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/divider/Divider.doc.mdx#L71-L75
+            role: Spark web, documentation Storybook de Divider, section Decorative
+      - level: should
+        statement: Sur le web, un séparateur purement visuel est ignoré des lecteurs d’écran.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/867b47-divider/b/25c7f8
+            role: Spark, page zeroheight, onglet Guideline Design
+      - level: should
+        statement: "Sur Android, utiliser HorizontalDivider ou VerticalDivider : Divider y est déprécié."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/UPGRADING.md#L405-L407
+            role: Spark Android, UPGRADING.md, Divider déprécié au profit de HorizontalDivider
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/divider/Divider.kt#L81
+            role: Spark Android, HorizontalDivider, et VerticalDivider dans le même fichier
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: should
         statement: Sur le web, isDecorative retire le rôle séparateur quand la ligne n’est que visuelle.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/divider/Divider.tsx#L50-L51
@@ -73,13 +102,18 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/867b47-divider/b/25c7f8
             role: Spark, page zeroheight, onglet Guideline Design
-      - level: should
-        statement: "Sur Android, utiliser HorizontalDivider ou VerticalDivider : Divider y est déprécié."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/UPGRADING.md#L405-L407
-            role: Spark Android, UPGRADING.md, Divider déprécié au profit de HorizontalDivider
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/divider/Divider.kt#L81
-            role: Spark Android, HorizontalDivider, et VerticalDivider dans le même fichier
+  - kind: definitions
+    for: all
+    title: Les variantes
+    items:
+      - term: Default
+        definition: Un séparateur discret, qui sépare des groupes de contenu semblable.
+      - term: Module
+        definition: Un séparateur plus visible, qui sépare des sujets différents. À employer avec modération.
+      - term: With Label
+        definition: Un séparateur avec un libellé, pour proposer plusieurs options d’action.
+      - term: Inset
+        definition: Un séparateur qui convient entre les éléments d’une même liste.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -87,6 +121,14 @@ sections:
       - refs:
           - to: spark#specs-absent-code-present
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Deux groupes d’options
+        description: Un écran de paramètres a deux groupes d’options distincts. Un Divider les sépare. Il n’y en a pas à la fin de la liste.
+      - title: Plusieurs options d’action
+        description: L’écran propose plusieurs options d’action. Un Divider avec libellé les sépare.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/867b47
     rel: relates-to

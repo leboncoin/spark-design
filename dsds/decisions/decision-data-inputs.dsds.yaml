@@ -4,7 +4,7 @@ name: Choisir une saisie
 description: "L’arbre de décision de Spark pour les saisies, par plateforme : des options prédéfinies (<dsds:select>, <dsds:dropdown>, <dsds:combobox>) ou une saisie libre (<dsds:input>, <dsds:textarea>), et les choix à cocher, à sélectionner ou à régler (<dsds:checkbox>, <dsds:radio-group>, <dsds:switch>, <dsds:slider>)."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - decision-tree
   group: decision-tree
@@ -14,7 +14,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: "Sur le web, un Select, qui enveloppe le select natif du navigateur (<dsds:spark#natif>), pour une liste fermée d’options prédéfinies : un seul choix, obligatoire."
+        statement: "Sur le web, si la personne fait un seul choix obligatoire dans une liste fermée d’options prédéfinies, un Select, qui enveloppe le select natif du navigateur (<dsds:spark#natif>)."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
@@ -27,17 +27,17 @@ sections:
             role: inventory
       - id: dropdown-multiselect
         level: should
-        statement: Sur le web, un Dropdown multiselect pour plusieurs choix, ou des options qui ne sont pas que du texte (images, plusieurs textes ; pas de bouton ni de lien focusable).
+        statement: Sur le web, si la personne fait plusieurs choix, ou si les options ne sont pas que du texte (images, plusieurs textes ; pas de bouton ni de lien focusable), un Dropdown multiselect.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
       - level: should
-        statement: Un Combobox pour filtrer les options, en choix simple ou multiple, avec des icônes possibles.
+        statement: Si la personne doit filtrer les options, en choix simple ou multiple, avec des icônes possibles, un Combobox.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
       - level: should
-        statement: Sur Android, un Dropdown avec Popover pour une liste fermée, en choix simple ou multiple.
+        statement: Sur Android, si la liste est fermée, en choix simple ou multiple, un Dropdown avec Popover.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
@@ -46,7 +46,7 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
       - level: should
-        statement: Sur iOS, un champ de texte avec une BottomSheet pour une liste fermée, avec ou sans filtre.
+        statement: Sur iOS, si la liste est fermée, avec ou sans filtre, un champ de texte avec une BottomSheet.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
@@ -55,32 +55,32 @@ sections:
             href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
             role: inventory
       - level: should
-        statement: Un Input (web) ou un TextField (apps) pour une saisie libre sur une ligne ; un Textarea (web), un TextEditor (iOS) ou un MultilineTextField (Android) pour plusieurs lignes ; un Combobox pour une saisie libre avec suggestions (web et Android).
+        statement: Si la saisie est libre sur une ligne, un Input (web) ou un TextField (apps). Si elle est libre sur plusieurs lignes, un Textarea (web), un TextEditor (iOS) ou un MultilineTextField (Android). Si elle est libre avec suggestions, un Combobox (web et Android).
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs »
       - level: should
-        statement: Une Checkbox pour plusieurs choix à cocher, ou aucun, qui ne s’excluent pas (notifications, filtres). Un choix exclusif est un RadioGroup.
+        statement: Si la personne peut cocher plusieurs choix, ou aucun, qui ne s’excluent pas (notifications, filtres), une Checkbox. Si le choix est exclusif, un RadioGroup.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/76f5a8
             role: Spark, page zeroheight « Checkbox »
       - level: should
-        statement: Un RadioGroup pour un seul choix parmi deux options ou plus, toutes visibles pour les comparer.
+        statement: Si la personne fait un seul choix parmi deux options ou plus, toutes visibles pour les comparer, un RadioGroup.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/98058f
             role: Spark, page zeroheight « Radio Button »
       - level: should
-        statement: Un Switch pour un réglage simple activé ou non (notifications, mode sombre, Wi-Fi). Sur iOS, il s’appelle Toggle.
+        statement: Si la personne règle un paramètre simple, activé ou non (notifications, mode sombre, Wi-Fi), un Switch. Sur iOS, il s’appelle Toggle.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6
             role: Spark, page zeroheight « Switch / Toggle »
       - level: should
-        statement: Un Slider pour une valeur numérique et ordonnée que la personne ajuste progressivement, quand la précision exacte n’est pas critique (volume, luminosité, fourchette de prix). Pour une valeur exacte, un Input.
+        statement: Si la personne ajuste progressivement une valeur numérique et ordonnée, et que la précision exacte n’est pas critique (volume, luminosité, fourchette de prix), un Slider. Si la valeur doit être exacte, un Input.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/25cceb
             role: Spark, page zeroheight « Slider »
       - level: should
-        statement: "Un FormField autour de tout champ : c’est un composant de mise en page qui accepte tous les composants de saisie."
+        statement: "Pour tout champ de saisie, un FormField autour du champ : c’est un composant de mise en page qui accepte tous les composants de saisie."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08868b
             role: Spark, page zeroheight « Formfield »

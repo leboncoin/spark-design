@@ -4,7 +4,7 @@ name: IconButton
 description: Un bouton qui n’a qu’une icône, sans libellé visible.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - actions
   preview:
@@ -40,6 +40,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         refs:
@@ -65,7 +66,7 @@ sections:
           - kind: manual
             to: icon-button#step-touch-target
       - level: must-not
-        statement: "Ne pas mélanger les styles (filled, outlined, ghost) dans une même zone fonctionnelle : cela casse la hiérarchie visuelle."
+        statement: "Ne pas mélanger les styles de remplissage (plein, contour, ghost) dans une même zone fonctionnelle : cela casse la hiérarchie visuelle."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/b/32e1a2
             role: Spark, page zeroheight, onglet Design Guidelines
@@ -73,7 +74,36 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, un IconButton à bascule annonce son état aux lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.doc.mdx#L87-L89
+            role: Spark web, documentation Storybook d’IconButton, section Toggle
+          - href: https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/b/32e1a2
+            role: Spark, page zeroheight, onglet Design Guidelines
+        checks:
+          - kind: manual
+          - kind: manual
+            to: icon-button#step-pressed
+      - level: should-not
+        statement: "Sur iOS et Android, éviter la taille Small : elle n’est pas disponible sur les apps (Figma). Spark iOS déprécie la petite taille ; Spark Android la garde (32 dp, zone tactile de 44 dp)."
+        evidence:
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30064-1950
+            role: "Figma, composant Icon button : « The small size is not available on the App »"
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/Enum/Public/ButtonSize.swift#L14-L16
+            role: Spark iOS, ButtonSize, case small déprécié, qui sert aussi aux IconButton
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButtonSize.kt#L28-L56
+            role: inventory
+            note: "IconButtonSize : Small, Medium, Large."
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du code
     tags:
       - platform
     items:
@@ -87,7 +117,7 @@ sections:
         checks:
           - kind: manual
           - kind: manual
-            to: icon-button#step-pressed
+            to: icon-button#step-pressed-code
       - level: should
         statement: "Sur le web, un IconButton prend les props de <dsds:button> (design, intent, shape, size, isLoading avec loadingLabel), sauf loadingText."
         evidence:
@@ -118,23 +148,50 @@ sections:
       - refs:
           - to: spark#target-size
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Les styles de remplissage dans le code
+    items:
+      - term: Plein
+        definition: Valeur filled de la prop design.
+      - term: Contour
+        definition: Valeur outlined de la prop design.
+      - term: Ghost
+        definition: Valeur ghost de la prop design.
   - kind: steps
     for: all
     ordered: false
     title: À vérifier avant de livrer
     items:
       - id: step-aria-label
-        title: Sur le web, l’IconButton a un aria-label
+        title: Sur le web, l’IconButton a un nom lisible pour les lecteurs d’écran
         description: Il dit l’action ; sans libellé visible, c’est son seul nom.
       - id: step-touch-target
         title: La zone tactile fait 44 px au moins sur mobile
         description: Même avec la taille Small (32 px).
       - id: step-pressed
-        title: Sur le web, un IconButton à bascule expose aria-pressed
+        title: Sur le web, un IconButton à bascule annonce son état
         description: Pour annoncer le changement d’état.
       - id: step-contrast
         title: Le contraste de chaque intent et de chaque état est vérifié
         description: Ne jamais le supposer conforme dans tous les thèmes.
+  - kind: steps
+    for: agent
+    ordered: false
+    title: À vérifier dans le code du web
+    items:
+      - id: step-aria-label-code
+        title: Sur le web, l’IconButton a un aria-label
+        description: Il dit l’action ; sans libellé visible, c’est son seul nom.
+      - id: step-pressed-code
+        title: Sur le web, un IconButton à bascule expose aria-pressed
+        description: Pour annoncer le changement d’état.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une barre d’outils
+        description: La barre d’outils propose un IconButton pour fermer et un autre pour partager. L’icône suffit à comprendre l’action, et la place manque pour un libellé. Pour supprimer une annonce, l’écran n’utilise pas d’IconButton, car la suppression demande une confirmation écrite.
 alternatives:
   - to: button
 refs:

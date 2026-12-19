@@ -4,7 +4,7 @@ name: Card
 description: Un conteneur qui réunit un contenu et des actions sur une même surface ; non interactif par défaut.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   preview:
@@ -30,6 +30,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: Une carte statique est un conteneur ; une carte interactive l’est en entier.
@@ -45,7 +46,7 @@ sections:
           - to: card-content#card-title
             rel: same-as
       - level: should
-        statement: "Avec une bannière, la bordure d’une carte outlined est plus épaisse : 2 px (border-width-md) sur le web et 2 dp (Card.HighlightOutlined) sur Android ; sans bannière, 1 px et 1 dp (Card.Outlined)."
+        statement: "Avec une bannière, la bordure d’une carte à contour (outlined) est plus épaisse : 2 px sur le web, 2 dp sur Android ; sans bannière, 1 px et 1 dp."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L49
             role: Spark web, Card.styles.tsx, border-md avec Card.Type et border-sm sans
@@ -67,6 +68,33 @@ sections:
       - platform
     items:
       - level: must
+        statement: "Sur le web, si une carte contient des boutons ou des liens, la carte entière n’est pas un lien : un lien dans un lien est interdit."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L111
+            role: Spark web, documentation Storybook de Card, section LinkBox (un lien dans un lien est interdit)
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, plusieurs cartes dans une liste sont balisées comme une liste.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/930d1a
+            role: Spark, page zeroheight, onglet A11Y
+      - level: should
+        statement: "Sur Android, une carte avec bannière est une carte Highlight (plate, surélevée ou à contour) ; la couleur de la bannière est main par défaut, et sur la carte à contour elle colore aussi la bordure."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L551
+            role: Spark Android, Card.HighlightFlat
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L480
+            role: Spark Android, Card.HighlightElevated
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L622
+            role: Spark Android, Card.HighlightOutlined
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.md#L47-L71
+            role: Spark Android, documentation de Card, sections Highlight Flat Card et Highlight Elevated Card
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web et d’Android
+    items:
+      - level: must
         statement: "Sur le web, si une carte contient des boutons ou des liens, ne pas envelopper toute la carte dans un a : utiliser LinkBox et LinkBox.Raised."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L111
@@ -84,6 +112,22 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/930d1a
             role: Spark, page zeroheight, onglet A11Y
       - level: should
+        statement: "Sur le web, la bordure d’une carte outlined avec bannière (Card.Type) fait 2 px (border-width-md) ; sans bannière, 1 px (border-sm)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L49
+            role: Spark web, Card.styles.tsx, border-md avec Card.Type et border-sm sans
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/342b48
+            role: Spark, page zeroheight, onglet Guidelines Design
+      - level: should
+        statement: "Sur Android, la bordure est de 2 dp avec Card.HighlightOutlined et de 1 dp avec Card.Outlined (borderWidth par défaut)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L622-L626
+            role: Spark Android, Card.HighlightOutlined, borderWidth de 2 dp par défaut
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L344-L349
+            role: Spark Android, Card.Outlined, borderWidth de 1 dp par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/51f428-card/b/342b48
+            role: Spark, page zeroheight, onglet Guidelines Design
+      - level: should
         statement: "Sur Android, pour une carte avec bannière, utiliser Card.HighlightFlat, Card.HighlightElevated ou Card.HighlightOutlined : la bannière est le paramètre heading, de couleur main par défaut : le paramètre est headingColor pour Card.HighlightFlat et Card.HighlightElevated, headingAndBorderColor pour Card.HighlightOutlined (qui colore aussi la bordure)."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.kt#L551
@@ -94,6 +138,14 @@ sections:
             role: Spark Android, Card.HighlightOutlined
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/card/Card.md#L47-L71
             role: Spark Android, documentation de Card, sections Highlight Flat Card et Highlight Elevated Card
+  - kind: definitions
+    for: all
+    title: Les styles
+    items:
+      - term: Outlined
+        definition: Une carte avec un contour.
+      - term: Tinted
+        definition: Une carte en teinte claire.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -108,7 +160,7 @@ sections:
     items:
       - id: type
         term: Banner
-        definition: Une bannière en dégradé, en haut de la carte, qui dit son type ou sa catégorie (« Best seller »). Sur Android, c’est le paramètre heading des cartes Highlight.
+        definition: Une bannière en dégradé, en haut de la carte, qui dit son type ou sa catégorie (« Best seller »).
         uses:
           - to: card-type
       - id: content
@@ -116,9 +168,23 @@ sections:
         definition: Le contenu de la carte, avec son remplissage et ses espacements.
         uses:
           - to: card-content
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Banner
+        definition: Sur Android, c’est le paramètre heading des cartes Highlight.
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une carte de produit
+        description: La carte porte la bannière « Meilleure vente » en haut. Toute la carte est cliquable, et elle ne contient ni bouton ni lien à part.
+      - title: Une liste de cartes
+        description: Chaque carte de la liste a son propre appel à l’action, différent de celui des autres cartes.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Carte avec bannière
         description: |-

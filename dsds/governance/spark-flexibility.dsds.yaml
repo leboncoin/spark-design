@@ -4,7 +4,7 @@ name: "Flexibilité : ce qu’on ne trouve pas dans Spark"
 description: Ce que Spark recommande quand un besoin n’est pas couvert, et l’interdiction de styler un composant à la volée.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - governance
   group: governance
@@ -18,7 +18,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/5063c5
             role: Spark, page zeroheight « Flexibility »
       - level: should
-        statement: "Un changement de fonctionnement (une nouvelle forme) s’ajoute comme une prop du composant (shape : square, rounded, pill) ou devient un nouveau composant s’il est trop différent."
+        statement: Un changement de fonctionnement (une nouvelle forme) s’ajoute comme une option du composant, ou devient un nouveau composant s’il est trop différent.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/5063c5
             role: Spark, page zeroheight « Flexibility »
@@ -34,7 +34,25 @@ sections:
             role: Spark, page zeroheight « Flexibility »
       - id: classname-styling
         level: must-not
-        statement: "Ne pas styler un composant par son className à la volée : pour le positionner, l’envelopper dans un div et régler ce div ; pour une couleur, passer par le thème. C’est la façon de garder l’application intacte quand Spark change."
+        statement: "Ne pas styler un composant à la volée : pour le positionner, l’envelopper dans un conteneur et régler ce conteneur ; pour une couleur, passer par le thème. C’est la façon de garder l’application intacte quand Spark change."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Détails du web pour le code
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, un changement de fonctionnement (une nouvelle forme) s’ajoute comme une prop du composant (shape : square, rounded, pill) ou devient un nouveau composant s’il est trop différent."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/5063c5
+            role: Spark, page zeroheight « Flexibility »
+      - level: must-not
+        statement: "Sur le web, ne pas styler un composant par son className à la volée : pour le positionner, l’envelopper dans un div et régler ce div ; pour une couleur, passer par le thème."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/5063c5
             role: Spark, page zeroheight « Flexibility »

@@ -1,10 +1,10 @@
 kind: component
 id: chip-clear-button
 name: Chip.ClearButton
-description: Le bouton d’effacement d’une Chip, dans un span ; label obligatoire.
+description: Le bouton d’effacement d’une Chip ; son nom lisible est obligatoire.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - actions
   group: component.actions
@@ -41,6 +41,12 @@ sections:
       - refs:
           - to: spark#target-size
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Détails techniques du web
+    items:
+      - term: Chip.ClearButton
+        definition: Rendu dans un span ; la prop label est obligatoire.
 uses:
   - to: chip
 source:

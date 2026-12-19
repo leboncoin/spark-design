@@ -1,10 +1,10 @@
 kind: component
 id: card-type
 name: Card.Type
-description: "La bannière de catégorie d’une Card. Son intent est celui de la Card, ou le sien (prop intent) ; son design et l’épaisseur de sa bordure viennent toujours de la Card."
+description: "La bannière de catégorie d’une Card. Sa couleur d’intent est celle de la Card, ou la sienne ; son style et l’épaisseur de sa bordure viennent toujours de la Card."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   group: component.layout
@@ -39,6 +39,20 @@ sections:
       - refs:
           - to: spark#card-spec-code
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Props du web
+    items:
+      - term: intent
+        definition: L’intent de la Card par défaut, ou celui de Card.Type quand la prop intent est donnée.
+      - term: design et bordure
+        definition: Toujours ceux de la Card.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une bannière « Nouveau »
+        description: La bannière « Nouveau » dit le statut de la carte. Elle reste courte et ne remplace pas le titre de la carte. Un texte comme « Acheter » n’y a pas sa place, car c’est une action.
 uses:
   - to: card
 source:

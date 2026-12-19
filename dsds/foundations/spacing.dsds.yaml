@@ -4,16 +4,17 @@ name: Espacements et tailles
 description: L’échelle d’espacement de Spark (0, sm à 3xl) et l’échelle sz du web pour les tailles fixes.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Espacer sur l’échelle : 0, sm, md, lg, xl, 2xl, 3xl (p-lg, gap-md, m-sm). Il n’y a pas de 4xl ni de token au-delà de 3xl."
+        statement: "Espacer sur l’échelle : 0, sm, md, lg, xl, 2xl, 3xl. Il n’y a pas de 4xl ni de token au-delà de 3xl."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L162-L168
             role: Spark web, thème Tailwind, --spacing-0 à --spacing-3xl
@@ -27,7 +28,7 @@ sections:
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: must
-        statement: "Sur le web, une taille fixe est un token sz : w-sz-48, h-sz-144, size-sz-32, min-h-sz-44. Jamais w-[120px] : prendre la valeur la plus proche."
+        statement: "Sur le web, une taille fixe vient de l’échelle sz, une échelle finie de tailles. Ne jamais saisir une valeur arbitraire : prendre la valeur la plus proche de l’échelle."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L170-L222
             role: Spark web, thème Tailwind, --spacing-sz-0 à --spacing-sz-864
@@ -42,12 +43,12 @@ sections:
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Espacements par plateforme
     tags:
       - platform
     items:
       - level: may
-        statement: "Sur iOS, lire l’échelle dans le thème : theme.layout.spacing (LayoutSpacing) a none, small, medium, large, xLarge, xxLarge et xxxLarge, pour 0, sm, md, lg, xl, 2xl et 3xl."
+        statement: "Sur iOS, lire l’échelle dans le thème : elle a les mêmes sept niveaux que le web, de 0 à 3xl."
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Spacing/LayoutSpacing.swift#L12-L20
             role: Spark iOS, LayoutSpacing
@@ -73,7 +74,61 @@ sections:
             role: inventory
             note: Les tokens du thème de Spark Android.
       - level: should-not
-        statement: "Ne pas chercher l’échelle sm à 3xl sur Android : Layout n’y porte que la marge, la gouttière, les colonnes et la largeur du corps."
+        statement: "Ne pas chercher l’échelle sm à 3xl sur Android : la mise en page du thème n’y porte que la marge, la gouttière, les colonnes et la largeur du corps."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60-L101
+            role: Spark Android, Layout
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+  - kind: guidelines
+    for: agent
+    title: Classes et API des plateformes
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, appliquer l’échelle avec les classes d’espacement : p-lg, gap-md, m-sm."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L162-L168
+            role: Spark web, thème Tailwind, --spacing-0 à --spacing-3xl
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1214-L1257
+            role: Storybook, Styling/Design Tokens, Spacing Tokens
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L162
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: must
+        statement: "Sur le web, une taille fixe est un token sz : w-sz-48, h-sz-144, size-sz-32, min-h-sz-44. Jamais w-[120px] : prendre la valeur la plus proche."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L170-L222
+            role: Spark web, thème Tailwind, --spacing-sz-0 à --spacing-sz-864
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1260-L1266
+            role: Storybook, Styling/Design Tokens, Sz Tokens ; une échelle finie à choisir au lieu d’une valeur arbitraire
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L214
+            role: Spark web, --spacing-sz-608, la seule taille sz dont le nom n’est pas sa valeur en pixels
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L170
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: may
+        statement: "Sur iOS, lire l’échelle dans le thème : theme.layout.spacing (LayoutSpacing) a none, small, medium, large, xLarge, xxLarge et xxxLarge, pour 0, sm, md, lg, xl, 2xl et 3xl."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Spacing/LayoutSpacing.swift#L12-L20
+            role: Spark iOS, LayoutSpacing
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkLayout.swift#L15-L22
+            role: Spark iOS, SparkLayout, les valeurs du thème
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Theme/Theming/Spark/Content/SparkLayout.swift#L15-L22
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+      - level: should-not
+        statement: "Sur Android, Layout ne porte que la marge, la gouttière, les colonnes et la largeur du corps : ne pas y chercher l’échelle sm à 3xl."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60-L101
             role: Spark Android, Layout
@@ -84,6 +139,14 @@ sections:
             note: Les tokens du thème de Spark Android.
   - kind: definitions
     for: all
+    title: Les deux échelles
+    items:
+      - term: Espacement
+        definition: "L’échelle 0, sm, md, lg, xl, 2xl, 3xl, pour espacer les éléments. Elle existe sur le web et sur iOS."
+      - term: sz
+        definition: "L’échelle des tailles fixes du web. Elle est finie : on prend la valeur la plus proche, jamais une valeur arbitraire."
+  - kind: definitions
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: Web

@@ -1,19 +1,20 @@
 kind: entry
 id: z-index
 name: Superpositions
-description: Les niveaux de z-index de Spark, pour le web seulement.
+description: Les niveaux de z-index de Spark, c’est-à-dire l’ordre dans lequel les éléments se superposent, pour le web seulement.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, choisir un niveau nommé : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais une valeur brute (z-[9999], z-50)."
+        statement: "Sur le web, choisir un des onze niveaux nommés de Spark : hide, base, raised, dropdown, sticky, overlay, modal, popover, skip-link, toast, tooltip. Jamais une valeur brute."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L224-L234
             role: Spark web, thème Tailwind, --z-index-hide à --z-index-tooltip
@@ -24,7 +25,7 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "Le fond d’une modale ou d’un tiroir (z-overlay) reste sous la modale qu’il recouvre (z-modal)."
+        statement: "Le fond d’une modale ou d’un tiroir (overlay) reste sous la modale qu’il recouvre (modal)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L229-L230
             role: Spark web, thème Tailwind, --z-index-overlay sous --z-index-modal
@@ -37,7 +38,7 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: "Sur le web, pour un élément propre à l’app, prendre le niveau du composant Spark de même rôle : z-dropdown pour une liste déroulante, z-sticky pour un en-tête ou un pied collant, z-overlay pour le fond d’une modale ou d’un tiroir, z-modal pour une boîte de dialogue, z-popover pour un popover, z-skip-link pour le lien d’évitement, z-toast pour un toast, z-tooltip pour une infobulle."
+        statement: "Sur le web, pour un élément propre à l’app, prendre le niveau du composant Spark de même rôle : dropdown pour une liste déroulante, sticky pour un en-tête ou un pied collant, overlay pour le fond d’une modale ou d’un tiroir, modal pour une boîte de dialogue, popover pour un popover, skip-link pour le lien d’évitement, toast pour un toast, tooltip pour une infobulle."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxPopover.tsx#L36
             role: Spark web, ComboboxPopover, z-dropdown
@@ -50,7 +51,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L232-L234
             role: Spark web, thème Tailwind, --z-index-skip-link et --z-index-tooltip ; une recherche dans spark-web (2026-12-18) ne trouve aucun composant qui utilise z-skip-link ni z-tooltip
       - level: must-not
-        statement: "Sur le web, ne pas changer sur place le niveau de z-index d’un composant Spark."
+        statement: "Sur le web, ne pas changer sur place le niveau de superposition (z-index) d’un composant Spark."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L5
             role: Spark web, DialogContent ; le composant pose lui-même son niveau
@@ -58,7 +59,7 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Superpositions par plateforme
     tags:
       - platform
     items:
@@ -78,8 +79,38 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Elevation.kt#L42
             role: inventory
             note: Les tokens du thème de Spark Android.
+  - kind: guidelines
+    for: agent
+    title: Classes du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, choisir un niveau nommé par sa classe : z-hide, z-base, z-raised, z-dropdown, z-sticky, z-overlay, z-modal, z-popover, z-skip-link, z-toast, z-tooltip. Jamais une valeur brute (z-[9999], z-50)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L224-L234
+            role: Spark web, thème Tailwind, --z-index-hide à --z-index-tooltip
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
+            role: Storybook, Styling/Design Tokens, Z-Index Tokens
+          - href: https://spark.adevinta.com/1186e1705/p/071068
+            role: Spark, page zeroheight z-index (relue le 2026-12-18), tableau des valeurs ; les onze niveaux, de hide à tooltip
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, pour un élément propre à l’app, prendre le niveau du composant Spark de même rôle : z-dropdown pour une liste déroulante, z-sticky pour un en-tête ou un pied collant, z-overlay pour le fond d’une modale ou d’un tiroir, z-modal pour une boîte de dialogue, z-popover pour un popover, z-skip-link pour le lien d’évitement, z-toast pour un toast, z-tooltip pour une infobulle."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxPopover.tsx#L36
+            role: Spark web, ComboboxPopover, z-dropdown
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/table/internal/TableColumnHeader.tsx#L17
+            role: Spark web, en-tête de colonne collant du Table, z-sticky
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverContent.styles.ts#L34-L37
+            role: Spark web, PopoverContent, z-dropdown ou z-popover selon elevation
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L31
+            role: Spark web, Toast, z-toast
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L232-L234
+            role: Spark web, thème Tailwind, --z-index-skip-link et --z-index-tooltip ; une recherche dans spark-web (2026-12-18) ne trouve aucun composant qui utilise z-skip-link ni z-tooltip
   - kind: definitions
-    for: all
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: Web
@@ -95,6 +126,12 @@ sections:
       - refs:
           - to: spark#z-index-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une boîte de dialogue
+        description: "Le fond de la boîte de dialogue (overlay) reste sous la boîte elle-même (modal). La boîte garde son niveau : on ne le change pas sur place."
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1741
     rel: relates-to

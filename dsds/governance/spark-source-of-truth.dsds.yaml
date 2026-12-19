@@ -4,7 +4,7 @@ name: Source de vérité
 description: "Comment Spark traite un écart entre Figma et le code : il n’y a pas de source unique, la documentation décide."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - governance
   group: governance
@@ -33,9 +33,16 @@ sections:
       - term: Figma et le code
         definition: "Ils ne se synchronisent pas automatiquement : chaque côté met à jour ses éléments quand l’autre change."
       - term: Une source unique
-        definition: "Il n’y en a pas : les designers font confiance à Figma, les développeurs au code. Les tokens gardent les apps alignées."
+        definition: "Il n’y en a pas : les designers font confiance à Figma, les développeurs au code. Les <dsds:spark#token> gardent les apps alignées."
+      - id: les-regles-et-les-valeurs
+        term: Les règles et les valeurs
+        definition: "Ce DSDS tient les règles de Spark. Les valeurs sont dans le code de Spark (web, iOS, Android) et dans leboncoin/spark-tokens : le DSDS pointe vers elles et ne les copie pas."
+  - kind: definitions
+    for: agent
+    title: Détails techniques des sources
+    items:
       - term: Les règles et les valeurs
-        definition: "Ce DSDS tient les règles de Spark. Les valeurs sont dans le code de Spark (web, iOS, Android) et dans leboncoin/spark-tokens : le DSDS pointe vers elles et ne les copie pas. Les specs du designer Spark ont été reprises dans les entrées, puis supprimées : le dossier specs/ ne contient plus que les arbres de décision."
+        definition: Le dossier specs/ ne contient plus que les arbres de décision.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/246403
     rel: relates-to

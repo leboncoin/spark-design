@@ -4,7 +4,7 @@ name: Input
 description: Un champ de saisie de texte court ; InputGroup lui ajoute des addons, des icônes et le bouton d’effacement.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,6 +30,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: Un libellé court et clair décrit ce qu’il faut saisir ; le placeholder ne le remplace pas.
@@ -51,7 +52,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/773c60-input--text-field/b/338a03
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: must-not
-        statement: Ne pas régler à la main le remplissage ni le rayon du champ ; l’espace entre champs empilés vient des tokens de FormField.
+        statement: Ne pas régler à la main le remplissage ni le rayon du champ ; l’espace entre champs empilés vient des tokens de <dsds:form-field>.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/773c60-input--text-field/b/338a03
             role: Spark, page zeroheight, onglet Design Guidelines
@@ -64,12 +65,105 @@ sections:
       - platform
     items:
       - level: should
-        statement: "Sur le web, écrire une unité ou un symbole (€, km, m²) en texte direct dans InputGroup.LeadingAddon ou TrailingAddon : un enfant en texte brut reçoit le design text."
+        statement: "Sur le web, placer chaque Input dans un <dsds:form-field> : c’est lui qui affiche le label et les messages d’aide et d’erreur, l’Input n’en affiche aucun. Hors d’un FormField, l’Input ne reçoit ni identifiant ni label : relier le label au champ soi-même."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L27-L30
+            role: Spark web, Input, id, name, isInvalid, isRequired et description issus du FormField
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L82-L84
+            role: Spark web, Input, props required, aria-describedby et aria-invalid issues du FormField
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.tsx#L65-L88
+            role: Spark web, Input, id issu du FormField, puis {...others} qui peut le remplacer
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/label/Label.doc.mdx#L65
+            role: Storybook, components-label, section Accessibility, un label relie un contrôle en l’enveloppant ou par htmlFor
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L152
+            role: Storybook, components-input, section Form field
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormFieldLabel.tsx#L30
+            role: Spark web, FormField.Label, htmlFor reprend l’identifiant du contrôle
+      - level: should
+        statement: Sur le web, utiliser <dsds:input-group> dès que le champ a une icône ou un addon.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
+            role: Storybook, components-input, section API Reference, InputGroup
+      - level: should
+        statement: Sur le web, écrire une unité ou un symbole (€, km, m²) en texte simple dans l’addon avant ou après le champ.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputAddon.tsx#L21-L30
             role: Spark web, InputAddon, un enfant en texte brut donne le design text
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
             role: Spark web, story Addons, texte brut dans LeadingAddon et TrailingAddon
+      - level: should
+        statement: Sur le web, préférer les addons solid, qui donnent une plus grande zone cliquable quand l’addon est interactif.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L108
+            role: Storybook, components-input, section Addons
+      - level: should
+        statement: Sur le web, le bouton d’effacement ne sert que dans un champ de recherche.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L80
+            role: Storybook, components-input, section API Reference, ClearButton
+      - level: should
+        statement: Sur le web, quand le champ est dans un <dsds:input-group>, désactiver le groupe entier et non le champ seul.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L120
+            role: Storybook, components-input, section Disabled
+      - level: may
+        statement: "Sur le web, un champ de recherche peut se passer de label visible : le label reste dans le code, masqué à l’écran, pour les lecteurs d’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L166-L168
+            role: Storybook, components-input, section Hidden label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.stories.tsx#L119-L128
+            role: Spark web, story FieldHiddenLabel
+      - level: may
+        statement: Sur le web, l’état du champ (alerte, succès, erreur) change le contour ; l’icône de fin est alors remplacée par l’indicateur d’état.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L132
+            role: Storybook, components-input, section State, state est une prop du groupe et change le contour
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L114
+            role: Storybook, components-input, section Icons, TrailingIcon remplacé par l’indicateur d’état
+  - kind: guidelines
+    for: all
+    title: Sur iOS
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS, confier le titre et l’aide du champ à un <dsds:form-field> : le champ n’a que son texte indicatif (placeholder)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/View/SwiftUI/SparkTextField.swift#L284-L291
+            role: Spark iOS, SparkTextField, l’initialiseur n’a qu’un placeholder (titleKey), le texte, des vues et des addons
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FormField/Sources/Core/View/SwiftUI/FormFieldView.swift#L71-L76
+            role: Spark iOS, FormFieldView, paramètres title, helper, isRequired et component
+      - level: may
+        statement: Sur iOS, le bouton d’effacement n’est pas affiché par défaut, et des vues ou des addons peuvent se placer de part et d’autre du champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/View/SwiftUI/SparkTextField.swift#L15-L28
+            role: Spark iOS, SparkTextField, vues, addons et valeur par défaut de clearMode
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/Enum/TextFieldClearMode.swift#L10-L18
+            role: Spark iOS, TextFieldClearMode
+  - kind: guidelines
+    for: all
+    title: Sur Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, donner au champ lui-même son label, son aide, son caractère obligatoire et son état : il n’y a pas de FormField."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/TextField.kt#L116-L124
+            role: Spark Android, TextField, paramètres required, label, helper, state et stateMessage
+      - level: may
+        statement: Sur Android, mettre une icône ou un préfixe avant le champ, et un suffixe après.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/TextFields.md#L19-L24
+            role: Spark Android, TextFields.md, exemple d’icône dans leadingContent
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/TextFields.md#L29-L46
+            role: Spark Android, TextFields.md, section Prefix/Suffix, préfixe dans leadingContent et suffixe dans trailingContent
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    tags:
+      - platform
+    items:
       - level: should
         statement: "Sur le web, placer chaque Input dans un <dsds:form-field> : l’Input lit son contexte (identifiant, nom, caractère obligatoire, état invalide, description) mais ne rend ni label ni message. Hors d’un FormField, l’Input ne reçoit ni identifiant ni label du contexte : relier le label soi-même (id et htmlFor, ou aria-label)."
         evidence:
@@ -91,15 +185,12 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L49
             role: Spark web, stories d’InputGroup, chaque Input hors d’un FormField a un aria-label
       - level: should
-        statement: Sur le web, utiliser <dsds:input-group> dès que le champ a une icône ou un addon.
+        statement: "Sur le web, écrire une unité ou un symbole (€, km, m²) en texte direct dans InputGroup.LeadingAddon ou TrailingAddon : un enfant en texte brut reçoit le design text."
         evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L50
-            role: Storybook, components-input, section API Reference, InputGroup
-      - level: should
-        statement: Sur le web, préférer les addons solid, qui donnent une plus grande zone cliquable quand l’addon est interactif.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L108
-            role: Storybook, components-input, section Addons
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputAddon.tsx#L21-L30
+            role: Spark web, InputAddon, un enfant en texte brut donne le design text
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
+            role: Spark web, story Addons, texte brut dans LeadingAddon et TrailingAddon
       - level: should
         statement: Sur le web, le bouton d’effacement (onClear, InputGroup.ClearButton) ne sert que dans un champ de recherche.
         evidence:
@@ -125,8 +216,8 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L114
             role: Storybook, components-input, section Icons, TrailingIcon remplacé par l’indicateur d’état
   - kind: guidelines
-    for: all
-    title: Sur iOS
+    for: agent
+    title: Paramètres de SparkTextField sur iOS
     tags:
       - platform
     items:
@@ -145,8 +236,8 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextField/Enum/TextFieldClearMode.swift#L10-L18
             role: Spark iOS, TextFieldClearMode
   - kind: guidelines
-    for: all
-    title: Sur Android
+    for: agent
+    title: Paramètres de TextField sur Android
     tags:
       - platform
     items:
@@ -175,8 +266,8 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: FormField.Label
-        definition: Sur le web, le label du champ, dans un <dsds:form-field> ; un VisuallyHidden peut le masquer pour un champ de recherche.
+        term: Label
+        definition: Sur le web, le label du champ, dans un <dsds:form-field>. Il peut être masqué à l’écran pour un champ de recherche.
         uses:
           - to: form-field
       - id: part-2
@@ -184,15 +275,33 @@ sections:
         definition: Le champ de saisie.
       - id: part-3
         term: InputGroup
-        definition: "Sur le web, le conteneur qui ajoute au champ, dans l’ordre visuel : LeadingAddon, LeadingIcon, ClearButton, TrailingIcon et TrailingAddon."
+        definition: "Sur le web, le conteneur qui ajoute au champ, dans l’ordre visuel : un addon avant, une icône avant, le bouton d’effacement, une icône après et un addon après."
         uses:
           - to: input-group
       - id: part-4
-        term: FormField.HelperMessage, FormField.ErrorMessage
+        term: Aide et message d’erreur
+        definition: Sur le web, l’aide et le message d’erreur sous le champ.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: FormField.Label
+        definition: Sur le web, le label du champ, dans un <dsds:form-field> ; un VisuallyHidden peut le masquer pour un champ de recherche.
+      - term: InputGroup
+        definition: "Sur le web, le conteneur qui ajoute au champ, dans l’ordre visuel : LeadingAddon, LeadingIcon, ClearButton, TrailingIcon et TrailingAddon."
+      - term: FormField.HelperMessage, FormField.ErrorMessage
         definition: Sur le web, l’aide et le message d’erreur sous le champ.
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un champ de recherche
+        description: Sur le web, le champ a une icône avant la saisie et un bouton d’effacement. Il n’a pas de label visible. Le label reste dans le code, masqué à l’écran, pour les lecteurs d’écran.
+      - title: Un champ de prix
+        description: Sur le web, un addon après le champ affiche l’unité, par exemple « € », en texte simple.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Champ de recherche
         description: |-

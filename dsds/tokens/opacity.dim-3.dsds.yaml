@@ -4,13 +4,29 @@ name: dim-3
 description: Le niveau d’opacité des éléments et des composants désactivés. Sur le web, il voile aussi la fenêtre parente quand une fenêtre imbriquée s’ouvre ; le voile derrière une fenêtre est dim-1.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: opacity
 sections:
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, appliquer le niveau d’opacité dim-3 à un élément désactivé."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.styles.tsx#L7
+            role: Spark web, Card, disabled:opacity-dim-3
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L838-L842
+            role: Spark Android, SparkColors, dim3 pour l’émphase désactivée
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-3 porte l’usage Disabled
+  - kind: guidelines
+    for: agent
+    title: Classes du web
     items:
       - level: should
         statement: "Sur le web, poser opacity-dim-3 sur un élément désactivé."

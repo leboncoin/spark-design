@@ -4,7 +4,7 @@ name: Slider
 description: Un contrôle qui choisit une valeur dans une plage continue, en glissant une poignée.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -62,12 +62,12 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
       - level: should
-        statement: Sur Android, utiliser RangeSlider pour choisir deux valeurs bornées qui ne se croisent pas ; Slider n’en choisit qu’une.
+        statement: Sur Android, pour choisir deux valeurs bornées qui ne se croisent pas, utiliser un Slider de plage ; le Slider simple n’en choisit qu’une.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/slider/RangeSlider.kt#L101-L103
             role: Spark Android, documentation de RangeSlider
@@ -76,6 +76,50 @@ sections:
     title: Règles du web
     tags:
       - platform
+    items:
+      - level: must
+        statement: "Sur le web, un Slider prend une seule valeur et une seule poignée."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
+            role: Spark web, Slider, prop value
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L170
+            role: Spark web, documentation Storybook de Slider, section Accessibility
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.tsx#L23
+            role: type-check
+      - level: should
+        statement: Sur le web, donner un nom accessible à la poignée du Slider.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L172
+            role: Spark web, documentation Storybook de Slider, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/SliderThumb.tsx#L31
+            role: Spark web, Slider.Thumb, aria-labelledby tiré du Slider.Label
+      - level: should
+        statement: "Sur le web, donner à la poignée une valeur lisible, par exemple « 50 % » ou « 20 € »."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.test.tsx#L286-L307
+            role: Spark web, test de Slider, getAriaValueText
+      - level: should
+        statement: Sur le web, dans un <dsds:form-field>, nommer le Slider par son propre label plutôt que par celui du <dsds:form-field>.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L157-L162
+            role: Spark web, documentation Storybook de Slider, section Form field
+      - level: should
+        statement: Sur le web, pour un ensemble fixe de valeurs, convertir la valeur du Slider vers l’ensemble, et annoncer la valeur convertie.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L136-L151
+            role: Spark web, documentation Storybook de Slider, section Restricted values
+      - level: must-not
+        statement: Sur le web, ne pas retirer l’anneau de focus de la poignée sans le remplacer par un équivalent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/SliderThumb.styles.ts#L7
+            role: Spark web, styles de Slider.Thumb, anneau de focus visible
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité
     items:
       - level: must
         statement: "Sur le web, un Slider prend une seule valeur et une seule poignée (value est un nombre)."
@@ -110,6 +154,11 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/slider/Slider.doc.mdx#L136-L151
             role: Spark web, documentation Storybook de Slider, section Restricted values
+      - level: should
+        statement: Sur Android, utiliser RangeSlider pour choisir deux valeurs bornées qui ne se croisent pas ; Slider n’en choisit qu’une.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/slider/RangeSlider.kt#L101-L103
+            role: Spark Android, documentation de RangeSlider
       - level: must-not
         statement: Sur le web, ne pas retirer l’anneau de focus du Slider.Thumb (ring-focus au focus clavier) sans le remplacer par un équivalent.
         evidence:
@@ -123,25 +172,41 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: Slider.Label
+        term: Label
         definition: Le label du Slider, qui lui donne son nom accessible.
       - id: part-2
-        term: Slider.Value
-        definition: La valeur courante, facultative ; dans Slider.Thumb, elle s’affiche au-dessus de la poignée.
+        term: Valeur
+        definition: La valeur courante, facultative ; elle s’affiche au-dessus de la poignée.
       - id: part-3
-        term: Slider.Track
+        term: Rail
         definition: Le rail, qui montre la plage choisissable.
       - id: part-4
-        term: Slider.Indicator
+        term: Indicateur
         definition: La partie du rail qui montre la sélection.
       - id: part-5
-        term: Slider.Thumb
+        term: Poignée
         definition: La poignée que la personne glisse.
       - id: part-6
-        term: Slider.MinValue, Slider.MaxValue
+        term: Valeurs minimale et maximale
+        definition: "Facultatives, sous le contrôle : la valeur minimale à gauche, la maximale à droite."
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Slider.Label
+        definition: Le label du Slider, qui lui donne son nom accessible.
+      - term: Slider.Value
+        definition: La valeur courante, facultative ; dans Slider.Thumb, elle s’affiche au-dessus de la poignée.
+      - term: Slider.Track
+        definition: Le rail, qui montre la plage choisissable.
+      - term: Slider.Indicator
+        definition: La partie du rail qui montre la sélection.
+      - term: Slider.Thumb
+        definition: La poignée que la personne glisse.
+      - term: Slider.MinValue, Slider.MaxValue
         definition: "Facultatifs, sous le contrôle : la valeur minimale à gauche, la maximale à droite."
   - kind: definitions
-    for: all
+    for: agent
     title: Clavier sur le web
     items:
       - term: Flèches
@@ -150,6 +215,14 @@ sections:
         definition: Augmentent ou diminuent la valeur d’un pas plus grand ; Maj avec Haut ou Bas fait de même.
       - term: Début, Fin
         definition: Vont à la valeur minimale, puis à la valeur maximale.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un filtre de prix
+        description: La personne fait glisser la poignée pour ajuster le prix. La valeur change en continu et elle voit tout de suite le retour visuel.
+      - title: Un montant exact
+        description: Pour saisir un montant exact, l’écran utilise un champ de saisie (<dsds:input>), pas un Slider.
 uses:
   - to: form-field
 alternatives:

@@ -4,7 +4,7 @@ name: InputGroup.LeadingIcon
 description: Une icône avant le champ.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs
@@ -23,6 +23,21 @@ sections:
   - kind: guidelines
     for: all
     title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: should-not
+        statement: "Sur le web, éviter d’y mettre un texte : c’est une icône décorative ; un texte va dans un addon."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputIcon.tsx#L8-L15
+            role: Spark web, InputIcon, rend un Icon
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L62
+            role: Storybook, components-input, section API Reference, LeadingIcon
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputGroup.stories.tsx#L80-L82
+            role: Spark web, story Addons, texte brut dans un addon
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     tags:
       - platform
     items:

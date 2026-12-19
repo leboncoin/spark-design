@@ -1,10 +1,10 @@
 kind: token
 id: color.support
 name: support
-description: La famille d’intent des actions secondaires, qui remplace basic.
+description: La famille de couleurs (un <dsds:spark#intent>) des actions secondaires, qui remplace basic.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: color
@@ -16,6 +16,23 @@ sections:
         refs:
           - to: color#on-pair
             rel: same-as
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, pour une action secondaire, poser un fond support avec le texte on-support, ou un fond support-container avec le texte on-support-container."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L304
+            role: Storybook, Styling/Design Tokens, bg-support text-on-support
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L321
+            role: Storybook, Styling/Design Tokens, bg-support-container text-on-support-container
+  - kind: guidelines
+    for: agent
+    title: Classes du web
+    items:
       - level: should
         statement: "Sur le web, écrire bg-support avec text-on-support, ou bg-support-container avec text-on-support-container."
         evidence:

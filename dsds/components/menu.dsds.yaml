@@ -4,7 +4,7 @@ name: Menu
 description: Une liste d’actions qui s’ouvre depuis un bouton.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - navigation
   preview:
@@ -60,6 +60,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Libellés et organisation
     items:
       - level: should
         statement: Écrire des labels courts (1 à 3 mots) qui disent l’action, avec un verbe suivi d’un nom si besoin (« Modifier », « Supprimer », « Copier le lien »).
@@ -92,7 +93,73 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, mettre un label à chaque groupe d’items, pour le nommer : le lecteur d’écran annonce le label avant les items."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L268-L283
+            role: Spark web, documentation Storybook de Menu, sections ARIA Roles and Attributes et Screen Reader Support
+      - level: should
+        statement: "Sur le web, garder la navigation au clavier d’un menu : parcourir les items, activer un item, fermer le menu avec Échap et en sortir avec Tab."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L248-L266
+            role: Spark web, documentation Storybook de Menu, section Keyboard Interactions
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.test.tsx#L111
+            role: Spark web, test de Menu, fermeture avec Échap
+      - level: should
+        statement: "Sur le web, garder la navigation au clavier des sous-menus : la flèche droite ouvre un sous-menu, la flèche gauche le ferme et rend le focus à son déclencheur, et Échap dans un sous-menu ferme seulement ce sous-menu."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L258-L265
+            role: Spark web, documentation Storybook de Menu, section Keyboard Interactions
+      - level: should
+        statement: "Sur le web, à l’ouverture du menu, le focus va au premier item, ou au dernier quand le menu s’ouvre avec la flèche haut ; à la fermeture, le focus revient sur le déclencheur."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L285-L291
+            role: Spark web, documentation Storybook de Menu, section Focus Management
+      - level: should
+        statement: Sur le web, un item désactivé est annoncé comme indisponible aux technologies d’assistance.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L275
+            role: Spark web, documentation Storybook de Menu, aria-disabled sur les items désactivés
+      - level: should
+        statement: "Sur iOS et Android, le menu de Spark enveloppe le menu natif de la plateforme (<dsds:spark#natif>) : il en garde le comportement."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L368
+            role: Spark iOS, SparkButton.swift, le Menu de SwiftUI
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L140
+            role: Spark Android, DropdownMenu.kt, le DropdownMenu de Material 3
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur Android, fermer le menu au toucher hors du menu et à la touche Retour.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L112-L113
+            role: Spark Android, DropdownMenu, documentation de onDismissRequest
+      - level: may
+        statement: Sur le web, proposer des items à cocher pour en choisir plusieurs, ou un groupe d’items dont un seul se choisit ; le menu reste ouvert après le choix.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L168-L172
+            role: Spark web, documentation Storybook de Menu, section CloseOnClick
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L182-L192
+            role: Spark web, documentation Storybook de Menu, sections CheckboxItems et RadioItems
+      - level: may
+        statement: Sur le web, proposer un item qui mène à une autre page ou à une URL externe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L194-L198
+            role: Spark web, documentation Storybook de Menu, section LinkItem
+      - level: may
+        statement: Sur le web, proposer un sous-menu ; l’item qui l’ouvre affiche une flèche.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L206-L210
+            role: Spark web, documentation Storybook de Menu, section NestedMenu
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/MenuSubmenuTrigger.tsx#L45-L49
+            role: Spark web, Menu.SubmenuTrigger, icône de flèche à la fin de l’item
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web et d’Android
     tags:
       - platform
     items:
@@ -114,24 +181,10 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L258-L265
             role: Spark web, documentation Storybook de Menu, section Keyboard Interactions
       - level: should
-        statement: "Sur le web, à l’ouverture du menu, le focus va au premier item, ou au dernier quand le menu s’ouvre avec la flèche haut ; à la fermeture, le focus revient sur le déclencheur."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L285-L291
-            role: Spark web, documentation Storybook de Menu, section Focus Management
-      - level: should
         statement: Sur le web, un item désactivé est annoncé comme indisponible aux technologies d’assistance (aria-disabled).
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/Menu.doc.mdx#L275
             role: Spark web, documentation Storybook de Menu, aria-disabled sur les items désactivés
-      - level: should
-        statement: "Sur iOS et Android, le menu de Spark enveloppe le menu natif de la plateforme (<dsds:spark#natif>) : il en garde le comportement."
-        evidence:
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Button/Sources/Core/View/SwiftUI/SparkButton.swift#L368
-            role: Spark iOS, SparkButton.swift, le Menu de SwiftUI
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/menu/DropdownMenu.kt#L140
-            role: Spark Android, DropdownMenu.kt, le DropdownMenu de Material 3
-        checks:
-          - kind: manual
       - level: should
         statement: "Sur Android, fermer le menu dans onDismissRequest, que DropdownMenu appelle au toucher hors du menu ou à la touche Retour."
         evidence:
@@ -162,37 +215,61 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: Menu.Trigger
+        term: Le déclencheur
         definition: Le bouton qui ouvre et ferme le menu.
+      - id: part-3
+        term: Le positionnement
+        definition: Le conteneur qui place le menu par rapport au déclencheur et aux bords de l’écran.
+      - id: part-4
+        term: Le panneau
+        definition: Le conteneur défilant qui tient les items du menu.
+      - id: part-5
+        term: L’item
+        definition: Un item qui lance une action.
+      - id: part-6
+        term: L’item lien
+        definition: Un item qui mène à une URL.
+      - id: part-7
+        term: L’item à cocher
+        definition: Un item qui se coche et se décoche.
+      - id: part-8
+        term: Le groupe à choix unique
+        definition: Un groupe d’items dont un seul est choisi à la fois.
+      - id: part-9
+        term: Le groupe et son label
+        definition: Un groupe d’items liés, et le label qui le nomme.
+      - id: part-10
+        term: Le séparateur
+        definition: Le trait qui sépare des items ou des groupes.
+      - id: part-11
+        term: Le sous-menu
+        definition: Un sous-menu, et l’item qui l’ouvre.
+  - kind: definitions
+    for: agent
+    title: Les parties du web et leurs noms
+    items:
+      - term: Menu.Trigger
+        definition: Le déclencheur, le bouton qui ouvre et ferme le menu.
       - id: part-2
         term: Menu.Portal
         definition: Le conteneur qui rend le menu dans une autre partie du DOM, pour éviter les problèmes de z-index et de débordement.
-      - id: part-3
-        term: Menu.Positioner
+      - term: Menu.Positioner
         definition: Le conteneur qui place le menu par rapport au déclencheur et aux bords de l’écran.
-      - id: part-4
-        term: Menu.Popup
+      - term: Menu.Popup
         definition: Le conteneur défilant qui tient les items du menu.
-      - id: part-5
-        term: Menu.Item
+      - term: Menu.Item
         definition: Un item qui lance une action.
-      - id: part-6
-        term: Menu.LinkItem
+      - term: Menu.LinkItem
         definition: Un item qui mène à une URL.
-      - id: part-7
-        term: Menu.CheckboxItem
+      - term: Menu.CheckboxItem
         definition: Un item qui se coche et se décoche.
-      - id: part-8
-        term: Menu.RadioGroup et Menu.RadioItem
+      - term: Menu.RadioGroup et Menu.RadioItem
         definition: Un groupe d’items dont un seul est choisi à la fois.
-      - id: part-9
-        term: Menu.Group et Menu.GroupLabel
+      - term: Menu.Group et Menu.GroupLabel
         definition: Un groupe d’items liés, et le label qui le nomme.
-      - id: part-10
-        term: Menu.Separator
+      - term: Menu.Separator
         definition: Le trait qui sépare des items ou des groupes.
-      - id: part-11
-        term: Menu.Submenu et Menu.SubmenuTrigger
+      - term: Menu.Submenu et Menu.SubmenuTrigger
         definition: Un sous-menu, et l’item qui l’ouvre.
   - kind: definitions
     for: all
@@ -204,6 +281,12 @@ sections:
       - refs:
           - to: spark#menu-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Les actions d’une annonce
+        description: Un bouton ouvre un Menu qui propose « Modifier » et « Copier le lien ». « Supprimer », l’action destructive, vient en dernier, séparée des autres par un séparateur.
 alternatives:
   - to: dropdown
 refs:

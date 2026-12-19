@@ -1,10 +1,10 @@
 kind: component
 id: input-group-leading-addon
 name: InputGroup.LeadingAddon
-description: "Un addon avant le champ : un texte, une unité ou une action ; design text, inline ou solid."
+description: "Un addon avant le champ : un texte, une unité ou une action, dans l’un des trois styles text, inline ou solid."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs

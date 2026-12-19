@@ -4,7 +4,7 @@ name: Drawer
 description: Un panneau qui glisse depuis un bord de l’écran, pour un contenu secondaire.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -38,6 +38,90 @@ sections:
   - kind: guidelines
     for: all
     title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, donner un titre à chaque Drawer : c’est son nom pour les personnes qui utilisent un lecteur d’écran. Il peut rester invisible à l’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L165
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Accessibility - Guidelines
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, placer le bouton de fermeture en dernier dans le contenu du Drawer : à l’ouverture, le focus va au premier élément interactif, qui ne doit pas être le bouton de fermeture."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L166
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, garder le focus dans un Drawer modal et laisser la touche Échap le fermer, en rendant le focus au bouton qui l’a ouvert.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L17-L21
+            role: Spark web, documentation Storybook de Drawer, fonctions du composant
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L175
+            role: Spark web, documentation Storybook de Drawer, section Keyboard Interactions
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Accessibility - Guidelines
+      - level: should
+        statement: "Sur le web, mettre les actions du Drawer dans le pied, qui reste fixe : elles restent accessibles dans toutes les conditions."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L106
+            role: Spark web, documentation Storybook de Drawer, section Footer
+      - level: may
+        statement: Sur le web, signaler par un fondu le contenu qui dépasse quand le corps du Drawer défile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L121
+            role: Spark web, documentation Storybook de Drawer, section Fade effect
+      - level: may
+        statement: Sur le web, retirer l’espace autour du corps du Drawer, par exemple pour une image pleine largeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L127
+            role: Spark web, documentation Storybook de Drawer, section Inset
+          - href: https://spark.adevinta.com/1186e1705/p/900abd
+            role: Spark, page zeroheight, section Usage
+      - level: should-not
+        statement: Sur le web, éviter qu’un contenu recouvre le bouton de fermeture, dont la zone cliquable est large.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L167
+            role: Spark web, documentation Storybook de Drawer, section Accessibility
+      - level: should-not
+        statement: "Sur le web, éviter d’imbriquer des dialogues dans un Drawer, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L147-L151
+            role: Spark web, documentation Storybook de Drawer, section Nested dialog
+  - kind: guidelines
+    for: all
+    title: Équivalents sur iOS et Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS, utiliser la <dsds:bottom-sheet> à la place d’un Drawer."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
+            role: inventory
+      - level: should
+        statement: "Sur Android, utiliser la <dsds:bottom-sheet> à la place d’un Drawer, ou, pour un menu latéral de navigation, un panneau de navigation (voir source)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/drawer/ModalNavigationDrawer.kt#L94-L96
+            role: Spark Android, ModalNavigationDrawer, panneau de navigation latéral
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
+            role: inventory
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     tags:
       - platform
     items:
@@ -88,63 +172,50 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L167
             role: Spark web, documentation Storybook de Drawer, section Accessibility
-      - level: should-not
-        statement: "Sur le web, éviter d’imbriquer des dialogues dans un Drawer, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/drawer/Drawer.doc.mdx#L147-L151
-            role: Spark web, documentation Storybook de Drawer, section Nested dialog
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: should
-        statement: "Sur iOS, utiliser la <dsds:bottom-sheet> à la place d’un Drawer."
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
-            role: Spark, page zeroheight « Overlays »
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Package.swift#L52-L82
-            role: inventory
-      - level: should
-        statement: "Sur Android, utiliser la <dsds:bottom-sheet> à la place d’un Drawer, ou, pour un menu latéral de navigation, un panneau de navigation (voir source)."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/drawer/ModalNavigationDrawer.kt#L94-L96
-            role: Spark Android, ModalNavigationDrawer, panneau de navigation latéral
-          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
-            role: Spark, page zeroheight « Overlays »
-        checks:
-          - kind: programmatic
-            href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
-            role: inventory
   - kind: definitions
     for: all
     title: Anatomie sur le web
     context: anatomy
     items:
       - id: part-1
-        term: Drawer.Trigger
+        term: Le déclencheur
         definition: Le bouton qui ouvre le Drawer.
       - id: part-2
-        term: Drawer.Overlay
+        term: Le voile
         definition: Une couche qui couvre la partie inerte de la vue quand le Drawer est ouvert.
       - id: part-3
-        term: Drawer.Content
+        term: Le contenu
         definition: Contient l’en-tête, le corps et le pied du Drawer ouvert.
       - id: part-4
-        term: Drawer.Header
-        definition: L’en-tête fixe, avec le Drawer.Title.
+        term: L’en-tête
+        definition: L’en-tête fixe, avec le titre.
       - id: part-5
-        term: Drawer.Body
+        term: Le corps
         definition: Le contenu principal ; il défile quand il dépasse de l’écran.
       - id: part-6
-        term: Drawer.Footer
+        term: Le pied
         definition: Le pied fixe, pour les actions.
       - id: part-7
-        term: Drawer.CloseButton
+        term: Le bouton de fermeture
         definition: Un bouton avec une croix, en haut à droite du Drawer, qui le ferme.
+  - kind: definitions
+    for: agent
+    title: Les parties du web et leurs noms
+    items:
+      - term: Drawer.Trigger
+        definition: Le déclencheur, le bouton qui ouvre le Drawer.
+      - term: Drawer.Overlay
+        definition: Le voile, une couche qui couvre la partie inerte de la vue quand le Drawer est ouvert.
+      - term: Drawer.Content
+        definition: Le contenu, qui contient l’en-tête, le corps et le pied du Drawer ouvert.
+      - term: Drawer.Header
+        definition: L’en-tête fixe, avec le Drawer.Title.
+      - term: Drawer.Body
+        definition: Le corps, le contenu principal ; il défile quand il dépasse de l’écran.
+      - term: Drawer.Footer
+        definition: Le pied fixe, pour les actions.
+      - term: Drawer.CloseButton
+        definition: Le bouton de fermeture, avec une croix, en haut à droite du Drawer.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -152,6 +223,12 @@ sections:
       - refs:
           - to: spark#drawer-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Afficher un contenu secondaire sur le web
+        description: Sur le web, la personne ouvre un Drawer pour voir un contenu secondaire, sans quitter la page principale. Les actions sont dans le pied, qui reste fixe. Le bouton de fermeture est le dernier élément du contenu.
 alternatives:
   - to: dialog
   - to: bottom-sheet

@@ -4,7 +4,7 @@ name: InputGroup.ClearButton
 description: Le bouton qui efface la valeur ; il n’apparaît que quand la personne a saisi quelque chose.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs
@@ -28,6 +28,21 @@ sections:
   - kind: guidelines
     for: all
     title: Sur le web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, donner au bouton d’effacement un nom que les lecteurs d’écran lisent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputClearButton.tsx#L8-L12
+            role: Spark web, InputClearButtonProps, aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/InputClearButton.tsx#L8-L12
+            role: type-check
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     tags:
       - platform
     items:

@@ -4,16 +4,17 @@ name: Mouvement
 description: La durée par défaut, les courbes nommées et les durées recommandées des animations de Spark, pour le web seulement.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: "Sur le web, choisir une courbe nommée : animation-ease-standard, animation-ease-decelerate, animation-ease-accelerate, animation-ease-linear, et les variantes -back de standard, decelerate et accelerate. Ne recopier un cubic-bezier qu’en dernier recours."
+        statement: "Sur le web, choisir une courbe nommée de Spark : standard, decelerate, accelerate, linear, et les variantes back de standard, decelerate et accelerate. Ne recopier une courbe sur mesure qu’en dernier recours."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L10-L19
             role: Spark web, thème Tailwind, les variables --ease-*
@@ -22,7 +23,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L124-L126
             role: Storybook, Styling/Animations, Easing Functions
       - level: should
-        statement: "Sur le web, garder la durée par défaut de Spark (--spark-animation-duration). Pour un autre mouvement, poser animation-duration-<millisecondes> avec la durée que la page Styling/Animations recommande pour lui (slide in, slide out, fade, scale, ping, rotate, shake)."
+        statement: "Sur le web, garder la durée par défaut de Spark. Pour un autre mouvement, poser la durée que la page Styling/Animations recommande pour lui (slide in, slide out, fade, scale, ping, rotate, shake)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L21
             role: Spark web, thème Tailwind, --spark-animation-duration
@@ -31,12 +32,12 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L380-L458
             role: Storybook, Styling/Animations, durée et courbe recommandées de chaque animation
       - level: should
-        statement: "Sur le web, pour un mouvement simple, utiliser une transition CSS. Réserver les keyframes (classes animate-*) aux mouvements complexes."
+        statement: Sur le web, pour un mouvement simple, utiliser une transition. Réserver les animations par images clés aux mouvements complexes.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L28-L34
             role: Storybook, Styling/Animations, Introduction
       - level: may
-        statement: "Sur le web, donner à l’entrée et à la sortie d’un même élément une durée et une courbe différentes, avec data-[state=open] et data-[state=closed]."
+        statement: Sur le web, donner à l’entrée et à la sortie d’un même élément une durée et une courbe différentes.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L307-L326
             role: Storybook, Styling/Animations, Combined utilities
@@ -45,7 +46,7 @@ sections:
     title: Mouvement et accessibilité
     items:
       - level: must
-        statement: "Prévoir pour chaque animation de l’interface une version qui respecte la demande de réduire les animations (prefers-reduced-motion). Sur le web, préfixer la classe : motion-safe:animate-slide-in-top."
+        statement: Prévoir pour chaque animation de l’interface une version qui respecte la demande de réduire les animations.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L704-L709
             role: Storybook, Styling/Animations, Accessibility
@@ -92,7 +93,7 @@ sections:
             note: "Revue du design : tester l’animation dans son contexte réel, sur la page entière."
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Mouvement par plateforme
     tags:
       - platform
     items:
@@ -112,8 +113,52 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Elevation.kt#L42
             role: inventory
             note: Les tokens du thème de Spark Android.
+  - kind: guidelines
+    for: agent
+    title: Classes et variables du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, la demande de réduire les animations est prefers-reduced-motion : préfixer la classe, par exemple motion-safe:animate-slide-in-top."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L704-L709
+            role: Storybook, Styling/Animations, Accessibility
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Common/Sources/Core/SwiftUI/Extension/View/View+OptionalAnimationExtension.swift#L16-L26
+            role: Spark iOS, withOptionalAnimation, pas d’animation quand Réduire les animations est actif
+        checks:
+          - kind: manual
+            note: "Revue du design et du code : pour chaque animation, vérifier qu’elle est coupée ou remplacée quand la préférence est active. Aucun code de Spark Android ne lit cette préférence (recherche dans Spark Android, 2026-12-18)."
+      - level: should
+        statement: "Sur le web, choisir une courbe nommée : animation-ease-standard, animation-ease-decelerate, animation-ease-accelerate, animation-ease-linear, et les variantes -back de standard, decelerate et accelerate. Ne recopier un cubic-bezier qu’en dernier recours."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L10-L19
+            role: Spark web, thème Tailwind, les variables --ease-*
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L35-L39
+            role: Spark web, thème Tailwind, utilitaire animation-ease-*
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L124-L126
+            role: Storybook, Styling/Animations, Easing Functions
+      - level: should
+        statement: "Sur le web, garder la durée par défaut de Spark (--spark-animation-duration). Pour un autre mouvement, poser animation-duration-<millisecondes> avec la durée que la page Styling/Animations recommande pour lui (slide in, slide out, fade, scale, ping, rotate, shake)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L21
+            role: Spark web, thème Tailwind, --spark-animation-duration
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/animations/keyframes.css#L30-L33
+            role: Spark web, thème Tailwind, utilitaire animation-duration-*
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L380-L458
+            role: Storybook, Styling/Animations, durée et courbe recommandées de chaque animation
+      - level: should
+        statement: "Sur le web, pour un mouvement simple, utiliser une transition CSS. Réserver les keyframes (classes animate-*) aux mouvements complexes."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L28-L34
+            role: Storybook, Styling/Animations, Introduction
+      - level: may
+        statement: "Sur le web, donner à l’entrée et à la sortie d’un même élément une durée et une courbe différentes, avec data-[state=open] et data-[state=closed]."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx#L307-L326
+            role: Storybook, Styling/Animations, Combined utilities
   - kind: definitions
-    for: all
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: Web
@@ -129,6 +174,12 @@ sections:
       - refs:
           - to: spark#motion-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une animation décorative qui dure
+        description: Une animation décorative dépasse 5 secondes. Elle porte un bouton lecture et pause en bas à droite de la zone animée, pour que la personne puisse l’arrêter.
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/Animations.mdx
     rel: relates-to

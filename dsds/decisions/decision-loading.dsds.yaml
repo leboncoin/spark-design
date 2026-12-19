@@ -4,7 +4,7 @@ name: Choisir un composant de chargement
 description: "L’arbre de décision de Spark pour le chargement : <dsds:progress>, <dsds:skeleton> ou <dsds:spinner>."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - decision-tree
   group: decision-tree
@@ -15,17 +15,17 @@ sections:
     items:
       - id: progress-bar
         level: should
-        statement: Une Progress bar pour montrer la durée et la progression d’un processus, ou un temps d’attente.
+        statement: Si la personne doit voir la durée et la progression d’un processus, ou un temps d’attente, une Progress bar.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
       - level: should
-        statement: "Sur le web, un Skeleton pour indiquer qu’un grand espace ou plusieurs sections chargent : il donne une représentation temporaire du contenu à venir et réduit la sensation de lenteur."
+        statement: "Sur le web, si un grand espace ou plusieurs sections chargent, un Skeleton : il donne une représentation temporaire du contenu à venir et réduit la sensation de lenteur."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
       - level: should
-        statement: Un Spinner pour un chargement dynamique de contenu à la mise en page imprévisible, ou une tâche de fond.
+        statement: Si le chargement est dynamique et que la mise en page du contenu est imprévisible, ou s’il s’agit d’une tâche de fond, un Spinner.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/507599
             role: Spark, page zeroheight « Loading components »
@@ -36,7 +36,7 @@ sections:
       - platform
     items:
       - level: should
-        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        statement: "Sur Android, il n’y a pas de composant Skeleton : donner un placeholder (un fond de remplacement) à l’élément qui charge, qu’il s’agisse d’un texte, d’une illustration ou d’un autre élément."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
             role: Spark Android, documentation de Placeholder, section Modifiers
@@ -46,6 +46,19 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Modificateurs de placeholder sur Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
+            role: Spark Android, documentation de Placeholder, section Modifiers
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L57
+            role: Spark Android, Modifier.placeholder
 uses:
   - to: progress
   - to: skeleton

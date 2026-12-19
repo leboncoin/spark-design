@@ -4,7 +4,7 @@ name: Accordion
 description: Des sections empilées qu’on déplie et replie pour montrer ou cacher du contenu.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   preview:
@@ -65,16 +65,17 @@ sections:
             role: Spark, page zeroheight, onglet Guidelines Design, section Dos & Don’ts
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: Chaque Accordion.ItemTrigger est dans un Accordion.ItemHeader, du niveau de titre qui convient à la page (h3 par défaut).
+        statement: Chaque déclencheur de panneau est dans un titre (Accordion.ItemHeader), du niveau qui convient à la page.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L129
             role: Storybook, components-accordion, Accessibility
         checks:
           - kind: manual
       - level: should
-        statement: "Mettre dans l’en-tête des composants atomiques liés au titre seulement : tout le contenu textuel de l’Accordion.ItemTrigger devient son nom accessible."
+        statement: "Mettre dans l’en-tête d’un panneau seulement des éléments simples liés au titre : tout le texte du déclencheur (Accordion.ItemTrigger) devient son nom accessible."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L124-L125
             role: Storybook, components-accordion, Custom header content
@@ -92,17 +93,41 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: Chaque Accordion.ItemTrigger est dans un Accordion.ItemHeader, du niveau de titre qui convient à la page (h3 par défaut).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/accordion/Accordion.doc.mdx#L129
+            role: Storybook, components-accordion, Accessibility
+        checks:
+          - kind: manual
+  - kind: definitions
+    for: all
+    title: Les styles
+    items:
+      - term: Outlined
+        definition: Des panneaux à contour. C’est le style par défaut.
+      - term: Filled
+        definition: Des panneaux à fond plein.
+      - term: Surface et Support
+        definition: "Les deux intents possibles, surface par défaut. L’intent donne la couleur : voir <dsds:spark#intent>."
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
     items:
-      - term: Accordion
-        definition: "Contient toutes les parties : design (filled ou outlined, outlined par défaut), intent (surface ou support, surface par défaut), multiple pour ouvrir plusieurs panneaux à la fois, disabled."
-      - term: Accordion.Item
-        definition: Un panneau qui se déplie, identifié par value. disabled le désactive seul.
-      - term: Accordion.ItemHeader
-        definition: Le titre qui enveloppe le déclencheur ; un h3 par défaut, et asChild change le niveau.
+      - id: accordion
+        term: Accordion
+        definition: Contient toutes les parties. Il règle le style (à contour ou à fond plein, à contour par défaut), l’intent (surface ou support, surface par défaut), l’ouverture de plusieurs panneaux à la fois et la désactivation de l’ensemble.
+      - id: accordion-item
+        term: Accordion.Item
+        definition: Un panneau qui se déplie. On peut le désactiver seul.
+      - id: accordion-itemheader
+        term: Accordion.ItemHeader
+        definition: Le titre qui enveloppe le déclencheur. On choisit son niveau de titre.
       - term: Accordion.ItemTrigger
         definition: Le bouton qui déplie ou replie le panneau. Son contenu textuel est son nom accessible.
       - term: Accordion.ItemContent
@@ -114,9 +139,27 @@ sections:
       - refs:
           - to: spark#accordion-spec-code
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Accordion
+        definition: "Props : design (filled ou outlined, outlined par défaut), intent (surface ou support, surface par défaut), multiple pour ouvrir plusieurs panneaux à la fois, disabled."
+      - term: Accordion.Item
+        definition: Identifié par value. disabled le désactive seul.
+      - term: Accordion.ItemHeader
+        definition: Un h3 par défaut, et asChild change le niveau.
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une FAQ
+        description: Une page d’aide présente sa FAQ dans un Accordion. Chaque question est le titre d’un panneau, et la personne ouvre seulement celles qui l’intéressent.
+      - title: Une inscription en plusieurs étapes
+        description: Le processus est linéaire, donc il n’utilise pas d’Accordion.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Deux panneaux, le premier ouvert
         description: |-

@@ -4,7 +4,7 @@ name: Chip
 description: Un élément compact et interactif pour filtrer, saisir, suggérer ou lancer une action contextuelle.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - actions
   preview:
@@ -47,6 +47,7 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - id: single-close-indicator
         level: must
@@ -56,6 +57,63 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
         checks:
           - kind: manual
+      - level: must
+        statement: Exposer l’état sélectionné d’une chip aux lecteurs d’écran, sur le web, sur Android et sur iOS.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L134
+            role: Spark web, useChipElement
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/chips/Chip.kt#L172
+            role: Spark Android, SparkChipSelectable, rôle Checkbox
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/View/SwiftUI/SparkChip.swift#L254
+            role: Spark iOS, SparkChip, trait isSelected
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.test.tsx#L82
+      - level: should
+        statement: Un groupe de chips garde de l’espace entre elles, car elles sont indépendantes ; le groupe défile quand il dépasse.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/17568d-chip/b/98915d
+            role: Spark, page zeroheight, onglet Design Guidelines
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur le web, marquer une chip de filtre sélectionnée par une icône Check en tête ; sans sélection, tous les résultats s’affichent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L173-L179
+            role: Spark web, documentation Storybook de Chip, section Filter
+      - level: should
+        statement: Sur le web, remplacer Chip.TrailingIcon par Chip.ClearButton, dont le nom lisible est obligatoire.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L114
+            role: Spark web, useChipElement
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L141
+            role: Spark web, documentation Storybook de Chip
+      - level: should
+        statement: "Sur Android, utiliser ChipSelectable pour une chip sélectionnable. Figma dit que l’état sélectionné n’existe que sur le web : le code l’emporte."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/chips/Chip.kt#L286
+            role: Spark Android, ChipSelectable
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30747-352
+            role: "Figma, composant Chip : « except for selected state, only available on web »"
+      - level: should
+        statement: "Sur iOS, utiliser la taille large pour tout nouvel écran et la taille medium pour un tableau ou un espace très contraint : la taille large convient aux cibles tactiles mobiles. Le web et Android n’ont qu’une taille."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/Enum/ChipSize.swift#L12
+            role: Spark iOS, ChipSize
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.styles.tsx#L8
+            role: Spark web, Chip.styles, hauteur unique
+          - href: https://spark.adevinta.com/1186e1705/p/17568d-chip/b/98915d
+            role: Spark, page zeroheight, onglet Design Guidelines
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité par plateforme
+    tags:
+      - platform
+    items:
       - level: must
         statement: "Exposer l’état sélectionné d’une chip aux lecteurs d’écran : sur le web, la prop pressed ajoute aria-pressed ; sur Android, ChipSelectable donne le rôle Checkbox ; sur iOS, sparkIsSelected ajoute le trait isSelected."
         evidence:
@@ -69,49 +127,43 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.test.tsx#L82
       - level: should
-        statement: "Sur iOS, utiliser la taille large pour tout nouvel écran et la taille medium pour un tableau ou un espace très contraint : la taille large convient aux cibles tactiles mobiles. Le web et Android n’ont qu’une taille."
-        evidence:
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/Enum/ChipSize.swift#L12
-            role: Spark iOS, ChipSize
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.styles.tsx#L8
-            role: Spark web, Chip.styles, hauteur unique
-          - href: https://spark.adevinta.com/1186e1705/p/17568d-chip/b/98915d
-            role: Spark, page zeroheight, onglet Design Guidelines
-      - level: should
-        statement: Un groupe de chips garde de l’espace entre elles, car elles sont indépendantes ; le groupe défile quand il dépasse.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/17568d-chip/b/98915d
-            role: Spark, page zeroheight, onglet Design Guidelines
-  - kind: guidelines
-    for: all
-    title: Par plateforme
-    tags:
-      - platform
-    items:
-      - level: should
-        statement: Sur le web, passer pressed à une chip sélectionnée, avec une icône Check en tête ; sans sélection, tous les résultats s’affichent.
+        statement: Sur le web, passer pressed à une chip sélectionnée.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L173-L179
             role: Spark web, documentation Storybook de Chip, section Filter
       - level: should
-        statement: Sur le web, remplacer Chip.TrailingIcon par Chip.ClearButton, dont le label est obligatoire.
+        statement: Sur le web, Chip.ClearButton demande la prop label.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/useChipElement.tsx#L114
             role: Spark web, useChipElement
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.doc.mdx#L141
             role: Spark web, documentation Storybook de Chip
       - level: should
-        statement: "Sur Android, utiliser ChipSelectable, qui prend selected, pour une chip sélectionnable. Figma dit que l’état sélectionné n’existe que sur le web : le code l’emporte."
+        statement: Sur Android, ChipSelectable prend selected.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/chips/Chip.kt#L286
             role: Spark Android, ChipSelectable
-          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=30747-352
-            role: "Figma, composant Chip : « except for selected state, only available on web »"
       - level: should
         statement: Sur iOS, appliquer le modificateur sparkIsSelected à une SparkChip sélectionnée.
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Chip/Sources/Core/View/SwiftUI/SparkChip.swift#L48
             role: Spark iOS, SparkChip, valeur d’environnement isSelected
+  - kind: definitions
+    for: all
+    title: Les usages
+    items:
+      - id: assist
+        term: Assist
+        definition: Une chip qui lance une action contextuelle.
+      - id: filter
+        term: Filter
+        definition: Une chip pour filtrer ou sélectionner. Sélectionnée, elle porte une icône Check en tête ; sans sélection, tous les résultats s’affichent.
+      - id: input
+        term: Input
+        definition: Une chip qui représente une valeur entrée par la personne, qu’elle peut retirer avec le bouton d’effacement.
+      - id: suggestion
+        term: Suggestion
+        definition: Une chip qui suggère.
   - kind: definitions
     for: all
     title: Anatomie
@@ -134,7 +186,7 @@ sections:
           - to: chip-trailing-icon
       - id: clear-button
         term: Closing indicator
-        definition: Le bouton qui retire la chip ; label obligatoire.
+        definition: Le bouton qui retire la chip ; son nom lisible est obligatoire.
         uses:
           - to: chip-clear-button
   - kind: definitions
@@ -150,9 +202,35 @@ sections:
       - refs:
           - to: spark#target-size
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Les usages dans le code du web
+    items:
+      - term: Assist
+        definition: Chip avec onClick, qui peut porter Chip.LeadingIcon.
+      - term: Filter
+        definition: Chip avec la prop pressed.
+      - term: Input
+        definition: Chip avec Chip.ClearButton.
+      - term: Suggestion
+        definition: Chip avec onClick et un texte direct.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Closing indicator
+        definition: Chip.ClearButton, dont la prop label est obligatoire.
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Des filtres de recherche
+        description: Un écran de résultats propose des chips de filtre. La personne en choisit une, qui prend une coche en tête. Sans sélection, tous les résultats s’affichent.
+      - title: Des valeurs saisies
+        description: La personne entre plusieurs valeurs. Chacune devient une chip de saisie avec un bouton d’effacement, qui la retire.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Quatre usages
         description: |-
@@ -211,7 +289,7 @@ traits:
   - traitType: state
     kind: boolean
     id: pressed
-    description: Sur le web, fait de la chip un bouton à bascule (aria-pressed).
+    description: "Sur le web, fait de la chip un bouton à bascule : la chip sélectionnée est annoncée comme telle."
 $extensions:
   com.figma:
     context: Relie cette entrée à son composant Figma et à sa page de specs, pour retrouver le fichier de design.

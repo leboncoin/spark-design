@@ -4,7 +4,7 @@ name: Skeleton
 description: Un espace réservé qui montre un chargement par une animation.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -55,9 +55,10 @@ sections:
             role: Spark, page zeroheight, section Usages (When Not to Use It)
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: Sur le web, donner un label au Skeleton (prop label), qui ajoute un texte visuellement caché pour les lecteurs d’écran ; le Skeleton lui-même est en role=presentation, hors de l’arbre d’accessibilité, et n’est pas focusable.
+        statement: "Sur le web, donner un label au Skeleton : un texte visuellement caché, pour les lecteurs d’écran. Le Skeleton lui-même est hors de l’arbre d’accessibilité et n’est pas focusable."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.tsx#L29
             role: Spark web, Skeleton, role=presentation et label en texte masqué
@@ -80,7 +81,7 @@ sections:
       - platform
     items:
       - level: should
-        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer un espace réservé (placeholder) à l’élément qui charge."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
             role: Spark Android, documentation de Placeholder, section Modifiers et Modifier.placeholder
@@ -98,6 +99,34 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et modificateurs par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur le web, donner un label au Skeleton (prop label), qui ajoute un texte visuellement caché pour les lecteurs d’écran ; le Skeleton lui-même est en role=presentation, hors de l’arbre d’accessibilité, et n’est pas focusable.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.tsx#L29
+            role: Spark web, Skeleton, role=presentation et label en texte masqué
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/skeleton/Skeleton.doc.mdx#L99-L103
+            role: Storybook, components-skeleton, Accessibility
+      - level: should
+        statement: "Sur Android, il n’y a pas de composant Skeleton : appliquer Modifier.placeholder, Modifier.textPlaceholder ou Modifier.illustrationPlaceholder à l’élément qui charge."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L11-L17
+            role: Spark Android, documentation de Placeholder, section Modifiers et Modifier.placeholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L41
+            role: Spark Android, documentation de Placeholder, Modifier.textPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.md#L56
+            role: Spark Android, documentation de Placeholder, Modifier.illustrationPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L57
+            role: Spark Android, Modifier.placeholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L77
+            role: Spark Android, Modifier.textPlaceholder
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/placeholder/Placeholder.kt#L102
+            role: Spark Android, Modifier.illustrationPlaceholder
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -119,6 +148,12 @@ sections:
       - id: part-3
         term: Rectangle
         definition: Un rectangle, pour une image, une vidéo ou une carte.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une liste qui se charge
+        description: Plusieurs éléments chargent en parallèle. Les Skeleton ont les dimensions du contenu attendu, avec les mêmes espacements et marges. Le contenu arrive sans que la mise en page saute.
 alternatives:
   - to: spinner
   - to: progress

@@ -4,7 +4,7 @@ name: Dialog
 description: Une fenêtre modale qui s’affiche sur la page et demande une interaction avant de continuer.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -55,6 +55,103 @@ sections:
       - platform
     items:
       - level: must
+        statement: "Sur le web, donner un titre à chaque Dialog : c’est son nom pour les personnes qui utilisent un lecteur d’écran. Il peut rester invisible à l’écran."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L191
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, placer le bouton de fermeture en dernier dans le contenu du Dialog : à l’ouverture, le focus va au premier élément interactif, qui ne doit pas être le bouton de fermeture."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L192
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, garder le focus dans un Dialog modal et laisser la touche Échap le fermer, en rendant le focus au bouton qui l’a ouvert."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L15-L19
+            role: Spark web, documentation Storybook de Dialog, fonctions du composant
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L187
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L201
+            role: Spark web, documentation Storybook de Dialog, section Keyboard Interactions
+      - level: may
+        statement: Sur le web, signaler par un fondu le contenu qui dépasse quand le corps du Dialog défile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L143
+            role: Spark web, documentation Storybook de Dialog, section Fade effect
+      - level: may
+        statement: Sur le web, retirer l’espace autour du corps du Dialog, par exemple pour une image pleine largeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L149
+            role: Spark web, documentation Storybook de Dialog, section Inset
+      - level: may
+        statement: "Sur le web, omettre l’en-tête ou le pied du Dialog quand le contenu n’en a pas besoin : le Dialog ajoute alors lui-même l’espace du haut ou du bas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/DialogContent.styles.tsx#L7-L8
+            role: Spark web, DialogContent.styles.tsx, le padding quand l’en-tête ou le pied manque
+      - level: should-not
+        statement: Sur le web, éviter qu’un contenu recouvre le bouton de fermeture, dont la zone cliquable est large.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L193
+            role: Spark web, documentation Storybook de Dialog, section Accessibility
+      - level: should-not
+        statement: "Sur le web, éviter d’imbriquer des dialogues, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation dans un Dialog ou un <dsds:drawer>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L175-L179
+            role: Spark web, documentation Storybook de Dialog, section Nested dialogs
+  - kind: guidelines
+    for: all
+    title: Sur Android
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur Android, mettre le bouton de fermeture à gauche, au début de la barre du haut. Sur tablette ou pliable, il n’apparaît que sans bouton d’action (principal et secondaire).
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L308-L310
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture en navigationIcon sur téléphone
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L231-L236
+            role: Spark Android, ModalScaffold.kt, le bouton de fermeture sur tablette, seulement sans bouton d’action
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur Android, prévoir que le Dialog s’affiche en plein écran sur téléphone, en portrait comme en paysage, et en fenêtre centrée sur tablette ou pliable ; le composant est expérimental."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L101-L107
+            role: Spark Android, ModalScaffold.kt, la mise en page selon la taille de l’écran
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L123
+            role: Spark Android, ModalScaffold.kt, annotation @ExperimentalSparkApi
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur Android, donner à l’action principale un bouton plein dans la plupart des cas, et à l’action secondaire un bouton qui n’est pas plein.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L113-L114
+            role: Spark Android, ModalScaffold.kt, KDoc de mainButton et supportButton
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        refs:
+          - to: decision-overlays#dialog-not-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    tags:
+      - platform
+    items:
+      - level: must
         statement: "Sur le web, donner un Dialog.Title à chaque Dialog : il sert de nom accessible ; pour ne pas l’afficher, l’envelopper dans VisuallyHidden."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L191
@@ -97,14 +194,9 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L193
             role: Spark web, documentation Storybook de Dialog, section Accessibility
-      - level: should-not
-        statement: "Sur le web, éviter d’imbriquer des dialogues, ce qui trouble la personne ; le seul cas légitime est un <dsds:alert-dialog> de confirmation dans un Dialog ou un <dsds:drawer>."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/dialog/Dialog.doc.mdx#L175-L179
-            role: Spark web, documentation Storybook de Dialog, section Nested dialogs
   - kind: guidelines
-    for: all
-    title: Sur Android
+    for: agent
+    title: Paramètres d’Android
     tags:
       - platform
     items:
@@ -131,54 +223,62 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/dialog/ModalScaffold.kt#L113-L114
             role: Spark Android, ModalScaffold.kt, KDoc de mainButton et supportButton
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: should
-        refs:
-          - to: decision-overlays#dialog-not-ios
-            rel: same-as
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-ios
-            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie sur le web
     context: anatomy
     items:
       - id: part-1
-        term: Dialog.Trigger
+        term: Le déclencheur
         definition: Le bouton qui ouvre le Dialog.
       - id: part-2
-        term: Dialog.Overlay
+        term: Le voile
         definition: Une couche qui couvre la partie inerte de la vue quand le Dialog est ouvert.
       - id: part-3
-        term: Dialog.Content
+        term: Le contenu
         definition: Contient l’en-tête, le corps et le pied du Dialog ouvert.
       - id: part-4
-        term: Dialog.Header
-        definition: L’en-tête fixe, avec le Dialog.Title.
+        term: L’en-tête
+        definition: L’en-tête fixe, avec le titre.
       - id: part-5
-        term: Dialog.Body
+        term: Le corps
         definition: Le contenu principal ; il défile quand il dépasse de l’écran.
       - id: part-6
-        term: Dialog.Footer
+        term: Le pied
         definition: Le pied fixe, pour les actions.
       - id: part-7
-        term: Dialog.CloseButton
+        term: Le bouton de fermeture
         definition: Un bouton avec une croix, en haut à droite du Dialog, qui le ferme.
+      - id: part-9
+        term: Le titre
+        definition: Le titre du Dialog, annoncé à l’ouverture par les technologies d’assistance.
+      - id: part-10
+        term: La description
+        definition: La description du Dialog, annoncée à l’ouverture par les technologies d’assistance.
+  - kind: definitions
+    for: agent
+    title: Les parties du web et leurs noms
+    items:
+      - term: Dialog.Trigger
+        definition: Le déclencheur, le bouton qui ouvre le Dialog.
+      - term: Dialog.Overlay
+        definition: Le voile, une couche qui couvre la partie inerte de la vue quand le Dialog est ouvert.
+      - term: Dialog.Content
+        definition: Le contenu, qui contient l’en-tête, le corps et le pied du Dialog ouvert.
+      - term: Dialog.Header
+        definition: L’en-tête fixe, avec le Dialog.Title.
+      - term: Dialog.Body
+        definition: Le corps, le contenu principal ; il défile quand il dépasse de l’écran.
+      - term: Dialog.Footer
+        definition: Le pied fixe, pour les actions.
+      - term: Dialog.CloseButton
+        definition: Le bouton de fermeture, avec une croix, en haut à droite du Dialog.
       - id: part-8
         term: Dialog.Portal
         definition: Monte l’overlay et le contenu dans le body de la page.
-      - id: part-9
-        term: Dialog.Title
+      - term: Dialog.Title
         definition: Le titre accessible, annoncé à l’ouverture du Dialog.
-      - id: part-10
-        term: Dialog.Description
+      - term: Dialog.Description
         definition: La description accessible, annoncée à l’ouverture du Dialog.
       - id: part-11
         term: Dialog.Close
@@ -197,8 +297,14 @@ sections:
           - to: spark#dialog-critical-information
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Modifier son profil
+        description: Sur le web, la personne clique sur « Modifier le profil ». Un Dialog s’ouvre, avec un titre, un corps et, dans le pied, une action. Le bouton de fermeture est le dernier élément du contenu.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Un Dialog avec un titre, un corps et une action
         description: |-

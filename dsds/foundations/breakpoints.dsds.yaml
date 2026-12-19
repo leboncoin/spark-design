@@ -4,16 +4,17 @@ name: Points de rupture et grille
 description: Les quatre points de rupture du web (sm, md, lg, xl) et la grille de Spark Android ; iOS n’a ni l’un ni l’autre.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, adapter la mise en page avec les points de rupture du thème : sm:, md:, lg:, xl:. Un point de rupture hors du thème ne génère rien."
+        statement: "Sur le web, adapter la mise en page à la largeur de l’écran avec les quatre points de rupture de Spark : sm, md, lg, xl. Un point de rupture hors du thème ne génère rien."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L22-L25
             role: Spark web, thème Tailwind, --breakpoint-sm à --breakpoint-xl
@@ -33,7 +34,33 @@ sections:
             role: Spark web, thème Tailwind ; le thème n’a que quatre points de rupture
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Points de rupture et grille par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, la grille (colonnes, marge, gouttière et largeur du corps) suit la classe de taille de fenêtre. Ne pas y appliquer les points de rupture sm à xl du web."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60-L101
+            role: Spark Android, Layout
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60-L101
+            role: inventory
+            note: Les tokens du thème de Spark Android.
+      - level: should-not
+        statement: "Ne pas chercher de point de rupture ni de grille sur iOS : la mise en page du thème n’y porte que l’espacement."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Layout.swift#L12-L14
+            role: Spark iOS, Layout
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Layout.swift#L12-L14
+            role: inventory
+            note: Les tokens du thème de Spark iOS.
+  - kind: guidelines
+    for: agent
+    title: Layout d’Android
     tags:
       - platform
     items:
@@ -47,18 +74,28 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Layout.kt#L60-L101
             role: inventory
             note: Les tokens du thème de Spark Android.
-      - level: should-not
-        statement: "Ne pas chercher de point de rupture ni de grille sur iOS : Layout n’y porte que spacing."
+  - kind: guidelines
+    for: agent
+    title: Préfixes du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, écrire les points de rupture du thème comme préfixes de classe : sm:, md:, lg:, xl:. Un point de rupture hors du thème ne génère rien."
         evidence:
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Layout.swift#L12-L14
-            role: Spark iOS, Layout
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L22-L25
+            role: Spark web, thème Tailwind, --breakpoint-sm à --breakpoint-xl
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1806
+            role: Storybook, Styling/Design Tokens, Breakpoint Tokens
+          - href: https://spark.adevinta.com/1186e1705/p/593dc9
+            role: Spark, page zeroheight Breakpoints (relue le 2026-12-18), tableau des points de rupture ; sm, md, lg et xl
         checks:
           - kind: programmatic
-            href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Layout/Layout.swift#L12-L14
-            role: inventory
-            note: Les tokens du thème de Spark iOS.
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L6
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
   - kind: definitions
-    for: all
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: Web

@@ -4,7 +4,7 @@ name: CircularMeter
 description: Un indicateur circulaire qui montre une valeur dans une plage connue.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -49,6 +49,60 @@ sections:
             role: Spark, page zeroheight, section Use cases
   - kind: guidelines
     for: all
+    title: Accessibilité, contenu et animation
+    items:
+      - level: must
+        statement: Donner à chaque CircularMeter un nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L147
+            role: Spark web, documentation Storybook de CircularMeter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L22-L47
+            role: Spark web, test de CircularMeter, nom accessible par le libellé (aria-labelledby)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
+            role: Spark web, test de CircularMeter, nom accessible par aria-label
+        checks:
+          - kind: manual
+      - level: must
+        statement: Annoncer aux lecteurs d’écran la valeur, le minimum et le maximum du CircularMeter.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L149
+            role: Spark web, documentation Storybook de CircularMeter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
+            role: Spark web, test de CircularMeter, aria-valuemin, aria-valuemax et aria-valuenow
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
+      - level: must
+        refs:
+          - to: a11y-colors#color-not-alone
+            rel: same-as
+      - level: should
+        statement: Mettre à jour la valeur, le minimum et le maximum annoncés quand la valeur du CircularMeter change.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L151
+            role: Spark web, documentation Storybook de CircularMeter, section Accessibility
+      - level: should
+        statement: Quand le texte visible ne suffit pas comme nom (par exemple « sur les appels manqués »), donner au libellé un nom accessible plus explicite.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L125-L127
+            role: Spark web, documentation Storybook de CircularMeter, nuances du nom accessible
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L118-L132
+            role: Spark web, test de CircularMeter, aria-label sur le libellé
+      - level: should
+        statement: "Placer la valeur et le libellé selon la taille : voir la section Les tailles."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L91-L93
+            role: Spark web, documentation Storybook de CircularMeter, section Size
+      - level: may
+        statement: Animer l’entrée de l’indicateur, de 0 jusqu’à sa valeur ; la transition est coupée quand la personne demande moins de mouvement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeterTrack.tsx#L62-L64
+            role: Spark web, CircularMeter.Track, animation à l’entrée dans la fenêtre
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeterTrack.tsx#L90-L94
+            role: Spark web, CircularMeter.Track, transition et motion-reduce
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     items:
       - level: must
         statement: Donner à chaque CircularMeter un nom accessible, par un CircularMeter.Label ou par un aria-label sur CircularMeter.
@@ -71,12 +125,8 @@ sections:
         checks:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L6-L20
-      - level: must
-        refs:
-          - to: a11y-colors#color-not-alone
-            rel: same-as
       - level: should
-        statement: Mettre à jour ces valeurs quand la valeur du CircularMeter change.
+        statement: Mettre à jour aria-valuenow, aria-valuemin et aria-valuemax quand la valeur du CircularMeter change.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L151
             role: Spark web, documentation Storybook de CircularMeter, section Accessibility
@@ -87,32 +137,41 @@ sections:
             role: Spark web, documentation Storybook de CircularMeter, nuances du nom accessible
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.test.tsx#L118-L132
             role: Spark web, test de CircularMeter, aria-label sur le libellé
-      - level: should
-        statement: "Placer la valeur et le libellé selon la taille : à sm, la valeur et le libellé hors de la piste ; à md, le libellé hors de la piste ; à lg et xl, le libellé et la valeur dans la piste."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeter.doc.mdx#L91-L93
-            role: Spark web, documentation Storybook de CircularMeter, section Size
-      - level: may
-        statement: Animer l’entrée de l’indicateur, de 0 jusqu’à sa valeur ; la transition est coupée quand la personne demande moins de mouvement.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeterTrack.tsx#L62-L64
-            role: Spark web, CircularMeter.Track, animation à l’entrée dans la fenêtre
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/circular-meter/CircularMeterTrack.tsx#L90-L94
-            role: Spark web, CircularMeter.Track, transition et motion-reduce
+  - kind: definitions
+    for: all
+    title: Les tailles
+    items:
+      - id: size-sm
+        term: sm
+        definition: La valeur et le libellé sont hors de la piste.
+      - id: size-md
+        term: md
+        definition: Le libellé est hors de la piste.
+      - id: size-lg-xl
+        term: lg et xl
+        definition: Le libellé et la valeur sont dans la piste.
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
-        term: CircularMeter.Track
+        term: Piste
         definition: La piste, un cercle qui représente la plage entière ; elle contient l’indicateur.
       - id: part-2
         term: Indicator
         definition: L’arc actif de la piste, proportionnel à la valeur ; il part du haut et tourne dans le sens horaire.
       - id: part-3
-        term: CircularMeter.Content
-        definition: Le contenu central, facultatif, qui groupe le libellé et la valeur (CircularMeter.Label et CircularMeter.Value) ; CircularMeter.Content se place hors de CircularMeter.Track ; la valeur et le libellé peuvent aussi être des enfants de la piste. Sur iOS, il prend la forme d’une valeur, d’une valeur avec libellé, d’une icône ou d’une image.
+        term: Contenu central
+        definition: Le contenu central, facultatif, qui groupe le libellé et la valeur. Sur iOS, il prend la forme d’une valeur, d’une valeur avec libellé, d’une icône ou d’une image.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: CircularMeter.Track
+        definition: La piste, un cercle qui représente la plage entière ; elle contient l’indicateur.
+      - term: CircularMeter.Content
+        definition: Le contenu central, facultatif, qui groupe le libellé et la valeur (CircularMeter.Label et CircularMeter.Value) ; CircularMeter.Content se place hors de CircularMeter.Track ; la valeur et le libellé peuvent aussi être des enfants de la piste.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -123,6 +182,12 @@ sections:
       - refs:
           - to: spark#circular-meter-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une carte d’indicateur clé sur mobile
+        description: L’espace horizontal est limité. Un CircularMeter montre le taux de complétion de façon compacte.
 alternatives:
   - to: meter
   - to: progress
