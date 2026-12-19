@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dsds": {
+      "command": "npx",
+      "args": ["-y", "dsds-mcp"],
+      "env": {
+        "DSDS_PATHS": "dsds/spark.dsds.yaml"
+      }
+    }
+  }
+}
