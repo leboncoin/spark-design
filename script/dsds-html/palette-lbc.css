@@ -89,5 +89,5 @@
 .tabs a[aria-current]:hover, .type-nav a:hover { background-color: var(--part-main-container-hovered); }
 code { background: var(--code-bg); }
 .toc a[aria-current] { border-left-color: var(--brand-accent); }
-.for-human, .check-programmatic .check-kind { color: var(--on-ok-container); }
+.check-programmatic .check-kind { color: var(--on-ok-container); }
 .facts .kind { background: color-mix(in srgb, var(--kind, var(--on-surface)) 16%, transparent); }

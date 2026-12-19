@@ -122,6 +122,12 @@ sections:
         usage: Une par écran.
   - kind: guidelines
     for: agent
+    title: Réservé aux agents
+    items:
+      - level: must
+        statement: Texte caché du site.
+  - kind: guidelines
+    for: all
     framing: how-to-use
     title: Pour un agent
     items:
@@ -448,10 +454,11 @@ describe('the site', () => {
     expect(order).toEqual([...order].sort((a, b) => a - b))
   })
 
-  test('shows the audience of each section', () => {
-    expect(button).toContain('class="for for-agent"')
-    expect(button).toContain('class="for for-human"')
-    expect(button).toContain('class="for for-all"')
+  test('hides the sections that are only for agents, and shows no audience tag', () => {
+    expect(button).not.toContain('Réservé aux agents')
+    expect(button).not.toContain('Texte caché du site')
+    expect(button).not.toContain('class="for')
+    expect(button).toContain('Quand l’utiliser')
   })
 
   test('shows the levels as pills', () => {
@@ -782,9 +789,11 @@ entries:
     expect(renderSite(project).files.get('a.html')).toContain('Mis à jour le December 16, 2026</li>')
   })
 
-  test('names the audience of a section in full', () => {
-    const project = singleProject('entries:\n  - {kind: entry, id: a, name: A, sections: [{kind: guidelines, for: agent, items: []}]}\n')
-    expect(renderSite(project).files.get('a.html')).toContain('>Agents</span>')
+  test('leaves out a section that is only for agents, and keeps one for humans', () => {
+    const project = singleProject('entries:\n  - {kind: entry, id: a, name: A, sections: [{kind: guidelines, for: agent, title: Cachée, items: []}, {kind: guidelines, for: human, title: Visible, items: []}]}\n')
+    const page = renderSite(project).files.get('a.html')
+    expect(page).not.toContain('Cachée')
+    expect(page).toContain('Visible')
   })
 })
 

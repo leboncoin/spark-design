@@ -2,9 +2,11 @@
 
 DSDS means Design System Doc Spec. It is a YAML format that documents a design system as entries (system, components, tokens, themes) and sections (rules, definitions, steps, examples). People and agents can read it. The documents follow version 0.25.1 of the format, which `package.json` pins as `design-system-documentation-schema`. See [designsystemdocspec.org](https://designsystemdocspec.org).
 
-Each rule has a level (`must`, `should`, `may`, `should-not`, `must-not`), an audience (`for: all`, `human` or `agent`) and, when possible, a check (`checks`). The format points to the source of a fact and does not copy it. A token has a `source` and no value. A component has a `source` and `specs`, and no table of props.
+Each rule has a level (`must`, `should`, `may`, `should-not`, `must-not`), an audience (`for: all`, `human` or `agent`, see below) and, when possible, a check (`checks`). The format points to the source of a fact and does not copy it. A token has a `source` and no value. A component has a `source` and `specs`, and no table of props.
 
 The files describe Spark only: what Spark requires of a screen, with the source of each rule. The text of the documents is in French.
+
+The `for` field of a section sets where the section appears. The HTML site (`npm run dsds:html`) hides the sections with `for: agent`. The MCP server (`.mcp.json`) reads a copy made by `npm run dsds:agent` in `dist/dsds-agent`, without the sections with `for: human`. A section with `for: all`, or with no `for`, appears in both. The site shows no audience tag.
 
 ## Words used here
 
