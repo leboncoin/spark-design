@@ -5,7 +5,6 @@ on:
     paths:
       - 'dsds/**'
       - 'script/dsds-html/**'
-      # The DSDS entry embeds these images, and the tree build must stay in step with its sources.
       - 'specs/decision-tree/**'
       - 'script/decision-tree-build.sh'
       - '.claude/skills/spark-decision-tree-update/**'
@@ -38,7 +37,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      # A reviewer can download the site, unzip it and open `index.html` from disk.
       - name: Upload the built site
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7.0.2

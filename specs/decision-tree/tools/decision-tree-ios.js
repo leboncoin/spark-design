@@ -1,6 +1,4 @@
-// Adapts the web decision tree to iOS (Spark iOS component names, without the Spark prefix).
 // Usage: node decision-tree-ios.js <web.json> <out.json>
-// map renames a web component, drop removes a web component that iOS does not have.
 // out.json keeps the removed names in `removed`, for the "Not on this platform" section of decision-tree-gen.js.
 const fs=require('fs');const t=JSON.parse(fs.readFileSync(process.argv[2]));
 const map={Textarea:'TextEditor',Input:'TextField',Switch:'Toggle',Drawer:'BottomSheet',Combobox:'BottomSheet',Select:'BottomSheet',Dropdown:'BottomSheet',LinkBox:'Button',Progress:'ProgressBar',RadioGroup:'RadioButton',Tabs:'Tab',Toast:'Snackbar',Pagination:'DotsIndicator'};

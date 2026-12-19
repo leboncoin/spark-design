@@ -1,18 +1,10 @@
 /*
- * The leboncoin Part palette, for the site built with `--palette lbc`. It loads after style.css and changes colour only.
- *
- * Source (read only, work in progress): the local token build /Users/scott.rayapoulle/orca/workspaces/spark-tokens/DTCG/build/dtcg/spark
+ * Values come from the Spark token build (DTCG/build/dtcg/spark):
  *   themes/part-light.tokens.json  -> light values
  *   themes/part-dark.tokens.json   -> dark values
  *   palette.tokens.json            -> resolves each alias (palette.part.*, palette.extra.*) to its value
- * Cross-check: color.main in Part Light is palette.part.clementine.500 = #ec5a13, the value of specs/foundations/color.md.
- *
- * Part 1 holds the Spark roles with the alias of each value. Part 2 gives each variable of style.css a role.
- * Part 3 holds the rules that need a Spark token where style.css computes a colour.
- * Roles used: color.background, color.backgroundVariant, color.neutralContainer, color.hover.neutralContainer, color.onBackground, color.neutral, color.outline, color.mainVariant, color.onMainVariant, color.mainContainer, color.onMainContainer, color.supportContainer, color.onSupportContainer, color.accent, color.accentContainer, color.onAccentContainer, color.error, color.onError, color.errorContainer, color.onErrorContainer, color.success, color.successContainer, color.support, color.focus.ring2, color.main, color.onSuccessContainer, color.hover.mainContainer, color.hover.supportContainer, color.shadow, color.overlay.
+ * Each comment on a --part variable reads: role = light alias | dark alias.
  */
-
-/* Part 1. Spark roles. Format: role = light alias | dark alias. */
 :root {
   --part-background: light-dark(#ffffff, #202730); /* color.background = palette.extra.white | palette.part.nightshade.900 */
   --part-background-variant: light-dark(#f4f9fe, #13171d); /* color.backgroundVariant = palette.part.blueberry.50 | palette.part.nightshade.1000 */
@@ -50,59 +42,52 @@
   --part-dim-5: 8%;
 }
 
-/* Part 2. The variables of style.css, each with the Spark role that it takes. */
 :root {
-  --surface: var(--part-background); /* background */
-  --surface-low: var(--part-background-variant); /* background-variant */
-  --surface-container: var(--part-background-variant); /* background-variant */
-  --surface-high: var(--part-neutral-container); /* neutral-container */
-  --surface-highest: var(--part-neutral-container-hovered); /* neutral-container, hovered */
+  --surface: var(--part-background);
+  --surface-low: var(--part-background-variant);
+  --surface-container: var(--part-background-variant);
+  --surface-high: var(--part-neutral-container);
+  --surface-highest: var(--part-neutral-container-hovered);
   --on-surface: var(--part-on-background);
-  --on-variant: var(--part-neutral); /* neutral: the secondary text */
+  --on-variant: var(--part-neutral);
   --outline: var(--part-outline);
-  --outline-variant: var(--part-outline); /* outline: the dividers */
-  --primary: var(--part-main-variant); /* main-variant: links and fills, 4.5:1 on the surfaces (main itself is 3.5:1 with white) */
+  --outline-variant: var(--part-outline);
+  --primary: var(--part-main-variant);
   --on-primary: var(--part-on-main-variant);
   --primary-container: var(--part-main-container);
   --on-primary-container: var(--part-on-main-container);
-  --secondary-container: var(--part-support-container); /* support-container: the current page in the navigation */
+  --secondary-container: var(--part-support-container);
   --on-secondary-container: var(--part-on-support-container);
   --tertiary: var(--part-accent);
-  --tertiary-container: var(--part-accent-container); /* accent-container: the audience "agents" */
+  --tertiary-container: var(--part-accent-container);
   --on-tertiary-container: var(--part-on-accent-container);
   --error: var(--part-error);
   --on-error: var(--part-on-error);
   --error-container: var(--part-error-container);
   --on-error-container: var(--part-on-error-container);
-  --ok: var(--part-success); /* success */
+  --ok: var(--part-success);
   --ok-container: var(--part-success-container);
-  --kind-system: var(--part-accent); /* accent */
-  --kind-component: var(--part-support); /* support */
-  --kind-token: var(--part-success); /* success */
-  --kind-theme: var(--part-on-main-container); /* on-main-container */
-  --kind-entry: var(--part-neutral); /* neutral */
-  --on-ok-container: var(--part-on-success-container); /* on-success-container: the text on success-container */
-  --brand-accent: var(--part-main); /* main: the marker of the current section, a shape and not text */
-  --code-bg: var(--part-neutral-container-hovered); /* neutral-container, hovered: inline code */
-  --focus: var(--part-focus-ring2); /* focus.ring2: the focus ring */
-  --scrim: color-mix(in srgb, var(--part-overlay) var(--part-dim-3), transparent); /* overlay at dim-3 */
-  --shadow-3: 0 1px 3px 0 var(--part-shadow), 0 4px 8px 3px var(--part-shadow); /* the colour of color.shadow */
+  --kind-system: var(--part-accent);
+  --kind-component: var(--part-support);
+  --kind-token: var(--part-success);
+  --kind-theme: var(--part-on-main-container);
+  --kind-entry: var(--part-neutral);
+  --on-ok-container: var(--part-on-success-container);
+  --brand-accent: var(--part-main);
+  --code-bg: var(--part-neutral-container-hovered);
+  --focus: var(--part-focus-ring2);
+  --scrim: color-mix(in srgb, var(--part-overlay) var(--part-dim-3), transparent);
+  --shadow-3: 0 1px 3px 0 var(--part-shadow), 0 4px 8px 3px var(--part-shadow);
 }
 
-/* Part 3. Rules that read a Spark token. Geometry stays as in style.css. */
-/* The focus ring is the Spark focus colour. */
 :focus-visible { outline-color: var(--focus); }
 .search input:focus { border-color: var(--focus); }
 #results a:focus-visible, .entries a:focus-visible::after { outline-color: var(--focus); }
-/* Focus and pressed layers use dim-5 (8%) like the hover layer, so that text on a filled button keeps 4.5:1. */
 :where(.side a, .side summary, .toc a, .tabs a, .type-nav a, .figma a, .pager a, #results a, .icon-btn, .brand, .copy):focus-visible { --sl: var(--part-dim-5); }
 :where(.side a, .side summary, .toc a, .tabs a, .type-nav a, .figma a, .pager a, #results a, .icon-btn, .brand, .copy):active { --sl: var(--part-dim-5); }
-/* Hover states with a hover token: the current page in the navigation, the selected tab, the kind buttons. */
-.side a.current:hover { background-color: var(--part-support-container-hovered); } /* color.hover.supportContainer */
-.tabs a[aria-current]:hover, .type-nav a:hover { background-color: var(--part-main-container-hovered); } /* color.hover.mainContainer */
+.side a.current:hover { background-color: var(--part-support-container-hovered); }
+.tabs a[aria-current]:hover, .type-nav a:hover { background-color: var(--part-main-container-hovered); }
 code { background: var(--code-bg); }
 .toc a[aria-current] { border-left-color: var(--brand-accent); }
-/* A background takes its own on- colour. */
 .for-human, .check-programmatic .check-kind { color: var(--on-ok-container); }
-/* Tints use dim-4 (16%). */
 .facts .kind { background: color-mix(in srgb, var(--kind, var(--on-surface)) 16%, transparent); }

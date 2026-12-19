@@ -1,24 +1,18 @@
-// Own generator: the DSDS documents of dsds/ to a static HTML site. It follows the Design System Doc Spec version that package.json pins
-// as design-system-documentation-schema.
-// Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--strict]
-//   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds. Both resolve from the current folder.
+// Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]
+//   --base    the base document, default dsds/spark.dsds.yaml. --out: the site folder, default dist/dsds, or dist/dsds-lbc with --palette lbc. Both resolve from the current folder.
 //   --strict  exit with code 1 when there is any problem, including those that the site leaves out (see shownProblems).
 // Exit codes: 0 when the site is written (with or without problems, without --strict), 1 under --strict when there is a problem,
-// 2 on a usage error (an unknown flag, an extra argument, or a base document that does not exist) or on a Node older than MIN_NODE.
+// 2 on a usage error (an unknown flag, an extra argument, an unknown palette, or a base document that does not exist) or on a Node older than MIN_NODE.
 // Any other failure ends with Node’s error and a non-zero code.
 // Output: stdout has one summary line, stderr has one line per problem, `type: message (at)`. The problem types are listed above PROBLEM_LABEL.
-// The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, and assets/ for the images.
+// The site folder gets index.html, one page per entry, style.css, search.js, search-index.js, enhance.js, the Spark logos, palette-lbc.css with --palette lbc, and assets/ for the images.
 // The page of an entry is `<id>.html`: a character that a file name cannot hold is written `~` and its hex code, and the id `index` is `~index`.
-// It follows the processing rules of designsystemdocspec.org/processing: addresses (§2), inline links read by a CommonMark parser (§2.4),
-// a project made of the files that `rel: file` reaches inside the folder of the base document (§3), reused rules (§4), reverse relations (§5),
-// succession (§7), chains and loops (§9), and where a problem is (§10).
 import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, realpathSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
 import { fromMarkdown } from 'mdast-util-from-markdown'
 import { parse } from 'yaml'
 
-// biome-ignore lint/suspicious/noExplicitAny: DSDS documents are data of unknown shape, read defensively
 export type Obj = Record<string, any>
 export type Entry = { id: string; kind: string; name: string; data: Obj; file: string; shared: boolean; group?: string }
 export type Problem = { type: string; message: string; at?: string }
@@ -29,9 +23,7 @@ export type Project = {
   files: string[]
   problems: Problem[]
   mentions: Map<string, Set<string>>
-  /** Images that the pages show: file name under `assets/` in the site, and the file to copy. Empty after `loadProject`, filled while rendering. */
   assets: Map<string, string>
-  /** Images must live under this folder (the parent of the base document's folder, the repository root). */
   assetRoot: string
   /** The colour palette of the site. `lbc` (the default) adds the leboncoin Part palette (`palette-lbc.css`) after the default styles. `m3` keeps the Material Design 3 colours of `style.css`. */
   palette: Palette
@@ -53,7 +45,6 @@ type Pointer = { from: Entry; node?: Obj; rel: string; to: string; toEntry: Entr
 
 const arr = (v: unknown): Obj[] => (Array.isArray(v) ? (v as Obj[]) : v && typeof v === 'object' ? [v as Obj] : [])
 const str = (v: unknown): string | undefined => (typeof v === 'string' && v.length > 0 ? v : undefined)
-/** A count and a French word, plural from 2 on: `1 fichier`, `2 fichiers`. */
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 
 function esc(text: unknown): string {
@@ -69,10 +60,6 @@ export function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
-/**
- * Records a problem once per type, message and place (the types are listed above PROBLEM_LABEL).
- * It returns `undefined`, so that a caller can write `return report(...)`.
- */
 function report(project: Project, type: string, message: string, at?: string): undefined {
   if (!project.problems.some((p) => p.type === type && p.message === message && p.at === at)) project.problems.push({ type, message, at })
   return undefined
@@ -82,8 +69,6 @@ const isInside = (dir: string, file: string) => {
   const path = relative(dir, file)
   return !isAbsolute(path) && path !== '..' && !path.startsWith(`..${sep}`)
 }
-
-// ---------- reading the project (§3)
 
 export function loadProject(baseFile: string): Project {
   const base = realpathSync(resolve(baseFile))
@@ -157,12 +142,6 @@ function resolveFile(dir: string, href: string): string | undefined {
 const IMAGE_TYPES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg'])
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-/**
- * The site address of a local image that a page shows, or nothing. The path is relative to the entry's file.
- * The file must exist, be an image of a known type under the asset root and weigh at most 5 MB.
- * A local path that does not qualify is reported, and the page shows the alternative text instead.
- * A web address, a path that starts with `/` and a fragment that starts with `#` are not local: the page shows the alternative text, without a report.
- */
 function assetFor(project: Project, entry: Entry | undefined, url: string, at?: string): string | undefined {
   if (!entry || /^[a-z][a-z0-9+.-]*:|^[/#]/i.test(url)) return undefined
   const problem = (why: string) => report(project, 'image-not-embedded', `L’image « ${url} » n’est pas reprise : ${why}`, at ?? entry.id)
@@ -191,7 +170,6 @@ function assetFor(project: Project, entry: Entry | undefined, url: string, at?: 
 }
 
 type Size = { width: number; height: number }
-/** The size of each copied PNG, by its site address, so that a lazy image holds its place before it loads. */
 const sizeCache = new WeakMap<Project, Map<string, Size>>()
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
@@ -214,14 +192,11 @@ function pngSize(file: string): Size | undefined {
   return width > 0 && height > 0 ? { width, height } : undefined
 }
 
-/** An image that opens at full size in its own tab, because a wide diagram is small in the column. */
 function imageHtml(project: Project, src: string, alt: unknown): string {
   const size = sizeCache.get(project)?.get(src)
   const dims = size ? ` width="${size.width}" height="${size.height}"` : ''
   return `<a class="image" href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(alt ?? '')}"${dims} loading="lazy"></a>`
 }
-
-// ---------- addresses (§2.2, §2.3)
 
 const RANK: Record<Strength, number> = { id: 3, text: 2, reused: 1 }
 const TEXT_KEY: Record<string, string> = { guidelines: 'statement', definitions: 'term', steps: 'title', examples: 'title' }
@@ -247,7 +222,6 @@ function* itemsOf(entry: Entry): Generator<ItemRef> {
   }
 }
 
-/** Every thing that has an address on an entry, before two things with the same address are compared (§2.3). */
 function addressCandidates(entry: Entry): Omit<Addr, 'ambiguous'>[] {
   const cached = candidateCache.get(entry)
   if (cached) return cached
@@ -271,10 +245,8 @@ function addressCandidates(entry: Entry): Omit<Addr, 'ambiguous'>[] {
   return cands
 }
 
-/** The key of a thing a pointer starts from or leads to: `entry`, or `entry#address`. */
 const keyOf = (entry: Entry, address?: string) => (address ? `${entry.id}#${address}` : entry.id)
 
-/** Where a problem is: the entry, or `entry#address` for an item, whether or not its address won (§10). */
 function atOf(entry: Entry, node?: Obj): string {
   return keyOf(entry, node && addressCandidates(entry).find((c) => c.node === node)?.address)
 }
@@ -303,17 +275,11 @@ function anchorOf(entry: Entry, node: Obj): string | undefined {
   return byNode.get(node)
 }
 
-/** An anchor is a valid HTML id: anything but letters, digits and `_ . : -` becomes `_`. */
 const anchorId = (address: string) => `i-${address.replace(/[^A-Za-z0-9_.:-]/g, '_')}`
 
-/**
- * The file of an entry. Two ids never give the same file: a character that a file name cannot hold is written `~` and its code in hex,
- * and the id `index`, which is the home page, is written `~index`.
- */
 const pageFile =(id: string) =>
   `${id === 'index' ? '~index' : id.replace(/[^A-Za-z0-9._-]/g, (c) => `~${c.codePointAt(0)?.toString(16)}`)}.html`
 
-/** Resolves `entryId#address`, and reports what is missing. */
 function resolveTo(project: Project, to: string, at?: string): Resolved | undefined {
   const hash = to.indexOf('#')
   const id = hash < 0 ? to : to.slice(0, hash)
@@ -327,8 +293,6 @@ function resolveTo(project: Project, to: string, at?: string): Resolved | undefi
   return { entry, address, addr }
 }
 
-// ---------- reused content (§4)
-
 const CONTENT: Record<string, string[]> = {
   guidelines: ['level', 'statement', 'checks'],
   definitions: ['term', 'definition', 'usage'],
@@ -336,12 +300,6 @@ const CONTENT: Record<string, string[]> = {
   examples: ['title', 'description'],
 }
 type Effective = { content: Obj; direct?: Resolved; statedBy?: Resolved }
-
-/**
- * The content that an item shows, following its `same-as` chain (§4, §9). Each field comes from the first item of the chain that has it.
- * A `same-as` to an item of a different kind is reported as `same-as-kind` and stops the chain.
- * `level-mismatch` is checked on the first hop only. A cycle stops the chain silently, and `reportLoops` reports it later.
- */
 
 function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: string): Effective {
   const fields = CONTENT[sectionKind] ?? []
@@ -376,7 +334,6 @@ function effectiveOf(project: Project, entry: Entry, node: Obj, sectionKind: str
   return out
 }
 
-/** The short name of an addressed thing (§2.4). */
 function labelOf(project: Project, target: Resolved): string | undefined {
   const { addr, entry } = target
   if (!addr) return entry.name
@@ -389,8 +346,6 @@ function labelOf(project: Project, target: Resolved): string | undefined {
 }
 
 const targetHref = (t: Resolved) => `${pageFile(t.entry.id)}${t.address ? `#${anchorId(t.address)}` : ''}`
-
-// ---------- Markdown (§2.4)
 
 /** The shape of a `to` (common/ref.schema.yaml): an entry id, then `#` and an address. */
 const TO_PATTERN = new RegExp(
@@ -405,7 +360,6 @@ function npmUrl(href: string): string {
   return `https://www.npmjs.com/package/${parts[0]?.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0]}`
 }
 
-/** A link to an external address: a web link, an npm package, or plain code for anything else (a relative path is not in the site). */
 function linkFor(href: string, text?: string): string {
   const label = esc(text ?? shortHref(href))
   const title = text ? ` title="${esc(href)}"` : ''
@@ -414,7 +368,6 @@ function linkFor(href: string, text?: string): string {
   return `<code>${label}</code>`
 }
 
-/** An address for people: no scheme, no `www.`, no trailing slash. */
 function shortHref(href: string): string {
   return href.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')
 }
@@ -432,9 +385,7 @@ function mdLink(url: string, node: MdNode, ctx: MdCtx, form: InlineLink['form'])
   let target = url.slice(5)
   try {
     target = decodeURIComponent(target)
-  } catch {
-    // keep the raw target: a malformed escape is reported below
-  }
+  } catch {}
   const at = ctx.at ?? ctx.from?.id
   const autolink = form === 'autolink'
   const link: InlineLink = { target, form, resolved: false, offset: node.position?.start?.offset ?? 0 }
@@ -457,7 +408,6 @@ function mdLink(url: string, node: MdNode, ctx: MdCtx, form: InlineLink['form'])
   return `<a href="${esc(targetHref(resolved))}">${autolink ? esc(label) : inner}</a>`
 }
 
-/** The text of a Markdown node, with the blocks of a document joined by a space. */
 function plainOf(node: MdNode): string {
   if (node.type === 'text' || node.type === 'inlineCode') return String(node.value)
   return (node.children ?? []).map(plainOf).join(node.type === 'root' ? ' ' : '')
@@ -532,8 +482,6 @@ function plainText(md: unknown): string {
   return plainOf(fromMarkdown(String(md ?? '')) as MdNode).replace(/\s+/g, ' ').trim()
 }
 
-// ---------- relations (§5)
-
 const OUT_LABEL: Record<string, string> = {
   uses: 'Utilise',
   extends: 'Étend',
@@ -597,7 +545,6 @@ function pointersOf(project: Project): Pointer[] {
   return out
 }
 
-/** Every item whose same-as reference resolves, with the item that it reuses. */
 function sameAsLinks(project: Project): SameAs[] {
   const cached = sameAsCache.get(project)
   if (cached) return cached
@@ -613,7 +560,6 @@ function sameAsLinks(project: Project): SameAs[] {
   return out
 }
 
-/** Items that reuse a given item through same-as, by the node that is reused, only when the kinds match. */
 function reusedBy(project: Project): Map<Obj, { entry: Entry; node: Obj }[]> {
   const cached = reusedCache.get(project)
   if (cached) return cached
@@ -624,8 +570,6 @@ function reusedBy(project: Project): Map<Obj, { entry: Entry; node: Obj }[]> {
   }
   return map
 }
-
-// ---------- chains and successors (§7, §9)
 
 function findLoops<T>(project: Project, rel: string, nodes: T[], next: (node: T) => T[], label: (node: T) => string) {
   const done = new Set<T>()
@@ -642,7 +586,6 @@ function findLoops<T>(project: Project, rel: string, nodes: T[], next: (node: T)
   for (const node of nodes) walk(node, [])
 }
 
-/** A chain must never lead back to where it started (§9): each loop is reported once, at its first thing. */
 function reportLoops(project: Project) {
   const edges = (rel: string, key: (p: Pointer) => string, target: (p: Pointer) => string) => {
     const map = new Map<string, string[]>()
@@ -669,33 +612,18 @@ function reportLoops(project: Project) {
   })
 }
 
-// ---------- checks of this repository
-// The DSDS processing rules know nothing of these two checks. They come from the conventions of dsds/README.md: a conflict between
-// sources is written once in the base document and linked from the entries it affects, and a strong rule says where it comes from.
-
-/** The title of the section of the base document that holds one item per conflict between sources. */
 export const CONFLICT_SECTION = 'Les conflits entre les sources'
 
-/**
- * The `must` and `should` rules that may have no evidence, as `entry#address`. Add a rule here only when its source cannot be
- * cited, and say why next to it. Use a rule `id`, so that the address stays the same when the statement changes.
- */
 export const RULES_WITHOUT_EVIDENCE = new Set<string>([
-  // Rules of this DSDS about its own sources and usage. No upstream document states them, and a `checks` entry holds what can be tested.
   'spark#source-order',
   'spark#spark-first',
 ])
 
-/** The first words of a text, for a message. */
 const firstWords = (md: unknown, count = 8) => {
   const words = plainText(md).split(' ').filter(Boolean)
   return words.slice(0, count).join(' ') + (words.length > count ? '…' : '')
 }
 
-/**
- * The targets of the `dsds:` links in the texts of an entry's own data. It reads the source, not the rendered page, because a page
- * also shows the text of the items it reuses with `same-as`, and that text belongs to another entry.
- */
 function inlineTargetsOf(entry: Entry): string[] {
   const out: string[] = []
   const walkMd = (node: MdNode) => {
@@ -717,10 +645,6 @@ function inlineTargetsOf(entry: Entry): string[] {
   })
 }
 
-/**
- * Reports a conflict that no other entry links (with a `to` of any relation, `same-as` included, or a `dsds:` link in a text), and a
- * conflict without an `id`. A link from the entry that holds the conflict does not count.
- */
 function reportUnlinkedConflicts(project: Project) {
   const linked = new Map<Obj, Set<Entry>>()
   const add = (node: Obj | undefined, from: Entry) => {
@@ -748,7 +672,6 @@ function reportUnlinkedConflicts(project: Project) {
   }
 }
 
-/** Reports a `must` or `should` rule that has no `evidence` and reuses no rule with `same-as` (that rule then gives the evidence). */
 function reportRulesWithoutEvidence(project: Project) {
   for (const entry of project.entries) {
     for (const { node, sectionKind } of itemsOf(entry)) {
@@ -762,7 +685,6 @@ function reportRulesWithoutEvidence(project: Project) {
 
 type Succession = { successors: string[]; choose: boolean }
 
-/** What replaces something deprecated: the last successors of the `replaced-by` chain, and whether a reader must choose (§7). */
 export function successionOf(project: Project, status: Obj | undefined, at?: string): Succession | undefined {
   const direct = arr(status?.replacedBy).map((r) => (str(r.to) ? resolveTo(project, r.to, at) : undefined)).filter(Boolean) as Resolved[]
   if (status?.status !== 'deprecated' || direct.length === 0) return undefined
@@ -777,8 +699,6 @@ export function successionOf(project: Project, status: Obj | undefined, at?: str
   const successors = [...new Set(direct.flatMap((d) => last(d, new Set())))]
   return { successors, choose: successors.length > 1 }
 }
-
-// ---------- rendering the parts of a page
 
 const LEVEL_TITLE: Record<string, string> = { must: 'doit', should: 'devrait', may: 'peut', 'should-not': 'ne devrait pas', 'must-not': 'ne doit pas' }
 const FOR_LABEL: Record<string, string> = { all: 'Humains et agents', human: 'Humains', agent: 'Agents' }
@@ -812,7 +732,6 @@ type Ctx = { project: Project; entry: Entry; reused: Map<Obj, { entry: Entry; no
 
 const md = (ctx: Ctx, text: unknown) => (str(text) ? `<div class="md">${renderMarkdown(text, ctx.project, ctx.entry, ctx.at).html}</div>` : '')
 
-/** Renders an item so that a problem in its Markdown is reported at the item. */
 function inItem(ctx: Ctx, node: Obj, render: () => string): string {
   const before = ctx.at
   ctx.at = atOf(ctx.entry, node)
@@ -827,7 +746,6 @@ function entryLink(e: Entry, address?: string): string {
   return `<a href="${esc(pageFile(e.id))}${address ? `#${anchorId(address)}` : ''}">${esc(e.name)}</a>`
 }
 
-/** A pointer: a `to` as an internal link, an `href` as an external one. */
 function refHtml(ctx: Ctx, ref: Obj): string {
   const note = str(ref.note) ? ` <span class="note">${esc(ref.note)}</span>` : ''
   const role = str(ref.role) ? ` <span class="role">${esc(ref.role)}</span>` : ''
@@ -871,7 +789,6 @@ function itemRelations(ctx: Ctx, node: Obj): string {
   ].join('')
 }
 
-/** The line that names the reused item and, when the chain goes further, the item that states the content. */
 function reuseNote(eff: Effective, node: Obj): string {
   const to = sameAsOf(node)
   if (!to) return ''
@@ -1053,10 +970,7 @@ function relationsHtml(ctx: Ctx): string {
 
 const statusPill = (status: string) => `<span class="status status-${esc(status)}">${status === 'deprecated' ? 'Déprécié' : esc(status)}</span>`
 
-/**
- * A text that starts with an ISO date, such as `2026-12-16`, as « 16 décembre 2026 ». Any other text stays as it is.
- * The YAML parser keeps a date as a string, because its default schema has no timestamp type.
- */
+/** The YAML parser keeps a date as a string, because its default schema has no timestamp type. */
 function frenchDate(value: unknown): string {
   const text = String(value)
   const iso = /^\d{4}-\d{2}-\d{2}/.exec(text)?.[0]
@@ -1064,10 +978,6 @@ function frenchDate(value: unknown): string {
   return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }) : text
 }
 
-/**
- * The visual sample of an entry (`metadata.preview`): an `http(s)` image, or a local one under the rules of `assetFor`.
- * Any other address, such as `mailto:`, and a local file that cannot be used show nothing.
- */
 function previewHtml(project: Project, entry: Entry): string {
   const preview = entry.data.metadata?.preview
   if (!preview || preview.kind !== 'image' || !str(preview.url)) return ''
@@ -1127,7 +1037,6 @@ function entryBody(project: Project, entry: Entry): { html: string; toc: { id: s
   return { html: `${body}${pagerHtml(project, entry)}`, toc }
 }
 
-/** The previous and the next entry of the same group, to read a family in order. */
 function pagerHtml(project: Project, entry: Entry): string {
   if (!entry.group) return ''
   const group = sortedEntries(project).filter((e) => e.group === entry.group)
@@ -1139,11 +1048,8 @@ function pagerHtml(project: Project, entry: Entry): string {
     `${link(group[at - 1], 'prev', 'Précédent')}${link(group[at + 1], 'next', 'Suivant')}</nav>`
 }
 
-// ---------- the pages
-
 const SHORT_GROUP = (group: string) => group.split('.').pop() ?? group
 
-/** The navigation of every page: the entries by kind and group, with the kind of the current page open. */
 function navHtml(project: Project, current?: Entry): string {
   const link = (e: Entry) =>
     `<li><a href="${esc(pageFile(e.id))}"${e === current ? ' class="current" aria-current="page"' : ''}>${esc(e.name)}</a></li>`
@@ -1163,13 +1069,12 @@ function navHtml(project: Project, current?: Entry): string {
   return `<nav class="side" id="menu" aria-label="Entrées">${close}${home}${blocks.join('')}</nav><a class="scrim" href="#main" tabindex="-1" aria-hidden="true"></a>`
 }
 
-/** Line icons for the controls: one stroke, drawn for this site. The CSS sets the stroke from the colour of the control. */
 const svgIcon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${path}</svg>`
 const ICON_MENU = svgIcon('<path d="M4 6h16M4 12h16M4 18h16"/>')
 const ICON_CLOSE = svgIcon('<path d="M6 6l12 12M18 6L6 18"/>')
 const ICON_SEARCH = '<svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'
 
-/** Runs before the first paint, so that a theme chosen on an earlier visit does not flash. The switch itself is in enhance.js. */
+/** Runs before the first paint, so that a theme chosen on an earlier visit does not flash. */
 const THEME_INIT = `try{var t=localStorage.getItem('dsds-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
 
 function page(project: Project, title: string, main: string, current?: Entry, toc: { id: string; label: string }[] = []): string {
@@ -1221,7 +1126,6 @@ function sortedEntries(project: Project): Entry[] {
   return [...project.entries].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
 }
 
-/** The entries of each kind that the project has, in KIND_ORDER then any other kind, with their groups in order. */
 function entriesByKind(project: Project): { kind: string; list: Entry[]; groups: string[] }[] {
   const entries = sortedEntries(project)
   const kinds = [...new Set([...KIND_ORDER, ...project.entries.map((e) => e.kind)])].filter((k) => project.entries.some((e) => e.kind === k))
@@ -1231,10 +1135,6 @@ function entriesByKind(project: Project): { kind: string; list: Entry[]; groups:
   })
 }
 
-/**
- * The problems that the site lists. The command line prints every problem and `--strict` counts every problem, but the site leaves out
- * the `file-*` ones (a file that cannot be read or followed), so the home page can say « Aucun problème » while `--strict` fails.
- */
 const shownProblems = (project: Project) => project.problems.filter((p) => !p.type.startsWith('file-'))
 
 /*
@@ -1275,7 +1175,6 @@ const PROBLEM_LABEL: Record<string, string> = {
   'rule-without-evidence': 'Règle sans source',
 }
 
-/** Where a problem is, as a link to the page of the entry (and the item) that holds it. */
 function problemPlace(project: Project, problem: Problem): string {
   if (!problem.at) return ''
   const hash = problem.at.indexOf('#')
@@ -1321,15 +1220,12 @@ const ASSETS = import.meta.dirname
 const STYLE = readFileSync(join(ASSETS, 'style.css'), 'utf8')
 const SEARCH_JS = readFileSync(join(ASSETS, 'search.js'), 'utf8')
 const ENHANCE_JS = readFileSync(join(ASSETS, 'enhance.js'), 'utf8')
-/** The Part palette of leboncoin, loaded after `style.css` unless the site is built with `--palette m3`. */
 const PALETTE_LBC = readFileSync(join(ASSETS, 'palette-lbc.css'), 'utf8')
-/** The Spark logos of the repository (`.art`), copied as they are: the header uses the one that suits the theme, the tab icon uses the mark. */
 const ART = join(ASSETS, '..', '..', '.art')
 const LOGOS = ['spark-logo-light.svg', 'spark-logo-dark.svg', 'logo-icon.svg']
 
 export function renderSite(project: Project): { files: Map<string, string>; assets: Map<string, string>; problems: Problem[] } {
   const files = new Map<string, string>()
-  // First pass: render every body to collect the inline links, because a "mentioned in" list needs all of them. The second pass keeps the output.
   for (const entry of project.entries) {
     for (const a of addressesOf(entry).values()) {
       if (a.ambiguous) report(project, 'ambiguous-address', `« ${a.address} » désigne deux items`, entry.id)
@@ -1394,7 +1290,6 @@ function usageError(message: string): never {
 /** The oldest Node that runs this file. Node added `import.meta.main` in 24.2.0, and before that it is `undefined`. */
 export const MIN_NODE = '24.2'
 
-/** True when the Node version `version` (`24.1.9` or `v24.1.9`) is MIN_NODE or later. */
 export function isNodeSupported(version: string): boolean {
   const [major, minor] = version.replace(/^v/, '').split('.').map(Number)
   const [minMajor, minMinor] = MIN_NODE.split('.').map(Number)
@@ -1404,7 +1299,6 @@ export function isNodeSupported(version: string): boolean {
 // An older Node would skip the block below without a word, because `import.meta.main` is `undefined` there. So this check finds
 // the entry script from `process.argv[1]` instead: the real path of that file is `import.meta.filename` when this file is the entry.
 // The guard runs only on a Node that loads a `.ts` file without a flag: 22.18 or later on the 22 line, 23.6 or later on the 23 line.
-// An older Node stops with its own error before it reaches this line.
 const isEntryScript = () => {
   try {
     return realpathSync(process.argv[1] ?? '') === import.meta.filename
@@ -1433,7 +1327,6 @@ if (import.meta.main) {
   }
   if (flags.palette !== undefined && flags.palette !== 'lbc' && flags.palette !== 'm3') usageError(`La palette « ${flags.palette} » n’existe pas : « lbc » et « m3 » sont connues.`)
   const palette = flags.palette as Palette | undefined
-  // `--palette m3` writes next to the default site unless `--out` says otherwise.
   const outDir = flags.out ?? (palette === 'm3' ? 'dist/dsds-m3' : 'dist/dsds')
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()

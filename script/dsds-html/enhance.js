@@ -1,10 +1,3 @@
-// Small touches, none of them needed to read a page: the theme switch, the navigation drawer of a narrow window, the section on screen
-// marked in the tabs and the list "Sur cette page", the current entry centred in the sidebar, a copy button on code blocks,
-// and a copy of the link of a rule. It reads no index.
-// Markup, written by build-dsds-html.ts: the app bar header.top, the link a.menu-link, the sidebar nav.side with a.current, its
-// .drawer-close link and the a.scrim after it, the links of .tabs and .toc, every pre and every .rule[id]. The script adds
-// button.copy, button.theme-toggle, a.permalink and the classes done, copied, scrolled and nav-open, which style.css styles
-// (except theme-toggle). The theme pick is kept in localStorage under dsds-theme, which the page reads before it paints.
 (() => {
   const flash = (button, text, back) => {
     button.textContent = text
@@ -14,8 +7,6 @@
   const copy = async (text) => {
     try { await navigator.clipboard.writeText(text); return true } catch { return false }
   }
-  // The list of entries is long: bring the current page into view inside the sidebar, without moving the page. The layout of the
-  // list settles in the first moments, so the position is set again until the reader scrolls the list.
   const side = document.querySelector('.side')
   const current = side?.querySelector('a.current')
   let touched = false
@@ -33,7 +24,6 @@
     button.addEventListener('click', async () => flash(button, (await copy(pre.innerText)) ? 'Copié' : 'Copie impossible', 'Copier'))
     pre.append(button)
   }
-  // The theme switch. The theme follows the system until the reader picks one, and the pick is kept in this browser.
   const root = document.documentElement
   const top = document.querySelector('.top')
   const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
@@ -53,12 +43,10 @@
       label()
     })
     top.append(toggle)
-    // A divider under the app bar once the page scrolls beneath it.
     const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 4)
     addEventListener('scroll', onScroll, { passive: true })
     onScroll()
   }
-  // The navigation drawer of a narrow window. Without JavaScript the link to #menu opens it through :target.
   const menu = document.querySelector('.menu-link')
   const closeButton = document.querySelector('.drawer-close a')
   const setDrawer = (open) => {
@@ -71,7 +59,6 @@
   for (const el of [closeButton, document.querySelector('.scrim')]) el?.addEventListener('click', (ev) => { ev.preventDefault(); setDrawer(false) })
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && root.classList.contains('nav-open')) setDrawer(false) })
   side?.addEventListener('click', (ev) => { if (ev.target.closest?.('a[href]:not(.drawer-close a)')) root.classList.remove('nav-open') })
-  // The section that is on screen, marked in the tabs and in the list "Sur cette page".
   const links = [...document.querySelectorAll('.toc a[href^="#"], .tabs a[href^="#"]')]
   const targets = [...new Set(links.map((a) => a.getAttribute('href').slice(1)))].map((id) => document.getElementById(id)).filter(Boolean)
   if (targets.length > 0 && 'IntersectionObserver' in window) {
@@ -84,7 +71,6 @@
     }, { rootMargin: '-72px 0px -60% 0px' })
     for (const t of targets) observer.observe(t)
   }
-  // The link of a rule to itself, shown on hover.
   for (const rule of document.querySelectorAll('.rule[id]')) {
     const link = document.createElement('a')
     link.className = 'permalink'

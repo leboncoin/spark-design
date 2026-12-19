@@ -1,5 +1,3 @@
-// The own DSDS to HTML generator (script/dsds-html/build-dsds-html.ts): reading a project, addresses, inline links, reused rules, relations,
-// pages, search, succession, loops, layout, images, the command line and the list of problem types.
 import assert from 'node:assert/strict'
 import { before as beforeAll, describe, test } from 'node:test'
 import { spawnSync } from 'node:child_process'
@@ -25,7 +23,6 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..', '..')
 
-// The few matchers this suite uses, on top of node:assert.
 const shown = (value: unknown) => JSON.stringify(value).slice(0, 200)
 const expect = (actual: any) => ({
   toBe: (expected: unknown) => assert.strictEqual(actual, expected),
@@ -267,7 +264,6 @@ id: outside
 name: Dehors
 `
 
-/** Writes the files, by path, into a new temporary folder, and returns the folder. */
 function writeTree(prefix: string, files: Record<string, string>): string {
   const root = mkdtempSync(join(tmpdir(), prefix))
   for (const [path, text] of Object.entries(files)) {
@@ -289,7 +285,6 @@ function makeProject(extra: Record<string, string> = {}): string {
   return join(root, 'docs/spark.dsds.yaml')
 }
 
-/** The test project with one more component file, that the base document refers to. */
 function makeProjectWith(name: string, yaml: string): string {
   const base = `${BASE}  - href: ./components/${name}.dsds.yaml\n    rel: file\n`
   return makeProject({ [`docs/components/${name}.dsds.yaml`]: yaml, 'docs/spark.dsds.yaml': base })
@@ -996,7 +991,6 @@ describe('the command line', () => {
 
   test('exits with 2 and names both versions when Node is too old, before it builds anything', () => {
     const cwd = writeTree('dsds-cli-', { 'dsds/spark.dsds.yaml': clean })
-    // The running Node is new enough, so a preload makes it report an older version.
     const fake = "data:text/javascript,Object.defineProperty(process.versions,'node',{value:'24.1.0'})"
     const result = spawnSync(process.execPath, ['--import', fake, SCRIPT], { cwd, encoding: 'utf8' })
     expect(result.status).toBe(2)
@@ -1133,8 +1127,6 @@ entries:
 })
 
 describe('the problem types', () => {
-  // Every type that the generator reports must be in the table of the code header and in the last table of dsds/README.md, and the
-  // reverse, so that a type added or removed on one side only fails here.
   const types = (rows: string, cell: RegExp) => [...rows.matchAll(cell)].map((m) => m[1]).sort()
   const source = readFileSync(join(import.meta.dirname, 'build-dsds-html.ts'), 'utf8')
   const reported = [...new Set(types(source, /\breport\([\w.]+, '([a-z-]+)'/g))].sort()
@@ -1171,7 +1163,6 @@ describe('the palette option', () => {
     expect(explicit).toBe(part)
     expect(material).not.toContain('palette-lbc.css')
     expect(existsSync(join(cwd, 'dist', 'dsds-m3', 'palette-lbc.css'))).toBe(false)
-    // Only the link differs: the markup, the default styles and the scripts are the same.
     expect(part.replace('\n<link rel="stylesheet" href="palette-lbc.css">', '').replace('content="#ffffff"', 'content="#fdf8ff"').replace('content="#202730"', 'content="#141218"')).toBe(material)
     expect(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8')).toBe(readFileSync(join(cwd, 'dist', 'dsds-m3', 'style.css'), 'utf8'))
     const unknown = run('--palette', 'nope')
@@ -1181,7 +1172,6 @@ describe('the palette option', () => {
 })
 
 describe('images', () => {
-  // A repository with the documents in dsds/ and the images next to them, like the real one.
   function imageProject(body: string, preview = '') {
     const root = writeTree('dsds-img-', {
       'pictures/tree.png': 'png',

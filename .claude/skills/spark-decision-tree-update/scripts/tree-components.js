@@ -1,4 +1,3 @@
-// Prints the components of each generated tree, read from the full .mmd of each stack in specs/decision-tree.
 // Usage: node tree-components.js (no argument; it finds the repository from its own path)
 // Output: one line per stack on stdout, "<stack>: <sorted component names>".
 // Exit codes: 0 on success, 1 when a .mmd file is missing (run the build first).
