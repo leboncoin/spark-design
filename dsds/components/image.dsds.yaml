@@ -4,7 +4,7 @@ name: Image
 description: Une image avec un repli, pour des photos et des cartes ; un composant d’Android.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - visual-assets
   preview:
@@ -37,7 +37,7 @@ sections:
     for: all
     items:
       - level: must
-        statement: Donner un texte alternatif à chaque image qui porte un sens, et aucun à une image décorative (contentDescription sur Android).
+        statement: Donner un texte alternatif à chaque image qui porte un sens, et aucun à une image décorative.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L194-L197
             role: Spark Android, Image, documentation du paramètre contentDescription
@@ -67,12 +67,12 @@ sections:
             role: Spark, page zeroheight, onglet Android
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
       - level: must
-        statement: Sur Android, donner à Image une largeur et une hauteur définies, par exemple avec size ou fillMaxWidth ; sans elles, Image signale une exception au SparkExceptionHandler.
+        statement: "Sur Android, donner à Image une largeur et une hauteur définies : sans elles, Image signale une erreur."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L21-L23
             role: Spark Android, documentation du paquet image, section Image
@@ -88,17 +88,23 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L135-L136
             role: Spark Android, documentation du paquet image, section Illustration
       - level: may
-        statement: Sur Android, arrondir l’image avec Modifier.clip avant de la passer à Image.
+        statement: Sur Android, arrondir l’image avant de la passer à Image.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L94
             role: Spark Android, documentation du paquet image, section Applying shape
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
       - level: may
-        statement: "Sur le web, afficher une image avec l’élément natif <img> et un attribut alt, car Spark n’a pas de composant Image : ses propres exemples de Card font ainsi."
+        statement: "Sur le web, afficher une image avec l’élément natif du navigateur (<dsds:spark#natif>) et un texte alternatif, car Spark n’a pas de composant Image : ses propres exemples de Card font ainsi."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.stories.tsx#L51-L55
             role: Spark web, exemple de Card, un élément img avec alt
       - level: may
-        statement: "Sur iOS, afficher une image chargée à l’exécution avec l’AsyncImage de SwiftUI, hors de Spark : Spark n’a pas de composant Image, et son composant Avatar emploie AsyncImage."
+        statement: "Sur iOS, afficher une image chargée à l’exécution avec le composant d’image de SwiftUI, hors de Spark : Spark n’a pas de composant Image, et son composant Avatar fait de même."
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Avatar/Sources/Core/View/Internal/Avatar.swift#L99
             role: Spark iOS, Avatar, AsyncImage
@@ -116,6 +122,45 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Paramètres et composants natifs par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur Android, donner le texte alternatif de Image par le paramètre contentDescription.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L194-L197
+            role: Spark Android, Image, documentation du paramètre contentDescription
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur Android, donner à Image une largeur et une hauteur définies, par exemple avec size ou fillMaxWidth ; sans elles, Image signale une exception au SparkExceptionHandler.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L21-L23
+            role: Spark Android, documentation du paquet image, section Image
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L288-L332
+            role: Spark Android, Image, contrôle de la taille définie
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.kt#L288-L332
+            note: Image signale une largeur ou une hauteur non bornée, ou un minimum nul, au SparkExceptionHandler.
+      - level: may
+        statement: Sur Android, arrondir l’image avec Modifier.clip avant de la passer à Image.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/Image.md#L94
+            role: Spark Android, documentation du paquet image, section Applying shape
+      - level: may
+        statement: "Sur le web, afficher une image avec l’élément natif <img> et un attribut alt, car Spark n’a pas de composant Image : ses propres exemples de Card font ainsi."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.stories.tsx#L51-L55
+            role: Spark web, exemple de Card, un élément img avec alt
+      - level: may
+        statement: "Sur iOS, afficher une image chargée à l’exécution avec l’AsyncImage de SwiftUI, hors de Spark : Spark n’a pas de composant Image, et son composant Avatar emploie AsyncImage."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Avatar/Sources/Core/View/Internal/Avatar.swift#L99
+            role: Spark iOS, Avatar, AsyncImage
   - kind: definitions
     for: all
     title: Anatomie
@@ -132,7 +177,7 @@ sections:
         definition: Le fond coloré derrière l’icône de repli.
       - id: part-4
         term: Shape
-        definition: L’arrondi, facultatif ; il se pose avec Modifier.clip.
+        definition: L’arrondi, facultatif.
   - kind: definitions
     for: all
     title: États
@@ -145,6 +190,18 @@ sections:
         definition: Une icône sur un fond neutre, quand le modèle est nul ou vide, y compris quand le chargement échoue.
       - term: Erreur
         definition: Une icône d’avertissement sur un fond d’erreur, quand le chargement échoue.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Shape
+        definition: Se pose avec Modifier.clip.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: La photo d’un produit
+        description: Une annonce montre la photo du produit. Son texte alternatif est court et décrit le produit, sans répéter la légende. Une image purement décorative n’en a aucun.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/096e9f
     rel: relates-to

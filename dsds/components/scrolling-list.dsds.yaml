@@ -4,7 +4,7 @@ name: ScrollingList
 description: Une liste horizontale qui défile, avec des points d’arrêt et des contrôles facultatifs.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   preview:
@@ -32,6 +32,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: Ajouter ScrollingList.SkipButton, pour que le clavier puisse passer la liste entière.
@@ -54,11 +55,8 @@ sections:
             role: Spark, page zeroheight, onglet Design guidelines
         checks:
           - kind: manual
-  - kind: guidelines
-    for: all
-    items:
       - level: should
-        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords avec withFade, pour montrer qu’il reste du contenu.
+        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords, pour montrer qu’il reste du contenu.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L176
             role: Spark web, documentation Storybook de ScrollingList, section Accessibility
@@ -78,6 +76,17 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: should
+        statement: Quand les flèches sont cachées, ajouter un dégradé sur les bords avec withFade, pour montrer qu’il reste du contenu.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.doc.mdx#L176
+            role: Spark web, documentation Storybook de ScrollingList, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/scrolling-list/ScrollingList.tsx#L32-L35
+            role: Spark web, ScrollingList, prop withFade
   - kind: definitions
     for: all
     title: Anatomie
@@ -85,7 +94,7 @@ sections:
     items:
       - id: part-1
         term: ScrollingList.PrevButton, ScrollingList.NextButton
-        definition: "Les flèches gauche et droite, des IconButton de taille sm, de design filled et d’intent surface, avec une ombre. Une flèche désactivée devient invisible : au bord de la liste, sauf avec loop, ou quand la liste ne déborde pas."
+        definition: "Les flèches gauche et droite, des IconButton de petite taille, à fond plein et d’intent surface, avec une ombre. Une flèche désactivée devient invisible : au bord de la liste, sauf avec le défilement en boucle, ou quand la liste ne déborde pas."
       - id: part-2
         term: ScrollingList.SkipButton
         definition: Un bouton visible au clavier seulement, pour passer toute la liste.
@@ -93,12 +102,24 @@ sections:
         term: ScrollingList.Item
         definition: Un élément de la liste, qui garde sa largeur naturelle.
   - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: ScrollingList.PrevButton, ScrollingList.NextButton
+        definition: "Des IconButton de size sm, de design filled et d’intent surface. Une flèche désactivée est invisible : au bord de la liste, sauf avec loop, ou quand la liste ne déborde pas."
+  - kind: definitions
     for: all
     title: Conflit entre les sources
     items:
       - refs:
           - to: spark#scrolling-list-defaults
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une rangée de produits
+        description: Une rangée de produits semblables défile sans s’arrêter sur un élément, et un élément peut être coupé au bord. Au clavier, un bouton permet de passer la liste entière.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/215cff
     rel: relates-to

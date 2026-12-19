@@ -4,7 +4,7 @@ name: Meter
 description: Une barre horizontale qui montre une mesure dans une plage connue (un score, une complétude).
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -19,15 +19,10 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Afficher un score ou taux à un instant donné (ex. score qualité d’annonce, complétude de profil).
+        statement: "Utiliser un Meter pour afficher un score ou un taux à un instant donné (par exemple le score qualité d’une annonce, la complétude d’un profil) : une seule valeur proportionnelle, lue d’un coup d’œil."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L14
             role: Spark web, documentation Storybook de Meter, description
-          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
-            role: Spark, page zeroheight, onglet Overview, section Use cases
-      - level: should
-        statement: Utiliser un Meter pour une seule valeur proportionnelle, lue d’un coup d’œil.
-        evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
             role: Spark, page zeroheight, onglet Overview, section Use cases
       - level: should-not
@@ -38,12 +33,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/207b6b
             role: Spark, page zeroheight, onglet Design Guidelines, section Dos & Don’ts
       - level: should-not
-        statement: Éviter un Meter pour des données précises ou analytiques.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
-            role: Spark, page zeroheight, onglet Overview, section Use cases
-      - level: should-not
-        statement: Éviter un Meter pour une valeur au-dessus de 100 % ou pour un processus en plusieurs étapes.
+        statement: Éviter un Meter pour des données précises ou analytiques, pour une valeur au-dessus de 100 % ou pour un processus en plusieurs étapes.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/57e756-meter/b/0638d5
             role: Spark, page zeroheight, onglet Overview, section Use cases
@@ -56,9 +46,10 @@ sections:
             role: Spark, page zeroheight, onglet Overview, section Use cases
   - kind: guidelines
     for: all
+    title: Accessibilité et contenu
     items:
       - level: must
-        statement: Donner à chaque Meter un nom accessible, par un aria-label ou un Meter.Label.
+        statement: Donner à chaque Meter un nom accessible.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L108
             role: Spark web, documentation Storybook de Meter, section Accessibility
@@ -78,7 +69,7 @@ sections:
           - to: a11y-colors#color-not-alone
             rel: same-as
       - level: should
-        statement: Fournir value, min et max, qui donnent aria-valuenow, aria-valuemin et aria-valuemax, et les mettre à jour quand la valeur change.
+        statement: Annoncer aux lecteurs d’écran la valeur, le minimum et le maximum du Meter, et les mettre à jour quand la valeur change.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L110-L112
             role: Spark web, documentation Storybook de Meter, section Accessibility
@@ -117,6 +108,26 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: Donner à chaque Meter un nom accessible, par un aria-label ou un Meter.Label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L108
+            role: Spark web, documentation Storybook de Meter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L7-L31
+            role: Spark web, test de Meter, nom accessible par aria-label ou par Meter.Label
+        checks:
+          - kind: manual
+      - level: should
+        statement: Fournir value, min et max, qui donnent aria-valuenow, aria-valuemin et aria-valuemax, et les mettre à jour quand la valeur change.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.doc.mdx#L110-L112
+            role: Spark web, documentation Storybook de Meter, section Accessibility
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/meter/Meter.test.tsx#L7-L20
+            role: Spark web, test de Meter, aria-valuemin, aria-valuemax et aria-valuenow
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -130,17 +141,37 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: Meter.Track
+        term: Piste
         definition: La piste, qui représente la plage entière ; elle contient l’indicateur.
       - id: part-2
         term: Indicator
         definition: La partie active de la piste, proportionnelle à la valeur.
       - id: part-3
-        term: Meter.Label
-        definition: Le libellé, qui donne son nom accessible au Meter ; facultatif quand un aria-label le remplace.
+        term: Libellé
+        definition: Le libellé, qui donne son nom accessible au Meter ; facultatif quand un nom accessible est donné autrement.
       - id: part-4
-        term: Meter.Value
+        term: Valeur
+        definition: La valeur affichée, facultative.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Meter.Track
+        definition: La piste, qui représente la plage entière ; elle contient l’indicateur.
+      - term: Indicator
+        definition: La partie active de la piste, proportionnelle à la valeur.
+      - term: Meter.Label
+        definition: Le libellé, qui donne son nom accessible au Meter ; facultatif quand un aria-label le remplace.
+      - term: Meter.Value
         definition: La valeur affichée, facultative ; une fonction en enfant change son format.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: La complétude d’un profil
+        description: Le profil est complété à 75 %. Le Meter a un libellé court et la valeur « 75 % », arrondie à l’entier.
+      - title: L’envoi d’un fichier
+        description: Le fichier est en cours d’envoi. C’est une tâche en cours, donc un <dsds:progress> et non un Meter.
 alternatives:
   - to: progress
   - to: circular-meter

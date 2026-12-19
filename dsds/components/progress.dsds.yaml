@@ -4,7 +4,7 @@ name: Progress
 description: La progression d’un événement qui a un début et une fin.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -44,6 +44,7 @@ sections:
             role: Spark, page zeroheight, section Progress bar vs Meter
   - kind: guidelines
     for: all
+    title: Règles d’accessibilité
     items:
       - level: must
         statement: Respecter un contraste d’au moins 4,5:1 pour le texte et 3:1 pour la barre ; la barre annonce sa valeur (« Progress 50 % ») aux lecteurs d’écran.
@@ -52,6 +53,44 @@ sections:
             role: Spark, page zeroheight, onglet Web
         checks:
           - kind: manual
+      - level: must
+        statement: Donner à Progress un nom accessible qui dit le but de la barre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L108
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/ProgressBar/Sources/Core/Single/View/SwiftUI/SparkProgressBar.swift#L51
+            role: Spark iOS, SparkProgressBar, accessibilityLabel obligatoire
+        checks:
+          - kind: manual
+      - level: should
+        statement: Annoncer aux lecteurs d’écran la valeur, le minimum et le maximum de la barre, sauf la valeur quand elle est indéterminée, et les mettre à jour avec la barre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L110-L112
+            role: Spark web, documentation Storybook de Progress, section Accessibility
+      - level: should
+        statement: Montrer une durée inconnue par une barre sans valeur, et donner un libellé lisible de la valeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L87
+            role: Spark web, documentation Storybook de Progress, section Indeterminate
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L19-L22
+            role: Spark web, Progress, getValueLabel déprécié au profit de getAriaValueText
+      - level: should
+        refs:
+          - to: decision-loading#progress-bar
+            rel: same-as
+      - level: must-not
+        statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, utiliser <dsds:progress-tracker>."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L19
+            role: Spark web, documentation Storybook de Progress, avertissement
+          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
+            role: "Spark, page zeroheight, section Progress bar vs Meter ; la table cite « Multi-step form » parmi les usages typiques de la barre, ce que l’avertissement du code contredit : la règle suit le code"
+        checks:
+          - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
       - level: must
         statement: Donner à Progress un nom accessible qui dit le but de la barre, par un aria-label ou un Progress.Label.
         evidence:
@@ -73,30 +112,25 @@ sections:
             role: Spark web, documentation Storybook de Progress, section Indeterminate
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.tsx#L19-L22
             role: Spark web, Progress, getValueLabel déprécié au profit de getAriaValueText
-      - level: should
-        refs:
-          - to: decision-loading#progress-bar
-            rel: same-as
-      - level: must-not
-        statement: "Ne pas utiliser Progress comme indicateur d’étapes : il indique un événement dans le temps. Pour des étapes, utiliser <dsds:progress-tracker>."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress/Progress.doc.mdx#L16-L19
-            role: Spark web, documentation Storybook de Progress, avertissement
-          - href: https://spark.adevinta.com/1186e1705/p/89544a-progress-bar/b/1125df
-            role: "Spark, page zeroheight, section Progress bar vs Meter ; la table cite « Multi-step form » parmi les usages typiques de la barre, ce que l’avertissement du code contredit : la règle suit le code"
-        checks:
-          - kind: manual
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
-        term: Progress.Label, Progress.Track, Progress.Value
+        term: Libellé, piste et valeur
         definition: Le libellé, la piste et la valeur de la barre.
       - id: part-2
         term: Indicator
-        definition: La partie active de la piste, qui suit la progression ; elle boucle quand la valeur est nulle.
+        definition: La partie active de la piste, qui suit la progression ; elle boucle quand la durée est inconnue.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Progress.Label, Progress.Track, Progress.Value
+        definition: Le libellé, la piste et la valeur de la barre.
+      - term: Indicator
+        definition: La partie active de la piste ; elle boucle quand la valeur est nulle (value={null}).
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -104,6 +138,14 @@ sections:
       - refs:
           - to: spark#progress-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Le téléversement d’une grosse vidéo
+        description: La durée est prévisible et la personne attend. Un Progress montre l’avancement du téléversement.
+      - title: Le score d’une annonce
+        description: Un score décrit un état, il ne bouge pas dans le temps. C’est un <dsds:meter>, pas un Progress.
 alternatives:
   - to: progress-tracker
   - to: meter

@@ -4,7 +4,7 @@ name: BottomSheet
 description: "Une feuille qui glisse depuis le bas de l’écran, sur les apps : sur Android, Spark enveloppe la sheet de Material 3 ; sur iOS, il fournit des aides pour la sheet native de SwiftUI et d’UIKit."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -36,7 +36,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spark, page zeroheight, onglet Overview
       - level: should
-        statement: Utiliser la BottomSheet pour afficher un détail ou un résumé qui a besoin de la page courante comme contexte.
+        statement: Utiliser la BottomSheet pour afficher un détail ou un résumé qui a besoin de l’écran courant comme contexte.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e
             role: Spark, page zeroheight, onglet Overview
@@ -62,16 +62,17 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Comportement et accessibilité
     items:
       - level: should
-        statement: "Sur Android, utiliser BottomSheetScaffold pour une sheet persistante : elle reste au bas de l’écran, sans voile, et laisse interagir avec le contenu principal."
+        statement: "Sur Android, utiliser une sheet persistante quand elle doit rester au bas de l’écran : elle n’a pas de voile et laisse interagir avec le contenu principal."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/scaffold/BottomSheetScaffold.kt#L78
             role: Spark Android, BottomSheetScaffold
           - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/02056b
             role: Spark, page zeroheight, onglet Guidelines design
       - level: should
-        statement: "Sur iOS, laisser la hauteur de la sheet suivre son contenu (readHeight), sans dépasser la hauteur de l’écran (maxHeight)."
+        statement: "Sur iOS, laisser la hauteur de la sheet suivre son contenu, sans dépasser la hauteur de l’écran."
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/View-Height.swift#L54
             role: Spark iOS, readHeight, relève la hauteur du contenu pour régler le detent
@@ -93,7 +94,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/2778cf
             role: Spark, page zeroheight, onglet A11Y
       - level: may
-        statement: "Sur Android, omettre la poignée de glissement (dragHandle à null) : l’espace au-dessus du contenu se réduit alors de lui-même."
+        statement: "Sur Android, omettre la poignée de glissement : l’espace au-dessus du contenu se réduit alors de lui-même."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L95-L97
             role: Spark Android, BottomSheet, paramètre dragHandle facultatif
@@ -101,7 +102,7 @@ sections:
             role: Spark Android, SheetDefaults, espaces au-dessus du contenu avec et sans poignée
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
@@ -117,10 +118,49 @@ sections:
             href: https://github.com/leboncoin/spark-web/tree/main/packages/components/src
             role: inventory
             note: Le paquet @spark-ui/components n’exporte pas de bottom sheet.
+  - kind: guidelines
+    for: agent
+    title: Paramètres d’Android et d’iOS
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur Android, utiliser BottomSheetScaffold pour une sheet persistante : elle reste au bas de l’écran, sans voile, et laisse interagir avec le contenu principal."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/scaffold/BottomSheetScaffold.kt#L78
+            role: Spark Android, BottomSheetScaffold
+          - href: https://spark.adevinta.com/1186e1705/p/67d41e-bottom-sheet-apps-only/b/02056b
+            role: Spark, page zeroheight, onglet Guidelines design
+      - level: should
+        statement: "Sur iOS, laisser la hauteur de la sheet suivre son contenu (readHeight), sans dépasser la hauteur de l’écran (maxHeight)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/View-Height.swift#L54
+            role: Spark iOS, readHeight, relève la hauteur du contenu pour régler le detent
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/BottomSheet/Sources/Core/SwiftUI/PresentationDetent-MaxHeight.swift#L11
+            role: Spark iOS, PresentationDetent.maxHeight, detent à la hauteur maximale de l’écran
+      - level: may
+        statement: "Sur Android, omettre la poignée de glissement (dragHandle à null) : l’espace au-dessus du contenu se réduit alors de lui-même."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/BottomSheet.kt#L95-L97
+            role: Spark Android, BottomSheet, paramètre dragHandle facultatif
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/bottomsheet/SheetDefaults.kt#L52-L53
+            role: Spark Android, SheetDefaults, espaces au-dessus du contenu avec et sans poignée
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
+    items:
+      - term: Sheet modale (Android)
+        definition: Une sheet modale, avec une poignée de glissement par défaut, que l’on peut omettre, et son contenu.
+      - term: Sheet persistante (Android)
+        definition: Une mise en page qui porte la sheet persistante, avec son contenu, sa hauteur visible, le réglage du glissement, une barre du haut, une zone de snackbar et le contenu de l’écran.
+      - term: Mesure de la hauteur (iOS)
+        definition: Relève la hauteur du contenu pour régler la hauteur de la sheet.
+      - term: Hauteurs de la sheet (iOS)
+        definition: Donnent la hauteur du contenu, ou presque la hauteur de l’écran.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
     items:
       - term: BottomSheet (Android)
         definition: "Une sheet modale : onDismissRequest, sheetState, dragHandle (une poignée par défaut, null pour l’omettre) et le contenu. Elle demande l’opt-in à ExperimentalMaterial3Api."
@@ -131,8 +171,14 @@ sections:
       - term: Detents de UISheetPresentationController (iOS)
         definition: "expandedHeight(of:) et compressedHeight(of:) donnent la hauteur du contenu, maxHeight() presque la hauteur de l’écran."
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Trier une liste
+        description: Depuis une liste d’annonces, la personne touche « Trier ». Une BottomSheet propose les options de tri, sans quitter l’écran. Elle annonce son titre à l’ouverture, et le focus passe au premier élément interactif.
+  - kind: examples
+    for: agent
+    title: Exemples de code des apps
     items:
       - title: Une sheet sur Android
         description: |-

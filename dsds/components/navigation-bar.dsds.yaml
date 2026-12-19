@@ -4,7 +4,7 @@ name: NavigationBar
 description: La barre de navigation principale en bas de l’écran, entre trois et cinq destinations ; un composant d’Android, dont l’API est expérimentale.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - navigation
   group: component.navigation
@@ -22,6 +22,7 @@ sections:
             role: Spark Android, documentation de NavigationBar
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
         statement: Mettre trois à cinq NavigationBarItem dans une NavigationBar, chacun pour une seule destination.
@@ -36,7 +37,7 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L130-L137
             role: Spark Android, documentation de NavigationBarItem
       - level: may
-        statement: Passer alwaysShowLabel = false pour masquer le libellé des destinations inactives quand la place manque ; la destination active garde le sien.
+        statement: Masquer le libellé des destinations inactives quand la place manque ; la destination active garde le sien.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L205
             role: Spark Android, documentation du paquet appbar, section NavigationBar
@@ -46,13 +47,6 @@ sections:
     tags:
       - platform
     items:
-      - level: should
-        statement: "Sur Android, déclarer @OptIn(ExperimentalSparkApi::class) pour appeler NavigationBar : son API est expérimentale et peut changer."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L108-L110
-            role: Spark Android, NavigationBar marquée @ExperimentalSparkApi
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark-annotation/src/commonMain/kotlin/com/adevinta/spark/ExperimentalSparkApi.kt#L24-L29
-            role: Spark Android, ExperimentalSparkApi, un RequiresOptIn de niveau WARNING
       - level: should-not
         statement: "Sur le web, ne pas chercher de composant NavigationBar dans Spark : il n’existe pas."
         checks:
@@ -64,6 +58,28 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et API expérimentale d’Android
+    items:
+      - level: should
+        statement: "Sur Android, déclarer @OptIn(ExperimentalSparkApi::class) pour appeler NavigationBar : son API est expérimentale et peut changer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/NavigationBar.kt#L108-L110
+            role: Spark Android, NavigationBar marquée @ExperimentalSparkApi
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-annotation/src/commonMain/kotlin/com/adevinta/spark/ExperimentalSparkApi.kt#L24-L29
+            role: Spark Android, ExperimentalSparkApi, un RequiresOptIn de niveau WARNING
+      - level: may
+        statement: Passer alwaysShowLabel = false pour masquer le libellé des destinations inactives quand la place manque ; la destination active garde le sien.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L205
+            role: Spark Android, documentation du paquet appbar, section NavigationBar
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une app à quatre destinations
+        description: La barre en bas de l’écran a quatre destinations. La destination active montre son icône et son libellé. Les trois autres montrent leur icône, et leur libellé est recommandé.
 refs:
   - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md
     rel: source

@@ -1,10 +1,10 @@
 kind: component
 id: card-content
 name: Card.Content
-description: Le contenu d’une Card ; inset retire son remplissage par défaut.
+description: Le contenu d’une Card, avec son remplissage par défaut, qu’on peut retirer.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   group: component.layout
@@ -20,8 +20,24 @@ sections:
             role: Spark web, code de Card.Content, qui lit le contexte de Card (design, intent et hasType)
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - id: card-title
+        level: should
+        statement: Le titre de la carte est un titre de niveau 2 ou 3, placé dans Card.Content, et la carte le désigne comme son nom.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L147
+            role: Spark web, documentation Storybook de Card, section Heading Hierarchy
+      - level: may
+        statement: Le contenu de la carte peut se passer de son remplissage par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/card/Card.doc.mdx#L87
+            role: Spark web, documentation Storybook de Card, section Inset Content
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - id: card-title-aria
         level: should
         statement: Le titre de la carte est un titre h2 ou h3 dans Card.Content, et aria-labelledby le désigne.
         evidence:

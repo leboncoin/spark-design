@@ -4,7 +4,7 @@ name: ProgressTracker
 description: "Les étapes d’un parcours, avec leur état : faite, en cours, à venir."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -29,12 +29,13 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/549af2
             role: Spark, page zeroheight, section Use cases
       - level: should-not
-        statement: "Éviter ProgressTracker sans progression logique (navigation de contenu, résultats de recherche) et sur mobile quand il prend la place du contenu : préférer un titre de page ou un compteur d’étapes."
+        statement: "Éviter ProgressTracker sans progression logique (navigation de contenu, résultats de recherche) et sur mobile quand il prend la place du contenu : préférer un titre d’écran ou un compteur d’étapes."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/549af2
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: "Prévoir au moins 3 étapes selon la page de design, que le code n’impose pas : Android accepte de 2 à 6 étapes (règle Android plus bas, <dsds:spark#progress-tracker-variant>). Prévoir 3 ou 4 étapes au plus en vertical sur mobile ; préférer la version outlined sur un fond coloré, qui évite un manque de contraste."
@@ -44,13 +45,40 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: Un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
+        statement: Décrire le parcours par un nom accessible, pour les lecteurs d’écran.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L119
             role: Spark web, documentation Storybook de ProgressTracker, section Accessibility
   - kind: guidelines
     for: all
     title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur Android, passer de 2 à 6 étapes : hors de cette plage, le composant refuse ce nombre d’étapes."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L212-L220
+            role: Spark Android, ProgressTracker, require sur le nombre d’étapes
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L212-L220
+      - level: must
+        statement: "Sur Android, donner un libellé non vide à chaque étape de la version verticale : sinon le composant refuse l’étape."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L180-L184
+            role: Spark Android, ProgressTrackerColumn, require sur les libellés
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L180-L184
+      - level: should
+        statement: "Sur le web, garder l’usage du clavier du composant : les étapes se parcourent et s’activent au clavier."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L121-L125
+            role: Spark web, documentation Storybook de ProgressTracker, section Keyboard Interactions
+  - kind: guidelines
+    for: agent
+    title: Props, accessibilité et clavier
     tags:
       - platform
     items:
@@ -71,6 +99,11 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/progress/tracker/ProgressTracker.kt#L180-L184
       - level: should
+        statement: Sur le web, un aria-label sur la racine décrit le parcours, pour les lecteurs d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L119
+            role: Spark web, documentation Storybook de ProgressTracker, section Accessibility
+      - level: should
         statement: "Sur le web, garder les touches du composant : Tab déplace le focus vers l’étape suivante selon l’orientation, Espace et Entrée activent l’étape."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/progress-tracker/ProgressTracker.doc.mdx#L121-L125
@@ -82,15 +115,27 @@ sections:
     items:
       - id: part-1
         term: ProgressTracker
-        definition: "La liste des étapes. Sur le web, une navigation, ou un div avec readOnly ; sur Android, ProgressTrackerRow (horizontal) ou ProgressTrackerColumn (vertical) ; sur iOS, ProgressTrackerView."
+        definition: "La liste des étapes, en horizontal ou en vertical."
       - id: part-2
-        term: ProgressTracker.Step
-        definition: "Une étape, avec son état : faite, en cours ou à venir. Sur le web, un bouton dans un élément de liste, et l’étape en cours porte aria-current=\"step\"."
+        term: Étape
+        definition: "Une étape, avec son état : faite, en cours ou à venir."
       - id: part-3
-        term: ProgressTracker.StepIndicator
-        definition: "Le repère de l’étape : son numéro par défaut, ou une coche quand l’étape est faite ; complete et incomplete changent son contenu."
+        term: Repère de l’étape
+        definition: "Le repère de l’étape : son numéro par défaut, ou une coche quand l’étape est faite."
       - id: part-4
-        term: ProgressTracker.StepLabel
+        term: Libellé de l’étape
+        definition: Le libellé qui décrit l’étape.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: ProgressTracker
+        definition: "La liste des étapes. Sur le web, une navigation, ou un div avec readOnly ; sur Android, ProgressTrackerRow (horizontal) ou ProgressTrackerColumn (vertical) ; sur iOS, ProgressTrackerView."
+      - term: ProgressTracker.Step
+        definition: "Une étape, avec son état : faite, en cours ou à venir. Sur le web, un bouton dans un élément de liste, et l’étape en cours porte aria-current=\"step\"."
+      - term: ProgressTracker.StepIndicator
+        definition: "Le repère de l’étape : son numéro par défaut, ou une coche quand l’étape est faite ; complete et incomplete changent son contenu."
+      - term: ProgressTracker.StepLabel
         definition: Le libellé qui décrit l’étape.
   - kind: definitions
     for: all
@@ -99,6 +144,12 @@ sections:
       - refs:
           - to: spark#progress-tracker-variant
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un parcours en quatre étapes
+        description: "Le parcours est linéaire et séquentiel. La première étape est faite, la deuxième est en cours, les deux autres sont à venir."
 alternatives:
   - to: progress
 refs:

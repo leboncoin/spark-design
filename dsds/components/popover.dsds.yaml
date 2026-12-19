@@ -4,7 +4,7 @@ name: Popover
 description: Un conteneur flottant qui affiche un contenu en plus, lié à un déclencheur.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -56,6 +56,59 @@ sections:
             role: Spark, page zeroheight, section Usages
   - kind: guidelines
     for: all
+    title: Contenu et accessibilité
+    items:
+      - level: must
+        statement: Donner un nom au bouton de fermeture du Popover, pour les personnes qui utilisent un lecteur d’écran.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverCloseButton.tsx#L9-L12
+            role: Spark web, Popover.CloseButton, prop aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverCloseButton.tsx#L9-L12
+      - level: should
+        statement: Utiliser l’<dsds:spark#intent> surface (par défaut) ou info. Sur iOS, tous les autres intents sont dépréciés ; Spark web et Android les acceptent encore.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/Enum/PopoverIntent.swift#L13-L29
+            role: Spark iOS, PopoverIntent, tous les intents dépréciés sauf info et surface
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
+            role: Spark web, Popover, intent surface par défaut
+      - level: should
+        statement: Donner un nom au Popover avec son en-tête, pour les technologies d’assistance.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L87-L89
+            role: Spark web, documentation Storybook de Popover, partie Header
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverContent.tsx#L42
+            role: Spark web, Popover.Content, aria-labelledby
+      - level: may
+        statement: Ajouter une flèche pour relier visuellement le Popover à son déclencheur ; elle est facultative.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L101-L103
+            role: Spark web, documentation Storybook de Popover, partie Arrow
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, garder les touches usuelles d’un dialogue : Échap ferme le Popover et rend le focus à son déclencheur."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L177-L183
+            role: Spark web, documentation Storybook de Popover, section Keyboard Interactions
+      - level: should
+        statement: "Sur Android, laisser le focus d’accessibilité aller au premier élément du Popover, comme c’est le cas par défaut : sinon, les personnes qui utilisent une technologie d’assistance doivent balayer l’écran pour l’atteindre."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/popover/Popover.kt#L79-L83
+            role: Spark Android, documentation de Popover, paramètre focusable
+      - level: may
+        statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
+            role: Spark, page zeroheight « Overlays »
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     items:
       - level: must
         statement: Donner un aria-label à Popover.CloseButton.
@@ -66,30 +119,12 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverCloseButton.tsx#L9-L12
       - level: should
-        statement: Utiliser l’intent surface (par défaut) ou info. Sur iOS, tous les autres intents sont dépréciés ; Spark web et Android les acceptent encore.
-        evidence:
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Popover/Sources/Core/Enum/PopoverIntent.swift#L13-L29
-            role: Spark iOS, PopoverIntent, tous les intents dépréciés sauf info et surface
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.tsx#L9
-            role: Spark web, Popover, intent surface par défaut
-      - level: should
         statement: Donner un nom accessible au Popover avec Popover.Header, ou avec aria-labelledby sur Popover.Content.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L87-L89
             role: Spark web, documentation Storybook de Popover, partie Header
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/PopoverContent.tsx#L42
             role: Spark web, Popover.Content, aria-labelledby
-      - level: may
-        statement: Ajouter la flèche (Popover.Arrow) pour relier visuellement le Popover à son déclencheur ; elle est facultative.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L101-L103
-            role: Spark web, documentation Storybook de Popover, partie Arrow
-  - kind: guidelines
-    for: all
-    title: Règles par plateforme
-    tags:
-      - platform
-    items:
       - level: should
         statement: "Sur le web, garder les touches du patron WAI-ARIA Dialog : Espace et Entrée ouvrent et ferment le Popover, Tab et Maj+Tab déplacent le focus, Échap ferme le Popover et rend le focus à Popover.Trigger."
         evidence:
@@ -101,35 +136,51 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/popover/Popover.kt#L79-L83
             role: Spark Android, documentation de Popover, paramètre focusable
       - level: may
-        statement: Sur Android, une simple information sans action est un Tooltip, pas un Popover.
+        statement: Ajouter la flèche (Popover.Arrow) pour relier visuellement le Popover à son déclencheur ; elle est facultative.
         evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/96ff5d
-            role: Spark, page zeroheight « Overlays »
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/popover/Popover.doc.mdx#L101-L103
+            role: Spark web, documentation Storybook de Popover, partie Arrow
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
-        term: Popover.Trigger
+        term: Le déclencheur
         definition: Sur le web, le bouton qui ouvre et ferme le Popover ; le contenu se place contre lui par défaut.
       - id: part-2
-        term: Popover.Anchor
+        term: L’ancre
         definition: Sur le web, un élément facultatif contre lequel se place le contenu, quand ce n’est pas le déclencheur ; plusieurs déclencheurs peuvent ouvrir le même Popover.
+      - id: part-4
+        term: Le contenu
+        definition: La surface qui s’ouvre.
+      - id: part-5
+        term: L’en-tête
+        definition: Sur le web, l’en-tête du contenu, qui donne aussi son nom accessible au Popover.
+      - id: part-6
+        term: La flèche
+        definition: Sur le web, une flèche facultative qui relie le contenu à son ancre.
+      - id: part-7
+        term: Le bouton de fermeture
+        definition: Le bouton qui ferme le Popover. Sur Android, on peut l’afficher ou le masquer.
+  - kind: definitions
+    for: agent
+    title: Les parties et leurs noms
+    items:
+      - term: Popover.Trigger
+        definition: Le déclencheur, sur le web.
+      - term: Popover.Anchor
+        definition: L’ancre, sur le web.
       - id: part-3
         term: Popover.Portal
         definition: Sur le web, place le contenu dans le body.
-      - id: part-4
-        term: Popover.Content
+      - term: Popover.Content
         definition: La surface qui s’ouvre ; sur Android, c’est le paramètre popover, et sur iOS, le paramètre content de sparkPopover.
-      - id: part-5
-        term: Popover.Header
-        definition: Sur le web, l’en-tête du contenu, qui donne aussi son nom accessible au Popover.
-      - id: part-6
-        term: Popover.Arrow
-        definition: Sur le web, une flèche facultative qui relie le contenu à son ancre.
-      - id: part-7
-        term: Popover.CloseButton
+      - term: Popover.Header
+        definition: L’en-tête du contenu, sur le web, qui donne aussi son nom accessible au Popover.
+      - term: Popover.Arrow
+        definition: La flèche facultative, sur le web.
+      - term: Popover.CloseButton
         definition: Le bouton qui ferme le Popover ; sur Android, isDismissButtonEnabled l’affiche.
   - kind: definitions
     for: all
@@ -138,6 +189,12 @@ sections:
       - refs:
           - to: spark#popover-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une aide contextuelle
+        description: La personne ouvre une aide contextuelle depuis un bouton. Le Popover s’affiche contre ce bouton, avec un en-tête qui le nomme et un bouton de fermeture nommé. Il n’interrompt pas ce que la personne fait, et un seul Popover est ouvert à la fois.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/88a08c
     rel: relates-to

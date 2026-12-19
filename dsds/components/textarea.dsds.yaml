@@ -4,7 +4,7 @@ name: Textarea
 description: Un champ de saisie de texte long ; TextareaGroup lui ajoute des icônes.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,9 +30,60 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Donner un label visible au Textarea : le placeholder n’en tient pas lieu. Sur le web, le label reste dans un FormField.Label ; dans certains cas, le cacher à l’écran en l’enveloppant dans VisuallyHidden, pour que les lecteurs d’écran le lisent."
+        statement: "Donner un label visible au Textarea : le placeholder n’en tient pas lieu. Dans certains cas, le cacher à l’écran, pour que les lecteurs d’écran le lisent."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L138-L142
+            role: Spark web, documentation Storybook de Textarea, section Hidden label (« In certain cases, a visible label may not be necessary »)
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.stories.tsx#L62-L72
+            role: Spark web, story FieldHiddenLabel, un FormField.Label qui enveloppe VisuallyHidden
+          - href: https://spark.adevinta.com/1186e1705/p/85c535-select-web-only/b/48febf
+            role: Spark, page zeroheight de Select, onglet Design Guidelines (règle commune aux champs de saisie)
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
+            role: Spark, page zeroheight, onglet Web, section Content (Label) ; un champ de texte a toujours un label
+        checks:
+          - kind: manual
+      - level: should
+        statement: Afficher le nombre de caractères restants.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L128
+            role: Storybook de Spark web, Textarea, section Characters count
+      - level: should
+        statement: Quand le champ est dans un groupe, désactiver le groupe entier et non le champ seul.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L94
+            role: Storybook de Spark web, Textarea, section Disabled
+      - level: should
+        statement: Prévoir une largeur minimale de 280 et une hauteur minimale de 44, ou de 56 avec le label selon la plateforme.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
+            role: Spark, page zeroheight, onglet Web
+      - level: should
+        statement: Le bouton d’effacement est celui du Textarea sur le web et Android, mais celui du <dsds:form-field> sur iOS.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/TextareaClearButton.tsx#L11-L13
+            role: Spark web, TextareaClearButton, le bouton d’effacement du Textarea
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/MultilineTextField.kt#L144
+            role: Spark Android, MultilineTextField, l’icône d’effacement du champ
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L18
+            role: Spark iOS, SparkTextEditor, le bouton d’effacement vient du FormField
+      - level: may
+        statement: Sur le web, le champ est redimensionnable par défaut ; il peut aussi avoir une taille fixe. Android n’a pas de poignée de redimensionnement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L9
+            role: Spark web, Textarea, prop isResizable
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L104
+            role: Storybook de Spark web, Textarea, section Resizable
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, le label du Textarea reste dans un FormField.Label ; dans certains cas, le cacher à l’écran en l’enveloppant dans VisuallyHidden, pour que les lecteurs d’écran le lisent."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L138-L142
             role: Spark web, documentation Storybook de Textarea, section Hidden label (« In certain cases, a visible label may not be necessary »)
@@ -54,22 +105,8 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.doc.mdx#L94
             role: Storybook de Spark web, Textarea, section Disabled
-      - level: should
-        statement: Prévoir une largeur minimale de 280 et une hauteur minimale de 44, ou de 56 avec le label selon la plateforme.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/365c2e-text-area--text-view/b/879a6f
-            role: Spark, page zeroheight, onglet Web
-      - level: should
-        statement: Le bouton d’effacement est celui du Textarea sur le web et Android, mais celui du <dsds:form-field> sur iOS.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/TextareaClearButton.tsx#L11-L13
-            role: Spark web, TextareaClearButton, le bouton d’effacement du Textarea
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/MultilineTextField.kt#L144
-            role: Spark Android, MultilineTextField, l’icône d’effacement du champ
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/TextInput/Sources/Core/TextEditor/View/SwiftUI/SparkTextEditor.swift#L18
-            role: Spark iOS, SparkTextEditor, le bouton d’effacement vient du FormField
       - level: may
-        statement: Sur le web, laisser le champ redimensionnable (isResizable, vrai par défaut) ou le fixer avec isResizable à false. Android n’a pas de poignée de redimensionnement.
+        statement: Sur le web, laisser le champ redimensionnable (isResizable, vrai par défaut) ou le fixer avec isResizable à false.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/textarea/Textarea.tsx#L9
             role: Spark web, Textarea, prop isResizable
@@ -89,25 +126,49 @@ sections:
     items:
       - id: part-1
         term: Label
-        definition: "Visible, comme pour tout champ de saisie (le placeholder n’en tient pas lieu). Sur le web, il vient de FormField.Label, car Textarea n’a pas de prop label, et VisuallyHidden peut le cacher à l’écran ; sur Android, c’est le paramètre label de MultilineTextField, qui accepte null dans le code."
+        definition: Visible, comme pour tout champ de saisie (le placeholder n’en tient pas lieu). Sur le web, il peut être caché à l’écran.
       - id: part-2
         term: Marqueur obligatoire
-        definition: "Facultatif : un astérisque après le label, lu « label obligatoire » (required sur Android)."
+        definition: "Facultatif : un astérisque après le label, lu « label obligatoire »."
       - id: part-3
         term: Conteneur
-        definition: La zone de saisie (Textarea sur le web, MultilineTextField sur Android).
+        definition: La zone de saisie.
       - id: part-4
         term: Icône de tête
-        definition: Facultatif (TextareaGroup.LeadingIcon sur le web).
+        definition: Facultatif.
       - id: part-5
         term: Icône de fin ou bouton d’effacement
-        definition: Facultatif (TextareaGroup.TrailingIcon ou TextareaGroup.ClearButton sur le web).
+        definition: Facultatif.
       - id: part-6
         term: Texte d’aide
-        definition: Facultatif (FormField.HelperMessage sur le web, helper sur Android).
+        definition: Facultatif.
       - id: part-7
         term: Compteur de caractères
-        definition: Facultatif (FormField.CharactersCount sur le web, counter sur Android).
+        definition: Facultatif.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Label
+        definition: "Sur le web, il vient de FormField.Label, car Textarea n’a pas de prop label, et VisuallyHidden peut le cacher à l’écran ; sur Android, c’est le paramètre label de MultilineTextField, qui accepte null dans le code."
+      - term: Marqueur obligatoire
+        definition: required sur Android.
+      - term: Conteneur
+        definition: Textarea sur le web, MultilineTextField sur Android.
+      - term: Icône de tête
+        definition: TextareaGroup.LeadingIcon sur le web.
+      - term: Icône de fin ou bouton d’effacement
+        definition: TextareaGroup.TrailingIcon ou TextareaGroup.ClearButton sur le web.
+      - term: Texte d’aide
+        definition: FormField.HelperMessage sur le web, helper sur Android.
+      - term: Compteur de caractères
+        definition: FormField.CharactersCount sur le web, counter sur Android.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un commentaire libre
+        description: Pour laisser un commentaire, le Textarea a un label visible, et le nombre de caractères restants s’affiche sous le champ.
 uses:
   - to: form-field
 alternatives:

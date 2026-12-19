@@ -4,7 +4,7 @@ name: Carousel
 description: Un diaporama de contenus visuels ou textuels, à défilement horizontal.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - layout
   preview:
@@ -57,6 +57,86 @@ sections:
             role: Spark, page zeroheight, section Usage (When to not use)
   - kind: guidelines
     for: all
+    title: Règles d’usage
+    items:
+      - level: must
+        statement: Nommer les flèches précédent et suivant et chaque indicateur de page, avec un libellé lisible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L8
+            role: Spark web, Carousel.PageIndicator, prop aria-label obligatoire
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L208
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPageIndicator.tsx#L8
+      - level: must
+        statement: Garder un nombre impair d’indicateurs de page visibles, pour que le point actif reste au centre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L194
+            role: Spark web, documentation Storybook de Carousel, section Maximum number of page indicators
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur une image, garantir un contraste suffisant entre les indicateurs de page et le fond ; ajouter un dégradé ou une ombre quand il manque.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L134-L140
+            role: Spark web, documentation Storybook de Carousel, section Inset page picker
+        checks:
+          - kind: manual
+      - level: should
+        statement: Nommer chaque slide, avec un libellé lisible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L206
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+      - level: should
+        statement: Quand les slides ne peuvent pas recevoir le focus (un carrousel d’images), garder les indicateurs de page, les flèches, ou les deux.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L207
+            role: Spark web, documentation Storybook de Carousel, section Accessibility
+      - level: should
+        statement: Donner à chaque indicateur de page un libellé qui dit sa page, par exemple « page X sur Y ».
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.stories.tsx#L94
+            role: Spark web, histoire Storybook de Carousel, aria-label des indicateurs
+      - level: should
+        statement: Laisser les flèches se cacher aux extrémités, la précédente au début et la suivante à la fin ; avec le défilement en boucle, elles restent visibles.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPrevButton.tsx#L22
+            role: Spark web, Carousel.PrevButton, classe disabled:invisible
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/useCarousel.ts#L67-L70
+            role: Spark web, useCarousel, canScrollPrev et canScrollNext avec loop
+      - level: should
+        statement: Garder les indicateurs de page hors de la zone de défilement.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L58-L60
+            role: Spark web, documentation Storybook de Carousel, section Viewport
+      - level: should
+        statement: Sur une image sombre, choisir l’<dsds:spark#intent> surface pour les indicateurs de page ; sinon garder support.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L128-L132
+            role: Spark web, documentation Storybook de Carousel, section Inset page picker
+      - level: should
+        statement: Quand la personne demande de réduire les animations, rendre le défilement instantané.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L165-L168
+            role: Spark web, documentation Storybook de Carousel, section Scroll behavior
+  - kind: guidelines
+    for: all
+    title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-ios
+            rel: same-as
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
     items:
       - level: must
         statement: Donner un aria-label à Carousel.PrevButton, à Carousel.NextButton et à chaque Carousel.PageIndicator.
@@ -75,13 +155,6 @@ sections:
             role: Spark web, documentation Storybook de Carousel, section Maximum number of page indicators
         checks:
           - kind: manual
-      - level: must
-        statement: Sur une image, garantir un contraste suffisant entre les indicateurs de page et le fond ; ajouter un dégradé ou une ombre quand il manque.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L134-L140
-            role: Spark web, documentation Storybook de Carousel, section Inset page picker
-        checks:
-          - kind: manual
       - level: should
         statement: Donner à chaque Carousel.Slide un aria-label ou un aria-labelledby.
         evidence:
@@ -98,7 +171,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.stories.tsx#L94
             role: Spark web, histoire Storybook de Carousel, aria-label des indicateurs
       - level: should
-        statement: Laisser les flèches se cacher aux extrémités, la précédente au début et la suivante à la fin ; avec loop, elles restent visibles.
+        statement: Laisser Carousel.PrevButton et Carousel.NextButton se cacher aux extrémités (classe disabled:invisible) ; avec loop, ils restent visibles.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselPrevButton.tsx#L22
             role: Spark web, Carousel.PrevButton, classe disabled:invisible
@@ -119,20 +192,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/Carousel.doc.mdx#L165-L168
             role: Spark web, documentation Storybook de Carousel, section Scroll behavior
-  - kind: guidelines
-    for: all
-    title: Disponibilité par plateforme
-    tags:
-      - platform
-    items:
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-ios
-            rel: same-as
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-android
-            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie
@@ -146,10 +205,22 @@ sections:
         definition: Précédent et suivant, des IconButton en flèche.
       - id: part-3
         term: Carousel.PagePicker, Carousel.PageIndicator
-        definition: Les points qui mènent à une page, un groupe qui se comporte comme un radiogroup ; facultatifs.
+        definition: Les points qui mènent à une page ; facultatifs.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Carousel.PagePicker, Carousel.PageIndicator
+        definition: Les points forment un groupe qui se comporte comme un radiogroup.
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un carrousel de produits
+        description: Un carrousel présente des images de produits, un à cinq éléments par vue. Les flèches et les points de page permettent de changer de vue. Sur une image sombre, les points prennent l’intent surface.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Un carrousel avec flèches et points
         description: |-

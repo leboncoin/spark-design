@@ -4,7 +4,7 @@ name: Tag
 description: Une étiquette près d’un autre composant, qui en dit le statut ou une propriété.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -32,16 +32,17 @@ sections:
             role: Spark, page zeroheight, onglet Overview, section When not to use
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "L’intent ai est réservé au contenu généré par une IA : ne pas l’utiliser pour autre chose."
+        statement: "La couleur de sens AI (<dsds:spark#intent>) est réservée au contenu généré par une IA : ne pas l’utiliser pour autre chose."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L64
             role: Spark Android, documentation de Tag, section Tag Ai
         checks:
           - kind: manual
       - level: should
-        statement: Réserver l’intent surface aux Tags posés sur une image ou une surface chargée ; ne pas l’utiliser sur un fond de couleur.
+        statement: Réserver la couleur de sens Surface aux Tags posés sur une image ou une surface chargée ; ne pas l’utiliser sur un fond de couleur.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L38
             role: Spark Android, documentation de Tag, section Tag Intent Surface
@@ -66,7 +67,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/295e88
             role: Spark, page zeroheight, onglet Overview, section When to Use It
       - level: should-not
-        statement: "Éviter un aria-label qui diffère du texte visible, sans raison précise : le texte visible sert de nom accessible."
+        statement: "Éviter un nom accessible qui diffère du texte visible, sans raison précise : le texte visible sert de nom accessible."
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/44defd
             role: Spark, page zeroheight, onglet A11Y
@@ -77,6 +78,47 @@ sections:
             role: Spark, page zeroheight, onglet Overview, section When not to use
       - level: must-not
         statement: "Ne pas donner le focus à un Tag : il est non interactif."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L43
+            role: Spark web, Tag, un span sans tabindex
+        checks:
+          - kind: manual
+      - level: must-not
+        statement: "Ne pas combiner la couleur de sens Surface avec un autre style que Filled, ni la couleur AI avec un autre style que Tinted : ces combinaisons n’existent pas."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.stories.tsx#L49-L52
+            role: Spark web, story Intent de Tag, les cas « N/A »
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/TagTinted.kt#L55-L57
+            role: Spark Android, TagTinted, surface refusé
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L23-L26
+            role: type-check
+            note: Les types TypeScript du paquet refusent surface hors de filled ; aucun type ne refuse ai hors de tinted.
+          - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: "L’intent ai est réservé au contenu généré par une IA : ne pas l’utiliser pour autre chose."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L64
+            role: Spark Android, documentation de Tag, section Tag Ai
+        checks:
+          - kind: manual
+      - level: should
+        statement: Réserver l’intent surface aux Tags posés sur une image ou une surface chargée ; ne pas l’utiliser sur un fond de couleur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/tags/Tag.md#L38
+            role: Spark Android, documentation de Tag, section Tag Intent Surface
+      - level: should-not
+        statement: "Éviter un aria-label qui diffère du texte visible, sans raison précise : le texte visible sert de nom accessible."
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/295e88-tag/b/44defd
+            role: Spark, page zeroheight, onglet A11Y
+      - level: must-not
+        statement: "Ne pas donner le focus à un Tag : c’est un span sans tabindex."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.tsx#L43
             role: Spark web, Tag, un span sans tabindex
@@ -97,12 +139,59 @@ sections:
           - kind: manual
   - kind: definitions
     for: all
+    title: Les styles
+    items:
+      - id: style-filled
+        term: Filled
+        definition: Fond plein. C’est le style par défaut.
+      - id: style-outlined
+        term: Outlined
+        definition: Fond de surface, contour et texte colorés.
+      - id: style-tinted
+        term: Tinted
+        definition: Fond plein en teinte claire.
+  - kind: definitions
+    for: all
+    title: Les couleurs de sens
+    items:
+      - id: intent-main
+        term: Main
+        definition: Les informations les plus importantes.
+      - id: intent-surface
+        term: Surface
+        definition: Un tag posé sur une image ou une surface chargée ; avec le style Filled seulement.
+      - id: intent-support
+        term: Support
+        definition: Une information mise en avant. C’est la couleur par défaut sur le web et sur Android.
+      - id: intent-alert
+        term: Alert
+        definition: Un retour négatif.
+      - id: intent-accent
+        term: Accent
+        definition: Un composant visuellement accentué.
+      - id: intent-ai
+        term: AI
+        definition: Un contenu produit ou aidé par une IA ; avec le style Tinted seulement.
+      - id: intent-success
+        term: Success
+        definition: Un retour positif.
+      - id: intent-danger
+        term: Danger
+        definition: Un retour négatif et dangereux.
+      - id: intent-info
+        term: Info
+        definition: Un retour informatif.
+      - id: intent-neutral
+        term: Neutral
+        definition: Un retour neutre.
+  - kind: definitions
+    for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
         term: Conteneur
-        definition: "Un span non focalisable, réglé par design, intent, size et shape (rounded par défaut)."
+        definition: Le fond du tag. Il n’est pas focalisable, et sa forme par défaut est arrondie.
       - id: part-2
         term: Texte
         definition: Le libellé du tag, court.
@@ -116,9 +205,29 @@ sections:
       - refs:
           - to: spark#tag-spec-code
             rel: same-as
+  - kind: definitions
+    for: agent
+    title: Les styles et les couleurs de sens dans le code
+    items:
+      - term: Style
+        definition: La prop design (filled, outlined ou tinted). Défaut filled.
+      - term: Couleur de sens
+        definition: La prop intent (main, surface, support, alert, accent, ai, success, danger, info ou neutral). Défaut support sur le web et sur Android, main sur iOS.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Conteneur
+        definition: Un span non focalisable, réglé par design, intent, size et shape (rounded par défaut).
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un statut sur une carte
+        description: Un Tag court dit le statut du contenu. Il n’est pas cliquable. Pour un filtre à choisir, l’écran utilise une <dsds:chip>.
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Design et intent
         description: |-

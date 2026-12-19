@@ -4,7 +4,7 @@ name: Switch
 description: Basculer entre deux états, activé ou non.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,9 +30,10 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: "Sur le web, donner un libellé au Switch, par ses enfants ou par <dsds:form-field> ; sans libellé, ajouter un aria-label."
+        statement: Sur le web, donner un libellé au Switch, directement ou par <dsds:form-field>.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L95-L96
             role: Spark web, documentation Storybook de Switch, section Accessibility
@@ -42,7 +43,7 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L215-L218
             role: Spark Android, documentation de SwitchLabelled
       - level: should
-        statement: Sur le web, décrire le réglage par FormField.HelperMessage.
+        statement: Sur le web, décrire le réglage par un texte d’aide.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L75-L77
             role: Spark web, documentation Storybook de Switch, section Helper message
@@ -54,7 +55,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
-        statement: "Garder la couleur support du Switch : aucune plateforme n’expose d’intent."
+        statement: "Garder la couleur Support du Switch : aucune plateforme n’expose d’<dsds:spark#intent>."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/SwitchInput.styles.ts#L13
             role: Spark web, styles de SwitchInput, couleur support
@@ -63,7 +64,7 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Toggle/View/SwiftUI/SparkToggle.swift#L145-L151
             role: Spark iOS, SparkToggle, initialiseur sans paramètre d’intent
       - level: may
-        statement: Sur le web, reverse place le libellé à gauche, et checkedIcon et uncheckedIcon changent les icônes par défaut.
+        statement: Sur le web, le libellé peut être placé à gauche, et les icônes par défaut peuvent être changées.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L55-L65
             role: Spark web, documentation Storybook de Switch, sections Reverse et Icons
@@ -72,21 +73,21 @@ sections:
     title: Carte de sélection
     items:
       - level: should
-        statement: Sur Android, réserver Switch.Card à un réglage indépendant des autres, qui s’active ou se désactive seul.
+        statement: Sur Android, réserver la carte de sélection du Switch à un réglage indépendant des autres, qui s’active ou se désactive seul.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L172-L173
             role: Spark Android, documentation de Switch.Card
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
-        statement: Sur Android, afficher l’interrupteur de Switch.Card par défaut, pour montrer l’état activé ou désactivé.
+        statement: Sur Android, afficher l’interrupteur de la carte par défaut, pour montrer l’état activé ou désactivé.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L183-L185
             role: Spark Android, documentation de Switch.Card, paramètre toggle
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
             role: Spark, page zeroheight, onglet Design Guidelines
       - level: should
-        statement: Reprendre les tokens de contour, Support et désactivation (Dim) de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
+        statement: Reprendre les <dsds:spark#token> de contour, Support et désactivation (Dim) de la carte sans les surcharger, et les tokens de typographie Spark ; un texte personnalisé reste à 14 px au moins.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
             role: Spark, page zeroheight, onglet Design Guidelines
@@ -97,7 +98,7 @@ sections:
             role: Spark, page zeroheight, onglet Design Guidelines
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Tailles par plateforme
     tags:
       - platform
     items:
@@ -115,6 +116,39 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-android/blob/main/spark-catalog/src/main/kotlin/com/adevinta/spark/catalog/model/Components.kt#L631-L672
             role: inventory
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité
+    items:
+      - level: should
+        statement: "Sur le web, donner un libellé au Switch par ses enfants ou par <dsds:form-field> ; sans libellé, ajouter un aria-label."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L95-L96
+            role: Spark web, documentation Storybook de Switch, section Accessibility
+      - level: should
+        statement: Sur le web, décrire le réglage par FormField.HelperMessage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L75-L77
+            role: Spark web, documentation Storybook de Switch, section Helper message
+      - level: should
+        statement: Sur Android, réserver Switch.Card à un réglage indépendant des autres, qui s’active ou se désactive seul.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L172-L173
+            role: Spark Android, documentation de Switch.Card
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: should
+        statement: Sur Android, afficher l’interrupteur de Switch.Card par défaut, pour montrer l’état activé ou désactivé.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/Switch.kt#L183-L185
+            role: Spark Android, documentation de Switch.Card, paramètre toggle
+          - href: https://spark.adevinta.com/1186e1705/p/58a2c6-switch--toggle/b/862fab
+            role: Spark, page zeroheight, onglet Design Guidelines
+      - level: may
+        statement: Sur le web, reverse place le libellé à gauche, et checkedIcon et uncheckedIcon changent les icônes par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/switch/Switch.doc.mdx#L55-L65
+            role: Spark web, documentation Storybook de Switch, sections Reverse et Icons
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -136,6 +170,14 @@ sections:
       - id: part-3
         term: Feedback message
         definition: "Facultatif : le retour de l’état d’erreur d’une saisie invalide."
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un réglage de notifications
+        description: Le Switch « Notifications » applique la nouvelle valeur tout de suite, sans confirmation.
+      - title: Une suppression de compte
+        description: Supprimer un compte demande une confirmation. L’écran propose donc un Button et une fenêtre de confirmation, pas un Switch.
 uses:
   - to: form-field
 alternatives:

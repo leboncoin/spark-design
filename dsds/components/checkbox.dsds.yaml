@@ -4,7 +4,7 @@ name: Checkbox
 description: Choisir une ou plusieurs options indépendantes ; CheckboxGroup les réunit.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -30,6 +30,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: Dans un groupe obligatoire, l’astérisque se met sur le label du groupe.
@@ -39,12 +40,12 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: Donner un label à la Checkbox, par ses enfants ou par <dsds:form-field> ; sans label, ajouter un aria-label.
+        statement: Donner un label à chaque Checkbox, directement ou par <dsds:form-field>.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L177
             role: Spark web, documentation Storybook de Checkbox, section Accessibility
       - level: should
-        statement: Décrire la Checkbox ou le groupe par FormField.HelperMessage.
+        statement: Décrire la Checkbox ou le groupe par un texte d’aide.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L143-L147
             role: Spark web, documentation Storybook de Checkbox, section Helper message
@@ -54,7 +55,7 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L16
             role: Spark web, documentation Storybook de Checkbox
       - level: should
-        statement: Régler la couleur par intent ; sur Android et iOS, seuls support et l’erreur existent.
+        statement: Choisir la couleur de la case par l’<dsds:spark#intent> ; sur Android et iOS, seuls Support et Error existent.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/CheckboxInput.styles.ts#L17-L20
             role: Spark web, styles de CheckboxInput, intents
@@ -63,7 +64,7 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Common/SelectionControl/Enum/Public/SelectionControlsIntent.swift#L12-L14
             role: Spark iOS, SelectionControlsIntent, cas support et error
       - level: should
-        statement: Une case « Tout sélectionner » au-dessus de la liste prend l’état indeterminate quand la sélection est partielle.
+        statement: Une case « Tout sélectionner » au-dessus de la liste prend l’état indéterminé quand la sélection est partielle.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
@@ -88,15 +89,8 @@ sections:
             role: Spark iOS, CheckboxConstants, size
           - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design
-      - level: should
-        statement: "Pour une case personnalisée, reprendre soi-même le patron WAI-ARIA Checkbox à trois états (aria-checked vaut true, false ou mixed) et la touche Espace : le composant ne le fait plus."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L134
-            role: Spark web, documentation Storybook de Checkbox, section Custom implementation
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L179-L183
-            role: Spark web, documentation Storybook de Checkbox, sections Accessibility et Keyboard Interactions
       - level: may
-        statement: checked peut valoir indeterminate ; Android (ToggleableState.Indeterminate) et iOS (CheckboxSelectionState.indeterminate) ont le même état.
+        statement: Une case peut prendre l’état indéterminé, le même sur le web, sur Android et sur iOS.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L84
             role: Spark web, documentation Storybook de Checkbox, section Controlled
@@ -105,7 +99,7 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Checkbox/Enum/Public/CheckboxSelectionState.swift#L10-L17
             role: Spark iOS, CheckboxSelectionState
       - level: may
-        statement: Sur le web, icon et indeterminateIcon changent les icônes de la case.
+        statement: Sur le web, les icônes de la case cochée et de la case indéterminée peuvent être changées.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/CheckboxInput.tsx#L18-L25
             role: Spark web, CheckboxInput, props icon et indeterminateIcon
@@ -155,7 +149,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design, section Selection card
       - level: should
-        statement: Reprendre les tokens existants de contour, Support et de désactivation (Dim) de la carte, et les tokens de typographie Spark.
+        statement: Reprendre les <dsds:spark#token> existants de contour, Support et de désactivation (Dim) de la carte, et les tokens de typographie Spark.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox/b/87509e
             role: Spark, page zeroheight, onglet Guideline Design, section Selection card
@@ -175,7 +169,7 @@ sections:
             role: Spark iOS, SelectionCardOrientation
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
@@ -193,6 +187,53 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/index.ts#L1-L2
             role: inventory
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: should
+        statement: "Sur le web, donner un label à la Checkbox par ses enfants ou par <dsds:form-field> ; sans label, ajouter un aria-label."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L177
+            role: Spark web, documentation Storybook de Checkbox, section Accessibility
+      - level: should
+        statement: Sur le web, décrire la Checkbox ou le groupe par FormField.HelperMessage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L143-L147
+            role: Spark web, documentation Storybook de Checkbox, section Helper message
+      - level: should
+        statement: Sur le web, régler la couleur par la prop intent.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/CheckboxInput.styles.ts#L17-L20
+            role: Spark web, styles de CheckboxInput, intents
+      - level: should
+        statement: Sur Android, le paramètre error choisit l’intent de la case ; sur iOS, SelectionControlsIntent n’a que les cas support et error.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/CheckBox.kt#L105
+            role: Spark Android, Checkbox, le paramètre error choisit l’intent
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Common/SelectionControl/Enum/Public/SelectionControlsIntent.swift#L12-L14
+            role: Spark iOS, SelectionControlsIntent, cas support et error
+      - level: should
+        statement: "Pour une case personnalisée, reprendre soi-même le patron WAI-ARIA Checkbox à trois états (aria-checked vaut true, false ou mixed) et la touche Espace : le composant ne le fait plus."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L134
+            role: Spark web, documentation Storybook de Checkbox, section Custom implementation
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L179-L183
+            role: Spark web, documentation Storybook de Checkbox, sections Accessibility et Keyboard Interactions
+      - level: may
+        statement: checked peut valoir indeterminate ; Android (ToggleableState.Indeterminate) et iOS (CheckboxSelectionState.indeterminate) ont le même état.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/Checkbox.doc.mdx#L84
+            role: Spark web, documentation Storybook de Checkbox, section Controlled
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/toggles/CheckBox.kt#L125
+            role: Spark Android, Checkbox.Standalone, paramètre state
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SelectionControls/Sources/Core/Components/Checkbox/Enum/Public/CheckboxSelectionState.swift#L10-L17
+            role: Spark iOS, CheckboxSelectionState
+      - level: may
+        statement: Sur le web, icon et indeterminateIcon changent les icônes de la case.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/checkbox/CheckboxInput.tsx#L18-L25
+            role: Spark web, CheckboxInput, props icon et indeterminateIcon
   - kind: definitions
     for: all
     title: Anatomie
@@ -207,6 +248,10 @@ sections:
       - id: part-3
         term: Checkbox label
         definition: Décrit l’information à cocher ou à décocher.
+  - kind: definitions
+    for: agent
+    title: Les composants par plateforme
+    items:
       - term: Checkbox et CheckboxGroup (web)
         definition: Checkbox est la case seule, avec son label en enfants ; CheckboxGroup réunit plusieurs cases et porte name, value ou defaultValue.
       - term: SparkCheckbox (iOS)
@@ -221,8 +266,16 @@ sections:
           - to: spark#checkbox-spec-code
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Les notifications d’un compte
+        description: La personne choisit les notifications qu’elle veut recevoir. Elle peut en cocher zéro, une ou plusieurs, donc chaque option est une Checkbox. L’astérisque d’un groupe obligatoire est sur le label du groupe.
+      - title: Une liste de filtres
+        description: Une case « Tout sélectionner » est au-dessus de la liste. Quand la personne coche seulement une partie des filtres, cette case prend l’état indéterminé.
+  - kind: examples
+    for: agent
+    title: Exemples de code
     items:
       - title: Sur le web, un groupe de cases
         description: |-

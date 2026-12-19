@@ -4,7 +4,7 @@ name: InputGroup
 description: Réunit un Input avec des addons, des icônes et un bouton d’effacement.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs
@@ -25,12 +25,12 @@ sections:
       - platform
     items:
       - level: should
-        statement: Sur le web, poser disabled sur InputGroup, pas sur Input.
+        statement: Sur le web, désactiver le groupe entier et non le champ seul.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L120
             role: Storybook, components-input, section Disabled
       - level: may
-        statement: Sur le web, state (alert, success, error) change le contour du groupe.
+        statement: Sur le web, l’état du champ (alerte, succès, erreur) change le contour du groupe.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L132
             role: Storybook, components-input, section State
@@ -47,6 +47,22 @@ sections:
             role: Spark iOS, SparkTextField, leftView, rightView, leftAddon et rightAddon sont des paramètres du champ
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/TextField.kt#L121-L122
             role: Spark Android, TextField, leadingContent et trailingContent sont des paramètres du champ
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur le web, poser disabled sur InputGroup, pas sur Input.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L120
+            role: Storybook, components-input, section Disabled
+      - level: may
+        statement: Sur le web, state (alert, success, error) change le contour du groupe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.doc.mdx#L132
+            role: Storybook, components-input, section State
   - kind: definitions
     for: all
     title: Anatomie
@@ -54,7 +70,7 @@ sections:
     items:
       - id: leading-addon
         term: InputGroup.LeadingAddon
-        definition: "Un addon avant le champ : un texte, une unité ou une action ; design text, inline ou solid."
+        definition: "Un addon avant le champ : un texte, une unité ou une action, dans l’un des trois styles text, inline ou solid."
         uses:
           - to: input-group-leading-addon
       - id: trailing-addon

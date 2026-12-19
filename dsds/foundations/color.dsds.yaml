@@ -1,19 +1,20 @@
 kind: entry
 id: color
 name: Couleurs
-description: "Les tokens de couleur sémantiques de Spark : une famille d’intent, puis un rôle. Aucune palette primitive n’est exposée en CSS."
+description: "Les tokens de couleur sémantiques de Spark : une famille d’intent, puis un rôle. Aucune palette primitive n’est exposée sur le web."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Choisir un token sémantique par rôle : la famille d’intent d’abord, puis le rôle (on-, -container, -variant). Jamais un hex, jamais une primitive (Clementine.500 n’existe pas)."
+        statement: "Choisir un token de couleur sémantique par rôle : la famille d’intent d’abord (voir <dsds:spark#intent>), puis le rôle (on-, -container, -variant). Jamais une valeur hexadécimale, jamais une couleur de palette (Clementine.500 n’existe pas)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
             role: "Spark web, thème Tailwind, --color-*: initial ; seuls les tokens du thème existent"
@@ -37,15 +38,22 @@ sections:
             role: Spark, page zeroheight « Are not the only way to display informations »
         checks:
           - kind: manual
+      - level: should
+        statement: Réserver la couleur focus à l’anneau de focus.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
+            role: Spark web, u-outline et u-outline-inset, outline-color focus
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L807
+            role: Spark Android, SparkColors, doc de focus
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Couleurs par plateforme
     tags:
       - platform
     items:
       - id: on-pair
         level: must
-        statement: "Sur le web, un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
+        statement: "Sur le web, un fond prend toujours le texte de sa propre paire : on-main sur main, on-error-container sur error-container. Sur surface ou background, on-surface ou on-background."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L152
             role: Storybook, Styling/Design Tokens, bg-main text-on-main
@@ -54,7 +62,7 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "Sur le web, l’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-1, text-main/dim-2. Pas bg-main/50."
+        statement: "Sur le web, l’opacité d’une couleur est un niveau dim posé sur la couleur, jamais un pourcentage libre. Voir <dsds:opacity>."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1670
             role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
@@ -63,7 +71,7 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: "Sur le web, les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
+        statement: "Sur le web, les états au survol ont leurs propres tokens : ne pas les recalculer."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L14
             role: Spark web, thème clair, --color-main-hovered
@@ -74,13 +82,6 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.doc.mdx
             role: Storybook, Styling/Themes - Contrast check ; chaque paire est testée, le score peut être Failed
-      - level: should
-        statement: "Réserver la couleur focus à l’anneau de focus. Sur le web, il se pose avec u-outline ou u-outline-inset."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
-            role: Spark web, u-outline et u-outline-inset, outline-color focus
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L807
-            role: Spark Android, SparkColors, doc de focus
       - level: should-not
         statement: "Sur le web, ne pas chercher les familles new, business ni service : le thème ne les a pas. Elles n’existent que sur Android et sur iOS."
         evidence:
@@ -108,6 +109,58 @@ sections:
             role: Spark Android, SparkColors, sans token hovered
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L14
             role: Spark web, thème clair, --color-main-hovered
+      - level: must-not
+        statement: "Sur le web, ne pas utiliser les couleurs basic ni danger. basic est supprimé au profit de support ; danger n’est pas une couleur du thème : la couleur d’une erreur est error."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: Spark web, thème Tailwind ; ni basic ni danger ne sont des tokens du thème
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/CHANGELOG.md#L731-L735
+            role: "Spark web, CHANGELOG de theme-utils : la famille de couleurs basic est supprimée, support la remplace"
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/contrastCheck.stories.tsx#L22
+            role: 'Spark web, story du contrast check, Tag avec intent="danger" ; une prop de composant, pas un token'
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L7
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+  - kind: guidelines
+    for: agent
+    title: Classes et variables du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, un fond prend son texte on- : bg-main text-on-main, bg-error-container text-on-error-container. Sur bg-surface ou bg-background, text-on-surface ou text-on-background."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L152
+            role: Storybook, Styling/Design Tokens, bg-main text-on-main
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L187
+            role: Storybook, Styling/Design Tokens, text-on-surface
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, l’opacité d’une couleur est un modificateur de dim : bg-overlay/dim-1, text-main/dim-2. Pas bg-main/50."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1670
+            role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight, onglet Overview
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, les états au survol ont leurs tokens (bg-main-hovered) : ne pas les recalculer."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/light-theme.css#L14
+            role: Spark web, thème clair, --color-main-hovered
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L88
+            role: Storybook, Styling/Design Tokens, bg-main-hovered
+      - level: should
+        statement: "Sur le web, l’anneau de focus se pose avec u-outline ou u-outline-inset."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
+            role: Spark web, u-outline et u-outline-inset, outline-color focus
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L807
+            role: Spark Android, SparkColors, doc de focus
       - level: must-not
         statement: "Sur le web, ne pas utiliser les tokens basic ni danger. basic est supprimé au profit de support ; danger n’est pas un token CSS : la couleur est error, et intent=\"danger\" reste la prop des composants."
         evidence:
@@ -140,12 +193,15 @@ sections:
         definition: "Les familles d’Android et d’iOS, absentes du web."
       - term: background, surface
         definition: Les fonds de base. surface a aussi surface-hovered, surface-inverse (et on-surface-inverse), surface-dark ; background a background-variant.
-      - term: outline, outline-high
-        definition: "Les contours : border-outline, border-outline-high."
-      - term: overlay
-        definition: "Le voile derrière une fenêtre. Sur le web, Dialog, Drawer et AlertDialog le posent en bg-overlay/dim-1 ; dim-3 ne sert qu’au voile de la fenêtre parente quand une fenêtre imbriquée s’ouvre. Android a scrim à la place. Voir <dsds:color.overlay>."
-      - term: focus, shadow
-        definition: "La couleur de l’anneau de focus (bg-focus) et celle des ombres (--color-shadow). Voir <dsds:color.focus>."
+      - id: outline-outline-high
+        term: outline, outline-high
+        definition: "Les contours : outline et outline-high."
+      - id: overlay
+        term: overlay
+        definition: "Le voile derrière une fenêtre. Sur le web, Dialog, Drawer et AlertDialog le posent au niveau dim-1 ; dim-3 ne sert qu’au voile de la fenêtre parente quand une fenêtre imbriquée s’ouvre. Android a scrim à la place. Voir <dsds:color.overlay>."
+      - id: focus-shadow
+        term: focus, shadow
+        definition: "La couleur de l’anneau de focus et celle des ombres. Voir <dsds:color.focus>."
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -157,12 +213,31 @@ sections:
     for: all
     title: Les thèmes
     items:
-      - term: light, dark
-        definition: Les thèmes Part, choisis par [data-theme].
+      - id: light-dark
+        term: light, dark
+        definition: Les thèmes Part, clair et sombre.
       - term: light-more-contrast, dark-more-contrast
         definition: "Les thèmes à contraste élevé : toutes les familles d’intent prennent une palette de gris, donc la couleur ne porte jamais le sens seule."
       - term: Pro
         definition: Des modes Pro existent dans Figma (police Plus Jakarta Sans) ; aucune source de tokens Pro publiée.
+  - kind: definitions
+    for: agent
+    title: Détails techniques des familles et des thèmes
+    items:
+      - term: outline, outline-high
+        definition: "Les classes de contour : border-outline, border-outline-high."
+      - term: overlay
+        definition: "Sur le web, Dialog, Drawer et AlertDialog posent le voile en bg-overlay/dim-1."
+      - term: focus, shadow
+        definition: "La couleur de l’anneau de focus (bg-focus) et celle des ombres (--color-shadow)."
+      - term: light, dark
+        definition: Les thèmes Part sont choisis par [data-theme].
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un message d’erreur
+        description: Le message a un fond error-container et son texte on-error-container. L’erreur n’est pas dite par la couleur seule, le texte du message la dit aussi.
 uses:
   - lbc-light
 refs:

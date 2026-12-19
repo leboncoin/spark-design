@@ -4,16 +4,19 @@ name: focus
 description: La couleur de l’anneau de focus.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: color
 sections:
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
     items:
       - level: should
-        statement: "Sur le web, poser l’anneau de focus avec u-outline ou u-outline-inset : ces utilitaires prennent déjà la couleur focus."
+        statement: "Sur le web, dessiner l’anneau de focus dans la couleur focus."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
             role: Spark web, u-outline et u-outline-inset, outline-color focus
@@ -26,6 +29,15 @@ sections:
             role: Spark Android, SparkColors, focus, onFocus et leurs variantes de conteneur
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Colors/Content/Focus/ColorsFocus.swift#L10-L14
             role: Spark iOS, ColorsFocus, focus, onFocus, focusContainer et onFocusContainer
+  - kind: guidelines
+    for: agent
+    title: Classes du web
+    items:
+      - level: should
+        statement: "Sur le web, poser l’anneau de focus avec u-outline ou u-outline-inset : ces utilitaires prennent déjà la couleur focus."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/utilities.css#L103-L114
+            role: Spark web, u-outline et u-outline-inset, outline-color focus
 refs:
   - to: color
     rel: relates-to

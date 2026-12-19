@@ -4,7 +4,7 @@ name: Avatar
 description: "La représentation d’une personne ou d’un compte : image, initiales ou icône."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - visual-assets
   preview:
@@ -32,9 +32,10 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: Un Avatar n’est interactif que si l’action est claire, avec une action principale ; sur le web jamais un conteneur cliquable générique, sur les apps un composant natif interactif.
+        statement: Un Avatar n’est interactif que si l’action est claire, avec une action principale.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
             role: Spark, page zeroheight, onglet Design guidelines
@@ -66,7 +67,7 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: "Donner un username à chaque Avatar : il devient le nom accessible de l’image."
+        statement: "Donner à chaque Avatar le nom de la personne ou du compte : le lecteur d’écran l’annonce comme nom de l’image."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarUser.tsx#L17-L22
             role: Spark web, Avatar.User, role img et aria-label tirés du username
@@ -74,7 +75,7 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/types.ts#L20
       - level: must
-        statement: Donner à Avatar.Action un ariaLabel qui dit l’action, par exemple « Modifier la photo de profil ».
+        statement: Donner au bouton d’action de l’Avatar un nom qui dit l’action, par exemple « Modifier la photo de profil ».
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
             role: Spark web, Avatar.Action, prop ariaLabel obligatoire
@@ -82,7 +83,7 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
       - level: should
-        statement: Réserver Avatar.Action aux grandes tailles, à partir de lg.
+        statement: Réserver le bouton d’action de l’Avatar aux grandes tailles, à partir de lg.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L88
             role: Spark web, documentation Storybook d’Avatar, section Action
@@ -94,19 +95,19 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarCompany.kt#L84-L85
             role: Spark Android, Avatar.Company, carré arrondi qui identifie une entreprise
       - level: should
-        statement: Garder la forme ronde pour une personne ; réserver la forme carrée (shape="square") à un compte professionnel, quand une règle produit le justifie.
+        statement: Garder la forme ronde pour une personne ; réserver la forme carrée à un compte professionnel, quand une règle produit le justifie.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/Avatar.tsx#L27
             role: Spark web, Avatar, forme circle par défaut
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L124-L126
             role: Spark web, documentation Storybook d’Avatar, section Shapes
       - level: should
-        statement: Une bordure se pose avec les tokens de bordure, en couleur surface ou outline.
+        statement: Une bordure se pose avec les <dsds:spark#token> de bordure, en couleur surface ou outline.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L98-L100
             role: Spark web, documentation Storybook d’Avatar, section Custom border
       - level: should
-        statement: "Passer onlineText avec isOnline : sans lui, le badge de présence n’a pas de nom accessible."
+        statement: "Donner un nom au badge de présence : sans nom, le lecteur d’écran ne peut pas l’annoncer."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L112
             role: Spark web, documentation Storybook d’Avatar, section Online Status
@@ -134,6 +135,66 @@ sections:
             role: Spark web, Avatar.Action, icône crayon par défaut
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/image/AvatarAddonScope.kt#L86
             role: Spark Android, iconButton, icône plus par défaut
+      - level: may
+        statement: Afficher un badge de présence sur l’Avatar.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L106
+            role: Spark web, documentation Storybook d’Avatar, section Online Status
+      - level: may
+        statement: "Quand l’image manque, utiliser Avatar.Placeholder : il montre l’initiale du nom par défaut, ou une icône."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L116-L120
+            role: Spark web, documentation Storybook d’Avatar, section Placeholder
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarPlaceholder.tsx#L35
+            role: Spark web, Avatar.Placeholder, children ou première lettre
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité
+    items:
+      - level: must
+        statement: Sur le web, ne jamais faire d’un Avatar interactif un conteneur cliquable générique.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
+            role: Spark, page zeroheight, onglet Design guidelines
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur les apps, faire d’un Avatar interactif un composant natif interactif.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/8342f3-avatar/b/906eb9
+            role: Spark, page zeroheight, onglet Design guidelines
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Donner un username à chaque Avatar : il devient le nom accessible de l’image."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarUser.tsx#L17-L22
+            role: Spark web, Avatar.User, role img et aria-label tirés du username
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/types.ts#L20
+      - level: must
+        statement: Donner à Avatar.Action un ariaLabel qui dit l’action, par exemple « Modifier la photo de profil ».
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
+            role: Spark web, Avatar.Action, prop ariaLabel obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarAction.tsx#L9-L13
+      - level: should
+        statement: Passer shape="square" pour la forme carrée d’un compte professionnel (la forme par défaut est circle).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/Avatar.tsx#L27
+            role: Spark web, Avatar, forme circle par défaut
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L124-L126
+            role: Spark web, documentation Storybook d’Avatar, section Shapes
+      - level: should
+        statement: "Passer onlineText avec isOnline : sans lui, le badge de présence n’a pas de nom accessible."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/avatar.doc.mdx#L104-L112
+            role: Spark web, documentation Storybook d’Avatar, section Online Status
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/avatar/AvatarOnlineBadge.tsx#L30-L35
+            role: Spark web, Avatar.OnlineBadge, aria-label tiré de onlineText
       - level: may
         statement: Utiliser isOnline pour afficher un badge de présence.
         evidence:
@@ -168,8 +229,16 @@ sections:
           - to: spark#avatar-spec-code
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Modifier sa photo de profil
+        description: L’avatar est rond. Un petit bouton crayon, en bas à droite, porte l’action « Modifier la photo de profil ». L’avatar lui-même n’est pas interactif.
+      - title: Un nom écrit à côté de l’avatar
+        description: Dans une conversation, le nom est déjà écrit à côté de l’avatar. L’avatar est décoratif, pour que le lecteur d’écran n’annonce pas deux fois la même personne.
+  - kind: examples
+    for: agent
+    title: Exemples de code
     items:
       - title: Sur le web, un avatar en ligne
         description: |-

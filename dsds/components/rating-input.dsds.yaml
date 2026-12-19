@@ -4,7 +4,7 @@ name: Rating
 description: "Une note de 0 à 5 en étoiles que la personne choisit. Pour montrer une note existante, voir RatingDisplay."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   group: component.data-inputs
@@ -29,9 +29,10 @@ sections:
             role: Spark, page zeroheight, section When Not to Use It
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Donner un nom accessible au Rating : un aria-label, ou le label d’un FormField. Un label masqué passe par VisuallyHidden."
+        statement: "Donner un nom accessible au Rating : un libellé direct, ou le label d’un FormField. Un label masqué reste accessible aux lecteurs d’écran."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.doc.mdx#L95
             role: Spark web, doc de Rating, section Accessibility
@@ -43,6 +44,22 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.doc.mdx#L57-L59
             role: Spark web, doc de Rating, section Form field
       - level: should
+        statement: "Donner un nom de champ au Rating, ou le placer dans un <dsds:form-field> qui en a un : sans nom de champ, aucune valeur ne part avec le formulaire."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L213-L215
+            role: Spark web, l’input caché n’existe que si le Rating a un name
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: "Donner un nom accessible au Rating : un aria-label, ou le label d’un FormField. Un label masqué passe par VisuallyHidden."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.doc.mdx#L95
+            role: Spark web, doc de Rating, section Accessibility
+        checks:
+          - kind: manual
+      - level: should
         statement: "Donner un name au Rating, ou le placer dans un <dsds:form-field> qui en a un : sans nom, aucune valeur ne part avec le formulaire."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/rating/Rating.tsx#L213-L215
@@ -50,6 +67,19 @@ sections:
   - kind: definitions
     for: all
     title: Accessibilité par plateforme
+    items:
+      - id: web
+        term: Web
+        definition: "Cinq étoiles à choisir. Seule l’étoile choisie, ou la première, est dans l’ordre de tabulation. Les flèches déplacent le focus et changent la note, Espace choisit l’étoile qui a le focus."
+      - id: android
+        term: Android
+        definition: "Un seul élément à curseur, de 0 à 5. Un lecteur d’écran ajuste la note, Maj et les flèches la changent au clavier, et un glissé horizontal la change avec un retour haptique."
+      - id: ios
+        term: iOS
+        definition: "Un seul élément, que le lecteur d’écran peut incrémenter ou décrémenter. Un toucher ou un glissé change la note, avec un retour haptique à chaque changement."
+  - kind: definitions
+    for: agent
+    title: Accessibilité par plateforme, détails techniques
     items:
       - term: Web
         definition: "Un radiogroup de cinq radio. Seule l’étoile choisie, ou la première, est dans l’ordre de tabulation. Les flèches déplacent le focus et changent la note, Espace choisit l’étoile qui a le focus."
@@ -64,12 +94,22 @@ sections:
     items:
       - id: part-1
         term: Rating
-        definition: "Le conteneur des étoiles. Sur le web, c’est un radiogroup qui porte le nom accessible et les états invalide et obligatoire ; sur Android, une ligne à curseur ; sur iOS, une pile horizontale."
+        definition: "Le conteneur des étoiles. Sur le web, il porte le nom accessible et les états invalide et obligatoire."
       - id: part-2
         term: Étoile
-        definition: "Cinq étoiles, de 1 à 5 ; sur le web, chacune est un radio, et la note est entière."
+        definition: "Cinq étoiles, de 1 à 5 ; sur le web, la note est entière."
       - id: part-3
         term: Champ caché
+        definition: "Sur le web, un champ caché qui envoie la note avec le formulaire ; il n’existe que si le Rating a un nom de champ."
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Rating
+        definition: "Sur le web, c’est un radiogroup qui porte le nom accessible et les états invalide et obligatoire ; sur Android, une ligne à curseur ; sur iOS, une pile horizontale."
+      - term: Étoile
+        definition: "Sur le web, chacune des cinq étoiles est un radio, et la note est entière."
+      - term: Champ caché
         definition: "Sur le web, un input caché qui envoie la note avec le formulaire ; il n’existe que si le Rating a un name."
   - kind: definitions
     for: all
@@ -81,6 +121,14 @@ sections:
       - refs:
           - to: spark#rating-reduced-motion
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Donner son avis
+        description: Après un achat, l’écran demande « Votre avis ». La personne choisit de 0 à 5 étoiles avec un Rating.
+      - title: Montrer une note existante
+        description: Pour afficher la note d’une annonce, l’écran utilise un <dsds:rating-display>, pas un Rating.
 uses:
   - to: form-field
 alternatives:

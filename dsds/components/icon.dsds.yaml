@@ -1,10 +1,10 @@
 kind: component
 id: icon
 name: Icon
-description: Enveloppe un glyphe SVG avec une taille et une couleur cohérentes.
+description: Affiche une icône (un glyphe SVG) avec une taille et une couleur cohérentes.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - visual-assets
   preview:
@@ -19,7 +19,7 @@ sections:
     framing: when-to-use
     items:
       - level: should
-        statement: Utiliser Icon pour dessiner un glyphe avec une taille et une couleur cohérentes avec le texte ; le SVG enveloppé est disponible dans la bibliothèque LBC Iconography.
+        statement: Utiliser Icon pour afficher une icône avec une taille et une couleur cohérentes avec le texte ; le SVG affiché par Icon est disponible dans la bibliothèque LBC Iconography.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L18-L20
             role: Spark web, Icon, commentaire du composant
@@ -47,12 +47,12 @@ sections:
             rel: same-as
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Règles par plateforme
     tags:
       - platform
     items:
       - level: must
-        statement: Sur iOS, pour une icône informative, mettre accessibilityHidden à false et donner un accessibilityLabel à SparkIcon, qui est masqué par défaut.
+        statement: Sur iOS, une icône est masquée au lecteur d’écran par défaut ; pour une icône informative, la rendre visible au lecteur et lui donner un label.
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L43-L48
             role: Spark iOS, SparkIcon, section Accessibility de la documentation
@@ -69,6 +69,52 @@ sections:
             role: Storybook, components-icon, section Accessibility
           - href: https://spark.adevinta.com/1186e1705/p/11373f
             role: Spark, page zeroheight, section Accessibility
+      - level: should
+        statement: Sur le web, régler la taille et la couleur de l’icône ; elle peut suivre la taille et la couleur du texte qui l’entoure.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L4-L33
+            role: Spark web, Icon, variantes size et intent
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L42-L56
+            role: Storybook, components-icon, sections Intent et Sizes
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight, sections Colors - Intent et Sizes
+      - level: should
+        statement: Sur le web, pour une couleur que les <dsds:spark#intent> ne proposent pas, poser la couleur sur l’élément qui contient l’icône ; l’icône la reprend.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.styles.tsx#L13
+            role: Spark web, Icon, intent current
+          - href: https://spark.adevinta.com/1186e1705/p/11373f
+            role: Spark, page zeroheight, section Colors - Intent
+      - level: should
+        statement: Sur Android, régler la taille de l’icône ; sans valeur, l’icône a la taille moyenne (Medium).
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/components/icons/Icon.kt#L58-L59
+            role: Spark Android, Icon, documentation du paramètre size
+      - level: should
+        statement: Sur iOS, régler la couleur et la taille de l’icône.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L34-L37
+            role: Spark iOS, SparkIcon, valeurs d’environnement iconIntent et iconSize
+  - kind: guidelines
+    for: agent
+    title: Props et réglages par plateforme
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur iOS, pour une icône informative, mettre accessibilityHidden à false et donner un accessibilityLabel à SparkIcon, qui est masqué par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L43-L48
+            role: Spark iOS, SparkIcon, section Accessibility de la documentation
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, donner le label de l’icône par la prop label.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.tsx#L12-L15
+            role: Spark web, Icon, prop label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon/Icon.doc.mdx#L48-L50
+            role: Storybook, components-icon, section Label
       - level: should
         statement: "Sur le web, régler la taille par size et la couleur par intent ; avec current, l’icône suit la taille et la couleur du texte."
         evidence:
@@ -95,6 +141,14 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Icon/Sources/Core/View/SparkIcon.swift#L34-L37
             role: Spark iOS, SparkIcon, valeurs d’environnement iconIntent et iconSize
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une croix qui ferme une fenêtre
+        description: La croix est seule, sans texte. Elle a le label « Fermer », car la même croix peut vouloir dire fermer ou supprimer.
+      - title: Une icône à côté d’un texte
+        description: L’icône est décorative, car un label visible la double. Le lecteur d’écran l’ignore.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/11373f
     rel: relates-to

@@ -4,7 +4,7 @@ name: InputOTP
 description: Un champ de saisie d’un code à usage unique, un caractère par case.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -45,7 +45,49 @@ sections:
             role: Spark, page zeroheight, onglet Overview
   - kind: guidelines
     for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: Sur le web, donner un nom accessible au code, avec un label dans un <dsds:form-field> ou, sans FormField, un libellé direct sur le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.tsx#L250-L267
+            role: Spark web, InputOTP, aria-labelledby du FormField ou aria-label sur le groupe
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L207-L208
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+      - level: should
+        statement: Sur le web, pour un code numérique, écarter les caractères non numériques et proposer le clavier adapté sur mobile.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input-otp/InputOTP.doc.mdx#L209-L210
+            role: Spark web, documentation Storybook de InputOTP, section Best Practices
+      - level: should
+        statement: Sur iOS, donner un libellé d’accessibilité au champ de code, pour que le lecteur d’écran dise de quel code il s’agit.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/View/Public/SparkInputOTP.swift#L97-L99
+            role: Spark iOS, SparkInputOTP, section Accessibility de la documentation
+      - level: may
+        statement: Sur iOS, régler le nombre de cases (4, 6 ou 8, six par défaut) et le type de code (chiffres par défaut, lettres ou alphanumérique).
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/View/Public/SparkInputOTP.swift#L85-L91
+            role: Spark iOS, SparkInputOTP, valeurs d’environnement digits et codeType
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/Enum/InputOTPDigits.swift#L13-L21
+            role: Spark iOS, InputOTPDigits, quatre, six ou huit chiffres
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/Enum/InputOTPCodeType.swift#L16-L24
+            role: Spark iOS, InputOTPCodeType, number, letter et alphanumeric
+  - kind: guidelines
+    for: all
     title: Disponibilité par plateforme
+    tags:
+      - platform
+    items:
+      - level: should-not
+        refs:
+          - to: shared-platform#absent-android
+            rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web et d’iOS
     tags:
       - platform
     items:
@@ -75,26 +117,34 @@ sections:
             role: Spark iOS, InputOTPDigits, quatre, six ou huit chiffres
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/InputOTP/Sources/Core/Enum/InputOTPCodeType.swift#L16-L24
             role: Spark iOS, InputOTPCodeType, number, letter et alphanumeric
-      - level: should-not
-        refs:
-          - to: shared-platform#absent-android
-            rel: same-as
   - kind: definitions
     for: all
     title: Anatomie sur le web
     context: anatomy
     items:
       - id: part-1
-        term: InputOTP
-        definition: Le conteneur, qui a role="group" pour que les cases forment une seule unité.
+        term: Champ de code
+        definition: Le conteneur, qui réunit les cases en une seule unité.
       - id: part-2
-        term: InputOTP.Group
+        term: Groupe de cases
         definition: Un groupe de cases, pour les séparer visuellement.
       - id: part-3
-        term: InputOTP.Slot
-        definition: Une case, qui affiche un seul caractère de la valeur ; son index vient de sa position.
+        term: Case
+        definition: Une case, qui affiche un seul caractère de la valeur ; son rang vient de sa position.
       - id: part-4
-        term: InputOTP.Separator
+        term: Séparateur
+        definition: Le séparateur visuel entre deux groupes de cases.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie sur le web
+    items:
+      - term: InputOTP
+        definition: Le conteneur, qui a role="group" pour que les cases forment une seule unité.
+      - term: InputOTP.Group
+        definition: Un groupe de cases, pour les séparer visuellement.
+      - term: InputOTP.Slot
+        definition: Une case, qui affiche un seul caractère de la valeur ; son index vient de sa position.
+      - term: InputOTP.Separator
         definition: Le séparateur visuel entre deux groupes de cases.
   - kind: definitions
     for: all
@@ -103,6 +153,14 @@ sections:
       - refs:
           - to: spark#input-otp-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un code reçu par SMS
+        description: Pour vérifier une action, la personne reçoit un code de 6 chiffres par SMS. Elle le saisit dans un InputOTP, et un serveur contrôle le code.
+      - title: Un mot de passe
+        description: Pour un mot de passe, l’écran utilise un Input standard, pas un InputOTP.
 uses:
   - to: form-field
 alternatives:

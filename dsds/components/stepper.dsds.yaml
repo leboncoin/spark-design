@@ -4,7 +4,7 @@ name: Stepper
 description: Un champ numérique avec des boutons pour augmenter ou diminuer la valeur.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -61,7 +61,7 @@ sections:
           - to: shared-a11y#icon-only-name
             rel: same-as
       - level: must
-        statement: "Sur le web, donner un aria-label à Stepper.DecrementButton et à Stepper.IncrementButton : le type des boutons l’exige."
+        statement: Sur le web, donner un nom accessible à chacun des boutons moins et plus.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/types.ts#L7-L10
             role: Spark web, StepperButtonProps, dérivé de IconButtonProps
@@ -73,9 +73,10 @@ sections:
             role: type-check
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: "Sur le web, nommer le Stepper : par le FormField.Label d’un FormField, ou, hors d’un FormField, par un aria-label sur Stepper, que le Stepper transmet au champ."
+        statement: "Sur le web, nommer le Stepper : par le label d’un FormField, ou, hors d’un FormField, par un libellé direct que le Stepper transmet au champ."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/StepperInput.tsx#L15-L16
             role: Spark web, Stepper.Input, aria-label retiré quand un FormField a un label
@@ -87,12 +88,12 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.doc.mdx#L130-L132
             role: Spark web, documentation Storybook de Stepper, section Form field
       - level: should
-        statement: "Sur iOS, appeler contextAccessibilityLabel pour dire ce que le Stepper règle : VoiceOver lit alors le contexte, puis l’action, pour chaque bouton."
+        statement: "Sur iOS, dire ce que le Stepper règle avec un libellé de contexte : VoiceOver lit alors le contexte, puis l’action, pour chaque bouton."
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L441-L453
             role: SparkStepper, contextAccessibilityLabel
       - level: should
-        statement: Sur Android, nommer le Stepper avec Stepper.NudgerForm ou Stepper.InputForm, dont le paramètre label est obligatoire ; les boutons n’ont pas de nom propre, la sémantique du Stepper les remplace dans Stepper.Nudger et le champ de saisie est le contrôle accessible dans Stepper.Input.
+        statement: Sur Android, nommer le Stepper avec un label, obligatoire dans la version à label de chaque variante (Nudger et Input). Les boutons n’ont pas de nom propre ; dans la variante Nudger, le Stepper les remplace, et dans la variante Input, le champ de saisie est le contrôle accessible.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.kt#L565-L567
             role: Spark Android, StepperFormScaffold, label dans la sémantique du Stepper
@@ -122,30 +123,91 @@ sections:
             role: SparkStepper, l’intervalle de répétition diminue
           - href: https://spark.adevinta.com/1186e1705/p/95f37c
             role: Spark, page zeroheight, sections Use cases et Comparative table
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité des plateformes
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, donner un aria-label à Stepper.DecrementButton et à Stepper.IncrementButton : le type des boutons l’exige."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/types.ts#L7-L10
+            role: Spark web, StepperButtonProps, dérivé de IconButtonProps
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.tsx#L7
+            role: Spark web, IconButtonProps, aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/icon-button/IconButton.tsx#L7
+            role: type-check
+      - level: should
+        statement: "Sur le web, nommer le Stepper : par le FormField.Label d’un FormField, ou, hors d’un FormField, par un aria-label sur Stepper, que le Stepper transmet au champ."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/StepperInput.tsx#L15-L16
+            role: Spark web, Stepper.Input, aria-label retiré quand un FormField a un label
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/stepper/Stepper.tsx#L55-L56
+            role: Spark web, Stepper, aria-label transmis au champ
+      - level: should
+        statement: "Sur iOS, appeler contextAccessibilityLabel pour dire ce que le Stepper règle : VoiceOver lit alors le contexte, puis l’action, pour chaque bouton."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Stepper/Sources/Core/View/SparkStepper.swift#L441-L453
+            role: SparkStepper, contextAccessibilityLabel
+      - level: should
+        statement: Sur Android, nommer le Stepper avec Stepper.NudgerForm ou Stepper.InputForm, dont le paramètre label est obligatoire ; les boutons n’ont pas de nom propre, la sémantique du Stepper les remplace dans Stepper.Nudger et le champ de saisie est le contrôle accessible dans Stepper.Input.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/Stepper.kt#L565-L567
+            role: Spark Android, StepperFormScaffold, label dans la sémantique du Stepper
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/internal/SparkNudger.kt#L97
+            role: Spark Android, Nudger, contentDescription vide des boutons
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/stepper/internal/SparkStepperInput.kt#L164
+            role: Spark Android, Stepper.Input, boutons visuels seulement
   - kind: definitions
     for: all
     title: Anatomie
     context: anatomy
     items:
       - id: part-1
-        term: Stepper.DecrementButton
-        definition: Le bouton moins, un IconButton, qui diminue la valeur.
+        term: Bouton moins
+        definition: Le bouton qui diminue la valeur.
       - id: part-2
-        term: Stepper.Input
+        term: Valeur
         definition: La valeur numérique, dans un champ.
       - id: part-3
-        term: Stepper.IncrementButton
+        term: Bouton plus
+        definition: Le bouton qui augmente la valeur.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Stepper.DecrementButton
+        definition: Le bouton moins, un IconButton, qui diminue la valeur.
+      - term: Stepper.Input
+        definition: La valeur numérique, dans un champ.
+      - term: Stepper.IncrementButton
         definition: Le bouton plus, un IconButton, qui augmente la valeur.
   - kind: definitions
     for: all
-    title: Variantes
+    title: Les variantes
+    items:
+      - term: Lecture seule (web)
+        definition: Le Stepper n’est pas interactif ; il n’affiche que la valeur.
+      - id: valeur-formatee-web
+        term: Valeur formatée (web)
+        definition: L’affichage de la valeur s’adapte, par exemple en pourcentage, en unité ou en montant.
+      - term: Implémentation personnalisée (web)
+        definition: Des boutons plus et moins avec leurs propres styles et icônes.
+      - term: Nudger (Android)
+        definition: La valeur est en lecture seule et ne change que par les boutons ; un appui long répète l’action en accélérant.
+      - term: Input (Android)
+        definition: Un champ éditable entre les boutons ; la valeur se saisit ou se change par les boutons, et un appui long répète l’action en accélérant.
+  - kind: definitions
+    for: agent
+    title: Les variantes et les props
     items:
       - term: Readonly (web)
         definition: La prop readOnly rend le Stepper non interactif ; il n’affiche que la valeur.
       - term: Valeur formatée (web)
         definition: formatOptions adapte l’affichage de la valeur, par exemple en pourcentage, en unité ou en montant.
-      - term: Implémentation personnalisée (web)
-        definition: Des boutons plus et moins avec leurs propres styles et icônes.
       - term: Stepper.Nudger (Android)
         definition: La valeur est en lecture seule et ne change que par les boutons ; un appui long répète l’action en accélérant.
       - term: Stepper.Input (Android)
@@ -154,14 +216,29 @@ sections:
     for: all
     title: Clavier
     items:
-      - term: Motif ARIA (web)
-        definition: Le Stepper suit le motif spinbutton de WAI-ARIA.
       - term: Haut, Bas (web)
         definition: Haut augmente la valeur, Bas la diminue.
       - term: Début, Fin (web)
         definition: Vont à la valeur minimale puis à la maximale, quand elles sont définies.
+      - id: maj-avec-haut-ou-bas-android
+        term: Maj avec Haut ou Bas (Android)
+        definition: Augmente ou diminue la valeur de la variante Nudger du Stepper.
+  - kind: definitions
+    for: agent
+    title: Clavier, détails techniques
+    items:
+      - term: Motif ARIA (web)
+        definition: Le Stepper suit le motif spinbutton de WAI-ARIA.
       - term: Maj avec Haut ou Bas (Android)
         definition: Augmente ou diminue la valeur du Stepper.Nudger qui porte Modifier.stepperSemantics.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Le nombre d’invités
+        description: Un écran de réservation demande le nombre d’invités avec un Stepper. Le bouton moins se désactive au minimum et le bouton plus au maximum.
+      - title: Un montant libre
+        description: Pour une valeur arbitraire, l’écran utilise un <dsds:input>, pas un Stepper.
 uses:
   - to: form-field
 alternatives:

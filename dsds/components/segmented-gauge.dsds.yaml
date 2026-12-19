@@ -4,7 +4,7 @@ name: SegmentedGauge
 description: Un indicateur non interactif à segments colorés qui montre un niveau sur une échelle.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -61,6 +61,54 @@ sections:
             role: Spark, page zeroheight, onglet Overview, section Usage (When not to use)
   - kind: guidelines
     for: all
+    title: Accessibilité et réglages
+    items:
+      - level: must
+        statement: "Donner à la jauge une alternative textuelle pour les lecteurs d’écran : une description visible, ou, sur le web, un nom accessible quand aucun libellé n’est associé."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.doc.mdx#L91-L92
+            role: Spark web, documentation Storybook de SegmentedGauge, section Accessibility
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L107-L110
+            role: Spark Android, SparkSegmentedGauge, description requise et sémantique fusionnée
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L228
+            role: Spark iOS, SparkSegmentedGauge, éléments d’accessibilité combinés
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Choisir 3 ou 5 segments : Spark Android et Spark iOS n’offrent que ces deux nombres, alors que Spark web accepte tout nombre de segments, sans limite."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/GaugeSegments.kt#L33-L39
+            role: Spark Android, GaugeSegments, 3 ou 5 segments
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/Enum/Public/SegmentedGaugeSegments.swift#L11-L12
+            role: Spark iOS, SegmentedGaugeSegments, three et five
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.tsx#L106
+            role: Spark web, SegmentedGauge, nombre de segments tiré de min et max
+      - level: should
+        statement: "Sans donnée, montrer l’état « sans donnée »."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.doc.mdx#L32-L34
+            role: Spark web, documentation Storybook de SegmentedGauge, section Indeterminate
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L305-L306
+            role: Spark Android, documentation de SegmentedGauge, type null sans segment rempli
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/Enum/Public/SegmentedGaugeType.swift#L43
+            role: Spark iOS, SegmentedGaugeType, noData
+      - level: should
+        statement: Sur le web, pour une couleur personnalisée, préférer les <dsds:spark#token> de couleur Spark, qui gardent un bon contraste en mode sombre et en contraste élevé.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.doc.mdx#L54-L58
+            role: Spark web, documentation Storybook de SegmentedGauge, section Custom colors
+      - level: should-not
+        statement: "Ne pas afficher la jauge à la verticale : ses segments restent alignés en ligne."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGaugeTrack.tsx#L19
+            role: Spark web, SegmentedGaugeTrack, segments en flex
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L118-L121
+            role: Spark Android, SparkSegmentedGauge, segments dans un Row
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L173
+            role: Spark iOS, SparkSegmentedGauge, segments dans un SparkHStack
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité par plateforme
     items:
       - level: must
         statement: "Donner à la jauge une alternative textuelle pour les lecteurs d’écran : une description visible, ou sur le web un aria-label quand aucun libellé n’est associé."
@@ -74,7 +122,7 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: "Choisir 3 ou 5 segments : Spark Android et Spark iOS n’offrent que ces deux nombres, alors que Spark web calcule le nombre de segments par max - min + 1, sans limite."
+        statement: "Spark web calcule le nombre de segments par max - min + 1, sans limite ; Spark Android et Spark iOS n’offrent que 3 ou 5 segments."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/GaugeSegments.kt#L33-L39
             role: Spark Android, GaugeSegments, 3 ou 5 segments
@@ -91,20 +139,6 @@ sections:
             role: Spark Android, documentation de SegmentedGauge, type null sans segment rempli
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/Enum/Public/SegmentedGaugeType.swift#L43
             role: Spark iOS, SegmentedGaugeType, noData
-      - level: should
-        statement: Sur le web, pour une couleur personnalisée, préférer les tokens de couleur Spark, qui gardent un bon contraste en mode sombre et en contraste élevé.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGauge.doc.mdx#L54-L58
-            role: Spark web, documentation Storybook de SegmentedGauge, section Custom colors
-      - level: should-not
-        statement: "Ne pas afficher la jauge à la verticale : ses segments restent alignés en ligne."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-gauge/SegmentedGaugeTrack.tsx#L19
-            role: Spark web, SegmentedGaugeTrack, segments en flex
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/gauge/SegmentedGauge.kt#L118-L121
-            role: Spark Android, SparkSegmentedGauge, segments dans un Row
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedGauge/Sources/Core/View/SwiftUI/SparkSegmentedGauge.swift#L173
-            role: Spark iOS, SparkSegmentedGauge, segments dans un SparkHStack
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -112,6 +146,14 @@ sections:
       - refs:
           - to: spark#segmented-gauge-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un niveau de prix
+        description: Le niveau de prix d’un produit est « modéré ». La jauge remplit quelques segments, sans afficher « 75 % ».
+      - title: Un produit sans donnée
+        description: Aucune donnée n’existe pour ce produit. La jauge montre l’état « sans donnée ».
 alternatives:
   - to: meter
   - to: circular-meter

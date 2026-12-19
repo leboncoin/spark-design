@@ -4,7 +4,7 @@ name: SegmentedControl
 description: Un jeu de boutons à bascule pour passer d’une vue à une autre, ou choisir parmi quelques options courtes.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - data-inputs
   preview:
@@ -54,7 +54,7 @@ sections:
           - href: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
             role: ARIA Authoring Practices Guide, patron Tabs
       - level: must-not
-        statement: "Ne jamais utiliser un SegmentedControl pour aller à une autre page : s’il change l’URL, c’est le mauvais composant (un lien, une navigation dédiée, ou une <dsds:card> qui redirige). Son rôle radio trompe alors les technologies d’assistance."
+        statement: "Ne jamais utiliser un SegmentedControl pour aller à une autre page : s’il change l’URL, c’est le mauvais composant (un lien, une navigation dédiée, ou une <dsds:card> qui redirige). Il trompe alors les technologies d’assistance."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L127-L131
             role: Spark web, documentation Storybook de SegmentedControl, section Accessibility
@@ -64,6 +64,7 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: "Sur le web, utiliser un SegmentedControl comme champ de formulaire seulement pour 2 à 4 options courtes, dans un <dsds:form-field> qui lui donne son label."
@@ -77,7 +78,7 @@ sections:
           - to: shared-a11y#icon-only-name
             rel: same-as
       - level: must
-        statement: "Sur le web, hors d’un <dsds:form-field>, donner un nom accessible au groupe : aria-label ou aria-labelledby sur SegmentedControl."
+        statement: "Sur le web, hors d’un <dsds:form-field>, donner un nom accessible au groupe."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L135
             role: Spark web, documentation Storybook de SegmentedControl, section Accessibility
@@ -95,7 +96,7 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: "Pour répartir les segments sur plusieurs lignes, utiliser rowLength sur le web et sur iOS (4 par ligne par défaut sur iOS), et SegmentedControl.Vertical sur Android (4 à 8 segments sur deux lignes)."
+        statement: "Pour répartir les segments sur plusieurs lignes, régler le nombre de segments par ligne sur le web et sur iOS (4 par ligne par défaut sur iOS), et prendre la variante verticale sur Android (4 à 8 segments sur deux lignes)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L103-L105
             role: Spark web, documentation Storybook de SegmentedControl, section Multi-row layout
@@ -104,7 +105,7 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L11-L18
             role: Spark Android, documentation de SegmentedControl, section Variants
       - level: should
-        statement: Sur Android, passer role = Role.Tab quand le SegmentedControl change toute une zone de contenu ; le rôle radio sert à choisir une valeur.
+        statement: Sur Android, donner le rôle d’onglet quand le SegmentedControl change toute une zone de contenu ; le rôle de bouton radio sert à choisir une valeur.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L71-L73
             role: Spark Android, documentation de SegmentedControl, section Role
@@ -115,7 +116,7 @@ sections:
       - platform
     items:
       - level: must
-        statement: Sur Android, SegmentedControl.Horizontal accepte de 2 à 5 segments et SegmentedControl.Vertical de 4 à 8 ; require lève une exception hors de cette plage.
+        statement: Sur Android, la variante horizontale accepte de 2 à 5 segments et la variante verticale de 4 à 8 ; le composant refuse un autre nombre.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
             role: Spark Android, SegmentedControl, plage de segments imposée par require
@@ -141,6 +142,69 @@ sections:
             role: Spark, page zeroheight, section Introduction
         checks:
           - kind: manual
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité des plateformes
+    items:
+      - level: must
+        statement: "Sur le web, hors d’un <dsds:form-field>, donner un nom accessible au groupe : aria-label ou aria-labelledby sur SegmentedControl."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L135
+            role: Spark web, documentation Storybook de SegmentedControl, section Accessibility
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur Android, SegmentedControl.Horizontal accepte de 2 à 5 segments et SegmentedControl.Vertical de 4 à 8 ; require lève une exception hors de cette plage.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
+            role: Spark Android, SegmentedControl, plage de segments imposée par require
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControlTokens.kt#L47-L56
+            role: Spark Android, SegmentedControlTokens, bornes de chaque variante
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.kt#L562-L564
+            role: require à l’exécution
+      - level: should
+        statement: "Pour répartir les segments sur plusieurs lignes, utiliser rowLength sur le web et sur iOS (4 par ligne par défaut sur iOS), et SegmentedControl.Vertical sur Android (4 à 8 segments sur deux lignes)."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L103-L105
+            role: Spark web, documentation Storybook de SegmentedControl, section Multi-row layout
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/SegmentedControl/Sources/Core/View/Public/SparkSegmentedControl.swift#L126-L134
+            role: Spark iOS, SparkSegmentedControl, section Row Length
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L11-L18
+            role: Spark Android, documentation de SegmentedControl, section Variants
+      - level: should
+        statement: Sur Android, passer role = Role.Tab quand le SegmentedControl change toute une zone de contenu ; le rôle radio sert à choisir une valeur.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/segmentedcontrol/SegmentedControl.md#L71-L73
+            role: Spark Android, documentation de SegmentedControl, section Role
+      - level: must-not
+        statement: "Ne jamais utiliser un SegmentedControl pour aller à une autre page : son rôle radio trompe alors les technologies d’assistance."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/segmented-control/SegmentedControl.doc.mdx#L127-L131
+            role: Spark web, documentation Storybook de SegmentedControl, section Accessibility
+          - href: https://spark.adevinta.com/1186e1705/p/049d6e
+            role: Spark, page zeroheight, sections Introduction et When to not use
+        checks:
+          - kind: manual
+  - kind: definitions
+    for: all
+    title: Les dispositions sur Android
+    items:
+      - id: layout-horizontal
+        term: Horizontale
+        definition: Les segments sont sur une ligne, de 2 à 5 segments.
+      - id: layout-vertical
+        term: Verticale
+        definition: Les segments sont répartis sur deux lignes, de 4 à 8 segments.
+  - kind: definitions
+    for: agent
+    title: Les dispositions sur Android et les composants
+    items:
+      - term: Horizontale
+        definition: SegmentedControl.Horizontal.
+      - term: Verticale
+        definition: SegmentedControl.Vertical.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -160,11 +224,27 @@ sections:
     context: anatomy
     items:
       - id: part-1
-        term: SegmentedControl.Item
-        definition: Un segment ; value obligatoire.
+        term: Segment
+        definition: Un segment ; il a une valeur obligatoire.
       - id: part-2
-        term: SegmentedControl.Indicator
+        term: Indicateur
         definition: Le marqueur du segment actif ; on peut ne pas le rendre.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: SegmentedControl.Item
+        definition: Un segment ; value obligatoire.
+      - term: SegmentedControl.Indicator
+        definition: Le marqueur du segment actif ; on peut ne pas le rendre.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Changer la vue d’une liste
+        description: Un écran d’annonces propose deux segments, « Liste » et « Grille ». La personne change la vue sans quitter l’écran.
+      - title: Filtrer par période
+        description: Un écran de statistiques propose trois segments, « Jour », « Semaine » et « Mois ». Le contenu de l’écran suit le segment choisi.
 alternatives:
   - to: radio-group
   - to: tabs

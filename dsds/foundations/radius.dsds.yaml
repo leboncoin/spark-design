@@ -1,19 +1,20 @@
 kind: entry
 id: radius
 name: Rayons
-description: Les rayons de coin de Spark, en classes rounded-*.
+description: Les rayons de coin de Spark, avec des alias pour quatre composants du web.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, choisir un rayon nommé : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        statement: "Sur le web, choisir un rayon nommé de Spark : 0, sm, md, lg, xl ou full. Un rayon hors du thème ne dessine rien."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133-L138
             role: Spark web, thème Tailwind, --radius-0 à --radius-full
@@ -25,7 +26,7 @@ sections:
             role: tailwind-theme
             note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
       - level: may
-        statement: "Sur le web, les composants ont leur alias de rayon : rounded-button, rounded-chip, rounded-input et rounded-tag."
+        statement: "Sur le web, le Button, le Chip, l’Input et le Tag ont chacun leur rayon de composant."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L141-L144
             role: Spark web, thème Tailwind, --radius-button, --radius-chip, --radius-input, --radius-tag
@@ -39,12 +40,12 @@ sections:
             role: Spark web, Tag, rounded-tag
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Rayons par plateforme
     tags:
       - platform
     items:
       - level: should
-        statement: "Lire le rayon dans le thème de chaque plateforme, sans reporter une valeur de l’une sur l’autre : sur Android, extraLarge n’a pas la valeur de rounded-xl du web ni de xLarge d’iOS."
+        statement: "Lire le rayon dans le thème de chaque plateforme, sans reporter une valeur de l’une sur l’autre : sur Android, extraLarge n’a pas la valeur de xl du web ni de xLarge d’iOS."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L137
             role: Spark web, thème Tailwind, --radius-xl
@@ -75,8 +76,39 @@ sections:
             href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Shape.kt#L78-L86
             role: inventory
             note: Les tokens du thème de Spark Android.
+  - kind: guidelines
+    for: agent
+    title: Classes du web
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, poser le rayon par sa classe nommée : rounded-0, rounded-sm, rounded-md, rounded-lg, rounded-xl, rounded-full."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133-L138
+            role: Spark web, thème Tailwind, --radius-0 à --radius-full
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1584
+            role: Storybook, Styling/Design Tokens, Border Radius Tokens
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L133
+            role: tailwind-theme
+            note: "Le thème Tailwind de Spark remplace les échelles par défaut : une classe hors du thème ne dessine rien."
+      - level: may
+        statement: "Sur le web, les composants ont leur alias de rayon : rounded-button, rounded-chip, rounded-input et rounded-tag."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L141-L144
+            role: Spark web, thème Tailwind, --radius-button, --radius-chip, --radius-input, --radius-tag
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/button/Button.styles.tsx#L89
+            role: Spark web, Button, rounded-button
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/chip/Chip.styles.tsx#L8
+            role: Spark web, Chip, rounded-chip
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/input/Input.styles.ts#L42
+            role: Spark web, Input, rounded-l-input et rounded-r-input
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/tag/Tag.styles.tsx#L31
+            role: Spark web, Tag, rounded-tag
   - kind: definitions
-    for: all
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: Web

@@ -4,7 +4,7 @@ name: Pagination
 description: Naviguer entre des pages de résultats.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - navigation
   preview:
@@ -27,9 +27,10 @@ sections:
             role: Spark, page zeroheight, introduction
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: visiblePageItems est un nombre impair, pour garder la page active au centre.
+        statement: Le nombre d’éléments de page visibles est impair, pour garder la page active au centre.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L105
             role: Spark web, documentation Storybook de Pagination, section Visible page items
@@ -38,7 +39,7 @@ sections:
         checks:
           - kind: manual
       - level: must
-        statement: Donner un aria-label à chaque page et à chaque déclencheur (précédent, suivant, première, dernière).
+        statement: Donner un nom accessible à chaque page et à chaque déclencheur (précédent, suivant, première, dernière).
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
             role: Spark web, Pagination.Item, prop aria-label obligatoire
@@ -46,7 +47,7 @@ sections:
           - kind: programmatic
             href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
       - level: should
-        statement: "Écrire des labels descriptifs : dire l’objectif (« Aller à la première page »), la page courante (« page X sur Y ») et la première ou la dernière page (« Première page, page 1 sur 10 »)."
+        statement: "Écrire des libellés descriptifs : dire l’objectif (« Aller à la première page »), la page courante (« page X sur Y ») et la première ou la dernière page (« Première page, page 1 sur 10 »)."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L208-L214
             role: Spark web, documentation Storybook de Pagination, section Accessibility
@@ -73,7 +74,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/311949
             role: Spark, page zeroheight, section Dos & Don’ts
       - level: may
-        statement: Passer noEllipsis quand la place manque, par exemple sur un petit écran, pour afficher plus de pages numérotées que de points de suspension.
+        statement: Afficher plus de pages numérotées que de points de suspension quand la place manque, par exemple sur un petit écran.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L113
             role: Spark web, documentation Storybook de Pagination, section No Ellipsis
@@ -96,6 +97,32 @@ sections:
         refs:
           - to: shared-platform#absent-android
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: visiblePageItems est un nombre impair, pour garder la page active au centre.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L105
+            role: Spark web, documentation Storybook de Pagination, section Visible page items
+          - href: https://spark.adevinta.com/1186e1705/p/311949
+            role: Spark, page zeroheight, section Dos & Don’ts
+        checks:
+          - kind: manual
+      - level: must
+        statement: Donner un aria-label à chaque page et à chaque déclencheur (précédent, suivant, première, dernière).
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
+            role: Spark web, Pagination.Item, prop aria-label obligatoire
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/PaginationItem.tsx#L22-L26
+      - level: may
+        statement: Passer noEllipsis quand la place manque, par exemple sur un petit écran, pour afficher plus de pages numérotées que de points de suspension.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/pagination/Pagination.doc.mdx#L113
+            role: Spark web, documentation Storybook de Pagination, section No Ellipsis
   - kind: definitions
     for: all
     title: Anatomie
@@ -120,6 +147,12 @@ sections:
       - refs:
           - to: spark#pagination-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: La première page de résultats
+        description: Sur la première page, le bouton Précédent est désactivé. Sur un mobile, la pagination affiche 7 éléments au plus, pour éviter le retour à la ligne.
 refs:
   - href: https://spark.adevinta.com/1186e1705/p/311949
     rel: relates-to

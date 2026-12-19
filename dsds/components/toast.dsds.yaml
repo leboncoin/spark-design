@@ -4,7 +4,7 @@ name: ToastProvider
 description: Un message bref et non bloquant, qui confirme une action ou signale une erreur légère (le Snackbar des apps).
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - overlays
   preview:
@@ -52,6 +52,7 @@ sections:
             role: Spark, page zeroheight, onglet Overview, section When Not to Use It
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: "ToastProvider n’est utilisé qu’une fois par application : il gère la liste des toasts."
@@ -65,22 +66,7 @@ sections:
           - to: decision-overlays#snackbar-after-action
             rel: same-as
       - level: should
-        statement: "Sur iOS, un Snackbar n’a pas de bouton de fermeture : lui donner un autoDismissDelay pour qu’il disparaisse tout seul (recommandation Apple). Sur le web et Android, un bouton de fermeture existe."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.tsx#L101-L121
-            role: Spark web, Toast, bouton de fermeture affiché quand isClosable est vrai
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L317
-            role: Spark Android, Snackbar, onDismissClick affiché quand withDismissAction est vrai
-          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58-L66
-            role: Spark iOS, .sparkSnackbar, aucun paramètre de fermeture, autoDismissDelay facultatif
-          - href: https://spark.adevinta.com/1186e1705/p/36d4af
-            role: Spark, page zeroheight, section « Close button - by platform »
-          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
-            role: Figma, composant Snackbar - Toast
-        checks:
-          - kind: manual
-      - level: should
-        statement: "Choisir l’intent success, alert, error ou info : les autres intents du web et d’iOS sont dépréciés."
+        statement: "Choisir l’<dsds:spark#intent> success, alert, error ou info : les autres intents du web et d’iOS sont dépréciés."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/types.ts#L5-L15
             role: Spark web, ToastIntent, intents dépréciés
@@ -99,6 +85,100 @@ sections:
             role: Spark iOS, SnackbarDirection, bas par défaut
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spark, page zeroheight, onglet Overview, introduction (en bas de l’écran)
+      - level: should-not
+        statement: "Ne pas nommer l’action « Fermer » ni « Annuler » : un Snackbar disparaît tout seul et ne porte qu’une action."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L247-L249
+            role: Spark Android, documentation de Snackbar, une seule action
+      - level: should-not
+        statement: Ne mettre dans le titre et la description que du texte non interactif, sans bouton ni champ ni élément cliquable.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L254-L260
+            role: Spark web, documentation Storybook de Toast, section JSX Content
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS, un Snackbar n’a pas de bouton de fermeture : le faire disparaître tout seul après un délai (recommandation Apple). Sur le web et Android, un bouton de fermeture existe."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.tsx#L101-L121
+            role: Spark web, Toast, bouton de fermeture affiché quand isClosable est vrai
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L317
+            role: Spark Android, Snackbar, onDismissClick affiché quand withDismissAction est vrai
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58-L66
+            role: Spark iOS, .sparkSnackbar, aucun paramètre de fermeture, autoDismissDelay facultatif
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spark, page zeroheight, section « Close button - by platform »
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
+            role: Figma, composant Snackbar - Toast
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur Android, afficher un bouton de fermeture sur un Snackbar de durée indéfinie, afin d’améliorer l’accessibilité.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L335-L337
+            role: Spark Android, SnackbarSparkVisuals, paramètre withDismissAction
+      - level: should
+        statement: Sur le web, afficher un toast sous le ToastProvider, depuis le code ou depuis un bouton.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L25-L37
+            role: Spark web, documentation Storybook de Toast, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L47-L49
+            role: Spark web, documentation Storybook de Toast, section useToastManager
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L54-L68
+            role: Spark web, ToastTrigger, props title, intent, timeout et priority
+      - level: should
+        statement: Sur le web, régler la durée d’affichage d’un toast ; depuis un bouton, elle est de 5 secondes par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L137-L139
+            role: Spark web, documentation Storybook de Toast, option timeout
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L60
+            role: Spark web, ToastTrigger, timeout de 5000 par défaut
+      - level: should
+        statement: Sur le web, marquer un toast urgent pour que les lecteurs d’écran l’annoncent de façon urgente ; depuis un bouton, ils l’annoncent poliment par défaut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L141-L147
+            role: Spark web, documentation Storybook de Toast, option priority
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L67
+            role: Spark web, ToastTrigger, priority low par défaut
+      - level: should
+        statement: "Sur le web, compter trois toasts affichés au plus à la fois, par défaut ; ce nombre se règle sur le ToastProvider."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L18-L25
+            role: Spark web, ToastProvider, props de Base UI et limit à 3 par défaut
+      - level: should
+        statement: "Sur le web, donner un bouton de fermeture au toast : sans lui, le toast n’en a pas, alors que la page zeroheight l’exige sur le web pour une fermeture au clavier. Depuis un bouton, il est affiché par défaut."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.tsx#L101-L102
+            role: Spark web, Toast, aucun bouton de fermeture sans isClosable
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/index.tsx#L63
+            role: Spark web, ToastTrigger, isClosable à true par défaut
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spark, page zeroheight, section « Close button - by platform »
+  - kind: guidelines
+    for: agent
+    title: Props et paramètres des plateformes
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur iOS, un Snackbar n’a pas de bouton de fermeture : lui donner un autoDismissDelay pour qu’il disparaisse tout seul (recommandation Apple). Sur le web et Android, un bouton de fermeture existe."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.tsx#L101-L121
+            role: Spark web, Toast, bouton de fermeture affiché quand isClosable est vrai
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L317
+            role: Spark Android, Snackbar, onDismissClick affiché quand withDismissAction est vrai
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/Snackbar/Sources/Core/View/SwiftUI/View+SparkSnackbarExtension.swift#L58-L66
+            role: Spark iOS, .sparkSnackbar, aucun paramètre de fermeture, autoDismissDelay facultatif
+          - href: https://spark.adevinta.com/1186e1705/p/36d4af
+            role: Spark, page zeroheight, section « Close button - by platform »
+          - href: https://www.figma.com/design/NsGfE3UnbhEyAPpVf3B60P?node-id=29694-2226
+            role: Figma, composant Snackbar - Toast
+        checks:
+          - kind: manual
       - level: should
         statement: Sur Android, activer withDismissAction pour un Snackbar de durée Indefinite, afin d’améliorer l’accessibilité.
         evidence:
@@ -141,16 +221,6 @@ sections:
             role: Spark web, ToastTrigger, isClosable à true par défaut
           - href: https://spark.adevinta.com/1186e1705/p/36d4af
             role: Spark, page zeroheight, section « Close button - by platform »
-      - level: should-not
-        statement: "Ne pas nommer l’action « Fermer » ni « Annuler » : un Snackbar disparaît tout seul et ne porte qu’une action."
-        evidence:
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/snackbars/Snackbar.kt#L247-L249
-            role: Spark Android, documentation de Snackbar, une seule action
-      - level: should-not
-        statement: Ne mettre dans title et description que du texte non interactif, sans bouton ni champ ni élément cliquable.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/toast/Toast.doc.mdx#L254-L260
-            role: Spark web, documentation Storybook de Toast, section JSX Content
   - kind: definitions
     for: all
     title: Anatomie
@@ -161,15 +231,25 @@ sections:
         definition: La racine, à n’utiliser qu’une fois ; elle gère la liste des toasts et les affiche dans une zone fixe, en bas à droite sur le web.
       - id: part-2
         term: Icône
-        definition: Une icône par intent (InfoFill, ValidFill, WarningFill, AlertFill), que data.icon remplace.
+        definition: Une icône par intent, que l’on peut remplacer.
       - id: part-3
         term: Titre et description
         definition: Le message ; la description est facultative. Du texte non interactif seulement.
       - id: part-4
         term: Action
-        definition: Facultative. Un bouton (data.action, avec label et onClick), placé dans le toast.
+        definition: Facultative. Un bouton placé dans le toast.
       - id: part-5
         term: Bouton de fermeture
+        definition: Facultatif. Il apparaît quand on le demande.
+  - kind: definitions
+    for: agent
+    title: Détails techniques de l’anatomie
+    items:
+      - term: Icône
+        definition: Une icône par intent (InfoFill, ValidFill, WarningFill, AlertFill), que data.icon remplace.
+      - term: Action
+        definition: Facultative. Un bouton (data.action, avec label et onClick), placé dans le toast.
+      - term: Bouton de fermeture
         definition: Facultatif. Il apparaît quand data.isClosable est vrai.
   - kind: definitions
     for: all
@@ -179,8 +259,16 @@ sections:
           - to: spark#toast-spec-code
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Confirmer une publication
+        description: Après la publication d’une annonce, un toast « Annonce publiée » apparaît en bas de l’écran, avec le type success. Il informe la personne sans interrompre ce qu’elle fait, et disparaît tout seul.
+      - title: Proposer une nouvelle tentative
+        description: "Un envoi échoue : le toast affiche « Upload failed. Retry. » avec une seule action rapide, liée au message."
+  - kind: examples
+    for: agent
+    title: Exemples de code du web
     items:
       - title: Afficher un toast avec useToastManager
         description: |-

@@ -1,19 +1,20 @@
 kind: entry
 id: opacity
 name: Opacités (dim)
-description: Les niveaux d’opacité de Spark, agnostiques de la couleur, en classes opacity-dim-* et en modificateurs /dim-*.
+description: Les niveaux d’opacité de Spark, indépendants de la couleur, que l’on applique à une couleur.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, choisir un niveau nommé : opacity-dim-1 à opacity-dim-5, opacity-dim-full (transparence totale) ou opacity-none (aucune atténuation). Lire les pourcentages dans base.css, sans les recopier."
+        statement: "Sur le web, choisir un niveau nommé de Spark : dim-1 à dim-5, dim-full (transparence totale) ou none (aucune atténuation). Lire les pourcentages dans le thème, sans les recopier."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L125-L131
             role: Spark web, thème Tailwind, --opacity-none à --opacity-dim-full ; none est le niveau plein, dim-full le niveau nul
@@ -23,7 +24,7 @@ sections:
           - kind: manual
             note: "Le thème Tailwind de Spark ne remet pas à zéro l’échelle d’opacité (pas de --opacity-*: initial) : une classe comme opacity-50 dessine encore. Le contrôle est une relecture."
       - level: must
-        statement: "Sur le web, appliquer le niveau à une couleur par le modificateur : bg-overlay/dim-1, text-main/dim-2."
+        statement: Sur le web, appliquer le niveau à une couleur, jamais un pourcentage libre.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1668-L1670
             role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
@@ -43,7 +44,7 @@ sections:
           - kind: manual
             note: "Revue du thème : comparer les niveaux dim du thème clair et du thème sombre."
       - level: should
-        statement: dim-1 hiérarchise un texte, dim-2 atténue une icône, dim-3 marque un élément désactivé, dim-4 donne un fond léger, dim-5 une surface pressée.
+        statement: "Choisir le niveau d’après l’usage : voir la section Les niveaux d’opacité."
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L838-L842
             role: Spark Android, SparkColors, doc de dim1 à dim5
@@ -51,10 +52,46 @@ sections:
             role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-1 Text, dim-2 Icon, dim-3 Disabled, dim-4 Low element, dim-5 Press & Ripple
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Opacités par plateforme
     tags:
       - platform
     items:
+      - level: should
+        statement: "Lire le niveau dans le thème de la plateforme, sans recopier le pourcentage. Android n’a pas de niveau full ni none."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L1644-L1670
+            role: Spark Android, extensions Color.dim1 à Color.dim5
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Dims/Dims.swift#L13-L19
+            role: Spark iOS, protocole Dims, none, dim1 à dim5 et full
+      - level: should-not
+        statement: "Sur Android, ne pas utiliser dim-5 : la documentation de Spark Android le déconseille."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L842
+            role: Spark Android, SparkColors, dim5
+  - kind: guidelines
+    for: agent
+    title: Classes, modificateurs et API des plateformes
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, poser le niveau par sa classe : opacity-dim-1 à opacity-dim-5, opacity-dim-full (transparence totale) ou opacity-none (aucune atténuation). Lire les pourcentages dans base.css, sans les recopier."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L125-L131
+            role: Spark web, thème Tailwind, --opacity-none à --opacity-dim-full ; none est le niveau plein, dim-full le niveau nul
+          - href: https://spark.adevinta.com/1186e1705/p/08fa21
+            role: Spark, page zeroheight Dim / Opacity (relue le 2026-12-18), tableau des valeurs ; dim-full est la transparence totale
+        checks:
+          - kind: manual
+            note: "Le thème Tailwind de Spark ne remet pas à zéro l’échelle d’opacité (pas de --opacity-*: initial) : une classe comme opacity-50 dessine encore. Le contrôle est une relecture."
+      - level: must
+        statement: "Sur le web, appliquer le niveau à une couleur par le modificateur : bg-overlay/dim-1, text-main/dim-2."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1668-L1670
+            role: Storybook, Styling/Design Tokens, Opacity Tokens ; les niveaux dim s’appliquent à une couleur avec la syntaxe /
+        checks:
+          - kind: manual
+            note: "Le thème Tailwind de Spark ne remet pas à zéro l’échelle d’opacité (pas de --opacity-*: initial) : bg-main/50 dessine encore. Le contrôle est une relecture."
       - level: should
         statement: "Sur Android, lire un niveau dans le thème (SparkTheme.colors.dim1 à dim5, Color.dim3) ; sur iOS, dans Dims du thème. Ne pas recopier le pourcentage. Android n’a pas de niveau full ni none."
         evidence:
@@ -67,6 +104,30 @@ sections:
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark-core/src/commonMain/kotlin/com/adevinta/spark/tokens/Color.kt#L842
             role: Spark Android, SparkColors, dim5
+  - kind: definitions
+    for: all
+    title: Les niveaux d’opacité
+    items:
+      - term: dim-1
+        definition: Hiérarchise un texte.
+      - term: dim-2
+        definition: Atténue une icône.
+      - term: dim-3
+        definition: Marque un élément désactivé.
+      - term: dim-4
+        definition: Donne un fond léger.
+      - term: dim-5
+        definition: Marque une surface pressée. Sur Android, ne pas l’utiliser.
+      - term: dim-full
+        definition: La transparence totale.
+      - term: none
+        definition: Aucune atténuation.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un élément désactivé
+        description: L’élément désactivé prend le niveau dim-3. Ce niveau a le même pourcentage en thème clair et en thème sombre.
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1668
     rel: relates-to

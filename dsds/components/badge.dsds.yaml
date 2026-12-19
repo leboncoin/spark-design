@@ -4,7 +4,7 @@ name: Badge
 description: Un compteur ou un statut posé sur un autre élément.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - indicators
   preview:
@@ -41,6 +41,36 @@ sections:
           - kind: manual
   - kind: guidelines
     for: all
+    title: Règles d’usage
+    items:
+      - level: must
+        statement: "Sur le web, donner à chaque Badge un nom lisible pour les lecteurs d’écran : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue. Sur Android, le Badge fixe lui-même sa description."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.doc.mdx#L75
+            role: Spark web, Storybook components-badge, section Accessibility
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/badge/Badge.kt#L133
+            role: Spark Android, Badge, contentDescription posé par le composant
+          - href: https://spark.adevinta.com/1186e1705/p/8711ec-badge/b/95ad8e
+            role: Spark, page zeroheight, onglet A11Y, section Labeling elements
+        checks:
+          - kind: manual
+      - level: may
+        statement: Un Badge peut afficher un nombre ; au-delà d’un seuil qu’on peut régler, il affiche « 99+ ».
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/BadgeItem.tsx#L41
+            role: Spark web, BadgeItem, le seuil de overflowCount
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.doc.mdx#L59
+            role: Spark web, Storybook components-badge, section Count threshold
+      - level: may
+        statement: Sans nombre, le Badge est un point sans nombre, pour un statut.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/badge/Badge.doc.mdx#L55
+            role: Spark web, Storybook components-badge, section No count
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/badge/Badge.kt#L158
+            role: Spark Android, Badge sans count
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du code
     items:
       - level: must
         statement: "Sur le web, donner un aria-label lisible : Spark ne l’ajoute pas, car il doit être explicite et indépendant de la langue. Sur Android, le Badge fixe lui-même sa description."
@@ -89,8 +119,14 @@ sections:
           - to: spark#badge-intent-basic
             rel: same-as
   - kind: examples
-    for: all
-    title: Exemples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un compteur sur une icône
+        description: L’icône de la barre porte un Badge avec le nombre 3. Le Badge n’est pas cliquable. Pour un texte long, l’écran utilise un <dsds:tag>.
+  - kind: examples
+    for: agent
+    title: Exemples de code
     items:
       - title: Sur le web, un compteur sur un élément
         description: |-

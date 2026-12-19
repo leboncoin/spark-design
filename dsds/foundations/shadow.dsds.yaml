@@ -1,19 +1,20 @@
 kind: entry
 id: shadow
 name: Ombres
-description: Les ombres de Spark, en classes shadow-*.
+description: Les ombres de Spark, nommées de xs à xl sur le web.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - foundation
   group: foundation
 sections:
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
-        statement: "Sur le web, choisir une ombre nommée : shadow-none, shadow-xs, shadow-sm, shadow-md, shadow-lg, shadow-xl ; shadow-{famille} la colore. Jamais drop-shadow-*."
+        statement: "Sur le web, choisir une ombre nommée de Spark : none, xs, sm, md, lg ou xl. L’ombre peut prendre la couleur d’une famille. Ne pas utiliser d’autre type d’ombre que celles de Spark."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L146-L157
             role: Spark web, thème Tailwind, --shadow-xs à --shadow-xl et --shadow-none
@@ -25,7 +26,7 @@ sections:
           - kind: manual
             note: "Le thème Tailwind de Spark remet à zéro l’échelle --shadow-* (shadow-2xl ne dessine rien), mais pas --drop-shadow-* ni --inset-shadow-* : drop-shadow-md dessine encore. Le contrôle est une relecture."
       - level: should
-        statement: "Sur le web, pour un élément propre à l’app, prendre l’ombre du composant Spark de même rôle : shadow-sm pour un bouton flottant (carousel, liste défilante) ou un popover, shadow-md pour une fenêtre, un tiroir ou un toast, shadow-lg pour un menu."
+        statement: "Sur le web, pour un élément propre à l’app, prendre l’ombre du composant Spark de même rôle : sm pour un bouton flottant (carousel, liste défilante) ou un popover, md pour une fenêtre, un tiroir ou un toast, lg pour un menu."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/carousel/CarouselNextButton.tsx#L22
             role: Spark web, CarouselNextButton, shadow-sm
@@ -42,13 +43,13 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/menu/MenuPopup.tsx#L36
             role: Spark web, MenuPopup, shadow-lg ; une recherche dans spark-web (2026-12-18) ne trouve aucun composant en shadow-xs ni en shadow-xl
       - level: should
-        statement: "Sur le web, les ombres internes (inset-shadow-xs à inset-shadow-xl) ne servent qu’une fois confirmées pour le composant."
+        statement: "Sur le web, les ombres internes (de xs à xl) ne servent qu’une fois confirmées pour le composant."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L152-L156
             role: Spark web, thème Tailwind, --inset-shadow-xs à --inset-shadow-xl ; aucun composant du web ne les utilise
   - kind: guidelines
     for: all
-    title: Disponibilité par plateforme
+    title: Ombres par plateforme
     tags:
       - platform
     items:
@@ -65,6 +66,36 @@ sections:
             role: inventory
             note: Les tokens du thème de Spark Android.
       - level: should
+        statement: Sur iOS, prendre l’ombre dans l’élévation du thème, pas dans ces tokens.
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Elevation.swift#L10-L12
+            role: Spark iOS, protocole Elevation, dropShadow
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Shadow/Extension/View+ElevationShadow.swift#L12
+            role: Spark iOS, View.shadow(_:) qui applique une ElevationShadow
+  - kind: guidelines
+    for: agent
+    title: Classes et API des plateformes
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: "Sur le web, choisir une ombre nommée : shadow-none, shadow-xs, shadow-sm, shadow-md, shadow-lg, shadow-xl ; shadow-{famille} la colore. Jamais drop-shadow-*."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L146-L157
+            role: Spark web, thème Tailwind, --shadow-xs à --shadow-xl et --shadow-none
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1475
+            role: Storybook, Styling/Design Tokens, Shadow Tokens ; seules les classes shadow-* y figurent
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L973
+            role: Storybook, Styling/Design Tokens, shadow-md shadow-main
+        checks:
+          - kind: manual
+            note: "Le thème Tailwind de Spark remet à zéro l’échelle --shadow-* (shadow-2xl ne dessine rien), mais pas --drop-shadow-* ni --inset-shadow-* : drop-shadow-md dessine encore. Le contrôle est une relecture."
+      - level: should
+        statement: "Sur le web, les ombres internes (inset-shadow-xs à inset-shadow-xl) ne servent qu’une fois confirmées pour le composant."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/utils/theme/src/base.css#L152-L156
+            role: Spark web, thème Tailwind, --inset-shadow-xs à --inset-shadow-xl ; aucun composant du web ne les utilise
+      - level: should
         statement: Sur iOS, prendre l’ombre dans elevation.dropShadow du thème, pas dans ces tokens.
         evidence:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Elevation.swift#L10-L12
@@ -72,7 +103,7 @@ sections:
           - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Theming/Sources/Core/Content/Elevation/Shadow/Extension/View+ElevationShadow.swift#L12
             role: Spark iOS, View.shadow(_:) qui applique une ElevationShadow
   - kind: definitions
-    for: all
+    for: agent
     title: Où se trouvent les valeurs
     items:
       - term: leboncoin/spark-tokens
@@ -84,6 +115,12 @@ sections:
       - refs:
           - to: spark#shadow-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une fenêtre de dialogue
+        description: Sur le web, la fenêtre de dialogue prend l’ombre md, comme le tiroir et le toast. Le menu prend l’ombre lg.
 refs:
   - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1475
     rel: relates-to

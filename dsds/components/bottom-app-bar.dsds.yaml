@@ -4,7 +4,7 @@ name: BottomAppBar
 description: La barre en bas d’un écran, avec des actions et, au choix, un FloatingActionButton ; un composant d’Android.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - navigation
   group: component.navigation
@@ -21,15 +21,16 @@ sections:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/BottomAppBar.kt#L206-L212
             role: Spark Android, documentation de BottomAppBar
       - level: may
-        statement: Placer un FloatingActionButton à la fin de la barre, avec le paramètre floatingActionButton.
+        statement: Placer un FloatingActionButton à la fin de la barre.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L128-L150
             role: Spark Android, documentation du paquet appbar, section BottomAppBar
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: should
-        statement: Pour que la barre prenne de l’élévation quand le contenu a défilé, passer BottomAppBarSparkDefaults.bottomAppBarScrollBehavior() et le relier au contenu avec nestedScroll.
+        statement: Faire prendre de l’élévation à la barre quand le contenu a défilé.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L152-L172
             role: Spark Android, documentation du paquet appbar, section Scroll behaviour
@@ -50,6 +51,26 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props d’Android
+    items:
+      - level: should
+        statement: Pour que la barre prenne de l’élévation quand le contenu a défilé, passer BottomAppBarSparkDefaults.bottomAppBarScrollBehavior() et le relier au contenu avec nestedScroll.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L152-L172
+            role: Spark Android, documentation du paquet appbar, section Scroll behaviour
+      - level: may
+        statement: Placer un FloatingActionButton à la fin de la barre, avec le paramètre floatingActionButton.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md#L128-L150
+            role: Spark Android, documentation du paquet appbar, section BottomAppBar
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un écran avec une action principale
+        description: En bas de l’écran, la barre porte des commandes de navigation et un FloatingActionButton à sa fin pour l’action principale.
 refs:
   - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/appbar/AppBar.md
     rel: source

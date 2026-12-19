@@ -4,7 +4,7 @@ name: FileUpload
 description: Un composant pour choisir et envoyer des fichiers (images, PDF…) depuis l’appareil.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - other
   preview:
@@ -54,6 +54,7 @@ sections:
             role: Spark, page zeroheight, section Usages
   - kind: guidelines
     for: all
+    title: Règles d’usage
     items:
       - level: must
         statement: Afficher chaque erreur de fichier sous forme de texte.
@@ -64,6 +65,67 @@ sections:
             role: Spark Android, PreviewFile, paramètre errorMessage
         checks:
           - kind: manual
+      - level: must
+        statement: Donner un libellé accessible au bouton de suppression de chaque fichier.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadAcceptedFile.tsx#L20-L23
+            role: Spark web, FileUpload.AcceptedFile, prop deleteButtonAriaLabel obligatoire
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadRejectedFile.tsx#L26-L29
+            role: Spark web, FileUpload.RejectedFile, prop deleteButtonAriaLabel obligatoire
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/fileupload/FileUpload.md#L248
+            role: Spark Android, PreviewFile, paramètre clearContentDescription
+        checks:
+          - kind: programmatic
+            href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadAcceptedFile.tsx#L20-L23
+      - level: must
+        statement: Sur le web, donner un libellé accessible à la progression d’un fichier quand elle est affichée.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadAcceptedFile.tsx#L24-L27
+            role: Spark web, FileUpload.AcceptedFile, prop progressAriaLabel
+        checks:
+          - kind: manual
+      - level: must
+        statement: "Sur le web, garder un vrai bouton, focusable et cliquable, quand le déclencheur est remplacé par un composant personnalisé."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.doc.mdx#L282-L289
+            role: Spark web, documentation Storybook de FileUpload, section Custom Trigger
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, placer FileUpload dans un FormField pour lui donner un label, un message d’aide, un message d’erreur et l’indicateur de champ obligatoire.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.doc.mdx#L321-L323
+            role: Spark web, documentation Storybook de FileUpload, section Form field
+      - level: should
+        statement: "Sur le web, écrire un texte explicite sur le bouton ou la zone de dépôt : le label de FormField ne leur est pas relié, et leur nom accessible reste leur texte."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.doc.mdx#L329-L334
+            role: Spark web, documentation Storybook de FileUpload, section Form field, Label
+      - level: should
+        statement: Fournir la progression de chaque fichier à l’affichage ; elle vient de l’équipe qui envoie le fichier, le composant ne l’envoie pas.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadAcceptedFile.tsx#L16-L19
+            role: Spark web, FileUpload.AcceptedFile, prop uploadProgress
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/fileupload/FileUpload.md#L244-L245
+            role: Spark Android, PreviewFile, paramètres progress et isLoading
+      - level: may
+        statement: "Sur Android, régler la taille du bouton : Medium par défaut, Medium ou Large seulement."
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/fileupload/FileUpload.kt#L97
+            role: Spark Android, FileUpload.Button, size vaut ButtonSize.Medium par défaut
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/buttons/ButtonSize.kt#L31-L46
+            role: Spark Android, ButtonSize, seulement Medium et Large
+      - level: should-not
+        statement: "Sur iOS, ne pas changer la taille, l’intent, la variante ni l’alignement du bouton de FileUpload."
+        evidence:
+          - href: https://github.com/leboncoin/spark-ios/blob/main/Modules/Components/FileUpload/Sources/Core/Components/Button/Style/SparkFileUploadButtonStyle.swift#L43-L49
+            role: Spark iOS, SparkFileUploadButtonStyle, la documentation demande de ne pas changer l’intent, la taille, la variante ni l’alignement
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité des plateformes
+    tags:
+      - platform
+    items:
       - level: must
         statement: Donner un libellé accessible au bouton de suppression de chaque fichier (deleteButtonAriaLabel sur le web, clearContentDescription sur Android).
         evidence:
@@ -90,23 +152,6 @@ sections:
             role: Spark web, documentation Storybook de FileUpload, section Custom Trigger
         checks:
           - kind: manual
-      - level: should
-        statement: Sur le web, placer FileUpload dans un FormField pour lui donner un label, un message d’aide, un message d’erreur et l’indicateur de champ obligatoire.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.doc.mdx#L321-L323
-            role: Spark web, documentation Storybook de FileUpload, section Form field
-      - level: should
-        statement: "Sur le web, écrire un texte explicite sur le bouton ou la zone de dépôt : le label de FormField ne leur est pas relié, et leur nom accessible reste leur texte."
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUpload.doc.mdx#L329-L334
-            role: Spark web, documentation Storybook de FileUpload, section Form field, Label
-      - level: should
-        statement: Fournir la progression de chaque fichier à l’affichage ; elle vient de l’équipe qui envoie le fichier, le composant ne l’envoie pas.
-        evidence:
-          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/file-upload/FileUploadAcceptedFile.tsx#L16-L19
-            role: Spark web, FileUpload.AcceptedFile, prop uploadProgress
-          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/fileupload/FileUpload.md#L244-L245
-            role: Spark Android, PreviewFile, paramètres progress et isLoading
       - level: may
         statement: "Sur Android, régler la taille du bouton par size : Medium par défaut, Medium ou Large seulement."
         evidence:
@@ -143,6 +188,12 @@ sections:
       - id: part-3
         term: Preview file
         definition: L’aperçu d’un fichier importé.
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Une candidature
+        description: La personne envoie son CV avec un FileUpload. Chaque fichier montre sa progression, et une erreur de fichier s’affiche en texte.
 uses:
   - to: form-field
 alternatives:

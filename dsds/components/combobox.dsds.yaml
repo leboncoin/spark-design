@@ -4,7 +4,7 @@ name: Combobox
 description: Un champ de saisie avec une liste d’options filtrable, en choix simple ou multiple.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - other
   preview:
@@ -33,7 +33,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/3564d6
             role: Spark, page zeroheight, section Usecases
       - level: should
-        statement: "Utiliser un Combobox pour une sélection multiple quand la personne doit filtrer les options. Sur le web, un Dropdown multiselect sert à choisir plusieurs options sans filtre. Sur le web, les choix sélectionnés ne s’affichent pas seuls : le développeur doit les rendre visibles, par exemple en chips ; sur Android, MultiChoiceComboBox les affiche en chips sous le champ."
+        statement: Utiliser un Combobox pour une sélection multiple quand la personne doit filtrer les options. Sur le web, un <dsds:dropdown> multiselect sert à choisir plusieurs options sans filtre.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L47-L51
             role: Spark web, documentation Storybook de Combobox, section Dropdown, Select and Combobox, le Combobox peut servir à une sélection multiple
@@ -44,7 +44,7 @@ sections:
           - href: https://spark.adevinta.com/1186e1705/p/63bea1
             role: Spark, page zeroheight « Data inputs », sur le web Dropdown multiselect pour plusieurs options, Combobox pour filtrer
       - level: should-not
-        statement: "Éviter un Combobox pour une liste courte qui n’a pas besoin de filtre : utiliser <dsds:select> ou Dropdown."
+        statement: "Éviter un Combobox pour une liste courte qui n’a pas besoin de filtre : utiliser <dsds:select> ou <dsds:dropdown>."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L28-L52
             role: Spark web, documentation Storybook de Combobox, section Dropdown, Select and Combobox
@@ -62,21 +62,21 @@ sections:
       - platform
     items:
       - level: must
-        statement: Sur le web, donner à chaque Combobox.Group un Combobox.Label, qui lui donne son nom accessible.
+        statement: Sur le web, donner un nom à chaque groupe d’options.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L216-L220
             role: Spark web, documentation Storybook de Combobox, section Groups
         checks:
           - kind: manual
       - level: must
-        statement: Sur le web, mettre un Combobox.ItemText dans chaque Combobox.Item qui contient autre chose que du texte brut, pour lui donner son nom accessible.
+        statement: Sur le web, donner un nom accessible à chaque option qui contient autre chose que du texte brut.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L303-L307
             role: Spark web, documentation Storybook de Combobox, section Custom item
         checks:
           - kind: manual
       - level: may
-        statement: Sur le web, régler le filtrage avec filtering. auto (par défaut) filtre pendant la saisie, strict filtre aussi sans saisie, none laisse le filtrage à l’équipe.
+        statement: "Sur le web, choisir le mode de filtrage : voir la section Les modes de filtrage."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L206-L212
             role: Spark web, documentation Storybook de Combobox, section Filtering
@@ -87,7 +87,7 @@ sections:
     title: Sélection multiple
     items:
       - level: should
-        statement: Afficher les choix sélectionnés en chips de style Tinted et d’intent Neutral.
+        statement: Afficher les choix sélectionnés en chips de <dsds:spark#design> Tinted et d’<dsds:spark#intent> Neutral.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L317-L322
             role: Spark Android, MultiChoiceComboBox, Chip en style Tinted et intent Neutral
@@ -105,14 +105,14 @@ sections:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L267-L270
             role: Spark web, documentation Storybook de Combobox, section Multiple selection
       - level: should
-        statement: Sur Android, afficher les chips sous le champ ; un appui sur un chip appelle onSelectedClick avec l’id du choix.
+        statement: Sur Android, afficher les chips sous le champ ; un appui sur un chip signale quel choix a été touché.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBoxs.md#L48-L49
             role: Spark Android, documentation de ComboBox, section Multi selection
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L308-L335
             role: Spark Android, MultiChoiceComboBox, FlowRow de chips sous le champ
       - level: may
-        statement: Sur le web, laisser le champ s’agrandir pour afficher tous les choix, ou le garder sur une seule ligne avec wrap à false (par exemple dans une barre de navigation collante).
+        statement: Sur le web, laisser le champ s’agrandir pour afficher tous les choix, ou le garder sur une seule ligne (par exemple dans une barre de navigation collante).
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L294-L297
             role: Spark web, documentation Storybook de Combobox, section Single line
@@ -128,6 +128,77 @@ sections:
         refs:
           - to: shared-platform#absent-ios
             rel: same-as
+  - kind: guidelines
+    for: agent
+    title: Props et accessibilité du web
+    items:
+      - level: must
+        statement: Sur le web, donner à chaque Combobox.Group un Combobox.Label, qui lui donne son nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L216-L220
+            role: Spark web, documentation Storybook de Combobox, section Groups
+        checks:
+          - kind: manual
+      - level: must
+        statement: Sur le web, mettre un Combobox.ItemText dans chaque Combobox.Item qui contient autre chose que du texte brut, pour lui donner son nom accessible.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L303-L307
+            role: Spark web, documentation Storybook de Combobox, section Custom item
+        checks:
+          - kind: manual
+      - level: should
+        statement: "Sur le web, les choix sélectionnés ne s’affichent pas seuls : le développeur doit les rendre visibles, par exemple en chips ; sur Android, MultiChoiceComboBox les affiche en chips sous le champ."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L47-L51
+            role: Spark web, documentation Storybook de Combobox, section Dropdown, Select and Combobox, le Combobox peut servir à une sélection multiple
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L267-L270
+            role: Spark web, documentation Storybook de Combobox, mode multiple, le développeur rend les éléments sélectionnés visibles, par exemple avec des chips
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L196-L206
+            role: Spark Android, MultiChoiceComboBox, les choix sélectionnés sont des chips sous le champ
+          - href: https://spark.adevinta.com/1186e1705/p/63bea1
+            role: Spark, page zeroheight « Data inputs », sur le web Dropdown multiselect pour plusieurs options, Combobox pour filtrer
+      - level: should
+        statement: Sur Android, un appui sur un chip appelle onSelectedClick avec l’id du choix.
+        evidence:
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBoxs.md#L48-L49
+            role: Spark Android, documentation de ComboBox, section Multi selection
+          - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/textfields/ComboBox.kt#L308-L335
+            role: Spark Android, MultiChoiceComboBox, FlowRow de chips sous le champ
+      - level: may
+        statement: Sur le web, régler le filtrage avec filtering. auto (par défaut) filtre pendant la saisie, strict filtre aussi sans saisie, none laisse le filtrage à l’équipe.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L206-L212
+            role: Spark web, documentation Storybook de Combobox, section Filtering
+          - href: https://spark.adevinta.com/1186e1705/p/3564d6
+            role: Spark, page zeroheight, section Possibilities
+      - level: may
+        statement: Sur le web, garder le champ sur une seule ligne avec wrap à false.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/Combobox.doc.mdx#L294-L297
+            role: Spark web, documentation Storybook de Combobox, section Single line
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/combobox/ComboboxContext.tsx#L81-L85
+            role: Spark web, Combobox, prop wrap
+  - kind: definitions
+    for: all
+    title: Les modes de filtrage
+    items:
+      - term: Automatique
+        definition: Le mode par défaut. La liste se filtre pendant la saisie.
+      - id: strict
+        term: Strict
+        definition: La liste se filtre aussi quand la personne n’a rien saisi.
+      - term: Aucun
+        definition: Le Combobox ne filtre pas, c’est à l’équipe de filtrer.
+  - kind: definitions
+    for: agent
+    title: Les modes de filtrage et la prop du web
+    items:
+      - term: auto
+        definition: Valeur par défaut de la prop filtering ; le mode Automatique.
+      - term: strict
+        definition: Valeur de la prop filtering ; le mode Strict.
+      - term: none
+        definition: Valeur de la prop filtering ; le mode Aucun.
   - kind: definitions
     for: all
     title: Conflit entre les sources
@@ -135,6 +206,14 @@ sections:
       - refs:
           - to: spark#combobox-spec-code
             rel: same-as
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Le choix d’une ville dans une longue liste
+        description: La personne tape les premières lettres, et la liste se réduit aux villes qui correspondent. C’est un Combobox, parce que la liste est longue et que la personne peut la filtrer.
+      - title: Plusieurs choix sur le web
+        description: Après chaque choix, le champ se vide et la liste reste ouverte. L’équipe affiche donc les choix sélectionnés, par exemple en chips.
 uses:
   - to: form-field
 alternatives:

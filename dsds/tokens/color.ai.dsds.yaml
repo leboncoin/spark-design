@@ -4,7 +4,7 @@ name: ai
 description: La famille d’intent des contenus et des fonctions d’IA.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: color
@@ -13,7 +13,7 @@ sections:
     for: all
     items:
       - level: should
-        statement: Réserver la famille ai à ce qui vient de l’IA ou la met en œuvre (un contenu généré, un assistant, une fonction).
+        statement: "Réserver la famille de couleurs ai (un <dsds:spark#intent>) à ce qui vient de l’IA ou la met en œuvre : un contenu généré, un assistant, une fonction."
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L462-L464
             role: Storybook, Styling/Design Tokens, AI Colors ; ils servent à repérer les contenus générés, les assistants et les fonctions d’apprentissage automatique

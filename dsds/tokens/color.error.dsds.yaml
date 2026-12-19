@@ -1,10 +1,10 @@
 kind: token
 id: color.error
 name: error
-description: La famille d’intent des erreurs.
+description: La famille de couleurs (un <dsds:spark#intent>) des erreurs.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   status:
     status: stable
   group: color
@@ -16,6 +16,21 @@ sections:
         refs:
           - to: color#on-pair
             rel: same-as
+  - kind: guidelines
+    for: all
+    title: Règles par plateforme
+    tags:
+      - platform
+    items:
+      - level: should
+        statement: "Sur le web, signaler une erreur avec la famille error : en couleur de texte, en couleur de bordure, ou en fond error-container avec le texte on-error-container."
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/documentation/styling/DesignTokens.mdx#L1050-L1064
+            role: Storybook, Styling/Design Tokens, text-error, border-error, bg-error-container, text-on-error-container
+  - kind: guidelines
+    for: agent
+    title: Classes du web
+    items:
       - level: should
         statement: "Sur le web, écrire text-error, border-error, ou bg-error-container avec text-on-error-container."
         evidence:

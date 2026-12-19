@@ -4,13 +4,14 @@ name: Principes d’accessibilité
 description: "Les règles principales d’accessibilité de Spark : l’accessibilité fait partie à 100 % du design system."
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - accessibility
   group: accessibility
 sections:
   - kind: guidelines
     for: all
+    title: Règles générales
     items:
       - id: focusable
         level: must
@@ -107,13 +108,6 @@ sections:
       - platform
     items:
       - level: must
-        statement: Sur le web, le contenu, les styles et les scripts sont séparés, pour que le contenu reste accessible si l’un échoue.
-        evidence:
-          - href: https://spark.adevinta.com/1186e1705/p/08809d
-            role: Spark, page zeroheight « Principles »
-        checks:
-          - kind: manual
-      - level: must
         statement: Sur le web, chaque contenu différent a sa propre page et sa propre URL, pour que le bouton retour revienne à la page précédente.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/08809d
@@ -135,12 +129,12 @@ sections:
         checks:
           - kind: manual
       - level: should
-        statement: Sur Android, la mise en page d’un IconButton réserve une zone tactile de 44 dp au moins, même pour la taille Small.
+        statement: Sur Android, un IconButton réserve une zone tactile de 44 dp au moins, même pour la taille Small.
         evidence:
           - href: https://github.com/leboncoin/spark-android/blob/main/spark/src/main/kotlin/com/adevinta/spark/components/iconbuttons/IconButton.kt#L214
             role: Spark Android, IconButton, la zone tactile fait 44 dp au moins
       - level: should
-        statement: Sur le web, une aide que le lecteur d’écran doit lire avant le champ se place avant le champ, avec FormField.Description (avant FormField.Control dans l’anatomie). FormField.HelperMessage et les messages d’erreur, de succès et d’alerte s’affichent sous le champ.
+        statement: Sur le web, une aide que le lecteur d’écran doit lire avant le champ se place avant le champ. Les messages d’aide, d’erreur, de succès et d’alerte s’affichent sous le champ.
         evidence:
           - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L84-L92
             role: Spark web, documentation Storybook de FormField, section Anatomy
@@ -171,6 +165,28 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/88b0fb
             role: Spark, page zeroheight « Gestures »
+  - kind: guidelines
+    for: agent
+    title: Détails du web pour le code
+    tags:
+      - platform
+    items:
+      - level: must
+        statement: Sur le web, le contenu, les styles et les scripts sont séparés, pour que le contenu reste accessible si l’un échoue.
+        evidence:
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles »
+        checks:
+          - kind: manual
+      - level: should
+        statement: Sur le web, une aide que le lecteur d’écran doit lire avant le champ se place avant le champ, avec FormField.Description (avant FormField.Control dans l’anatomie). FormField.HelperMessage et les messages d’erreur, de succès et d’alerte s’affichent sous le champ.
+        evidence:
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L84-L92
+            role: Spark web, documentation Storybook de FormField, section Anatomy
+          - href: https://github.com/leboncoin/spark-web/blob/main/packages/components/src/form-field/FormField.doc.mdx#L119-L137
+            role: Spark web, documentation Storybook de FormField, les messages d’aide, de succès, d’alerte et d’erreur sous le champ
+          - href: https://spark.adevinta.com/1186e1705/p/08809d
+            role: Spark, page zeroheight « Principles », l’aide avant le champ
   - kind: definitions
     for: all
     title: Conflit entre les sources

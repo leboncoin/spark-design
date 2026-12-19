@@ -4,7 +4,7 @@ name: Accessibilité des formulaires
 description: Les règles de Spark pour les champs obligatoires, les labels, l’aide à la saisie et les erreurs d’un formulaire.
 metadata:
   updated:
-    date: 2026-12-18
+    date: 2026-12-19
   tags:
     - accessibility
   group: accessibility
@@ -14,7 +14,7 @@ sections:
     items:
       - id: required-fields-heading
         level: must
-        statement: Un formulaire qui a plusieurs champs obligatoires dit « Champs obligatoires » en haut de sa première page ; même quand un seul champ est facultatif. Un formulaire en plusieurs écrans ne le dit qu’à la première étape.
+        statement: Un formulaire qui a plusieurs champs obligatoires dit « Champs obligatoires » en haut de son premier écran ; même quand un seul champ est facultatif. Un formulaire en plusieurs écrans ne le dit qu’à la première étape.
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/862ca3
             role: Spark, page zeroheight « Required fields »
@@ -66,6 +66,12 @@ sections:
         evidence:
           - href: https://spark.adevinta.com/1186e1705/p/306772
             role: Spark, page zeroheight « Help completion »
+  - kind: examples
+    for: human
+    title: Exemples d’usage
+    items:
+      - title: Un seul champ obligatoire
+        description: Le champ obligatoire est un message. Son label dit « Message (obligatoire) ».
 uses:
   - to: form-field
 refs:
