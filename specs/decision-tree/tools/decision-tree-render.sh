@@ -1,7 +1,4 @@
 #!/bin/sh
-# Renders every decision tree .mmd in ../<stack>/assets to .png at native size (no 1568px max width),
-# then recompresses each rendered .png without loss when optipng is installed.
-# Usage: decision-tree-render.sh (no argument). Exits 1 when a render fails.
 [ "$#" = 0 ] || { echo "usage: $0 (no argument)" >&2; exit 2; }
 cd "$(dirname "$0")/.." || exit 1
 cfg=$(mktemp); echo '{"flowchart":{"useMaxWidth":false}}' > "$cfg"

@@ -1,11 +1,5 @@
-/*
- * The look of the DSDS site: a Material Design 3 language (tonal surfaces, large rounded shapes, a top app bar with a pill search field,
- * a navigation drawer with a pill indicator, state layers) in the colours of the Spark logo.
- * Every colour is a role with a light and a dark value (light-dark). `data-theme` on <html> forces one of them, otherwise the system decides.
- */
 :root {
   color-scheme: light dark;
-  /* surfaces, from the page to the most raised */
   --surface: light-dark(#fdf8ff, #141218);
   --surface-low: light-dark(#f7f2fb, #1d1b20);
   --surface-container: light-dark(#f1ecf6, #211f26);
@@ -15,14 +9,12 @@
   --on-variant: light-dark(#49454f, #cac4d0);
   --outline: light-dark(#7a757f, #948f99);
   --outline-variant: light-dark(#cac4d0, #49454f);
-  /* brand: the violet of the Spark mark */
   --primary: light-dark(#6a3fc7, #cfbcff);
   --on-primary: light-dark(#ffffff, #381e72);
   --primary-container: light-dark(#e9ddff, #4f378b);
   --on-primary-container: light-dark(#22005d, #e9ddff);
   --secondary-container: light-dark(#e6dff7, #4a4458);
   --on-secondary-container: light-dark(#1d192b, #e8def8);
-  /* the magenta of the Spark mark, for the agent audience */
   --tertiary: light-dark(#a5006a, #ffb0d3);
   --tertiary-container: light-dark(#ffd8ea, #6f0048);
   --on-tertiary-container: light-dark(#3e001f, #ffd8ea);
@@ -41,13 +33,11 @@
 
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  /* shapes */
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 16px;
   --r-xl: 28px;
   --r-full: 999px;
-  /* type scale (rem) */
   --t-xs: 0.75rem;
   --t-sm: 0.875rem;
   --t-base: 1rem;
@@ -55,7 +45,6 @@
   --t-lg: 1.375rem;
   --t-xl: 1.75rem;
   --t-display: clamp(2.75rem, 1.4rem + 5.5vw, 5.5rem);
-  /* space */
   --s-1: 0.25rem;
   --s-2: 0.5rem;
   --s-3: 0.75rem;
@@ -102,14 +91,12 @@ p { margin: 0 0 0.8em; text-wrap: pretty; }
 ul, ol { padding-left: 1.3rem; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
 
-/* skip link */
 .skip {
   position: fixed; left: var(--s-4); top: var(--s-2); z-index: 60; padding: 0.7rem 1.4rem; border-radius: var(--r-full);
   background: var(--primary); color: var(--on-primary); font-weight: 500; text-decoration: none; transform: translateY(-300%);
 }
 .skip:focus { transform: none; }
 
-/* state layers: a tint of the content colour over the base colour. 8% on hover, 10% on focus, 12% when pressed */
 :where(.side a, .side summary, .toc a, .tabs a, .type-nav a, .figma a, .pager a, #results a, .icon-btn, .brand, .copy) {
   --sl-layer: var(--on-surface);
   --sl-base: transparent;
@@ -121,7 +108,6 @@ ul, ol { padding-left: 1.3rem; }
 :where(.side a, .side summary, .toc a, .tabs a, .type-nav a, .figma a, .pager a, #results a, .icon-btn, .brand, .copy):focus-visible { --sl: 10%; }
 :where(.side a, .side summary, .toc a, .tabs a, .type-nav a, .figma a, .pager a, #results a, .icon-btn, .brand, .copy):active { --sl: 12%; }
 
-/* top app bar */
 .top {
   position: sticky; top: 0; z-index: 30; height: var(--head); display: flex; align-items: center; gap: var(--s-2);
   padding: 0 var(--s-4) 0 var(--s-2); background: var(--surface); transition: box-shadow 0.2s var(--standard);
@@ -180,7 +166,6 @@ ul, ol { padding-left: 1.3rem; }
 .top noscript { flex: none; }
 .top noscript .note { font-size: var(--t-xs); }
 
-/* shell: navigation drawer, page, on this page */
 .shell { display: grid; grid-template-columns: 19rem minmax(0, 1fr) 15rem; max-width: 100rem; margin: 0 auto; }
 .side {
   position: sticky; top: var(--head); align-self: start; height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); overflow-y: auto;
@@ -225,7 +210,6 @@ main:focus { outline: none; }
 .toc a:hover { color: var(--on-surface); }
 .toc a[aria-current] { color: var(--primary); font-weight: 600; border-left-color: var(--primary); }
 
-/* page header: a large tonal panel with a very large title */
 .entry-head {
   margin: 0 0 var(--s-3); padding: clamp(1.5rem, 4vw, 3.5rem); background: var(--surface-low); border-radius: var(--r-xl);
 }
@@ -254,7 +238,6 @@ h1 { margin: 0 0 var(--s-4); font-size: var(--t-display); line-height: 1.04; let
 }
 .figma a::after { content: ""; width: 1em; height: 1em; background: currentColor; mask: var(--icon-external) center / contain no-repeat; }
 
-/* section tabs: the sections of the page, or the kinds of the home page */
 .tabs, .type-nav {
   display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-8); padding: var(--s-2); list-style: none;
   background: var(--surface-low); border-radius: var(--r-xl);
@@ -269,8 +252,6 @@ h1 { margin: 0 0 var(--s-4); font-size: var(--t-display); line-height: 1.04; let
 .type-nav a { --sl-base: var(--primary-container); --sl-layer: var(--on-primary-container); color: var(--on-primary-container); min-height: 2.5rem; }
 .type-nav li { margin: 0; }
 
-/* sections */
-/* long pages: the browser can skip the layout of sections that are far from the screen */
 .section { max-width: var(--measure); margin-top: 4rem; content-visibility: auto; contain-intrinsic-size: auto 40rem; }
 .tabs + .section, .tabs ~ .preview + .section, .entry-head + .section, .deprecated + .section { margin-top: var(--s-8); }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-4); }
@@ -290,7 +271,6 @@ h4 { margin: var(--s-4) 0 var(--s-1); font-size: var(--t-base); font-weight: 500
 .md h4, .md h5, .md h6 { font-size: var(--t-base); }
 .md ul, .md ol { margin: 0 0 0.8em; }
 
-/* rules */
 .rules { list-style: none; margin: 0; padding: 0; }
 .rule { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--outline-variant); position: relative; }
 .rule-head { padding-top: 0.1rem; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
@@ -310,14 +290,12 @@ h4 { margin: var(--s-4) 0 var(--s-1); font-size: var(--t-base); font-weight: 500
 :target { animation: flash 1.6s var(--standard); }
 @keyframes flash { from { background: var(--primary-container); } to { background: transparent; } }
 
-/* the small groups under a rule: sources, checks, relations */
 :is(.rule-body, dd, .step) :is(.checks, .evidence, .refs) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin: var(--s-2) 0 0; font-size: var(--t-sm); color: var(--on-variant); }
 .group-label { margin: 0; font-size: var(--t-xs); font-weight: 600; letter-spacing: 0.04em; color: var(--on-variant); }
 :is(.rule-body, dd, .step) :is(.checks, .evidence, .refs) > ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0; padding: 0; list-style: none; }
 .check-kind { display: inline-block; padding: 0 0.5rem; margin-right: var(--s-1); border-radius: var(--r-sm); font-size: var(--t-xs); font-weight: 600; border: 1px solid var(--outline); color: var(--on-variant); }
 .check-programmatic .check-kind { background: var(--ok-container); border-color: transparent; color: var(--ok); }
 
-/* definitions, steps, examples, freeform */
 dl { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); margin: 0; }
 dt, dd { margin: 0; padding: var(--s-3) 0; border-bottom: 1px solid var(--outline-variant); }
 dt { font-weight: 500; padding-right: var(--s-4); }
@@ -336,7 +314,6 @@ ul.steps:not(.steps-ordered) .step::before { content: ""; position: absolute; le
 .freeform > h3, .freeform > h4 { margin-top: 0; }
 .freeform .freeform { padding-left: var(--s-4); border-left: 2px solid var(--outline-variant); }
 
-/* technical sheet, relations */
 table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--outline-variant); border-radius: var(--r-lg); }
 th { text-align: left; font-size: var(--t-xs); letter-spacing: 0.04em; color: var(--on-variant); font-weight: 600; background: var(--surface-container); }
@@ -361,7 +338,6 @@ td:first-child { white-space: nowrap; }
 .relations ul { list-style: none; margin: 0; padding: 0; }
 .relations li { padding: 0.15rem 0; }
 
-/* home: the entries as filled cards */
 .entries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--s-3); }
 .entries li {
   --base: var(--surface-low); position: relative; padding: var(--s-4) var(--s-6); display: flex; flex-direction: column; gap: var(--s-1); border-radius: var(--r-lg);
@@ -383,7 +359,6 @@ td:first-child { white-space: nowrap; }
 .preview figcaption { margin-top: var(--s-3); color: var(--on-variant); font-size: var(--t-sm); }
 .section[data-kind] h2::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.6rem; border-radius: 50%; background: var(--kind); vertical-align: 0.12em; }
 
-/* previous and next entry of the group */
 .pager { max-width: var(--measure); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); margin-top: 4rem; }
 .pager a {
   --sl-base: var(--surface-low);
@@ -392,7 +367,6 @@ td:first-child { white-space: nowrap; }
 .pager-next { text-align: right; grid-column: 2; }
 .pager-label { font-size: var(--t-xs); font-weight: 400; color: var(--on-variant); }
 
-/* small touches: the link of a rule, the copy button of a code block */
 .permalink {
   position: absolute; left: -1.7rem; top: 1.2rem; width: 1.1rem; height: 1.1rem; color: var(--on-variant); opacity: 0;
   transition: opacity 0.15s var(--standard), color 0.15s var(--standard); mask: var(--icon-link) center / contain no-repeat; background: currentColor;
@@ -408,7 +382,6 @@ pre:hover .copy, .copy:focus, .copy.done { opacity: 1; }
 .copy.done { color: var(--ok); }
 @media (hover: none) { .copy { opacity: 1; } .permalink { display: none; } }
 
-/* theme switch */
 .theme-icon-dark { display: none; }
 :root[data-theme="dark"] .theme-icon-light { display: none; }
 :root[data-theme="dark"] .theme-icon-dark { display: block; }
@@ -417,7 +390,6 @@ pre:hover .copy, .copy:focus, .copy.done { opacity: 1; }
   :root:not([data-theme="light"]) .theme-icon-dark { display: block; }
 }
 
-/* narrow windows: no "on this page" list, then a modal drawer */
 @media (max-width: 1240px) {
   .shell { grid-template-columns: 18rem minmax(0, 1fr); }
   .toc { display: none; }
@@ -460,7 +432,6 @@ pre:hover .copy, .copy:focus, .copy.done { opacity: 1; }
   .pager-next { grid-column: 1; text-align: left; }
 }
 
-/* motion: state changes only, none of it needed to read */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .top { view-transition-name: top; }
@@ -480,7 +451,6 @@ pre:hover .copy, .copy:focus, .copy.done { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   :target { animation: none; }
-  /* the drawer and the chevrons change state at once, the colour changes of the state layers stay */
   .side, .nav-kind summary::after { transition-duration: 0s, 0s; transition-delay: 0s; }
 }
 
@@ -496,7 +466,6 @@ pre:hover .copy, .copy:focus, .copy.done { opacity: 1; }
   h1, h2, h3 { break-after: avoid; }
 }
 
-/* devices: touch targets, notches, very large screens */
 @media (pointer: coarse) {
   .side a, .toc a, .pager a, #results a, .tabs a { min-height: 3rem; }
   .search-key { display: none; }

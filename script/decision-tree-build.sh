@@ -1,8 +1,4 @@
 #!/bin/sh
-# Rebuilds the 3 decision trees (.md + .mmd) and renders the .png.
-# web.json (upstream) -> platform adapter (ios/android) -> additions -> gen -> render
-# usage: script/decision-tree-build.sh [--no-render]
-# Exits 1 when a step or a render fails, and 2 for an unknown argument.
 set -e
 case "$#:${1-}" in
   0:|1:--no-render) ;;
