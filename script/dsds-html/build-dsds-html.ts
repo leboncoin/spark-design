@@ -25,9 +25,10 @@ export type Project = {
   mentions: Map<string, Set<string>>
   assets: Map<string, string>
   assetRoot: string
-  palette?: Palette
+  /** The colour palette of the site. `lbc` (the default) adds the leboncoin Part palette (`palette-lbc.css`) after the default styles. `m3` keeps the Material Design 3 colours of `style.css`. */
+  palette: Palette
 }
-export type Palette = 'lbc'
+export type Palette = 'lbc' | 'm3'
 export type Strength = 'id' | 'text' | 'reused'
 export type Addr = { address: string; source: Strength; ambiguous: boolean; node: Obj; sectionKind: string }
 export type InlineLink = {
@@ -80,6 +81,7 @@ export function loadProject(baseFile: string): Project {
     problems: [],
     mentions: new Map(),
     assets: new Map(),
+    palette: 'lbc',
     assetRoot: resolve(baseDir, '..'),
   }
   const seen = new Set<string>()
@@ -1262,7 +1264,7 @@ export function renderSite(project: Project): { files: Map<string, string>; asse
  */
 export function buildSite(baseFile: string, outDir: string, options: { palette?: Palette } = {}) {
   const project = loadProject(baseFile)
-  project.palette = options.palette
+  if (options.palette) project.palette = options.palette
   const { files, assets, problems } = renderSite(project)
   mkdirSync(outDir, { recursive: true })
   let bytes = 0
@@ -1278,7 +1280,7 @@ export function buildSite(baseFile: string, outDir: string, options: { palette?:
   return { pages: project.entries.length, files: project.files.length, bytes, problems, out: outDir }
 }
 
-const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc] [--strict]'
+const USAGE = 'Usage: node script/dsds-html/build-dsds-html.ts [--base dsds/spark.dsds.yaml] [--out dist/dsds] [--palette lbc|m3] [--strict]'
 
 function usageError(message: string): never {
   console.error(`${message}\n${USAGE}`)
@@ -1323,9 +1325,9 @@ if (import.meta.main) {
   } catch (error) {
     usageError((error as Error).message)
   }
-  if (flags.palette !== undefined && flags.palette !== 'lbc') usageError(`La palette « ${flags.palette} » n’existe pas : seule « lbc » est connue.`)
+  if (flags.palette !== undefined && flags.palette !== 'lbc' && flags.palette !== 'm3') usageError(`La palette « ${flags.palette} » n’existe pas : « lbc » et « m3 » sont connues.`)
   const palette = flags.palette as Palette | undefined
-  const outDir = flags.out ?? (palette ? 'dist/dsds-lbc' : 'dist/dsds')
+  const outDir = flags.out ?? (palette === 'm3' ? 'dist/dsds-m3' : 'dist/dsds')
   if (!existsSync(resolve(flags.base))) usageError(`Le document de base « ${flags.base} » n’existe pas.`)
   const started = performance.now()
   const result = buildSite(resolve(flags.base), resolve(outDir), { palette })

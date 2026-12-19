@@ -572,7 +572,7 @@ describe('the site', () => {
 
   test('tells the browser about notches and colour schemes', () => {
     expect(button).toContain('viewport-fit=cover')
-    expect(button).toContain('<meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">')
+    expect(button).toContain('<meta name="theme-color" content="#202730" media="(prefers-color-scheme: dark)">')
   })
 
   test('has a search index that lists every entry, with the label of its kind', () => {
@@ -1149,19 +1149,22 @@ describe('the palette option', () => {
   const SCRIPT = join(import.meta.dirname, 'build-dsds-html.ts')
   const clean = 'entries:\n  - {kind: component, id: a, name: A}\n'
 
-  test('`--palette lbc` adds the Part palette and writes dist/dsds-lbc, and the default build stays as it is', () => {
+  test('the site uses the Part palette by default, and `--palette m3` writes dist/dsds-m3 with the Material colours', () => {
     const cwd = writeTree('dsds-palette-', { 'dsds/spark.dsds.yaml': clean })
     const run = (...args: string[]) => spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' })
     expect(run().status).toBe(0)
-    expect(run('--palette', 'lbc').status).toBe(0)
-    const plain = readFileSync(join(cwd, 'dist', 'dsds', 'a.html'), 'utf8')
-    const part = readFileSync(join(cwd, 'dist', 'dsds-lbc', 'a.html'), 'utf8')
-    expect(plain).not.toContain('palette-lbc.css')
-    expect(existsSync(join(cwd, 'dist', 'dsds', 'palette-lbc.css'))).toBe(false)
+    expect(run('--palette', 'lbc', '--out', 'dist/explicit').status).toBe(0)
+    expect(run('--palette', 'm3').status).toBe(0)
+    const part = readFileSync(join(cwd, 'dist', 'dsds', 'a.html'), 'utf8')
+    const explicit = readFileSync(join(cwd, 'dist', 'explicit', 'a.html'), 'utf8')
+    const material = readFileSync(join(cwd, 'dist', 'dsds-m3', 'a.html'), 'utf8')
     expect(part).toContain('<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="palette-lbc.css">')
-    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'palette-lbc.css'), 'utf8')).toContain('--part-main-variant: light-dark(#b84a14, #f49d71)')
-    expect(part.replace('\n<link rel="stylesheet" href="palette-lbc.css">', '').replace('content="#ffffff"', 'content="#fdf8ff"').replace('content="#202730"', 'content="#141218"')).toBe(plain)
-    expect(readFileSync(join(cwd, 'dist', 'dsds-lbc', 'style.css'), 'utf8')).toBe(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8'))
+    expect(readFileSync(join(cwd, 'dist', 'dsds', 'palette-lbc.css'), 'utf8')).toContain('--part-main-variant: light-dark(#b84a14, #f49d71)')
+    expect(explicit).toBe(part)
+    expect(material).not.toContain('palette-lbc.css')
+    expect(existsSync(join(cwd, 'dist', 'dsds-m3', 'palette-lbc.css'))).toBe(false)
+    expect(part.replace('\n<link rel="stylesheet" href="palette-lbc.css">', '').replace('content="#ffffff"', 'content="#fdf8ff"').replace('content="#202730"', 'content="#141218"')).toBe(material)
+    expect(readFileSync(join(cwd, 'dist', 'dsds', 'style.css'), 'utf8')).toBe(readFileSync(join(cwd, 'dist', 'dsds-m3', 'style.css'), 'utf8'))
     const unknown = run('--palette', 'nope')
     expect(unknown.status).toBe(2)
     expect(unknown.stderr).toContain('Usage: node script/dsds-html/build-dsds-html.ts')
